@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 909,
+  "revision": 910,
   "paused": false,
   "intake_since_utc": "2026-12-27T15:09:02.529Z",
   "next_task_number": 8,
@@ -40,13 +40,13 @@
       "pr": 379,
       "checkpoint": "M4 #379 aus Entwurf in Vollprüfung überführt. GitHub-Prüfmerge auf alter Basis ließ die Planer vor dem eigentlichen Test abbrechen; Main-Anschluss a783328 bei identischem Quellbaum veröffentlicht. #382: Jagdprobe findet echte Gras-/Aasfresser zweidimensional im dünner besiedelten Habitat, ohne Produktion oder Spielstand zu ändern. Frische CI ausstehend.",
       "blocker": null,
-      "updated_at": "2026-12-27T15:12:20.787Z",
+      "updated_at": "2026-12-27T15:13:56.015Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M4 · Kreaturenphase",
-      "stage_goal": "Kreatur auf der Bühne aufrecht mit Bodenkontakt bearbeiten. Tiere im Blickfeld vollständig mit echten Gliedmaßen und sichtbarer Fortbewegung statt statischer Ersatzkörper darstellen.",
+      "stage_goal": "M4: Bodenstand bei Werkstattbearbeitung und durchgängig bewegte Fernkörper bis zur Nahübergabe abnehmen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/370",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107208",
@@ -151,7 +151,15 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892210",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892172",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892318",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892444"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892444",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197246",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197271",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197187",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197192",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131466",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131440",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131444",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131499"
       ],
       "stages": [
         {
@@ -2395,7 +2403,7 @@
         }
       ],
       "next_step": "#379 auf a783328 mit exaktem main-Prüfmerge, vier vollständigen Gates, aktueller Bild- und Win64-Abnahme, Reviews; anschließend #380 und #381 in ihrer Reihenfolge auf tatsächliches main umstellen. #382 auf 356314f zuerst Tier-/Nesttests und Jagdprobe (Fressen, Entladen, Kaltstart) prüfen, danach mit allen Vorgängern abnehmen.",
-      "stage_test_case": "Werkstatt vertikal schwenken und vier Blickrichtungen in der Kugelkampagne mit Bewegung und Bodenkontakt prüfen.",
+      "stage_test_case": "Vertikale und horizontale Bewegung und Gelenke mit bestehender Werkstatt; DE/EN 720p und 1080p. Ankunft, Kamerawechsel/Scan und Übergabe an dieselbe Kreatur ohne Leerbild, physische Begrenzung oder Speicherverhalten zu ändern.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
         "pr": 299,
@@ -6092,32 +6100,32 @@
       "merge_sha": null,
       "current_official_runs": [
         {
+          "name": "Desktop export validation",
+          "id": 52128197246,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197246"
+        },
+        {
           "name": "Project dashboard",
-          "id": 52022616677,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616677"
+          "id": 52128197271,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197271"
         },
         {
           "name": "Environment render validation",
-          "id": 52022616614,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616614"
-        },
-        {
-          "name": "Desktop export validation",
-          "id": 52022616709,
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616709"
+          "id": 52128197187,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197187"
         },
         {
           "name": "Godot validation",
-          "id": 52022616652,
-          "status": "in_progress",
+          "id": 52128197192,
+          "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616652"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197192"
         }
       ],
       "ci_failure_history": [
@@ -14418,7 +14426,7 @@
         "base_tree": "9c9ecaad63c38335e92fe1205fda7d5b5d2eac06",
         "branch": "agent/m4-grounded-live-wildlife-20261226",
         "status": "waiting_ci",
-        "updated_at": "2026-12-26T23:34:38.956Z",
+        "updated_at": "2026-12-27T15:13:56.015Z",
         "goal": "Kreatur auf der Bühne aufrecht mit Bodenkontakt bearbeiten. Tiere im Blickfeld vollständig mit echten Gliedmaßen und sichtbarer Fortbewegung statt statischer Ersatzkörper darstellen.",
         "acceptance": "Vertikal und horizontal ziehen, Gelenke bearbeiten und stehen. Entfernte Tiere mit Modell und Gang beim Kameraschwenk, Übergabe in die Nähe ohne Dopplung oder Positionssprung, Pause und Herkunft prüfen.",
         "head": "a7833288851a921dabb755b900711a244fc06c20",
@@ -14517,7 +14525,7 @@
         "draft": false,
         "base_branch": "main",
         "integration_base": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
-        "merge_test_sha": "64686e8b847b7babf67df0f315370b36396c3fc9",
+        "merge_test_sha": "dc4e3da3f21544eadfe1b8577e11631a7c9172dd",
         "observed_at": "2026-12-26T23:34:38.956Z",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/pull/379",
@@ -14534,32 +14542,32 @@
         ],
         "official_gates": [
           {
+            "name": "Desktop export validation",
+            "id": 52128197246,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197246"
+          },
+          {
             "name": "Project dashboard",
-            "id": 52022616677,
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616677"
+            "id": 52128197271,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197271"
           },
           {
             "name": "Environment render validation",
-            "id": 52022616614,
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616614"
-          },
-          {
-            "name": "Desktop export validation",
-            "id": 52022616709,
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616709"
+            "id": 52128197187,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197187"
           },
           {
             "name": "Godot validation",
-            "id": 52022616652,
-            "status": "in_progress",
+            "id": 52128197192,
+            "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616652"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197192"
           }
         ],
         "source_checks": [
@@ -14619,7 +14627,7 @@
         ],
         "next_step": "Prüfmerge 64686e8b hat noch 2f85ff1c als Parent. Nach Prüfung des Jagdtests mit dem inhaltsgleichen main 03993f0 synchronisieren, Eltern prüfen und Vollprüfung auf main starten.",
         "fixture_correction": "Alte Fernfigur beim absichtlichen Ortswechsel im Jagdtest abmelden. Fehler auf c5f7045 lokal reproduziert, auf f035967 mit Fressen, Entladen und Neustart bestanden. Produktionsverhalten unverändert.",
-        "latest_ci": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022616652",
+        "latest_ci": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197192",
         "planner_failure": {
           "old_merge": "64686e8b847b7babf67df0f315370b36396c3fc9",
           "old_parent": "2f85ff1c43cfa1c08324089eeec0e9fa023dc2ee",
@@ -14628,6 +14636,19 @@
             "history/USER-0007/m4-20261227/pr379-ready-planner-1.log",
             "history/USER-0007/m4-20261227/pr379-ready-planner-2.log"
           ]
+        },
+        "ready_visual_evidence": {
+          "artifact": 17938845835,
+          "source": "separate earlier editor candidate, not latest complete merge",
+          "inspected": "Standing high/low camera, knee, elbow: DE/EN 1280×720 and 1920×1080",
+          "pending": "exact integrated base campaigns, native Win64, target-PC"
+        },
+        "earlier_direct_proof": {
+          "head": "f0359675bb6717769a817655f471e6d4ba6ff928",
+          "identical_tree": "52dc410d4147359a240f394211d66083a97b324d",
+          "encounter_archive": 17941611662,
+          "living_creatures_world": 17941927471,
+          "godot_run": 52022616652
         }
       },
       "pixel_daylight": {
@@ -14772,25 +14793,25 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892318"
           },
           {
+            "name": "Environment render validation",
+            "id": 52022892194,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892194"
+          },
+          {
             "name": "Desktop export validation",
             "id": 52022892172,
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892172"
           },
           {
             "name": "Godot validation",
             "id": 52022892210,
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892210"
-          },
-          {
-            "name": "Environment render validation",
-            "id": 52022892194,
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52022892194"
           }
         ],
         "observed_at": "2026-12-26T23:34:38.956Z",
@@ -14911,31 +14932,31 @@
         "official_gates": [
           {
             "name": "Project dashboard",
+            "id": 52116269991,
             "status": "completed",
             "conclusion": "success",
-            "id": 52116269991,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269991"
           },
           {
             "name": "Desktop export validation",
+            "id": 52116269989,
             "status": "completed",
             "conclusion": "success",
-            "id": 52116269989,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269989"
           },
           {
-            "name": "Environment render validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "id": 52116269954,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269954"
-          },
-          {
             "name": "Godot validation",
+            "id": 52116270004,
             "status": "completed",
             "conclusion": "success",
-            "id": 52116270004,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116270004"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 52116269954,
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269954"
           }
         ],
         "observed_at": "2026-12-27T13:45:04.123Z",
@@ -15058,7 +15079,7 @@
         "goal": "Stärker unterscheidbare Tiere, weniger Begegnungen, seltene Alphas und sehr seltene furchteinflößende oder majestätische Bestien.",
         "acceptance": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
         "status": "waiting_ci",
-        "updated_at": "2026-12-27T14:26:00.440Z",
+        "updated_at": "2026-12-27T15:13:56.015Z",
         "checkpoint": "M4-WILD-REALMS #382 auf #381. 13 Wildtierformen und zwei Bestien. Sechs Vergleichsstrecken mit 565 → 124 Wildtieren im 20-m-Radius, 19 Bestien bei zusätzlicher Prüfung von 16.384 Weltzellen. 17 lokale Spieltests, 60 Bildpaare und 14 Proben am Datenpaket bestanden. Win64-Testversion, Video und interaktive Galerie bereit. GitHub-Prüfungen laufen.",
         "next_step": "Ausstehende Prüfungen von #381 und #382 nachverfolgen. Erst #379 und #380 integrieren, anschließend #381 und #382 auf main mit aktuellen Pflichtprüfungen prüfen. Native Windows- und Ziel-PC-Abnahme offen.",
         "local": "bf33a8e25f709c2a870dbec893e19b459291364b",
@@ -15099,31 +15120,31 @@
         "official_gates": [
           {
             "name": "Project dashboard",
+            "id": 52128131466,
             "status": "completed",
             "conclusion": "success",
-            "id": 52120939906,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939906"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131466"
           },
           {
             "name": "Environment render validation",
-            "status": "in_progress",
+            "id": 52128131440,
+            "status": "queued",
             "conclusion": null,
-            "id": 52120939953,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939953"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131440"
           },
           {
             "name": "Desktop export validation",
+            "id": 52128131444,
             "status": "in_progress",
             "conclusion": null,
-            "id": 52120939961,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939961"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131444"
           },
           {
             "name": "Godot validation",
-            "status": "in_progress",
+            "id": 52128131499,
+            "status": "queued",
             "conclusion": null,
-            "id": 52120939995,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939995"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131499"
           }
         ],
         "observed_at": "2026-12-27T14:26:00.021Z",
@@ -15196,7 +15217,8 @@
           "archive": "history/USER-0007/m4-20261227/pr382-161165719858.log"
         },
         "stage_status": "fixed_failing_hunt_fixture_waiting_ci",
-        "hunting_correction": "Alle Standort-/Archivprüfungen bleiben; suche echte Rollen in begrenzten 2D-Ringen statt nur auf einer Linie."
+        "hunting_correction": "Alle Standort-/Archivprüfungen bleiben; suche echte Rollen in begrenzten 2D-Ringen statt nur auf einer Linie.",
+        "candidate_acceptance": "Zuerst Tierarchiv und lebende Kreaturen, danach echter Generator findet beide Rollen mit unveränderter Dichte; lebendes Tier läuft zum Futter, persistiert Hunger und Aas, erhält beide Identitäten im frischen Prozess."
       }
     }
   ],

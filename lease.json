@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 116,
-  "owner": "voxelverse-20261227-150955-85ocrnf",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-27T15:09:55.129Z",
-  "updated_at": "2026-12-27T15:12:20.787Z",
-  "expires_at": "2026-12-27T16:59:55.129Z",
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": null,
+  "expires_at": null,
   "renewed_at": null,
   "base_tree_sha": "8c87d789620ceb77c23db404053870a77e78d38c"
 }
