@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 115,
-  "owner": "m4-wild-realms-20261227-0bb9c985",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-27T13:58:21.928Z",
-  "updated_at": "2026-12-27T14:13:02.749Z",
-  "expires_at": "2026-12-27T16:03:02.749Z",
-  "renewed_at": "2026-12-27T14:13:02.749Z",
-  "base_tree_sha": "a62a9d72236324004ee89a507ea82534a9a4b134"
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": "2026-12-27T14:26:00.440Z",
+  "expires_at": null,
+  "renewed_at": null,
+  "base_tree_sha": "236f49be445172a74949ca218e865bb88127cb70"
 }

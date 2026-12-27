@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 905,
+  "revision": 906,
   "paused": false,
   "intake_since_utc": "2026-12-27T13:57:31.033Z",
   "next_task_number": 8,
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "in_progress",
+      "status": "waiting_ci",
       "branch": "agent/m4-grounded-live-wildlife-20261226",
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "f0359675bb6717769a817655f471e6d4ba6ff928",
       "pr": 379,
-      "checkpoint": "M4-WILD-REALMS #382 auf #381. Eigene Körper für 13 Landtierformen und zwei Bestien. 565 → 124 unterschiedliche Tiere im Umfeld identischer trockener Messpunkte auf sechs Strecken. Echte Kampagnenproben für Belegung, Wiederladen und Jagd bestanden. Grafikvergleich und Windows-Testversion in Arbeit.",
+      "checkpoint": "M4-WILD-REALMS #382 auf #381. 13 Wildtierformen und zwei Bestien. Sechs Vergleichsstrecken mit 565 → 124 Wildtieren im 20-m-Radius, 19 Bestien bei zusätzlicher Prüfung von 16.384 Weltzellen. 17 lokale Spieltests, 60 Bildpaare und 14 Proben am Datenpaket bestanden. Win64-Testversion, Video und interaktive Galerie bereit. GitHub-Prüfungen laufen.",
       "blocker": null,
-      "updated_at": "2026-12-27T14:13:02.749Z",
+      "updated_at": "2026-12-27T14:26:00.440Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2394,7 +2394,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Bildvergleich, restliche lokale Kampagnentests, Win64-Datenpaket und visuelle Vorschau abschließen. Integrationskette #379 → #380 → #381 → #382 beachten.",
+      "next_step": "Ausstehende Prüfungen von #381 und #382 nachverfolgen. Erst #379 und #380 integrieren, anschließend #381 und #382 auf main mit aktuellen Pflichtprüfungen prüfen. Native Windows- und Ziel-PC-Abnahme offen.",
       "stage_test_case": "Werkstatt vertikal schwenken und vier Blickrichtungen in der Kugelkampagne mit Bewegung und Bodenkontakt prüfen.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -14901,20 +14901,6 @@
         ],
         "official_gates": [
           {
-            "name": "Godot validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "id": 52116270004,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116270004"
-          },
-          {
-            "name": "Desktop export validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "id": 52116269989,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269989"
-          },
-          {
             "name": "Project dashboard",
             "status": "completed",
             "conclusion": "success",
@@ -14922,11 +14908,25 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269991"
           },
           {
-            "name": "Environment render validation",
+            "name": "Desktop export validation",
             "status": "completed",
-            "conclusion": "failure",
+            "conclusion": "success",
+            "id": 52116269989,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269989"
+          },
+          {
+            "name": "Environment render validation",
+            "status": "in_progress",
+            "conclusion": null,
             "id": 52116269954,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269954"
+          },
+          {
+            "name": "Godot validation",
+            "status": "completed",
+            "conclusion": "success",
+            "id": 52116270004,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116270004"
           }
         ],
         "observed_at": "2026-12-27T13:45:04.123Z",
@@ -15014,7 +15014,7 @@
             "target_pc_performance_test": false
           }
         },
-        "followup": "Forward+ Rückkehr am Ufer prüfen, drei Blätter und Begleiterabstand."
+        "followup": "Für #381 laufen die wiederholten Forward+-Prüfungen zur Rückkehr am Ufer. Godot, Desktop-Export und Dashboard bestanden."
       },
       "wild_realms": {
         "packet": "M4-WILD-REALMS",
@@ -15048,10 +15048,10 @@
         ],
         "goal": "Stärker unterscheidbare Tiere, weniger Begegnungen, seltene Alphas und sehr seltene furchteinflößende oder majestätische Bestien.",
         "acceptance": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
-        "status": "in_progress",
-        "updated_at": "2026-12-27T14:13:02.749Z",
-        "checkpoint": "M4-WILD-REALMS #382 auf #381. Eigene Körper für 13 Landtierformen und zwei Bestien. 565 → 124 unterschiedliche Tiere im Umfeld identischer trockener Messpunkte auf sechs Strecken. Echte Kampagnenproben für Belegung, Wiederladen und Jagd bestanden. Grafikvergleich und Windows-Testversion in Arbeit.",
-        "next_step": "Bildvergleich, restliche lokale Kampagnentests, Win64-Datenpaket und visuelle Vorschau abschließen. Integrationskette #379 → #380 → #381 → #382 beachten.",
+        "status": "waiting_ci",
+        "updated_at": "2026-12-27T14:26:00.440Z",
+        "checkpoint": "M4-WILD-REALMS #382 auf #381. 13 Wildtierformen und zwei Bestien. Sechs Vergleichsstrecken mit 565 → 124 Wildtieren im 20-m-Radius, 19 Bestien bei zusätzlicher Prüfung von 16.384 Weltzellen. 17 lokale Spieltests, 60 Bildpaare und 14 Proben am Datenpaket bestanden. Win64-Testversion, Video und interaktive Galerie bereit. GitHub-Prüfungen laufen.",
+        "next_step": "Ausstehende Prüfungen von #381 und #382 nachverfolgen. Erst #379 und #380 integrieren, anschließend #381 und #382 auf main mit aktuellen Pflichtprüfungen prüfen. Native Windows- und Ziel-PC-Abnahme offen.",
         "local": "bf33a8e25f709c2a870dbec893e19b459291364b",
         "head": "c215169c3f502d063eddfc0d5fd708c9dd7f1d09",
         "tree": "5fbe14f754ebb37ad99baec713d03f630bcc9a7d",
@@ -15069,23 +15069,116 @@
           "world/surface/wildlife_colony.gd"
         ],
         "validation_links": [
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939995",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939961",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939960",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120940051",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939906",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939941",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939953",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939955",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939968",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939941",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939922",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120940022",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939906",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939946",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939927",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120940051",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939896",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939953"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939961",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120940022",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939922",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939927",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939995",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939960",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939946"
         ],
         "pr": 382,
-        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/382"
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/382",
+        "head_sha": "c215169c3f502d063eddfc0d5fd708c9dd7f1d09",
+        "official_gates": [
+          {
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "id": 52120939906,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939906"
+          },
+          {
+            "name": "Environment render validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "id": 52120939953,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939953"
+          },
+          {
+            "name": "Desktop export validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "id": 52120939961,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939961"
+          },
+          {
+            "name": "Godot validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "id": 52120939995,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52120939995"
+          }
+        ],
+        "observed_at": "2026-12-27T14:26:00.021Z",
+        "delivery": {
+          "windows": "Voxelverse-2026-12-27-Wildreiche-Win64.zip",
+          "bytes": 47245422,
+          "sha256": "774612f6f4ac85026f6148317b8404c727bcbd354bd7c2e3e79d5a635fb86d93",
+          "pck_sha256": "6a7b4c569578c114c39f363460ae00fbc744a62a69eb13ad44c30fa649ee560a",
+          "video": "Voxelverse-Wildreiche.mp4",
+          "video_sha256": "7ee2ea3583f77d734bbbc3367ec6448cd6037a6efc562031c8e0e2bf1ab128d0",
+          "gallery": "Voxelverse-Wildreiche.html",
+          "gallery_sha256": "747054d39e70f048d86f501baeff78df788bd9e4c957b88c7134ec37205b470f",
+          "native_windows_playtest": false,
+          "target_pc": false
+        },
+        "comparison": {
+          "seeds": [
+            1563,
+            15838,
+            23757,
+            4421,
+            63352,
+            8415
+          ],
+          "routes": 6,
+          "metres_per_route": 600,
+          "sample_interval_m": 10,
+          "range_m": 20,
+          "dry_samples": 328,
+          "dry_loaded_cells": 963,
+          "initial_positions_only": true,
+          "without_domestic_catalog": true,
+          "old": {
+            "animals": 2759,
+            "alpha": 719,
+            "beast": 71,
+            "plants": 957,
+            "encountered": 565,
+            "quiet": 3
+          },
+          "current": {
+            "animals": 693,
+            "alpha": 26,
+            "plants": 957,
+            "encountered": 124,
+            "quiet": 189
+          },
+          "large_area": {
+            "seed": 15838,
+            "cells": 16384,
+            "land_beasts": 19,
+            "forms": 2
+          }
+        },
+        "local_checks": {
+          "engine": "4.6.3.stable.official.7d41c59c4",
+          "wildlife": 11,
+          "campaign": 6,
+          "pack": 14,
+          "image_pairs": 60,
+          "plan": 354,
+          "clean_tree": true,
+          "note": "Reguläres Beenden erfolgreich. Beim zusätzlichen erzwungenen Abbruch bleibt die Menümusik in der alten und der neuen Version offen. Galeriedaten und Bedienlogik geprüft, keine Browser-Sichtprüfung."
+        }
       }
     }
   ],
@@ -15224,6 +15317,6 @@
       }
     }
   },
-  "updated_at": "2026-12-27T14:13:02.749Z",
+  "updated_at": "2026-12-27T14:26:00.440Z",
   "current_milestone": "M4 · Körperabhängige Kreaturenbewegungen"
 }
