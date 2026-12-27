@@ -4,22 +4,16 @@ extends RefCounted
 const Blueprint = preload("res://creatures/editor/creature_blueprint.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
 
+const Land = preload("res://creatures/wildlife/wild_land_forms.gd")
+const Kind = Land.Kind
+
 # From nose to tail: muzzle bridge, skull, neck, rib cage, tuck, pelvis, dock.
 # Each knot stores width, depth and elevation in unscaled local units.
 const KNOTS := [0.0, 0.115, 0.26, 0.415, 0.625, 0.815, 1.0]
 const FORMS := {
-	"grazer": [2.78, [
-		Vector3(0.52, 0.49, 0.44), Vector3(0.79, 0.71, 0.57), Vector3(0.54, 0.67, 0.35),
-		Vector3(1.09, 1.10, 0.05), Vector3(1.06, 1.00, 0.01), Vector3(1.13, 1.10, 0.05), Vector3(0.42, 0.50, 0.06)]],
-	"predator": [2.87, [
-		Vector3(0.57, 0.49, 0.18), Vector3(0.87, 0.70, 0.25), Vector3(0.68, 0.67, 0.14),
-		Vector3(1.00, 0.98, 0.02), Vector3(0.77, 0.69, 0.08), Vector3(1.00, 0.97, 0.08), Vector3(0.39, 0.45, 0.10)]],
 	"forager": [2.16, [
 		Vector3(0.52, 0.48, 0.16), Vector3(0.89, 0.76, 0.32), Vector3(0.58, 0.60, 0.19),
 		Vector3(0.91, 0.93, 0.01), Vector3(1.03, 0.97, 0.04), Vector3(1.21, 1.10, 0.12), Vector3(0.37, 0.48, 0.08)]],
-	"scavenger": [2.38, [
-		Vector3(0.43, 0.41, 0.50), Vector3(0.69, 0.59, 0.60), Vector3(0.43, 0.49, 0.41),
-		Vector3(0.89, 0.99, 0.08), Vector3(0.95, 0.98, 0.04), Vector3(0.76, 0.72, 0.09), Vector3(0.26, 0.29, 0.12)]],
 	"climber": [1.94, [
 		Vector3(0.60, 0.50, 0.71), Vector3(0.94, 0.77, 0.83), Vector3(0.62, 0.69, 0.56),
 		Vector3(0.93, 1.00, 0.28), Vector3(0.86, 0.92, 0.03), Vector3(1.01, 0.92, -0.01), Vector3(0.37, 0.45, 0.05)]],
@@ -30,10 +24,7 @@ const FORMS := {
 
 # Midtone, roots, throat, iris, keratin. Readable under both warm and cool skies.
 const COATS := {
-	"grazer": ["b56639 492935 ffd89c d4e880 e4c689", "7b9464 224540 f7d99d ffbc54 dfb675", "a87849 3c3346 ffebc2 6be3cc ebd7a9"],
-	"predator": ["4d7484 202236 bcd8d7 ffa932 e0bf87", "bc592e 402131 f4cf85 7aedd4 e6d6ba", "7e6483 281f38 ebba92 ffbc52 e4c098"],
 	"forager": ["bc8244 562c36 ffe5b4 80e2bc d5ad70", "548874 183a40 fee6ad ffcb58 f6c275", "bd6246 512d41 ffda99 b9e989 dfc8a9"],
-	"scavenger": ["72648d 291e37 f9ce97 ffcc5c d68a43", "527475 22303f efe3b5 ffbf48 d5814d", "ab593f 412637 eec086 f3de78 d7b469"],
 	"climber": ["b55b40 422539 fbd69a 96ece1 e3c796", "588285 292840 d2e6c6 f5bc36 d2a477", "9c783e 382e34 ffd893 97ecd5 e8d89c"],
 	"swimmer": ["387e8e 153553 bfe3ca ffc066 f1cc87", "4975a3 22244b c4e7de f0c95e e39266", "348882 143745 deefbf f9c64b f1b980"],
 }
@@ -45,7 +36,7 @@ static func model(source: Dictionary, include_parts := true) -> Dictionary:
 		return source
 	var role := str(species.get("ecological_role", ""))
 	var code := int(species.species_seed)
-	if not FORMS.has(role) or not source.get("assembly") is Dictionary or source.assembly.get("revision", 0) != 0:
+	if (not FORMS.has(role) and not Land.KINDS.has(role)) or not source.get("assembly") is Dictionary or source.assembly.get("revision", 0) != 0:
 		return source
 	if source.get("design_id") != Ids.scoped("design", "legacy-design-v1", "species-v7:%d:%s" % [code, role]):
 		return source
@@ -56,6 +47,14 @@ static func model(source: Dictionary, include_parts := true) -> Dictionary:
 	for key in ["base_color", "accent_color", "belly_color", "eye_color", "horn_color"]:
 		if appearance.has(key): return source
 	if appearance.get("skin_type", "smooth") != "smooth": return source
+	if Land.KINDS.has(role):
+		var animal := source.duplicate()
+		animal.body = source.body.duplicate()
+		Land.apply(animal, role, code)
+		if include_parts:
+			animal.parts = []
+			_land_features(animal, animal._wild_variant)
+		return animal
 	var variant := posmod(code ^ (code >> 13), 3)
 	var color_index := posmod(floori(code / 7.0), 3)
 	var palette: PackedStringArray = COATS[role][color_index].split(" ")
@@ -66,22 +65,9 @@ static func model(source: Dictionary, include_parts := true) -> Dictionary:
 	# Bulk and skull height vary with the type, independently of colour.
 	var stock := 0.92 + 0.04 * posmod(floori(code / 13.0), 6)
 	var length: float = FORMS[role][0] * (0.96 + 0.02 * posmod(floori(code / 31.0), 5))
-	if role == "grazer" and variant == 1: stock *= 1.16
-	if role == "predator" and variant == 1: length *= 0.94
 	result.body.shape = Vector3(stock, lerpf(1.0, stock, 0.55), length)
 	for i in KNOTS.size():
 		var profile: Vector3 = FORMS[role][1][i]
-		if role == "grazer" and variant == 1:
-			# A broad-shouldered, low-horned herd type with high withers.
-			if i <= 2: profile.z -= 0.25
-			if i in [2, 3]:
-				profile.y *= 1.16
-				profile.x *= 1.13
-		elif role == "predator" and variant == 1:
-			if i in [0, 1, 2]: profile *= Vector3(1.09, 1.08, 1.14)
-		elif role == "scavenger" and variant == 1:
-			if i <= 2: profile.z -= 0.28
-			if i in [3, 4]: profile.x *= 1.18
 		var height := profile.z
 		if i <= 2 and role != "swimmer": height += (variant - 1) * (0.06 if i == 2 else 0.10)
 		result.body.spine.append({"t": KNOTS[i], "width_scale": profile.x, "height_scale": profile.y, "y_offset": height})
@@ -123,33 +109,119 @@ static func _legs(design: Dictionary, t: float, length: float, width: float, foo
 	leg.joint = {"offset": Vector3(0, 0, -0.09 if front else 0.025)}
 
 
+# Land silhouettes use the game's real jaw, eye, ear, leg and tail rigs.
+# Anchors are measured along each spine. A calf retains its parents' feet.
+static func _land_features(d: Dictionary, kind: int) -> void:
+	var alpha: bool = d.get("_wild_rank", "") == "alpha"
+	var fierce := kind in [Kind.LYNX,Kind.WOLF,Kind.CINDER,Kind.RAPTOR,Kind.MARSH]
+	var eye_height := 0.30 if kind == Kind.MARSH else 0.19
+	var eye_size := 0.68 if kind in [Kind.BEAR, Kind.BISON, Kind.BOAR] else 0.76
+	_add(d, "eyes_beady", Vector3(0.75, eye_height, 0.053), eye_size,
+		Vector3(0, -44 if fierce else -53, 14 if fierce else 3), Vector3(1,0.78 if fierce else 0.9,0.78))
+	match kind:
+		Kind.STAG, Kind.CROWN:
+			var giant := kind == Kind.CROWN
+			_snout(d, "mouth_grazer", 0.77, Vector3(0.79, 0.96, 1.26))
+			_ears(d, "ears_cat_pointed", 0.60, -59)
+			_add(d,"horns_stag_antlers", Vector3(0.46,0.73,0.101), 1.32 if giant else 0.81,
+				Vector3(16,-9,-18), Vector3(1.32 if giant else 1.0,1.0,1.0))
+			if giant:
+				_add(d,"horns_moose_antlers",Vector3(0.64,0.43,0.157),0.94,Vector3(44,0,-38))
+				_pairs(d, 1.14, 1.08, 1.84, "feet_hooves")
+			else: _pairs(d, 1.05, 1.1, 1.15, "feet_hooves")
+			_tail(d,"tail_balance",1.30 if giant else 0.76,56,1.48)
+		Kind.BISON:
+			_snout(d,"mouth_grazer",0.97,Vector3(1.33,1.22,0.95))
+			_ears(d, "ears_bear_round",0.67,-67)
+			_add(d, "horns_small", Vector3(0.75,0.62,0.117),1.26,Vector3(-19,0,-65),Vector3(1.5,1.0,1.3))
+			_pairs(d,0.80,0.74,2.1,"feet_hooves")
+			_tail(d,"tail_balance",0.87,67,1.21)
+		Kind.BOAR:
+			_snout(d,"mouth_pig_snout",0.83,Vector3(1.09,0.95,1.04))
+			_ears(d,"ears_cat_pointed",0.59,-32)
+			_add(d,"horns_small",Vector3(0.63,-0.39,0.035),0.64,Vector3(-56,0,-28))
+			_pairs(d,0.52,0.56,1.63,"feet_hooves")
+			_tail(d,"tail_stump",0.90,-20,1.22)
+		Kind.REEDNECK:
+			_snout(d,"mouth_grazer",0.58,Vector3(0.90,0.92,1.2))
+			_add(d,"decor_head_crest",Vector3(0,0.81,0.098),0.48,Vector3(36,0,0))
+			_pairs(d,1.02,0.88,1.9,"feet_pads",0.46)
+			_tail(d,"tail_reptile",1.33,16,1.41)
+		Kind.SHIELD:
+			_snout(d,"mouth_broad_beak",0.84,Vector3(1.2,1.05,1.07))
+			_add(d,"horns_small",Vector3(0.54,0.66,0.079),1.21,Vector3(-46,0,-14),Vector3(1.32,1.12,1.35))
+			_add(d,"horns_small",Vector3(0,0.55,0.01),0.59,Vector3(-23,0,0))
+			_pairs(d,0.60,0.64,1.96,"feet_pads")
+			_tail(d,"tail_club",1.16,18,1.32)
+		Kind.SAIL:
+			_snout(d,"mouth_grazer",0.64,Vector3(0.91,0.89,1.2))
+			_pairs(d,0.59,0.78,1.75,"feet_pads")
+			_tail(d,"tail_reptile",1.07,18,1.25)
+		Kind.BEAR:
+			_snout(d,"mouth_bear_snout",0.85,Vector3(1.09,0.98,0.82))
+			_ears(d,"ears_bear_round",0.68,-17)
+			_pairs(d,0.78,0.73,2.36,"feet_feline_paws",0.365)
+			_tail(d,"tail_stump",0.89,24,1.3)
+		Kind.LYNX:
+			_snout(d,"mouth_feline_snout",0.84,Vector3(1.06,1.07,0.85))
+			_ears(d,"ears_cat_pointed",0.90,-12)
+			_pairs(d,0.72,0.81,1.46,"feet_feline_paws")
+			_tail(d,"tail_stump",1.19,24,1.25)
+		Kind.MARSH:
+			_snout(d,"mouth_crocodile_snout",1.05,Vector3(1.12,0.92,1.03))
+			_pairs(d,0.39,0.44,1.53,"feet_claws",0.365)
+			_tail(d,"tail_reptile",1.21,9,1.44)
+		Kind.WOLF:
+			_snout(d,"mouth_canine_snout",0.90,Vector3(0.96,0.97,0.90))
+			_ears(d,"ears_cat_pointed",0.82,-17)
+			_pairs(d,0.85,0.88,1.49,"feet_feline_paws")
+			_tail(d,"tail_balance",1.15,33,1.97)
+		Kind.RUNNER, Kind.RAPTOR:
+			var beak := kind == Kind.RUNNER
+			_snout(d, "mouth_broad_beak" if beak else "mouth_predator_jaws", 0.86,Vector3(0.94,1.0,1.19))
+			_add(d,"decor_head_crest",Vector3(0,0.72,0.12),0.85 if beak else 0.61,Vector3(37,0,0))
+			if not beak:
+				var talon := _add(d,"arms_claws",Vector3(0.78,-0.24,0.407),0.60,Vector3(38,0,8),Vector3(1.12,0.89,1.0))
+				talon.end_scale = 0.75
+			_legs(d,0.605,0.91 if beak else 1.05,1.21 if beak else 1.60,"feet_claws")
+			_tail(d,"tail_beaver_paddle" if beak else "tail_reptile",0.97 if beak else 1.35,-15 if beak else 5,1.08)
+		Kind.BURROWER:
+			_snout(d,"mouth_filter_snout",0.79,Vector3(0.94,1.0,1.15))
+			_ears(d,"ears_bear_round",0.54,-44)
+			_pairs(d,0.41,0.49,1.73,"feet_claws")
+			_tail(d,"tail_beaver_paddle",1.01,18,1.15)
+		Kind.CINDER:
+			_snout(d,"mouth_crocodile_snout",1.16,Vector3(1.27,1.39,0.87))
+			_add(d,"horns_small",Vector3(0.63,0.62,0.095),1.39,Vector3(51,0,-24),Vector3(1.63,1.25,1.47))
+			_pairs(d,0.95,0.83,2.18,"feet_claws",0.38)
+			_tail(d,"tail_reptile",1.49,11,1.36)
+	for part: Dictionary in d.parts:
+		if alpha and part.category in ["horns","decor"]: part.scale *= 1.16
+		if part.category == "legs" and kind in [Kind.BEAR, Kind.BISON, Kind.CINDER, Kind.SHIELD]:
+			part.end_scale = 1.17
+
+
+static func _snout(d: Dictionary, id: String, size: float, shape: Vector3) -> void:
+	_add(d,id,Vector3(0,-0.18,0.011),size,Vector3(-6,0,0),shape)
+
+
+static func _ears(d: Dictionary, id: String, size: float, tilt: float) -> void:
+	_add(d,id,Vector3(0.64,0.56,0.145),size,Vector3(16,-9,tilt))
+
+
+static func _pairs(d: Dictionary, front: float, back: float, width: float, foot: String, t := 0.405) -> void:
+	_legs(d,t,front,width,foot,true)
+	_legs(d,0.81,back,width*1.04,foot)
+
+
+static func _tail(d: Dictionary, id: String, size: float, angle: float, width: float) -> void:
+	_add(d,id,Vector3(0,0.08,0.974),size,Vector3(angle,0,0),Vector3(width,width*0.94,1.0))
+
+
 static func _features(design: Dictionary, role: String, variant: int) -> void:
-	var hunter := role == "predator"
-	var yaw := -44.0 if hunter else -57.0
-	var width := 0.73 if hunter else 0.77
-	_add(design, "eyes_beady", Vector3(width, 0.19, 0.048), 0.77 if role == "swimmer" else 0.92,
-		Vector3(0, yaw, 11 if hunter else 3), Vector3(1.0, 0.78 if hunter else 0.94, 0.76))
+	_add(design, "eyes_beady", Vector3(0.77, 0.19, 0.048), 0.77 if role == "swimmer" else 0.92,
+		Vector3(0, -57, 3), Vector3(1.0, 0.94, 0.76))
 	match role:
-		"grazer":
-			_add(design, "mouth_grazer", Vector3(0, -0.24, 0.007), 0.79, Vector3(-10, 0, 0), Vector3(0.87, 1.1, 1.32))
-			_add(design, "ears_cat_pointed", Vector3(0.74, 0.44, 0.156), 0.61, Vector3(28, -12, -57))
-			_add(design, "horns_antlers" if variant == 2 else "horns_small", Vector3(0.39, 0.73, 0.125),
-				0.89 if variant == 2 else 1.0, Vector3([48, 19, 21][variant], 0, [-21, -42, -14][variant]))
-			var heavy := variant == 1
-			_legs(design, 0.405, 0.67 if heavy else 0.82, 1.64 if heavy else 1.31, "feet_hooves", true)
-			_legs(design, 0.814, 0.72 if heavy else 0.84, 1.72 if heavy else 1.44, "feet_hooves")
-			_add(design, "tail_balance", Vector3(0, 0.06, 0.98), 0.73, Vector3(53, 0, 0), Vector3(1.45, 1.28, 1.0))
-		"predator":
-			_add(design, "mouth_feline_snout" if variant == 1 else "mouth_canine_snout",
-				Vector3(0, -0.18, 0.013), 0.84, Vector3(-5, 0, 0), Vector3(1, 1, 0.84))
-			_add(design, "ears_bear_round" if variant == 1 else "ears_cat_pointed",
-				Vector3(0.65, 0.58, 0.15), 0.76, Vector3([28, 12, 57][variant], -6, -14))
-			_legs(design, 0.395, 0.71, 1.46, "feet_feline_paws", true)
-			_legs(design, 0.81, 0.76, 1.63, "feet_feline_paws")
-			if variant == 2:
-				_add(design, "tail_balance", Vector3(0, 0.10, 0.976), 1.04, Vector3(16, 0, 0), Vector3(1.92, 1.80, 1.2))
-			else:
-				_add(design, "tail_reptile", Vector3(0, 0.10, 0.976), 0.96, Vector3(13, 0, 0))
 		"forager":
 			_add(design, "mouth_grazer", Vector3(0, -0.19, 0.01), 0.72)
 			_add(design, "ears_rabbit_long" if variant != 1 else "ears_bear_round",
@@ -157,11 +229,6 @@ static func _features(design: Dictionary, role: String, variant: int) -> void:
 			_legs(design, 0.405, 0.57, 1.23, "feet_pads", true)
 			_legs(design, 0.795, 0.67, 1.42, "feet_pads")
 			_add(design, "tail_balance", Vector3(0, 0.18, 0.975), 0.90, Vector3(-27, 0, 0), Vector3(2.0, 1.65, 1.12))
-		"scavenger":
-			_add(design, "mouth_broad_beak", Vector3(0, -0.16, 0.005), 0.95, Vector3(-7, 0, 0))
-			_add(design, "horns_crest", Vector3(0, 0.67, 0.082), 0.86, Vector3([47, 27, 64][variant], 0, 0))
-			_legs(design, 0.592, 0.91, 1.17, "feet_claws")
-			_add(design, "tail_reptile", Vector3(0, 0, 0.96), 0.81, Vector3(-8, 0, 0))
 		"climber":
 			_add(design, "mouth_feline_snout", Vector3(0, -0.18, 0.008), 0.78)
 			_add(design, "ears_bear_round" if variant == 1 else "ears_bat_large",
@@ -242,6 +309,7 @@ static func _domestic(source: Dictionary, species: Dictionary, include_parts: bo
 # throat follows the neck, and the back pattern survives changes of voxel size.
 static func pigment(role: String, variant: int, t: float, y: float, side: float,
 		base: Color, ink: Color, light: Color) -> Color:
+	if variant >= Kind.STAG: return Land.pigment(variant, t, y, side, base, ink, light)
 	var lower := -0.41 - 0.13 * sin(t * TAU * 2.0)
 	if t < 0.24:
 		if y < -0.22 + t * 0.65: return light

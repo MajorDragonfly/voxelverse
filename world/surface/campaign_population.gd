@@ -549,6 +549,10 @@ func _generate(cell: Dictionary, background: bool = false) -> void:
 	if not Planner.dry(adapter.terrain.surface, point):
 		region.generated = true
 		return
+	if Colony.site(cell, int(descriptor.seed)) == Colony.Site.OPEN:
+		region.generated = true
+		_place_forage(point, cell)
+		return
 	var seed_value: int = maxi(1, int((cell.id + ":species:" + str(descriptor.seed)).sha256_text().left(7).hex_to_int()))
 	var role: String = "grazer" if posmod(seed_value, 4) != 0 else "predator"
 	# Only newly generated regions receive this minority role. Existing records,
@@ -580,6 +584,9 @@ func _commit_resident(plan: ResidentPlan, region: Dictionary) -> void:
 	var seed_value := plan.seed_value
 	var blueprint := plan.blueprint
 	var individual: int = int((cell.id + ":animal").sha256_text().left(7).hex_to_int())
+	# Roll the appearance of a new resident once. A move of the home
+	# group must never turn a known animal into a giant or back again.
+	if plan.settled and posmod(individual, BEAST_INTERVAL) == 0: individual += 1
 	region.generated = true
 	var region_id: String = Habitat.region_id(descriptor.id, point)
 	var id: String = Ids.scoped("object", region_id, cell.id + ":resident")
@@ -593,6 +600,12 @@ func _commit_resident(plan: ResidentPlan, region: Dictionary) -> void:
 		if not founder.is_empty() and not plan.settled and Colony.migratory(seed_value, plan.role):
 			founder["herd_route"] = Route.initial()
 		Colony.ensure(self, region, founder)
+	_place_forage(point, cell)
+
+
+func _place_forage(point: Dictionary, cell: Dictionary) -> void:
+	var region_id: String = Habitat.region_id(descriptor.id, point)
+	var id: String = Ids.scoped("object", region_id, cell.id + ":resident")
 	var food: Dictionary = adapter.offset(point, adapter.frame_at(point).x * 5.0)
 	if Planner.dry(adapter.terrain.surface, food):
 		var food_id: String = id + ":food"
@@ -601,18 +614,24 @@ func _commit_resident(plan: ResidentPlan, region: Dictionary) -> void:
 func _reserved(id: String) -> bool:
 	return preload("res://world/domestication/campaign_animal_state.gd").reserves_habitat(get_node("/root/GameState"), id)
 
+# A family always has adult carers. A dominant alpha is exceptional.
+# These independent rolls are stable across save, streaming and migration.
+# Giants are a subset of the previous 1-in-4 draw, never new threats on
+# top of ordinary old singletons.
+const ALPHA_INTERVAL := 7
+const BEAST_INTERVAL := 40
+
 static func wild_rank(record: Dictionary) -> String:
-	# A stable sibling slot identifies one alpha per family. Solitary giants
-	# never replace a domestic catalog entry or invalidate an old friendship.
 	if record.has("catalog_species_id"): return ""
 	var family := str(record.get("colony_id", ""))
 	if not family.is_empty():
-		if record.id == Ids.scoped("object", family, "1"): return "alpha"
+		if record.id == Ids.scoped("object", family, "1") and posmod(int(record.get("individual_seed", 0)), ALPHA_INTERVAL) == 0:
+			return "alpha"
 		# This is an existing sibling, even if its family moved between pages.
 		if record.get("role") == "grazer" and record.id == Ids.scoped("object",family,"2"): return "young"
 		return ""
 	if record.get("encounter", {}).get("relation") == "ally": return ""
-	return "beast" if posmod(int(record.individual_seed), 4) == 0 else ""
+	return "beast" if posmod(int(record.individual_seed), BEAST_INTERVAL) == 0 else ""
 
 
 func _spawn_animal(record: Dictionary) -> bool:
@@ -631,7 +650,7 @@ func _spawn_animal(record: Dictionary) -> bool:
 		point = _spawn_position(walker.global_position, footprint, {}, true)
 		if not point.is_finite(): return false
 	var frozen: Dictionary = Encoding.decode(record.blueprint)
-	if not reuse and _skin_job != null and not _skin_job.request(frozen):
+	if not reuse and _skin_job != null and not _skin_job.request(Wildlife.visual_design(frozen, rank)):
 		_awaiting_skin = true
 		return false
 	if walker == null:

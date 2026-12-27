@@ -125,6 +125,15 @@ static func individual_size(species: int, individual: int, catalog: Dictionary, 
 	return rng.randf_range(low, high)
 
 
+# Rank affects only the ephemeral preview and skin cache key. The frozen
+# species remains the sole source of identity, social data and stats.
+static func visual_design(design: Dictionary, rank: String) -> Dictionary:
+	if rank not in ["alpha", "beast"] or design.get("_wild_rank") == rank: return design
+	var copy := design.duplicate()
+	copy["_wild_rank"] = rank
+	return copy
+
+
 # Both sides of the simulation boundary use one frozen design and the same
 # full runtime mesh, coat, sockets, articulated limbs and sole clearance.
 static func build_visual(parent: Node3D, design: Dictionary, rank: String, size: float, floor_offset: float, prepared: Node3D = null) -> Node3D:
@@ -135,7 +144,7 @@ static func build_visual(parent: Node3D, design: Dictionary, rank: String, size:
 	model.name = "ModularWildlifeCreature"
 	model.scale = Vector3.ONE * size
 	model.position = Vector3(0, 0.72 * size, 0)
-	model.blueprint = design
+	model.blueprint = visual_design(design, rank)
 	model.juvenile = rank == "young"
 	model.build_part_pickers = false
 	visual.add_child(model)

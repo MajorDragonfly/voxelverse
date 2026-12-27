@@ -8,6 +8,7 @@ const Start = preload("res://assembly/exchange/creature_start_templates.gd")
 const Looks = preload("res://creatures/wildlife/species_appearance.gd")
 const Blueprint = preload("res://creatures/editor/creature_blueprint.gd")
 const Surface = preload("res://creatures/editor/creature_sculpt_surface.gd")
+const Wildlife = preload("res://creatures/wildlife/procedural_wildlife_v7.gd")
 const LEGS := {"grazer": 4, "predator": 4, "forager": 4, "climber": 2, "scavenger": 2, "swimmer": 0}
 var failures: Array[String] = []
 var checks := 0
@@ -40,8 +41,10 @@ func _run() -> void:
 				"Reload changed the silhouette or palette of " + role)
 			_check(Surface.capture_skin(source) == Surface.capture_skin(design), "Prepared skin differs from live model")
 			_check(original == var_to_str(source), "Appearance mutated archived design")
-		_check(coats.size() == 3 and forms.size() == 3, "Missing colour or shape variants of " + role)
+		var count: int = Looks.Land.KINDS.get(role, [0,1,2]).size()
+		_check(coats.size() >= count and forms.size() == count, "Missing colour or shape variants of " + role)
 		_live_model(Factory.create_species(88147949, Vector2i.ZERO, role), role)
+	_field_shapes()
 	_young()
 	_authored()
 	print(JSON.stringify({"test": "species_appearance", "checks": checks, "failures": failures, "passed": failures.is_empty()}))
@@ -67,7 +70,9 @@ func _live_model(source: Dictionary, role: String) -> void:
 	p.set_motion("walk")
 	p.set_process(false)
 	var rig = p._motion
-	_check(rig._legs.size() == LEGS[role], "Missing articulated limbs " + role)
+	var kind: int = p._render_design._wild_variant
+	var expected: int = 4 if kind == Looks.Kind.BURROWER else LEGS[role]
+	_check(rig._legs.size() == expected, "Missing articulated limbs " + role)
 	_check(rig._eyes._eyes.size() == 2, "Expected two independent eyes " + role)
 	var markers := {}
 	for part: Dictionary in rig._parts:
@@ -84,7 +89,7 @@ func _live_model(source: Dictionary, role: String) -> void:
 		_check(absf(p.to_local(leg.foot.global_position).y - float(p.get_meta("ground_y"))) < 0.002, "Uneven stance " + role)
 	_check(markers.has("mouth") and markers.has("tail"), "Missing nose or tail")
 	_check(markers.has("fins") == (role == "swimmer"), "Unexpected fin placement")
-	_check(markers.has("arms") == (role == "climber"), "Unexpected forelimb placement")
+	_check(markers.has("arms") == (role == "climber" or kind == Looks.Kind.RAPTOR), "Unexpected forelimb placement")
 	for tick in 12:
 		p.set_expression_pose({"eye_open": 0.0, "neck_turn": 0.18})
 		p._process(1.0 / 30.0)
@@ -92,6 +97,46 @@ func _live_model(source: Dictionary, role: String) -> void:
 		_check(not eye.parts[0].node.visible, "Blink lost " + role)
 	_check(before == var_to_str(source) and Blueprint.calculate_stats(source) == stats, "Pose changed the species")
 	p.free()
+
+
+func _field_shapes() -> void:
+	var silhouettes := {}
+	for role: String in Looks.Land.KINDS:
+		var viable := {}
+		for code in range(12000, 18000):
+			var diet := "predator" if code % 4 == 0 else ("scavenger" if code % 16 == 1 else "grazer")
+			if diet != role: continue
+			var kind := Looks.Land.select_kind(role, code)
+			if not viable.has(kind): viable[kind] = code
+			if viable.size() == Looks.Land.KINDS[role].size(): break
+		_check(viable.size() == Looks.Land.KINDS[role].size(), "Some forms unreachable for diet " + role)
+		for kind: int in viable:
+			var source := Factory.create_species(viable[kind],Vector2i.ZERO,role)
+			_live_model(source, role)
+			var original := var_to_str(source)
+			var form := Looks.model(source)
+			silhouettes[var_to_str(form.body.spine)] = true
+			var elite := Wildlife.visual_design(source,"alpha")
+			_check(Looks.model(elite).body.spine != form.body.spine, "Alpha has no withers")
+			var giant := Wildlife.visual_design(source,"beast")
+			var body := Looks.model(giant)
+			_check(body._wild_variant == (Looks.Kind.CROWN if role == "grazer" else Looks.Kind.CINDER), "Generic giant")
+			_check(Surface.capture_skin(giant) == Surface.capture_skin(body), "Far and near giant differ")
+			_check(original == var_to_str(source) and not source.has("_wild_rank"), "Rank leaked into save")
+		for rank in ["alpha", "beast"]:
+			var source := Factory.create_species(viable.values()[0],Vector2i.ZERO,role)
+			var display := Wildlife.visual_design(source,rank)
+			var preview := _preview(display)
+			var skin := Preview.cached_skin(display)
+			_check(skin != null and skin != Preview.cached_skin(source), "Rank cache collision")
+			_check(preview.body_attachment_errors.is_empty(), "Invalid attachment on " + role + " " + rank)
+			preview.set_motion("walk")
+			preview.set_process(false)
+			for i in 12: preview._process(1.0/30.0)
+			for leg: Dictionary in preview._motion._legs:
+				_check(leg.foot.global_position.is_finite(), "Invalid foot on " + rank)
+			preview.free()
+	_check(silhouettes.size() == 13, "Duplicate land silhouette")
 
 
 func _young() -> void:

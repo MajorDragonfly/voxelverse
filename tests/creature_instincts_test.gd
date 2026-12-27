@@ -286,9 +286,21 @@ func _sites_and_ranks() -> void:
 	const Site = preload("res://world/surface/resonant_site.gd")
 	var population = load("res://world/surface/campaign_population.gd")
 	const Ids = preload("res://core/campaign/campaign_ids.gd")
-	var record := {"id": Ids.scoped("object", "family", "1"), "individual_seed": 12, "colony_id": "family"}
+	var record := {"id": Ids.scoped("object", "family", "1"), "individual_seed": 280, "colony_id": "family"}
 	_expect(population.wild_rank(record) == "alpha", "No alpha at the stable family slot")
+	record.individual_seed = 12
+	_expect(population.wild_rank(record).is_empty(), "Every family still has an alpha")
 	record.erase("colony_id")
+	_expect(population.wild_rank(record).is_empty(), "Old one-in-four giant roll is still live")
+	var giants := 0
+	var alphas := 0
+	for n in range(1, 2801):
+		record.individual_seed = n
+		if population.wild_rank(record) == "beast": giants += 1
+		record.colony_id = "family"
+		if population.wild_rank(record) == "alpha": alphas += 1
+		record.erase("colony_id")
+	_expect(giants == 70 and alphas == 400, "Rare rank frequency changed")
 	_expect(population.wild_rank(record) == "beast", "Solitary giant not reproducible")
 	record.encounter = {"relation": "ally"}
 	_expect(population.wild_rank(record).is_empty(), "Existing friend became a beast")

@@ -206,7 +206,7 @@ func _prepare_one(host: Node, deadline: int) -> void:
 		return
 	if _pending != id:
 		_pending = id
-		_design = Encoding.decode(record.blueprint)
+		_design = Wildlife.visual_design(Encoding.decode(record.blueprint), host.wild_rank(record))
 	if not _skin.request(_design): return
 	_waiting.pop_front()
 	_source = record

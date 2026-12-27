@@ -126,11 +126,15 @@ func _check_density() -> void:
 	for face in 6:
 		for seed_value in [1, 15838, 2147483647]:
 			for block in 8:
-				var count := 0
+				var families := 0
+				var occupied := 0
 				for corner in 4:
 					var cell := {"face":face, "level":4, "x":2 * block + (corner & 1), "y":corner >> 1}
-					if Colonies.nest_site(cell, seed_value): count += 1
-				_expect(count == 3, "A complete block must reserve one clearing")
+					var site := Colonies.site(cell, seed_value)
+					if site != Colonies.Site.OPEN: occupied += 1
+					if Colonies.nest_site(cell, seed_value): families += 1
+					_expect(Colonies.nest_site(cell, seed_value) == (site == Colonies.Site.FAMILY), "Site and nest plans disagree")
+				_expect(occupied == 1 and families <= 1, "A complete block needs three open cells and one range")
 
 
 func _check_solitary() -> void:
