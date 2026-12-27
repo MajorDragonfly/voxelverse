@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 902,
+  "revision": 903,
   "paused": false,
-  "intake_since_utc": "2026-12-27T13:18:27.000Z",
+  "intake_since_utc": "2026-12-27T13:57:31.033Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -33,14 +33,14 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
+      "status": "in_progress",
       "branch": "agent/m4-grounded-live-wildlife-20261226",
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "f0359675bb6717769a817655f471e6d4ba6ff928",
       "pr": 379,
-      "checkpoint": "M4-ADAPTIVE-MOTION #381 baut auf #380 auf. Kreaturen wählen die Greifhand, führen die Beere ans Maul und bewegen die Armgruppen passend zum Körper. Beinzahl, Trittfolge und Standdauer sind aufeinander abgestimmt. 1–10 Beine und 0/2/4 Arme geprüft. 17 lokale Proben am exportierten Datenpaket unter Linux und 20 Bildvergleiche in 720p und 1080p bestanden. Win64-Testversion und Bewegungsvorschau erstellt. 1 von 4 Pflichtprüfungen am aktuellen Stand von #381 bestanden. Die übrigen laufen noch. #379 bleibt Entwurf. Der native Spieltest auf dem Windows-Zielrechner steht aus.",
+      "checkpoint": "M4-WILD-REALMS auf #381. Beide Stilreferenzen geprüft. Analyse der Körperformen, Kolonien, Einzeltierverteilung und Ränge.",
       "blocker": null,
-      "updated_at": "2026-12-27T13:45:04.649Z",
+      "updated_at": "2026-12-27T13:58:48.794Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2394,7 +2394,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Prüfungen von #381 beobachten. Erst #379 und #380 integrieren, anschließend #381 auf main umstellen und alle Pflichtprüfungen am aktuellen Stand verifizieren.",
+      "next_step": "Artform, Gebietsdichte und Bestienhäufigkeit im direkten Spielvergleich prüfen. Abhängigkeiten #379, #380 und #381 erhalten.",
       "stage_test_case": "Werkstatt vertikal schwenken und vier Blickrichtungen in der Kugelkampagne mit Bewegung und Bodenkontakt prüfen.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -14923,8 +14923,8 @@
           },
           {
             "name": "Environment render validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "failure",
             "id": 52116269954,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269954"
           }
@@ -15013,7 +15013,45 @@
             "windows_native_playtest": false,
             "target_pc_performance_test": false
           }
-        }
+        },
+        "followup": "Forward+ Rückkehr am Ufer prüfen, drei Blätter und Begleiterabstand."
+      },
+      "wild_realms": {
+        "packet": "M4-WILD-REALMS",
+        "base": "77cf1041ea7bb0919277437113269ff19c7b64d3",
+        "base_tree": "c91a2efd8def158f5d6151af0c89ac95aaa6f514",
+        "branch": "agent/m4-wild-realms-20261227",
+        "base_branch": "agent/m4-adaptive-motion-20261227",
+        "sources": [
+          {
+            "task_id": "USER-0007",
+            "source_comment_id": 8122021179,
+            "source_index": 0,
+            "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8122021179",
+            "location": "queue.json",
+            "stage": "M4-WILD-REALMS",
+            "received_at": "2026-12-27T13:58:48.794Z"
+          },
+          {
+            "task_id": "USER-0007",
+            "source_comment_id": 8122037303,
+            "source_index": 0,
+            "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8122037303",
+            "location": "queue.json",
+            "stage": "M4-WILD-REALMS",
+            "received_at": "2026-12-27T13:58:48.794Z"
+          }
+        ],
+        "refs": [
+          "https://dribbble.com/shots/25896010-Voxel-Forest-Animals-Bear-Game-Asset",
+          "https://mrmgames.itch.io/voxel-dinosaurs-pack"
+        ],
+        "goal": "Stärker unterscheidbare Tiere, weniger Begegnungen, seltene Alphas und sehr seltene furchteinflößende oder majestätische Bestien.",
+        "acceptance": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
+        "status": "in_progress",
+        "updated_at": "2026-12-27T13:58:48.794Z",
+        "checkpoint": "M4-WILD-REALMS auf #381. Beide Stilreferenzen geprüft. Analyse der Körperformen, Kolonien, Einzeltierverteilung und Ränge.",
+        "next_step": "Artform, Gebietsdichte und Bestienhäufigkeit im direkten Spielvergleich prüfen. Abhängigkeiten #379, #380 und #381 erhalten."
       }
     }
   ],
@@ -15152,6 +15190,6 @@
       }
     }
   },
-  "updated_at": "2026-12-27T13:45:04.649Z",
+  "updated_at": "2026-12-27T13:58:48.794Z",
   "current_milestone": "M4 · Körperabhängige Kreaturenbewegungen"
 }
