@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 907,
+  "revision": 908,
   "paused": false,
   "intake_since_utc": "2026-12-27T15:09:02.529Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "f0359675bb6717769a817655f471e6d4ba6ff928",
       "pr": 379,
-      "checkpoint": "M4-WILD-REALMS #382 auf #381. 13 Wildtierformen und zwei Bestien. Sechs Vergleichsstrecken mit 565 → 124 Wildtieren im 20-m-Radius, 19 Bestien bei zusätzlicher Prüfung von 16.384 Weltzellen. 17 lokale Spieltests, 60 Bildpaare und 14 Proben am Datenpaket bestanden. Win64-Testversion, Video und interaktive Galerie bereit. GitHub-Prüfungen laufen.",
+      "checkpoint": "M4 #379: vollständige Godot-Quellprüfung auf f035967/Main 03993f0 grün. Grafik und Desktop sind beim Entwurf nur Planjobs, keine vollständigen Gates. PR zur Vollprüfung freigeben, danach Sicht-/Win64-Nachweis und exakten Merge prüfen.",
       "blocker": null,
-      "updated_at": "2026-12-27T14:26:00.440Z",
+      "updated_at": "2026-12-27T15:10:27.769Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2394,7 +2394,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Ausstehende Prüfungen von #381 und #382 nachverfolgen. Erst #379 und #380 integrieren, anschließend #381 und #382 auf main mit aktuellen Pflichtprüfungen prüfen. Native Windows- und Ziel-PC-Abnahme offen.",
+      "next_step": "Eigenen Entwurf #379 nach bestandenem Quellstand zur Vollprüfung öffnen. Vier Gates und aktuelle Basis verifizieren. #382 fehlerhaften Rollentest unabhängig korrigieren, ohne die #379-Kette zu verändern.",
       "stage_test_case": "Werkstatt vertikal schwenken und vier Blickrichtungen in der Kugelkampagne mit Bewegung und Bodenkontakt prüfen.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -15178,6 +15178,13 @@
           "plan": 354,
           "clean_tree": true,
           "note": "Reguläres Beenden erfolgreich. Beim zusätzlichen erzwungenen Abbruch bleibt die Menümusik in der alten und der neuen Version offen. Galeriedaten und Bedienlogik geprüft, keine Browser-Sichtprüfung."
+        },
+        "ci_failure": {
+          "head": "c215169c3f502d063eddfc0d5fd708c9dd7f1d09",
+          "run": 52120939995,
+          "job": 161165719858,
+          "error": "Generated region set lacks scavenger/prey roles",
+          "archive": "history/USER-0007/m4-20261227/pr382-161165719858.log"
         }
       }
     }
