@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 900,
+  "revision": 901,
   "paused": false,
   "intake_since_utc": "2026-12-27T13:18:27.000Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "f0359675bb6717769a817655f471e6d4ba6ff928",
       "pr": 379,
-      "checkpoint": "M4-ADAPTIVE-MOTION auf #380. Bestehende Animation, Fußkontakte und Körpervarianten prüfen, dann erweitern. #379 und #380 separat erhalten.",
+      "checkpoint": "M4-ADAPTIVE-MOTION #381 auf #380. Schritte für 1–10 Beine und Greifen mit 0/2/4 Armen, Unterbrechung und Tierantwort am Lieferstand geprüft. Bildabgleich und Win64-Testversion in Arbeit.",
       "blocker": null,
-      "updated_at": "2026-12-27T13:20:26.834Z",
+      "updated_at": "2026-12-27T13:33:56.901Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2394,7 +2394,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Lauf 52022616652 für #379 auswerten. Prüfmerge 64686e8b hat noch 2f85ff1c als Parent. Nach Prüfung des Jagdtests mit dem inhaltsgleichen main 03993f0 synchronisieren, Eltern prüfen und Vollprüfung auf main starten. Bestehende Läufe von #380 auf 4329714 weiterverwenden und prüfen. Erst nach #379 auf main umstellen, dann aktuellen Prüfmerge und alle vier Gates verifizieren. Bei geändertem Inhalt den Export erneuern.",
+      "next_step": "Prüfungen von #381 beobachten. Erst #379 und #380 integrieren, anschließend #381 auf main umstellen und alle Pflichtprüfungen am aktuellen Stand verifizieren.",
       "stage_test_case": "Werkstatt vertikal schwenken und vier Blickrichtungen in der Kugelkampagne mit Bewegung und Bodenkontakt prüfen.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -14802,9 +14802,103 @@
         "source_index": 0,
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8121250276",
         "status": "in_progress",
-        "updated_at": "2026-12-27T13:20:26.834Z",
+        "updated_at": "2026-12-27T13:33:56.901Z",
         "goal": "Kreaturenbewegungen des Videos prüfen und auf individuell gebaute Voxelverse-Körper übertragen.",
-        "acceptance": "Greifziel nach Erreichbarkeit, Zweigelenklösung ohne Armstreckung, Verhalten ohne Arme, eigene Schrittzeiten je Fuß, Gesten in Relation zur Armlänge. Verschiedene Körperformen prüfen und Windows-Testversion ausliefern."
+        "acceptance": "Greifziel nach Erreichbarkeit, Zweigelenklösung ohne Armstreckung, Verhalten ohne Arme, eigene Schrittzeiten je Fuß, Gesten in Relation zur Armlänge. Verschiedene Körperformen prüfen und Windows-Testversion ausliefern.",
+        "head": "77cf1041ea7bb0919277437113269ff19c7b64d3",
+        "tree": "c91a2efd8def158f5d6151af0c89ac95aaa6f514",
+        "local": "69b23c11c84650febebf1a74903e321efece2645",
+        "pr": 381,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/381",
+        "paths": [
+          "creatures/behavior/creature_emotion.gd",
+          "creatures/editor/creature_hand_geometry.gd",
+          "creatures/runtime/adaptive_locomotion_animator.gd",
+          "creatures/runtime/adaptive_locomotion_animator_v2.gd",
+          "creatures/runtime/berry_pickup.gd",
+          "creatures/runtime/berry_pickup.gd.uid",
+          "creatures/runtime/creature_expression_pose.gd",
+          "creatures/runtime/creature_gait_profile.gd",
+          "creatures/runtime/creature_limb_rig.gd",
+          "creatures/runtime/creature_part_articulation.gd",
+          "creatures/runtime/creature_reach.gd",
+          "creatures/runtime/creature_reach.gd.uid",
+          "creatures/runtime/creature_runtime_preview.gd",
+          "creatures/runtime/creature_sculpt_motion.gd",
+          "creatures/runtime/meal_gesture.gd",
+          "tests/creature_reach_test.gd",
+          "tests/creature_reach_test.gd.uid",
+          "tools/validation/contracts.json",
+          "world/home_group/companion_animator.gd",
+          "world/visuals/scenery/resource_visual_factory.gd"
+        ],
+        "checkpoint": "M4-ADAPTIVE-MOTION #381 auf #380. Schritte für 1–10 Beine und Greifen mit 0/2/4 Armen, Unterbrechung und Tierantwort am Lieferstand geprüft. Bildabgleich und Win64-Testversion in Arbeit.",
+        "next_step": "Prüfungen von #381 beobachten. Erst #379 und #380 integrieren, anschließend #381 auf main umstellen und alle Pflichtprüfungen am aktuellen Stand verifizieren.",
+        "validation_links": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "previous_required_runs": [
+          {
+            "pr": 379,
+            "draft": true,
+            "head": "f0359675bb6717769a817655f471e6d4ba6ff928",
+            "checks": [
+              [
+                52022616677,
+                "success"
+              ],
+              [
+                52022616614,
+                "success"
+              ],
+              [
+                52022616709,
+                "success"
+              ],
+              [
+                52022616652,
+                "success"
+              ]
+            ]
+          },
+          {
+            "pr": 380,
+            "draft": false,
+            "head": "4329714386b46e707c8b754125cd5b11f733e68a",
+            "checks": [
+              [
+                52022892318,
+                "success"
+              ],
+              [
+                52022892194,
+                "success"
+              ],
+              [
+                52022892172,
+                "success"
+              ],
+              [
+                52022892210,
+                "success"
+              ]
+            ]
+          }
+        ]
       }
     }
   ],
@@ -14943,6 +15037,6 @@
       }
     }
   },
-  "updated_at": "2026-12-27T13:20:26.834Z",
+  "updated_at": "2026-12-27T13:33:56.901Z",
   "current_milestone": "M4 · Körperabhängige Kreaturenbewegungen"
 }
