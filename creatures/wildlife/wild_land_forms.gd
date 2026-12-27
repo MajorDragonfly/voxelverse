@@ -55,10 +55,10 @@ static func select_kind(role: String, seed_value: int) -> int:
 	return options[posmod(seed_value ^ (seed_value >> 7) ^ (seed_value >> 14), options.size())]
 
 
-static func apply(design: Dictionary, role: String, seed_value: int) -> void:
-	var kind := select_kind(role, seed_value)
+static func apply(design: Dictionary, role: String, seed_value: int, override_kind := -1) -> void:
+	var kind := select_kind(role, seed_value) if override_kind < 0 else override_kind
 	var rank: String = design.get("_wild_rank", "")
-	if rank == "beast": kind = Kind.CROWN if role == "grazer" else Kind.CINDER
+	if override_kind < 0 and rank == "beast": kind = Kind.CROWN if role == "grazer" else Kind.CINDER
 	var coat: PackedStringArray = COLORS[kind][((seed_value >> 18) ^ (seed_value >> 8)) % COLORS[kind].size()].split(" ")
 	var bulk := 0.94 + 0.025 * ((seed_value >> 15) & 7)
 	var form: Array = FORMS[kind]
@@ -127,13 +127,17 @@ static func pigment(kind: int, t: float, y: float, x: float, body: Color, dark: 
 
 # Extend the actual occupied rows. The ridge follows the animated spine
 # and shares its voxel grid, material, cache and hidden-face culling.
-static func relief(input: Dictionary, sections: Dictionary, cells: Dictionary, shell: Array[Vector3i], step: float) -> void:
-	var kind: int = input.coat_variant
+static func relief(input: Dictionary, sections: Dictionary, cells: Dictionary, shell: Array[Vector3i], step: float, override_kind := -1) -> void:
+	var mantle: Dictionary = input.get("mantle", {})
+	var kind: int = input.coat_variant if override_kind < 0 else override_kind
 	if kind not in [Kind.SAIL, Kind.CINDER, Kind.SHIELD, Kind.BURROWER, Kind.MARSH, Kind.CROWN, Kind.BISON]: return
 	var scale: float = input.scale
 	var coat: Color = input.palette[0]
 	var shade: Color = input.palette[1]
 	var trim: Color = input.wild_trim
+	var flare := float(mantle.get("flare",1.0))
+	var bands := float(mantle.get("count",10))
+	var relief_height := float(mantle.get("height",1.0))
 	for z: int in sections:
 		var s: Dictionary = sections[z]
 		var t: float = s.t
@@ -150,7 +154,7 @@ static func relief(input: Dictionary, sections: Dictionary, cells: Dictionary, s
 				if absf(offset) > 1.0: continue
 				for xi in range(ceili(0.82/unit)):
 					var x := (xi+0.5)*unit
-					var ring := Vector2(x/0.75,(y-0.27)/0.65)
+					var ring := Vector2(x/0.75,(y-0.27)/0.65) / flare
 					var angle := atan2(ring.x,ring.y)
 					var d := ring.length()+offset*offset*0.095-0.045*cos(9.0*angle)
 					if d > 1.0: continue
@@ -163,8 +167,8 @@ static func relief(input: Dictionary, sections: Dictionary, cells: Dictionary, s
 		if kind == Kind.BURROWER or kind == Kind.MARSH:
 			if t < 0.25 or t > 0.93: continue
 			# Raised transverse bands, tapered into the flanks.
-			var arc := fposmod((t-0.25)*10.0,1.0)
-			var depth := (0.12 if kind == Kind.BURROWER else 0.064) * sin(PI*arc)
+			var arc := fposmod((t-0.25)*bands,1.0)
+			var depth := (0.12 if kind == Kind.BURROWER else 0.064) * sin(PI*arc) * relief_height
 			for xi in range(ceili(r.x / unit)):
 				var x := (xi+0.5)*unit
 				var u := x/r.x

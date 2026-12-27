@@ -6,6 +6,7 @@ const Ids = preload("res://core/campaign/campaign_ids.gd")
 
 const Land = preload("res://creatures/wildlife/wild_land_forms.gd")
 const Kind = Land.Kind
+const Planet = preload("res://creatures/wildlife/planet_fauna.gd")
 
 # From nose to tail: muzzle bridge, skull, neck, rib cage, tuck, pelvis, dock.
 # Each knot stores width, depth and elevation in unscaled local units.
@@ -50,10 +51,12 @@ static func model(source: Dictionary, include_parts := true) -> Dictionary:
 	if Land.KINDS.has(role):
 		var animal := source.duplicate()
 		animal.body = source.body.duplicate()
-		Land.apply(animal, role, code)
+		if source.has("_wild_origin"): Planet.apply(animal, role, code)
+		else: Land.apply(animal, role, code)
 		if include_parts:
 			animal.parts = []
 			_land_features(animal, animal._wild_variant)
+			if animal.has("_lineage"): _planet_parts(animal, animal._wild_variant)
 		return animal
 	var variant := posmod(code ^ (code >> 13), 3)
 	var color_index := posmod(floori(code / 7.0), 3)
@@ -199,6 +202,94 @@ static func _land_features(d: Dictionary, kind: int) -> void:
 		if alpha and part.category in ["horns","decor"]: part.scale *= 1.16
 		if part.category == "legs" and kind in [Kind.BEAR, Kind.BISON, Kind.CINDER, Kind.SHIELD]:
 			part.end_scale = 1.17
+
+
+# Preserve the socket layout of each ancestor. Only compatible attachments
+# share an anchor. Extra legs grow on the rib cage, never on a neck or tail.
+static func _planet_parts(d: Dictionary, kind: int) -> void:
+	var traits: Dictionary = d._lineage
+	var head: int = traits.head
+	var pairs: int = traits.pairs
+	var beast: bool = traits.beast
+	var hunter: bool = d._wild_coat == "predator" or kind == Kind.RAPTOR or (beast and d._wild_coat == "scavenger")
+	var ears := ["ears_cat_pointed","ears_bear_round","ears_bat_large",
+		"ears_rabbit_long","ears_elephant_broad","ears_cat_pointed"]
+	var tails := ["tail_balance", "tail_beaver_paddle", "tail_club", "tail_reptile", "tail_balance"]
+	var sockets: Array[Dictionary] = []
+	var crown := false
+	for p: Dictionary in d.parts:
+		match p.category:
+			"mouth":
+				if kind not in [Kind.MARSH,Kind.CINDER]:
+					if hunter:
+						p.part_id = ["mouth_predator_jaws","mouth_feline_snout","mouth_canine_snout",
+							"mouth_bear_snout","mouth_predator_jaws","mouth_canine_snout"][head]
+					elif kind in [Kind.SAIL,Kind.SHIELD,Kind.REEDNECK,Kind.RUNNER]:
+						p.part_id = "mouth_broad_beak" if head % 2 == 0 else "mouth_grazer"
+					else:
+						p.part_id = ["mouth_grazer","mouth_pig_snout","mouth_filter_snout",
+							"mouth_grazer","mouth_broad_beak","mouth_grazer"][head]
+				if beast and hunter:
+					if kind in [Kind.BEAR,Kind.LYNX,Kind.RAPTOR]:
+						p.part_id = "mouth_canine_snout"
+						p.scale *= 1.24
+					p["saber_length"] = 0.44 if kind in [Kind.LYNX,Kind.BEAR] else 0.33
+				p.shape_scale *= Vector3(1.0,1.15 if beast else 1.0,traits.jaw)
+			"ears":
+				p.part_id = "ears_bear_round" if traits.cold and head == 3 else ears[head]
+				if beast and hunter: p.part_id = "ears_cat_pointed"
+				p.rotation.z = -42.0 - head * 5.2
+				p.scale *= 0.83 if head in [2,3,4] else 1.05
+			"decor":
+				p.part_id = ["decor_head_crest","decor_frill","decor_saw_crest"][head % 3]
+				if p.part_id == "decor_frill": p.rotation.x = 8.0
+				p.scale *= traits.ornament * (0.72 if head % 3 == 1 else 1.0)
+				crown = true
+			"horns":
+				crown = true
+				if kind in [Kind.CROWN,Kind.STAG] and p.part_id == "horns_stag_antlers" and head % 2:
+					p.part_id = "horns_moose_antlers"
+				p.rotation.x += (head - 2.5) * 8.0
+				p.shape_scale *= Vector3(1.2 if head in [1,4] else 0.92,1.18 if head == 5 else 1.0,1.0)
+				p.scale *= traits.ornament * (0.79 if kind == Kind.CROWN else 1.0)
+			"legs":
+				sockets.append(p)
+			"tail":
+				if kind not in [Kind.RAPTOR,Kind.MARSH,Kind.CINDER] and traits.tail != 0:
+					p.part_id = tails[traits.tail]
+				if beast and hunter and kind not in [Kind.MARSH,Kind.CINDER,Kind.RAPTOR]: p.part_id = "tail_stinger"
+				if p.part_id == "tail_balance" and traits.tail == 4:
+					p.shape_scale.x = 1.78
+					p.shape_scale.y = 1.54
+				p.rotation.x = clampf(p.rotation.x + (traits.tail - 2) * 7.0,-32,37)
+				p.scale *= 0.89 + traits.tail * 0.07
+	if not crown:
+		if beast and hunter:
+			_add(d,"horns_small",Vector3(0.66,0.6,0.108),1.22*traits.ornament,Vector3(54,0,-36),Vector3(1.3,1.3,1.4))
+		elif head in [0,5] or beast:
+			var id := "horns_small" if hunter or head == 0 else "horns_stag_antlers"
+			var factor: float = traits.ornament * (0.97 if beast else 0.64)
+			_add(d,id,Vector3(0.52,0.70,0.108),factor,Vector3(23+head*6,-10,-22),Vector3(1.15,1.2,1.15))
+		elif head in [2,4]:
+			_add(d,"decor_head_crest",Vector3(0,0.78,0.114),0.72*traits.ornament,Vector3(43,0,0))
+	elif beast and kind in [Kind.BISON,Kind.REEDNECK,Kind.RAPTOR]:
+		_add(d,"horns_moose_antlers" if kind != Kind.RAPTOR else "horns_small",
+			Vector3(0.54,0.78,0.15),0.97*traits.ornament,Vector3(21,0,-10))
+	if pairs > 2:
+		var a: Dictionary = sockets.front()
+		var b: Dictionary = sockets.back()
+		a.anchor_t = 0.37
+		b.anchor_t = 0.845
+		for i in range(1,pairs-1):
+			var t := float(i)/(pairs-1)
+			var length := lerpf(a.shape_scale.y * 0.64,b.shape_scale.y * 0.85,t)
+			_legs(d,lerpf(a.anchor_t,b.anchor_t,t), length, a.shape_scale.x, a.end_part_id, t < 0.5)
+			sockets.append(d.parts.back())
+	var girth: float = traits.build * [1.0,1.0,1.0,0.76,0.62][pairs]
+	for p in sockets:
+		p.shape_scale *= Vector3(girth,traits.leg,0.83 if pairs > 2 else 1.0)
+		if pairs > 2: p.end_scale *= 0.87
+		if d._wild_origin.biome == "coast" and not hunter: p.end_part_id = "feet_webbed"
 
 
 static func _snout(d: Dictionary, id: String, size: float, shape: Vector3) -> void:

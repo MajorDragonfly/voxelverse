@@ -4,6 +4,7 @@ extends Node
 const Model = preload("res://world/surface/campaign_population_state.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
 const Cube = preload("res://world/space/cube_sphere.gd")
+const SurfaceAdapter = preload("res://world/surface/radial_surface_adapter.gd")
 const Catalog = preload("res://world/fauna/domestication/planet_fauna_catalog.gd")
 const Habitat = preload("res://world/fauna/domestication/domestic_surface_contract.gd")
 const Planner = preload("res://world/fauna/domestication/domestic_surface_planner.gd")
@@ -634,6 +635,23 @@ static func wild_rank(record: Dictionary) -> String:
 	return "beast" if posmod(int(record.individual_seed), BEAST_INTERVAL) == 0 else ""
 
 
+# Query the original habitat, never the moving herd, player or weather.
+# Only plain values cross into the skin worker. No additions to the save.
+func wild_origin(record: Dictionary) -> Dictionary:
+	if record.has("catalog_species_id"): return {}
+	var home: Dictionary = record.get("home", {})
+	var biome := "grassland"
+	if not home.is_empty() and adapter is SurfaceAdapter:
+		var surface: RefCounted = adapter.terrain.surface
+		if surface.has_method("fields"):
+			var field: Dictionary = surface.fields(Cube.direction(home.face, home.u, home.v), home.height)
+			biome = field.biome
+	var key := "%s/%d/fauna1" % [descriptor.id, int(descriptor.seed)]
+	return {"world": key.sha256_text().left(8).hex_to_int(), "biome": biome,
+		"climate": descriptor.get("weather_climate", {}).get("profile_id", "earth_temperate"),
+		"gravity": float(descriptor.get("gravity", 9.81))}
+
+
 func _spawn_animal(record: Dictionary) -> bool:
 	var stage_started: int = Time.get_ticks_usec()
 	var encounter: Dictionary = record.get("encounter", {})
@@ -650,7 +668,8 @@ func _spawn_animal(record: Dictionary) -> bool:
 		point = _spawn_position(walker.global_position, footprint, {}, true)
 		if not point.is_finite(): return false
 	var frozen: Dictionary = Encoding.decode(record.blueprint)
-	if not reuse and _skin_job != null and not _skin_job.request(Wildlife.visual_design(frozen, rank)):
+	var origin := wild_origin(record)
+	if not reuse and _skin_job != null and not _skin_job.request(Wildlife.visual_design(frozen, rank, origin)):
 		_awaiting_skin = true
 		return false
 	if walker == null:
@@ -667,6 +686,7 @@ func _spawn_animal(record: Dictionary) -> bool:
 	var actor: CharacterBody3D = preload("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
 	actor.configure(int(record.species_seed), int(record.individual_seed), Vector2i.ZERO, record.role, record.identity.get("habitat_cell", ""), species)
 	actor.wild_rank = rank
+	actor.wild_origin = origin
 	actor.supplied_identity = record.identity.duplicate(true)
 	actor.frozen_blueprint = frozen
 	if reuse: actor._visual_root = walker.visual

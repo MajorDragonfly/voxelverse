@@ -112,6 +112,14 @@ static func build(root: Node3D, definition: Dictionary, placement: Dictionary, b
 				_eye(root, Vector3.ZERO, size, blueprint, "Eye", palette, natural)
 		"mouth", "head":
 			root.set_meta("part_articulation", MouthGeometry.articulation(id, revision))
+			# Planetary hunters grow paired canines on the upper jaw. The same
+			# dimensions are requested by PrimitivePlan before the live build.
+			if placement.has("saber_length") and blueprint.get("_wild_rank") == "beast" and blueprint.has("_lineage"):
+				var crocodile := id == "mouth_crocodile_snout"
+				for side: float in [-1.0,1.0]:
+					var start := Vector3((0.23 if crocodile else 0.18)*side,0.035,-0.48 if crocodile else -0.24)
+					var tip := start + Vector3(0.07*side,-float(placement.saber_length),-0.09)
+					_cone(root,"Canine%d" % int(side),start,tip,0.125,Color("ffe7b0"))
 			if revision == 2:
 				var coat := Surface.coat_strength(blueprint) if id == "mouth_grazer" else 0.0
 				if id == "mouth_grazer" and natural: coat = Blueprint.get_paint_intensity(blueprint)

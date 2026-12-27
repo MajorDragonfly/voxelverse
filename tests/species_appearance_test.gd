@@ -45,6 +45,7 @@ func _run() -> void:
 		_check(coats.size() >= count and forms.size() == count, "Missing colour or shape variants of " + role)
 		_live_model(Factory.create_species(88147949, Vector2i.ZERO, role), role)
 	_field_shapes()
+	_planets()
 	_young()
 	_authored()
 	print(JSON.stringify({"test": "species_appearance", "checks": checks, "failures": failures, "passed": failures.is_empty()}))
@@ -137,6 +138,87 @@ func _field_shapes() -> void:
 				_check(leg.foot.global_position.is_finite(), "Invalid foot on " + rank)
 			preview.free()
 	_check(silhouettes.size() == 13, "Duplicate land silhouette")
+
+
+func _planets() -> void:
+	var habitats := [
+		{"world": 6130233, "biome": "savanna", "climate": "arid", "gravity": 8.6},
+		{"world": 3046182531, "biome": "snow", "climate": "frozen", "gravity": 11.6},
+		{"world": 3210097918, "biome": "dense_forest", "climate": "earth_temperate", "gravity": 9.81}
+	]
+	var tested := {}
+	var giants := {}
+	var shared := {}
+	for origin: Dictionary in habitats:
+		var types := {}
+		for role: String in Looks.Land.KINDS:
+			for i in 28:
+				# Keep the blueprint constant across planets. Compare only
+				# discrete anatomy, not paint, IDs, scale or continuous jitter.
+				var source := Factory.create_species(265288868 if i == 2 else 370901+i,Vector2i.ZERO,role)
+				var original := var_to_str(source)
+				var rank := "beast" if i == 0 else ("alpha" if i == 1 else "")
+				var display := Wildlife.visual_design(source,rank,origin)
+				var model := Looks.model(display)
+				var loaded: Dictionary = Encoding.decode(JSON.parse_string(JSON.stringify(Encoding.encode(source))))
+				var again := Looks.model(Wildlife.visual_design(loaded,rank,origin))
+				_check(again._lineage == model._lineage and again._mantle == model._mantle and
+					again.appearance == model.appearance and again.body.spine == model.body.spine,
+					"Appearance changed after decoding a stored species")
+				_check(Surface.capture_skin(display) == Surface.capture_skin(model), "Worker changed planetary skin")
+				var signature: Array = [model._wild_variant,model._mantle.ridge]
+				var legs := 0
+				for p: Dictionary in model.parts:
+					signature.append(p.part_id)
+					if p.category == "legs": legs += 2
+				_check(legs == model._lineage.pairs*2 and legs in [2,4,6,8], "Unsupported limb plan")
+				var key := str(signature)
+				if rank == "beast":
+					giants[key] = true
+				else: types[key] = true
+				if rank == "beast" or not tested.has(legs):
+					_planet_rig(display,legs)
+					tested[legs] = true
+				_check(var_to_str(source) == original, "Planet or rank entered the frozen design")
+		_check(types.size() >= 18, "Too many copies of one build")
+		if origin == habitats[0]: shared = types
+		else:
+			for key: String in shared.keys():
+				if not types.has(key): shared.erase(key)
+	_check(shared.size() < 5 and giants.size() >= 5, "Planets recycle too many silhouettes")
+	_check(tested.size() == 4, "Missing leg count in planetary walk test")
+	var base := Factory.create_species(27861,Vector2i.ZERO,"grazer")
+	var local: Dictionary = habitats[0].duplicate()
+	var a := Looks.model(Wildlife.visual_design(base,"",local))
+	local.gravity = 16.0
+	var b := Looks.model(Wildlife.visual_design(base,"",local))
+	_check(a._lineage.leg > b._lineage.leg and b.body.shape.x > a.body.shape.x, "Gravity has no effect")
+	local.climate = "frozen"
+	var c := Looks.model(Wildlife.visual_design(base,"",local))
+	_check(c.appearance != b.appearance and c.body.shape.x > b.body.shape.x, "Frozen phenotype missing")
+	local.biome = "coast"
+	var shore := Looks.model(Wildlife.visual_design(base,"",local))
+	for p: Dictionary in shore.parts:
+		if p.category == "legs": _check(p.end_part_id == "feet_webbed", "Shore feet missing")
+
+
+func _planet_rig(design: Dictionary, legs: int) -> void:
+	var p := _preview(design)
+	p.set_motion("walk")
+	p.set_process(false)
+	_check(p.body_attachment_errors.is_empty(), "Invalid planetary sockets")
+	_check(p._motion._legs.size() == legs and p._motion._eyes._eyes.size() == 2, "Lost rig parts")
+	var far := preload("res://world/surface/distant_wildlife.gd").Assembly.new()
+	far.begin(design,false)
+	_check(far.assemble(Time.get_ticks_usec() + 30000000), "Distant body incomplete")
+	_check(far.get_node("BodyV4/SculptedSkin").mesh == p.get_node("BodyV4/SculptedSkin").mesh and
+		far._render_design._lineage == p._render_design._lineage, "Distant body changed at admission")
+	for i in 18:
+		p._motion.sample("walk",float(i)/18.0)
+		for limb: Dictionary in p._motion._legs:
+			_check(limb.foot.global_position.is_finite(), "Invalid planetary stride")
+	far.free()
+	p.free()
 
 
 func _young() -> void:

@@ -17,6 +17,7 @@ const RANKS := {
 	"beast": {"size_factor": 3.35, "health": 6.0, "power": 2.2}
 }
 var wild_rank := ""
+var wild_origin: Dictionary = {}
 var supplied_identity: Dictionary = {}
 var frozen_blueprint: Dictionary = {}
 
@@ -125,12 +126,14 @@ static func individual_size(species: int, individual: int, catalog: Dictionary, 
 	return rng.randf_range(low, high)
 
 
-# Rank affects only the ephemeral preview and skin cache key. The frozen
-# species remains the sole source of identity, social data and stats.
-static func visual_design(design: Dictionary, rank: String) -> Dictionary:
-	if rank not in ["alpha", "beast"] or design.get("_wild_rank") == rank: return design
+# Neither the planet nor the rank may mutate the archived species. Both
+# participate in the runtime cache key, including worker-prepared skins.
+static func visual_design(design: Dictionary, rank: String, origin: Dictionary = {}) -> Dictionary:
+	var ranked: bool = rank in ["alpha", "beast"] and design.get("_wild_rank") != rank
+	if not ranked and origin.is_empty(): return design
 	var copy := design.duplicate()
-	copy["_wild_rank"] = rank
+	if ranked: copy["_wild_rank"] = rank
+	if not origin.is_empty(): copy["_wild_origin"] = origin
 	return copy
 
 
@@ -171,7 +174,7 @@ func _build_species() -> void:
 		var collider := get_node_or_null("CollisionShape3D") as CollisionShape3D
 		if collider != null and collider.shape is CapsuleShape3D:
 			collision_floor = collider.position.y - collider.shape.height * 0.5
-		_visual_root = build_visual(self, blueprint, wild_rank, size, collision_floor)
+		_visual_root = build_visual(self, visual_design(blueprint, wild_rank, wild_origin), wild_rank, size, collision_floor)
 	else:
 		# Keep the already visible limbs, stride clock and facing on admission.
 		_visual_root.reparent(self, false)
