@@ -471,16 +471,20 @@ func attack_windows(target: Node) -> Dictionary:
 	return windows
 
 
-func _field_hint() -> String:
-	var guidance := _answer_hint()
-	if not guidance.is_empty(): return guidance
+func _field_hints() -> Dictionary:
+	var answer := _answer_hint()
+	if not answer.is_empty(): return {"effect":answer}
+	var guidance := chorus.hint()
 	if chorus.seconds > 0.0:
-		return Text.format_text("CHORUS_TIME", {"song":Text.text("CHORUS_" + chorus.active_song), "s":ceili(chorus.seconds)})
-	guidance = chorus.hint()
-	if not guidance.is_empty(): return guidance
-	if echo_game.tailwind > 0.0:
-		return Text.format_text("ECHO_TAILWIND", {"time":ceili(echo_game.tailwind)})
-	return ""
+		var title := Text.text("CHORUS_" + chorus.active_song)
+		if chorus.active_song == "CALL":
+			title += "  ·  %d m" % floori(call_distance())
+			if _call_left <= 0.0: title = "C  ·  " + title
+		return {"effect":Text.format_text("CHORUS_TIME", {"song":title, "s":ceili(chorus.seconds)}),
+			"guidance":guidance}
+	if guidance.is_empty() and echo_game.tailwind > 0.0:
+		guidance = Text.format_text("ECHO_TAILWIND", {"time":ceili(echo_game.tailwind)})
+	return {"effect":guidance}
 
 
 func _can_invite() -> bool:
@@ -506,7 +510,7 @@ func _refresh_hud() -> void:
 	if not echo_game.playing() and not outing.active() and expedition.enabled and not expedition.task.is_empty():
 		var field := {"field":expedition.panel()}
 		if _counter_left > 0.0 or _chain_left > 0.0: field["windows"] = attack_windows(find_target())
-		field["effect"] = _field_hint()
+		field.merge(_field_hints())
 		_hud.present(stamina, {}, {}, field)
 		return
 	var target: Node = echo_game.partner if echo_game.playing() else find_target()
@@ -518,18 +522,19 @@ func _refresh_hud() -> void:
 	var tag_hint := ""
 	if walk_hint and (target == null or target == outing.companion):
 		tag_hint = Text.text("TAG_START")
-	var effect := "" if echo_game.playing() else _field_hint()
-	if target == null and effect.is_empty() and not outing.active() and not expedition.invite and _can_invite():
-		effect = Text.text("CHORUS_CALL_HELP")
+	var hints := {"effect":""} if echo_game.playing() else _field_hints()
+	if target == null and hints.effect.is_empty() and not outing.active() and not expedition.invite and _can_invite():
+		hints.effect = Text.text("CHORUS_CALL_HELP")
 	if outing.active() and not outing.tag_phase.is_empty():
 		var task := Text.format_text("TAG_" + outing.tag_phase.to_upper(), {"time": ceili(outing.tag_left)})
 		_hud.present(stamina, {}, {}, {"task": task, "walk": walk_hint, "tag": Text.text("TAG_STOP")})
 		return
 	if not is_instance_valid(target):
-		if expedition.invite and not outing.active() and effect.is_empty():
+		if expedition.invite and not outing.active() and hints.effect.is_empty():
 			_hud.present(stamina,{}, {}, {"field":expedition.panel()})
 			return
-		_hud.present(stamina, {}, {}, {"effect": effect, "walk": walk_hint, "tag": tag_hint, "search": search_hint})
+		hints.merge({"walk": walk_hint, "tag": tag_hint, "search": search_hint})
+		_hud.present(stamina, {}, {}, hints)
 		return
 	var social: Node = target.get_node("SocialBehavior")
 	var data: Dictionary = social.entry()
@@ -537,7 +542,7 @@ func _refresh_hud() -> void:
 		_hud.present(stamina)
 		return
 	var context := {
-		"echo": echo_game.prompt(), "effect": effect,
+		"echo": echo_game.prompt(),
 		"windows": attack_windows(target),
 		"far": target.global_position.distance_squared_to(player.global_position) > 3.6 * 3.6,
 		"hungry": player.current_hunger < social.sharing_cost(player, data.relation) + 10.0,
@@ -551,6 +556,7 @@ func _refresh_hud() -> void:
 			walk_hint = Text.text("WALK_INVITE" if get_node("/root/ProgressionService").creature_talent(outing.WELCOME) else "WALK_NEED")
 	if not context.far and not context.threat and not context.greeting and not echo_game.playing():
 			context["duet"] = chorus.friend_hint(target)
+	context.merge(hints)
 	context.rank = target.get("wild_rank")
 	context.tag = tag_hint
 	context.walk = walk_hint
