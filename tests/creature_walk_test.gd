@@ -230,14 +230,64 @@ func _run() -> void:
 	social._process(2.0)
 	await _corner_checks(outing)
 	await _overshoot_checks(outing)
-	floor_body.queue_free()
 	await _dispose_wildlife()
 	outing.advance(0.3,false)
 	_expect(not outing.active() and outing.leader == null, "Streamed out friend left a live command")
+	await _recall_checks(outing)
+	floor_body.queue_free()
+	await _dispose_wildlife()
 	player.queue_free()
 	await process_frame
 	if failures.is_empty(): print("CREATURE_WALK_OK ", {"travel": moved,"signs":signs})
 	await _finish()
+
+func _recall_checks(outing: RefCounted) -> void:
+	# A separate encounter leaves the previous guide's hunger and route intact.
+	player.position = Vector3(0,30.05,0)
+	player.velocity = Vector3.ZERO
+	player.camera_pivot.rotation = Vector3.ZERO
+	var social := await _spawn(18)
+	_befriend(social)
+	var trust: float = social.entry().trust
+	_expect(outing.invite(player,wildlife) == "WALK_HELLO", "Could not invite the returning guide")
+	social._process(2.0)
+	var fruit := Fruit.new()
+	root.add_child(fruit)
+	fruit.add_to_group(&"berry_bush")
+	fruit.position = wildlife.position + Vector3.FORWARD * 7.0
+	wildlife._anchor = wildlife.position
+	wildlife.set_physics_process(true)
+	for tick in 220:
+		await physics_frame
+		behavior._process(1.0/60.0)
+		if outing.waiting: break
+	var gap: float = player.position.distance_to(wildlife.position)
+	var reports := signs.size()
+	var remaining: float = outing.guide_left
+	behavior._refresh_hud()
+	_expect(outing.waiting and gap >= 4.7 and outing.signal_target == fruit and "C" in behavior._hud._view.effect, "No recall offered for the waiting guide")
+	_expect(behavior.call_animal() and behavior._answer_target() == wildlife and outing.returning, "Call did not reach our guide")
+	paused = true
+	behavior._process(5.0)
+	social._process(5.0)
+	paused = false
+	_expect(outing.returning and outing.guide_left == remaining and social.attention_remaining > 0.0, "Pause spent the return call")
+	var closest := gap
+	var last: Vector3 = wildlife.position
+	for tick in 420:
+		await physics_frame
+		behavior._process(1.0/60.0)
+		social._process(1.0/60.0)
+		_expect(last.distance_to(wildlife.position) < 0.25, "Guide jumped to the caller")
+		last = wildlife.position
+		closest = minf(closest, player.position.distance_to(last))
+		if outing.waiting or not outing.showing_find(): break
+	_expect(closest <= 3.0 and wildlife.is_on_floor(), "Friend answered without approaching within singing range")
+	_expect(outing.waiting and not outing.returning and outing.signal_target == fruit and outing.guide_left < remaining, "Call lost or restarted the trail")
+	_expect(social.entry().trust == trust and signs.size() == reports and fruit.ripe, "Recall duplicated trust, a discovery or a meal")
+	print("WALK_RECALL ", {"from":gap, "closest":closest, "resumed":outing.waiting, "repeat_reports":signs.size()-reports})
+	outing.finish()
+	fruit.queue_free()
 
 func _corner_checks(outing: RefCounted) -> void:
 	# A visible bend, then a right turn behind a rock. Hold the animal

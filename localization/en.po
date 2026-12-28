@@ -10191,6 +10191,15 @@ msgstr "Follow your friend to the nest and scan it."
 msgid "WALK_BERRIES"
 msgstr "Your friend found ripe berries. Follow them!"
 
+msgid "WALK_RECALL"
+msgstr "Aim at your friend · C to call back"
+
+msgid "WALK_COMING"
+msgstr "Your friend is coming back and will lead on afterwards."
+
+msgid "WALK_RETURN_DISTANCE"
+msgstr "Your friend is coming back · {m} m"
+
 msgid "WALK_SEARCH_KEYS"
 msgstr "Ctrl + H"
 

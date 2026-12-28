@@ -69,6 +69,13 @@ func can_join_walk() -> bool:
 func outside_walk_range(point: Vector3) -> bool:
 	return _anchor_ready and _flat_distance(point, _anchor) > territory_radius + (0.0 if ecological_role == "predator" else 6.0)
 
+func _can_approach_caller() -> bool:
+	if not can_join_walk() or crossing != null: return false
+	if walk == null: return super._can_approach_caller()
+	# Both endpoints must still be inside this friend's normal outing range.
+	return walk.returning and walk.showing_find() and not outside_walk_range(global_position) \
+		and not outside_walk_range(walk.leader.global_position)
+
 func begin_walk(outing: RefCounted) -> void:
 	walk = outing
 	_sense_remaining = 0.0

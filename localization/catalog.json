@@ -16988,6 +16988,21 @@
       "en": "Your friend found ripe berries. Follow them!"
     },
     {
+      "key": "WALK_RECALL",
+      "de": "Freund anvisieren · Mit C zurückrufen",
+      "en": "Aim at your friend · C to call back"
+    },
+    {
+      "key": "WALK_COMING",
+      "de": "Dein Freund kommt zurück und führt dich dann weiter.",
+      "en": "Your friend is coming back and will lead on afterwards."
+    },
+    {
+      "key": "WALK_RETURN_DISTANCE",
+      "de": "Dein Freund kommt zurück · {m} m",
+      "en": "Your friend is coming back · {m} m"
+    },
+    {
       "key": "WALK_SEARCH_KEYS",
       "de": "Strg + H",
       "en": "Ctrl + H"

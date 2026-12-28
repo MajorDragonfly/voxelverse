@@ -107,6 +107,7 @@ func _draw() -> void:
 			draw_arc(pos, r, angle-0.42, angle+0.42, 10, Color(tint, alpha*0.85), 2.5, true)
 
 func _draw_answer(camera: Camera3D, local: Transform2D) -> void:
+	if _answer == null: return
 	var animal: CharacterBody3D = _answer.get_ref()
 	if not is_instance_valid(animal) or animal.is_queued_for_deletion() or not animal.is_visible_in_tree(): return
 	# Let the original reply note rise away before pinning the listening icon.
@@ -134,6 +135,10 @@ func _draw_find(camera: Camera3D, local: Transform2D) -> void:
 	if not animal.is_visible_in_tree(): return
 	var point := animal.global_position + animal.up_direction * 1.65
 	var pos := local * camera.unproject_position(point)
+	if _outing.returning:
+		# Show the reply in place of the fruit or nest until guidance resumes.
+		_draw_answer(camera, local)
+		return
 	var nest: bool = _outing.signal_group == _outing.NESTS
 	if _offscreen(camera, point, pos, Color("ffce79") if nest else Color("ff8c76")): return
 	pos.y -= 32.0

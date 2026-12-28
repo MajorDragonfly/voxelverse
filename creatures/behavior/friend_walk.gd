@@ -31,6 +31,7 @@ var signal_target: Node3D
 var signal_group := ""
 var search_mode := "auto"
 var waiting := false
+var returning := false
 var _closest := 0.0
 var _stalled := 0.0
 var _arrived := false
@@ -140,6 +141,7 @@ func _clear_find() -> void:
 	signal_target = null
 	signal_group = ""
 	waiting = false
+	returning = false
 	_moving = false
 	_arrived = false
 	guide_left = 0.0
@@ -334,6 +336,17 @@ func showing_find() -> bool:
 		and not signal_target.is_queued_for_deletion() and signal_target.is_in_group(signal_group) \
 		and signal_target.is_visible_in_tree() and signal_target.get_world_3d() == companion.get_world_3d()
 
+func recall_guide(animal: Node3D) -> bool:
+	# The caller already passed the ordinary voice, reach and sight checks.
+	if not showing_find() or animal != companion or _arrived or not companion.can_join_walk(): return false
+	if companion.crossing != null or companion.outside_walk_range(leader.global_position): return false
+	if not waiting and leader.global_position.distance_to(companion.global_position) < RESUME_GAP: return false
+	returning = true
+	waiting = false
+	_moving = false
+	pace = 1.0
+	return true
+
 func _guide(dt: float, distance: float, check_sight: bool) -> void:
 	guide_left -= dt
 	# Keep the original deadline. The first clear sight tick rechecks
@@ -352,6 +365,14 @@ func _guide(dt: float, distance: float, check_sight: bool) -> void:
 	if _arrived: return
 	var offset := signal_target.global_position - companion.global_position
 	var gap := offset.slide(companion.up_direction).length()
+	if returning:
+		# The ordinary social approach owns movement until the reply ends.
+		# Keep checking the same find and spend its original time budget.
+		var social := companion.get_node("SocialBehavior")
+		if social.attention_actor == leader and social.attention_remaining > 0.0: return
+		returning = false
+		_closest = gap
+		_stalled = 0.0
 	var player_gap := leader.global_position.distance_to(signal_target.global_position)
 	# Wait only when leading. If the player passed us, go to the find too.
 	var behind := player_gap > maxf(gap, _stop_gap() + 1.0)
@@ -397,7 +418,7 @@ func heading() -> Vector3:
 	if not is_instance_valid(leader): return Vector3.ZERO
 	if not _clear: return _rejoin_heading()
 	if not tag_phase.is_empty(): return _tag_heading()
-	if waiting: return Vector3.ZERO
+	if waiting or returning: return Vector3.ZERO
 	var pointing := showing_find()
 	var offset := leader.global_basis.x * (1.65 * _side) + leader.global_basis.z * 1.35
 	var point := signal_target.global_position if pointing else leader.global_position + offset
@@ -411,5 +432,5 @@ func heading() -> Vector3:
 
 func looking_at() -> Node3D:
 	if _moving or not _clear: return null
-	if waiting: return leader
+	if waiting or returning: return leader
 	return signal_target if showing_find() else leader

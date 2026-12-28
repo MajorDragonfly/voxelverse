@@ -163,11 +163,12 @@ func call_animal(guide_only := false) -> bool:
 	var social: Node = target.get_node_or_null("SocialBehavior") if is_instance_valid(target) else null
 	if social != null and social.hear_call(player, reach, 4.0 * player.get_behavior_multiplier("call_hold")):
 		_called = weakref(target)
-		_answer_left = 7.0
+		var recalled := outing.recall_guide(target)
+		_answer_left = social.attention_remaining if recalled else 7.0
 		_signs.reply_at(target)
 		_hud_timer = 0.0
 		player.return_greeting(target)
-		player.show_gameplay_message(Text.text("AW_LISTEN"), 2.2)
+		player.show_gameplay_message(Text.text("WALK_COMING" if recalled else "AW_LISTEN"), 2.2)
 		trail.animal("C")
 		return true
 	for site in get_tree().get_nodes_in_group(&"resonant_site"):
@@ -216,6 +217,8 @@ func _answer_hint(animal: Node3D) -> String:
 	if animal == null: return ""
 	var distance := player.global_position.distance_to(animal.global_position)
 	if distance > echo_game.RANGE:
+		if outing.returning and animal == outing.companion:
+			return Text.format_text("WALK_RETURN_DISTANCE", {"m":ceili(distance)})
 		return Text.format_text("CHORUS_CLOSER", {"m":ceili(distance)})
 	return Text.text("CHORUS_FACE")
 
@@ -487,6 +490,8 @@ func attack_windows(target: Node) -> Dictionary:
 func _field_hints(answer: Node3D) -> Dictionary:
 	if answer != null: return {"effect":_answer_hint(answer)}
 	var guidance := chorus.hint()
+	if outing.waiting and outing.showing_find() and _call_left <= 0.0:
+		guidance = Text.text("WALK_RECALL")
 	if chorus.seconds > 0.0:
 		var title := Text.text("CHORUS_" + chorus.active_song)
 		if chorus.active_song == "CALL":
