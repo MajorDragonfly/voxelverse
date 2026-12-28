@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 924,
+  "revision": 925,
   "paused": false,
-  "intake_since_utc": "2026-12-28T22:01:08.000Z",
+  "intake_since_utc": "2026-12-28T22:11:02.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "10dbca9da56f5590a040f7e80804c6b7b7a0af4d",
       "head_sha": "69dc4eb4755df64aa184f1a801e16fa0fa75977e",
       "pr": 380,
-      "checkpoint": "M4 · #379 in main. #380 auf 69dc4eb in Prüfung. Danach #381 bis #385 einzeln aktualisieren. Die Uferkorrektur aus #384 und der gezielte Fernruf mit sichtbarer Antwort aus #385 auf e8adc3b haben die lokalen Spielproben in beiden Grafikmodi bestanden. Paket mit acht erfolgreichen Prüfungen. Nach der Integration von #384 aktualisieren und die vier Pflichtprüfungen für den neuen Stand abwarten. Ziel-PC, Bildrate und freie Spielprobe bleiben offen.",
+      "checkpoint": "M4 · #379 auf main, #380 bis #385 in Reihenfolge zu integrieren. Fernruf als lokales Windows-Archiv mit acht Spieltests im Quellstand und acht Prüfungen des Pakets gesichert. M5 · Nestvorräte auf 35fa303 gesichert. Gründung auf der Kugel im Vorversuch und vier gezielte Tests mit dem endgültigen Tree bestanden. Dorfgründung mit Speicherausfall, Abbruch, Verbrauch, Hausbau und sechs Bewohnern samt Kaltstart prüfen. Anschließend den Stand mit den Prüfanpassungen aus #380 und #382 in beiden Grafikmodi und im Windows-Export testen. PR auf #385 vorbereiten. Ziel-PC, Bildrate und freie Spielprobe bleiben offen.",
       "blocker": null,
-      "updated_at": "2026-12-28T22:01:08.000Z",
+      "updated_at": "2026-12-28T22:11:02.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6256,7 +6256,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "M4 zu M5. Vor der ersten Dorfgründung Beeren am Strauch sammeln, abrechenbare Reste aus dem Nest zusammen mit dem Wasser einmalig im ersten Dorf nutzen und den Vorrat vor der Entscheidung anzeigen. Abbruch, Speicherfehler, Neustart und Außenposten prüfen.",
+      "next_playable_step": "Dorfgründung mit Speicherausfall, Abbruch, Verbrauch, Hausbau und sechs Bewohnern samt Kaltstart prüfen. Anschließend den Stand mit den Prüfanpassungen aus #380 und #382 in beiden Grafikmodi und im Windows-Export testen. PR auf #385 vorbereiten. Ziel-PC, Bildrate und freie Spielprobe bleiben offen.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -16391,7 +16391,110 @@
               }
             ]
           },
-          "scope": "#385 plus Korrekturen der drei Prüfdateien aus #380 und #382. 8/8 Windows-Prüfungen inklusive Wasser und Nest im Paket bestanden."
+          "scope": "#385 plus Korrekturen der drei Prüfdateien aus #380 und #382. 8/8 Windows-Prüfungen inklusive Wasser und Nest im Paket bestanden.",
+          "joined": {
+            "tests": [
+              "home_group_water_world_test",
+              "nest_chorus_test",
+              "creature_walk_test",
+              "hud_layout_test",
+              "creature_scan_test",
+              "living_companion_test",
+              "tribal_age_growth_test",
+              "spherical_creature_test"
+            ],
+            "checks": [
+              {
+                "name": "source_contracts",
+                "passed": true,
+                "seconds": 0.484,
+                "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "home_group_water_world_test",
+                "passed": true,
+                "seconds": 43.156,
+                "log_sha256": "23cb2590278d2a97f65cfb9287a40eb0c740b5d8346ae28d2cb535b024166c78",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "nest_chorus_test",
+                "passed": true,
+                "seconds": 27.672,
+                "log_sha256": "937e1fe5a1dd1fd662d9496601173414035e0c0901658e81fe87ecfc68110ef6",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "creature_walk_test",
+                "passed": true,
+                "seconds": 17.078,
+                "log_sha256": "974c628bb9a8e7e89d1c8be8eeee509e3d6ddca2dac521964124475582226598",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "hud_layout_test",
+                "passed": true,
+                "seconds": 25.656,
+                "log_sha256": "a1ab397565521ec5c3ca19dd54d9e825e65ff4c3592aa2e25766985566833bf7",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "creature_scan_test",
+                "passed": true,
+                "seconds": 6.25,
+                "log_sha256": "cbee2d3644c3a2809b9b5c2cecfe5b6f2326bf66c032d98818ac50e1e9729327",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "living_companion_test",
+                "passed": true,
+                "seconds": 39.875,
+                "log_sha256": "eb426bac11a39ffddae3b7901663cef990c6aa19af8970ba50d3c5377ad6a700",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "tribal_age_growth_test",
+                "passed": true,
+                "seconds": 183.578,
+                "log_sha256": "979edf754496bd7e78ea3e79a987ad3ae1e3c8626620422015e9da2c5246b6d6",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "spherical_creature_test",
+                "passed": true,
+                "seconds": 24.703,
+                "log_sha256": "e0b34c1da45b62b8d2875da2831d90ad18887700131be6a00f9e11f7db2a54cc",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "source_integrity",
+                "passed": true,
+                "seconds": null,
+                "log_sha256": null,
+                "source_status": null
+              }
+            ],
+            "source_sha256": "b7af65621002400fb4fd241827199ee8aecd643dc173c65f4674175dbddb2d2f",
+            "passed": true
+          },
+          "archive": {
+            "filename": "Voxelverse-2026-12-28-Fernruf-Win64.zip",
+            "bytes": 47263268,
+            "zip_sha256": "cf524dcbfa32fc20ac6b98a44a347d1a1b31689fcd62845abb24ea3317ac7941",
+            "pck_sha256": "0b26aa8e1b64c01aac31317fdff9b60d188edeb8f17890be537816afdc1ff790",
+            "tree": "88e07517cdd409cbb9353c4249d25d561094b118",
+            "checks": [
+              "export",
+              "water",
+              "nest",
+              "menu",
+              "input",
+              "creature",
+              "frontend",
+              "planet"
+            ]
+          }
         },
         "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests nest_chorus_test creature_walk_test wildlife_vigilance_test spherical_creature_test",
         "open": "Nach der Integration von #384 aktualisieren und die vier Pflichtprüfungen für den neuen Stand abwarten. Ziel-PC, Bildrate und freie Spielprobe bleiben offen.",
@@ -16565,6 +16668,92 @@
           }
         ],
         "godot": "4.6.3.stable.official.7d41c59c4"
+      },
+      "founding_supplies": {
+        "stage": "M5-NEST-SUPPLIES",
+        "stage_goal": "Die am Strauch mit G eingepackten und noch nicht geteilten Beeren beim ersten Epochenwechsel mitnehmen. Vor dem Bestätigen Nahrung und Wasser sehen. Erst das neue Lager erhält die Vorräte, höchstens einmal.",
+        "test_case": "Auf der Kugel zwei Portionen pflücken. Im Gründungsdialog die Vorräte prüfen, mit Escape schließen, erneut öffnen und bestätigen. Nach Neustart denselben Vorrat finden und Holz holen. Wasser, Nahrung, Altstände, fehlerhaftes Speichern und weitere Siedlungen getrennt prüfen.",
+        "branch": "agent/m5-nest-supplies-20261228",
+        "head_sha": "35fa303bc659ea23e9d1808b405e86bd308bd42a",
+        "tree_sha": "a086728600fcf6e6fab649aabe184d31eb17a030",
+        "basis_sha": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
+        "depends_on": 385,
+        "observed_at": "2026-12-28T22:11:02.000Z",
+        "status": "in_review_locally",
+        "integrated": false,
+        "proof": "Fehler mit der Eingabe G an einem natürlichen Strauch reproduziert. Beerenstand 30 → 15 → 0, Tasche 0 → 1 → 2, Dorfvorrat vor der Änderung 0. OpenGL-Vorprobe mit vorbereiteten Positionen und separatem Neustart ergab jetzt 2 Nahrung, 0 Wasser, unveränderte Fundstelle 48, drei Bewohner und Holzauftrag. DE/EN 1280 × 720 und 1920 × 1080. Danach Breite der Überschrift bei großer Schrift angepasst. Endgültige Grafikprüfung offen.",
+        "local": {
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "commit": "c5b7595ee39b4760479bb8ce490bc9981a1c24ff",
+          "tree": "a086728600fcf6e6fab649aabe184d31eb17a030",
+          "source_sha256": "84a164db95352d7f95d2f04f1d1955be218f410cee2b2ceb811843179742857a",
+          "tests": [
+            "settlement_collection_test",
+            "tribal_age_economy_contract_test",
+            "tribal_age_husbandry_contract_test",
+            "tribal_age_growth_contract_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.422,
+              "log_sha256": "1162c9d7a09c483576d4a01ecb44150d4f99caccbdacaa870dbac16df5af30da",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 8.313,
+              "log_sha256": "dec41eb445057c3282d0f9171422ec9b853eaa4e42214c269e4d44f0235cb703",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.391,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "settlement_collection_test",
+              "passed": true,
+              "seconds": 7.437,
+              "log_sha256": "f52070b8e399a265f8370ba2b4b4ff24bdf690a0b2cb125fe5af6cc0e4e4e2c7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_economy_contract_test",
+              "passed": true,
+              "seconds": 4.859,
+              "log_sha256": "98eccf94b60c10ab83af13e8cf4c9611dae2064ae4310e50b417dfe7099565ff",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_husbandry_contract_test",
+              "passed": true,
+              "seconds": 3.844,
+              "log_sha256": "3169001ffb18314d6e4f552d23c6d991361a748234377337659b8b940c6289b7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_growth_contract_test",
+              "passed": true,
+              "seconds": 3.656,
+              "log_sha256": "1538fb191a9551fff3fedfc0747db662630b6f750aaeecc101d568848b91ef00",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests settlement_collection_test tribal_age_economy_contract_test tribal_age_husbandry_contract_test tribal_age_growth_contract_test",
+        "open": "Dorfgründung mit Speicherausfall, Abbruch, Verbrauch, Hausbau und sechs Bewohnern samt Kaltstart prüfen. Anschließend den Stand mit den Prüfanpassungen aus #380 und #382 in beiden Grafikmodi und im Windows-Export testen. PR auf #385 vorbereiten. Ziel-PC, Bildrate und freie Spielprobe bleiben offen."
       }
     }
   ],
@@ -16619,20 +16808,20 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-28T22:01:08.000Z",
-    "updated_at": "2026-12-28T22:01:08.000Z",
+    "last_handoff_at": "2026-12-28T22:11:02.000Z",
+    "updated_at": "2026-12-28T22:11:02.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-28T22:01:08.000Z",
+      "started": "2026-12-28T22:11:02.000Z",
       "received": 3,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-28T22:01:10.000Z"
+      "completed_at": "2026-12-28T22:11:04.000Z"
     },
     "handoff": {
-      "at": "2026-12-28T22:01:08.000Z",
+      "at": "2026-12-28T22:11:02.000Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-PIXEL-DAYLIGHT",
@@ -16754,9 +16943,16 @@
         "tree_sha": "d6b02ee8207dc59cccaaa1cd8c5dec371f46108f",
         "next": "Nach der Integration von #384 aktualisieren und die vier Pflichtprüfungen für den neuen Stand abwarten. Ziel-PC, Bildrate und freie Spielprobe bleiben offen.",
         "pr": 385
+      },
+      "founding_supplies": {
+        "branch": "agent/m5-nest-supplies-20261228",
+        "head_sha": "35fa303bc659ea23e9d1808b405e86bd308bd42a",
+        "tree_sha": "a086728600fcf6e6fab649aabe184d31eb17a030",
+        "basis_sha": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
+        "next": "Dorfgründung mit Speicherausfall, Abbruch, Verbrauch, Hausbau und sechs Bewohnern samt Kaltstart prüfen. Anschließend den Stand mit den Prüfanpassungen aus #380 und #382 in beiden Grafikmodi und im Windows-Export testen. PR auf #385 vorbereiten. Ziel-PC, Bildrate und freie Spielprobe bleiben offen."
       }
     }
   },
-  "updated_at": "2026-12-28T22:01:08.000Z",
+  "updated_at": "2026-12-28T22:11:02.000Z",
   "current_milestone": "M4 · Kreaturenphase und Tageslicht"
 }
