@@ -295,11 +295,11 @@ func _recall_checks(outing: RefCounted) -> void:
 	var cue: String = WalkText.text("WALK_RECALL") if behavior._call_left <= 0.0 else WalkText.format_text("WALK_COOLDOWN", {"s":ceili(behavior._call_left)})
 	_expect(behavior._hud._view.effect == cue, "Unrelated hint replaced the waiting guide")
 	_expect(social.entry().trust == trust and signs.size() == reports and fruit.ripe, "Recall duplicated trust, a discovery or a meal")
+	print("WALK_RECALL ", {"from":gap, "closest":closest, "resumed":outing.waiting, "repeat_reports":signs.size()-reports})
 	fruit.ripe = false
 	behavior._process(0.35)
 	behavior._refresh_hud()
 	_expect(not outing.returning and not outing.showing_find() and behavior._hud._view.task.is_empty(), "Harvest left stale guide directions")
-	print("WALK_RECALL ", {"from":gap, "closest":closest, "resumed":outing.waiting, "repeat_reports":signs.size()-reports})
 	outing.finish()
 	fruit.queue_free()
 
