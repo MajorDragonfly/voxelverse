@@ -121,19 +121,39 @@ func _run() -> void:
 	var restored: Dictionary = player.export_runtime_state()
 	for ratio_name: String in ["health_ratio", "hunger_ratio", "thirst_ratio"]:
 		_expect(absf(restored[ratio_name] - needs[ratio_name]) < 0.015, "Editor changed " + ratio_name + ": " + str([needs[ratio_name], restored[ratio_name]]))
-	# A second nearby return must not replace the field of live actors.
+	# Recovery must not reset the local population. A legal handoff can
+	# retire the physics wrapper, but must keep the same rendered body.
 	var nearby: Dictionary = {}
 	for id in scene.population.animals:
 		var actor: Node3D = scene.population.animals[id]
-		if actor.global_position.distance_to(player.global_position) < 56.0: nearby[id] = actor
+		if actor.is_dead or actor.global_position.distance_to(player.global_position) >= 56.0: continue
+		nearby[id] = {"actor": actor, "visual": actor._visual_root,
+			"identity": actor.get_campaign_identity().duplicate(true),
+			"blueprint": scene.population.records[id].blueprint.duplicate(true),
+			"before_m": actor.global_position.distance_to(player.global_position)}
 	player.respawn_delay = 0.15
 	player.recovery.end_protection()
 	player.receive_damage(100000.0)
 	_expect(player.is_dead, "Local recovery never began")
 	await _until(func() -> bool: return not player.is_dead, 15000)
 	_expect(not player.is_dead and tree.current_scene == scene, "Local recovery lost the world")
+	_expect(not nearby.is_empty(), "Local recovery probe captured no live residents")
 	for id in nearby:
-		_expect(is_instance_valid(nearby[id]) and scene.population.animals.get(id) == nearby[id], "Local death replaced a nearby individual")
+		var prior: Dictionary = nearby[id]
+		var live: Node3D = scene.population.animals.get(id)
+		var walk: Node3D = scene.population.distant.views.get(id)
+		var live_ok := is_instance_valid(live) and not live.is_queued_for_deletion()
+		var walk_ok := is_instance_valid(walk) and not walk.is_queued_for_deletion()
+		var record: Dictionary = scene.population.storage.record(id)
+		var body_kept: bool = is_instance_valid(prior.visual) and (
+			(live_ok and live._visual_root == prior.visual) or
+			(walk_ok and walk.visual == prior.visual))
+		var identity_kept: bool = not record.is_empty() and record.get("identity", {}) == prior.identity and record.get("blueprint") == prior.blueprint
+		if live_ok: identity_kept = identity_kept and live.get_campaign_identity() == prior.identity
+		_expect(body_kept and identity_kept and (live_ok != walk_ok),
+			"Local death replaced or duplicated a nearby individual: " + str({
+				"id": id, "before_m": prior.before_m, "live": live_ok, "distant": walk_ok,
+				"same_body": body_kept, "same_identity": identity_kept}))
 	await _water(scene)
 	_expect(saves.save_now(), "Radial creature/water state did not save: " + saves.last_error)
 	flow.return_to_title()
