@@ -225,6 +225,8 @@ func retry_source_search() -> void:
 	# Rebuild from the anchor on the next active tick, with the usual budget.
 	_source_village = ""
 	_source_clock = 0.0
+	if controller.status == controller.ECONOMY_SAVE_FAILURE:
+		controller.status = controller.SELECTION_HINT
 	controller.panel.refresh()
 
 func _admit_sources() -> void:
@@ -276,13 +278,11 @@ func _admit_sources() -> void:
 			_source_failed = true
 			return
 	# Publish sources/props only after the ordinary shared save transaction.
-	var previous_status: String = controller.status
-	if controller._save_economy(before):
-		# This background save is not a receipt for the player's last order.
-		controller.status = previous_status
-	else:
+	# Keep the latest order receipt intact through the panel refresh. This
+	# background save has no order and cannot acknowledge or reject a worker.
+	if not controller._commit_economy(before, controller.status):
 		_source_failed = true
-	controller.panel.refresh()
+		controller.panel.refresh()
 
 func source_workers(identity: String, change: int) -> bool:
 	if not controller.is_active() or change not in [-1, 1]: return false
