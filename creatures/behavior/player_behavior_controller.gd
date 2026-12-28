@@ -164,7 +164,8 @@ func call_animal(guide_only := false) -> bool:
 	if social != null and social.hear_call(player, reach, 4.0 * player.get_behavior_multiplier("call_hold")):
 		_called = weakref(target)
 		_answer_left = 7.0
-		_signs.call_at(target, false)
+		_signs.reply_at(target)
+		_hud_timer = 0.0
 		player.return_greeting(target)
 		player.show_gameplay_message(Text.text("AW_LISTEN"), 2.2)
 		trail.animal("C")
@@ -193,15 +194,27 @@ func start_chorus() -> bool:
 		return false
 	if not chorus.begin(): return false
 	_hud_timer = 0.0
-	_called = null
+	_clear_answer()
 	return true
 
-func _answer_hint() -> String:
-	if _called == null or _answer_left <= 0.0: return ""
+func _clear_answer() -> void:
+	_called = null
+	_answer_left = 0.0
+	if is_instance_valid(_signs): _signs.track_answer(null)
+
+func _answer_target() -> Node3D:
+	if _called == null or _answer_left <= 0.0: return null
 	var animal: Node3D = _called.get_ref()
-	if not is_instance_valid(animal) or animal.is_queued_for_deletion() or not animal.is_inside_tree() or animal.is_dead: return ""
+	if not is_instance_valid(animal) or animal.is_queued_for_deletion() or not animal.is_visible_in_tree(): return null
+	if animal.is_dead or animal._threat_timer > 0.0: return null
+	# One short sight check per HUD refresh, only while an answer is live.
+	# Losing sight hides both the moving marker and the distance readout.
+	var social := animal.get_node_or_null("SocialBehavior")
+	return animal if social != null and social.can_reach(player,call_distance()+1.0) else null
+
+func _answer_hint(animal: Node3D) -> String:
+	if animal == null: return ""
 	var distance := player.global_position.distance_to(animal.global_position)
-	if distance > call_distance() + 1.0: return ""
 	if distance > echo_game.RANGE:
 		return Text.format_text("CHORUS_CLOSER", {"m":ceili(distance)})
 	return Text.text("CHORUS_FACE")
@@ -209,7 +222,7 @@ func _answer_hint() -> String:
 func sing_to(target: Node3D) -> void:
 	if not _active() or player.inspection_mode_enabled or echo_game.playing() or chorus.playing(): return
 	if not is_instance_valid(target):
-		var guidance := _answer_hint()
+		var guidance := _answer_hint(_answer_target())
 		if guidance.is_empty() and not chorus.service.nest_songs.is_empty() and chorus.at_home():
 			start_chorus()
 		else:
@@ -222,7 +235,7 @@ func sing_to(target: Node3D) -> void:
 		player.show_gameplay_message(Text.text("AW_UNTAMED"))
 		return
 	var social := target.get_node("SocialBehavior")
-	_called = null
+	_clear_answer()
 	if social.entry().get("relation") == "ally":
 		if not echo_game.begin(player, target): player.show_gameplay_message(Text.text("EXPRESSION_GREET_UNAVAILABLE"))
 	elif not echo_game.court(player, target):
@@ -323,7 +336,7 @@ func _process(delta: float) -> void:
 	if active:
 		var dt: float = get_node("/root/GameState").simulation_delta(delta)
 		_answer_left = maxf(0.0, _answer_left - dt)
-		if _answer_left <= 0.0: _called = null
+		if _called != null and _answer_left <= 0.0: _clear_answer()
 		_invitation_left = maxf(0.0, _invitation_left - dt)
 		chorus.advance(dt)
 		_guard_left = maxf(0.0, _guard_left - dt)
@@ -346,6 +359,7 @@ func _process(delta: float) -> void:
 	elif not get_tree().paused:
 		clear_outing()
 	if not active or player.inspection_mode_enabled:
+		_signs.track_answer(null)
 		_hud.hide()
 		_hud_timer = 0.0
 		return
@@ -371,8 +385,7 @@ func clear_outing() -> void:
 	chorus.clear()
 	_invitation_left = 0.0
 	_invitation = false
-	_called = null
-	_answer_left = 0.0
+	_clear_answer()
 	expedition.reset(true)
 	_guard_left = 0.0
 	_guard_cooldown = 0.0
@@ -471,9 +484,8 @@ func attack_windows(target: Node) -> Dictionary:
 	return windows
 
 
-func _field_hints() -> Dictionary:
-	var answer := _answer_hint()
-	if not answer.is_empty(): return {"effect":answer}
+func _field_hints(answer: Node3D) -> Dictionary:
+	if answer != null: return {"effect":_answer_hint(answer)}
 	var guidance := chorus.hint()
 	if chorus.seconds > 0.0:
 		var title := Text.text("CHORUS_" + chorus.active_song)
@@ -504,13 +516,16 @@ func _can_invite() -> bool:
 func _refresh_hud() -> void:
 	if _hud == null:
 		return
+	var busy: bool = chorus.playing() or echo_game.playing() or not outing.tag_phase.is_empty()
+	var answer: Node3D = null if busy else _answer_target()
+	_signs.track_answer(answer)
 	if chorus.playing():
 		_hud.present(stamina, {}, {}, {"chorus":chorus.prompt()})
 		return
 	if not echo_game.playing() and not outing.active() and expedition.enabled and not expedition.task.is_empty():
 		var field := {"field":expedition.panel()}
 		if _counter_left > 0.0 or _chain_left > 0.0: field["windows"] = attack_windows(find_target())
-		field.merge(_field_hints())
+		field.merge(_field_hints(answer))
 		_hud.present(stamina, {}, {}, field)
 		return
 	var target: Node = echo_game.partner if echo_game.playing() else find_target()
@@ -522,7 +537,7 @@ func _refresh_hud() -> void:
 	var tag_hint := ""
 	if walk_hint and (target == null or target == outing.companion):
 		tag_hint = Text.text("TAG_START")
-	var hints := {"effect":""} if echo_game.playing() else _field_hints()
+	var hints := {"effect":""} if echo_game.playing() else _field_hints(answer)
 	if target == null and hints.effect.is_empty() and not outing.active() and not expedition.invite and _can_invite():
 		hints.effect = Text.text("CHORUS_CALL_HELP")
 	if outing.active() and not outing.tag_phase.is_empty():
