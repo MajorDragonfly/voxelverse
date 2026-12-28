@@ -200,6 +200,8 @@ static func personal_spent(data: Dictionary, kind: String) -> int:
 
 static func starting_stock(data: Dictionary, kind: String) -> int:
 	if kind == "water": return int(data.economy.get("nest_water", 0))
+	# The original food deposit remains intact. Legacy villages have no receipt.
+	if kind == "food": return 48 + int(data.get("economy", {}).get("nest_food", 0))
 	return 48 if kind in ["wood", "stone"] else 0
 
 static func goods(data: Dictionary, kind: String) -> int:
@@ -346,8 +348,11 @@ static func validate(data: Dictionary, resource_owner: String = "") -> String:
 	if not e is Dictionary or int(e.get("schema", 0)) not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, SCHEMA]:
 		return "Ungültige Dorfwirtschaft."
 	# A finite founding receipt is independent of wells and local deposits.
-	if e.has("nest_water") and (not integer(e.nest_water, 1, Home.WATER_CAPACITY) or data.get("id") != Ids.scoped("tribe", str(data.get("home_group_id", "")), "settled")):
+	var origin := Ids.scoped("tribe", str(data.get("home_group_id", "")), "settled")
+	if e.has("nest_water") and (not integer(e.nest_water, 1, Home.WATER_CAPACITY) or data.get("id") != origin):
 		return "Ungültiger Wasservorrat aus dem Nest."
+	if e.has("nest_food") and (not integer(e.nest_food, 1, Home.CAPACITY) or data.get("id") != origin):
+		return "Ungültiger Nahrungsvorrat aus dem Nest."
 	var local_problem: String = LocalSources.validate(data)
 	if not local_problem.is_empty(): return local_problem
 	if e.schema < 6 and (data.stock.has("flint") or e.has(LocalSources.FIELD)): return "Örtliche Quellen benötigen Wirtschaftsformat 6."

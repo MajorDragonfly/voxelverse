@@ -4575,6 +4575,9 @@ msgstr "Zur Kreatur zurück"
 msgid "TRIBE_AGE_DETAIL"
 msgstr "Du führst künftig die Gruppe aus der Übersicht. Deine Kreatur und ihre beiden Gefährten bleiben dieselben Mitglieder. Eure Spezies, Heimat, Beziehungen und gekauften Fähigkeiten bleiben erhalten.\n\nSammelt Material, stellt ein Steinwerkzeug her, baut Hütten und versorgt eure Bewohner. Der Wechsel wird gespeichert; die direkte Einzelsteuerung endet. Nachbarstämme könnt ihr bereits treffen und unterstützen. Stammeskämpfe folgen später."
 
+msgid "TRIBE_AGE_FROM_NEST"
+msgstr "Aus dem Nest"
+
 msgid "TRIBE_AGE_BLOCKED"
 msgstr "{reason}\n\nDer Wechsel beginnt erst, wenn du ihn hier ausdrücklich bestätigst."
 

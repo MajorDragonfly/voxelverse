@@ -43,6 +43,9 @@ var _dialog_scroll: ScrollContainer
 var _dialog_content: VBoxContainer
 var _confirmation_problem: String = ""
 var _confirmation_error: String = ""
+var _supplies_row: HBoxContainer
+var _supply_labels: Dictionary = {}
+var _founding_supplies: Dictionary = {}
 var _waiting_for_founding_ground: bool = false
 var _founding_ground_was_ready: bool = false
 var _message: Label
@@ -446,7 +449,21 @@ func _build() -> void:
 	_dialog_scroll = ScrollContainer.new()
 	_dialog_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(_dialog_scroll)
-	_dialog_content = Style.column(_dialog_scroll, 0)
+	_dialog_content = Style.column(_dialog_scroll, 10)
+	_supplies_row = HBoxContainer.new()
+	_supplies_row.add_theme_constant_override("separation", 10)
+	_supplies_row.hide()
+	_dialog_content.add_child(_supplies_row)
+	var source := _local_label("TRIBE_AGE_FROM_NEST", 18, Layout.MINT)
+	source.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	source.size_flags_stretch_ratio = 1.28
+	_supplies_row.add_child(source)
+	for kind: String in ["food", "water"]:
+		_supplies_row.add_child(Icons.view(kind, 22, Layout.RESOURCE_COLORS[kind]))
+		var amount := Style.label("", 18)
+		amount.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_supplies_row.add_child(amount)
+		_supply_labels[kind] = amount
 	_detail = Style.label("", 18, Color("dce9e9"))
 	_dialog_content.add_child(_detail)
 	confirm = _local_button("TRIBE_AGE_CONFIRM")
@@ -771,6 +788,8 @@ func _prepare_founding_confirmation() -> void:
 	_waiting_for_founding_ground = false
 	_confirmation_problem = controller.prepare_confirmation()
 	confirm.disabled = not _confirmation_problem.is_empty()
+	if not confirm.disabled:
+		_founding_supplies = Model.Home.founding_supplies(controller.home.group_state())
 	_refresh_confirmation_text()
 	_owns_pause = true
 	get_tree().paused = true
@@ -780,6 +799,7 @@ func cancel_confirmation() -> void:
 		return
 	confirmation_open = false
 	_waiting_for_founding_ground = false
+	_founding_supplies.clear()
 	_shade.hide()
 	controller._prepared.clear()
 	controller._token = ""
@@ -805,6 +825,9 @@ func _confirm() -> void:
 func _refresh_confirmation_text() -> void:
 	# Re-render the captured outcome, never prepare/retry a transition on locale change.
 	cancel.text = Text.text("TRIBE_AGE_CANCEL" if _confirmation_error.is_empty() else "TRIBE_AGE_RETURN")
+	_supplies_row.visible = not _founding_supplies.is_empty() and _confirmation_error.is_empty() and _confirmation_problem.is_empty() and not _waiting_for_founding_ground
+	for kind: String in _founding_supplies:
+		_supply_labels[kind].text = "%d %s" % [_founding_supplies[kind], Presentation.resource_title(kind)]
 	if _waiting_for_founding_ground:
 		_detail.text = Text.text("TRIBE_AGE_LOADING_GROUND")
 		return

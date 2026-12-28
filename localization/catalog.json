@@ -7628,6 +7628,11 @@
       "en": "You will lead the group from the overview. Your creature and its two companions remain the same members. Your species, home, relationships and purchased abilities are retained.\n\nGather materials, craft a stone tool, build huts and provide for your residents. The transition is saved and direct control of an individual ends. You can already meet and support neighbouring tribes. Tribal combat will follow later."
     },
     {
+      "key": "TRIBE_AGE_FROM_NEST",
+      "de": "Aus dem Nest",
+      "en": "From the nest"
+    },
+    {
       "key": "TRIBE_AGE_BLOCKED",
       "de": "{reason}\n\nDer Wechsel beginnt erst, wenn du ihn hier ausdrücklich bestätigst.",
       "en": "{reason}\n\nThe transition only begins after you explicitly confirm it here."

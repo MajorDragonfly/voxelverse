@@ -4575,6 +4575,9 @@ msgstr "Return to your creature"
 msgid "TRIBE_AGE_DETAIL"
 msgstr "You will lead the group from the overview. Your creature and its two companions remain the same members. Your species, home, relationships and purchased abilities are retained.\n\nGather materials, craft a stone tool, build huts and provide for your residents. The transition is saved and direct control of an individual ends. You can already meet and support neighbouring tribes. Tribal combat will follow later."
 
+msgid "TRIBE_AGE_FROM_NEST"
+msgstr "From the nest"
+
 msgid "TRIBE_AGE_BLOCKED"
 msgstr "{reason}\n\nThe transition only begins after you explicitly confirm it here."
 
