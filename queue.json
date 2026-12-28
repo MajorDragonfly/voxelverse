@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 916,
+  "revision": 917,
   "paused": false,
   "intake_since_utc": "2026-12-28T15:09:12.928Z",
   "next_task_number": 8,
@@ -38,9 +38,9 @@
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "a7833288851a921dabb755b900711a244fc06c20",
       "pr": 379,
-      "checkpoint": "M4-PLANETENFAUNA #383 auf #382, Stand 4c1cea2. 117 Wildarten mit 101 Körperkombinationen. Größere Stichprobe mit 45 Bestien in 22 Kombinationen. Darstellung nach Kaltstart sowie für Nah- und Ferne geprüft. Win64-Paket, Film und Feldführer bereit. 14 Paketprüfungen unter Linux und fünf gezielte Wiederholungen grün. Vollständige Prüfungen für #383 ausstehend. Linux-Export des Vorgängers #382 scheiterte am Aufbau des Hindernisses für den Eierträger.",
+      "checkpoint": "M4 #379: Quelltests, Win64-Export und Dashboard auf a783328 grün. GL-Kugelprobe meldet ausgetauschtes Tier bei Wiederbelebung. #382: Startwelt hat nicht zwei Nester; Eierträger-Testwand kollidiert mit Umstehenden. #383 vier Gates auf gestapelter Basis grün. Originalprotokolle gesichert; keine Übernahme.",
       "blocker": null,
-      "updated_at": "2026-12-27T15:47:02.834Z",
+      "updated_at": "2026-12-28T15:11:05.279Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2402,7 +2402,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "#382 Linux-Export, blockierter Eierträger im Testaufbau, Job 161188490332 prüfen. Ergebnisse #379, #382 und #383 nachverfolgen. Erst #379 und #380 integrieren, anschließend #381, #382 und #383 auf main mit aktuellen Pflichtprüfungen prüfen.",
+      "next_step": "Wiederbelebung im selben Weltgebiet von zulässiger Nah-/Fernübergabe unterscheiden; #382 getrennt prüfen und konkrete Testaufbauten reparieren.",
       "stage_test_case": "Vertikale und horizontale Bewegung und Gelenke mit bestehender Werkstatt; DE/EN 720p und 1080p. Ankunft, Kamerawechsel/Scan und Übergabe an dieselbe Kreatur ohne Leerbild, physische Begrenzung oder Speicherverhalten zu ändern.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -14649,6 +14649,11 @@
           "encounter_archive": 17941611662,
           "living_creatures_world": 17941927471,
           "godot_run": 52022616652
+        },
+        "respawn_failure": {
+          "run": 52128197187,
+          "job": 161188781495,
+          "log": "history/USER-0007/m4-20261228/pr379-161188781495.log"
         }
       },
       "pixel_daylight": {
@@ -15218,7 +15223,19 @@
         },
         "stage_status": "fixed_failing_hunt_fixture_waiting_ci",
         "hunting_correction": "Alle Standort-/Archivprüfungen bleiben; suche echte Rollen in begrenzten 2D-Ringen statt nur auf einer Linie.",
-        "candidate_acceptance": "Zuerst Tierarchiv und lebende Kreaturen, danach echter Generator findet beide Rollen mit unveränderter Dichte; lebendes Tier läuft zum Futter, persistiert Hunger und Aas, erhält beide Identitäten im frischen Prozess."
+        "candidate_acceptance": "Zuerst Tierarchiv und lebende Kreaturen, danach echter Generator findet beide Rollen mit unveränderter Dichte; lebendes Tier läuft zum Futter, persistiert Hunger und Aas, erhält beide Identitäten im frischen Prozess.",
+        "failures": [
+          {
+            "run": 52128131444,
+            "job": 161188490332,
+            "log": "history/USER-0007/m4-20261228/pr382-161188490332.log"
+          },
+          {
+            "run": 52128131499,
+            "job": 161188772218,
+            "log": "history/USER-0007/m4-20261228/pr382-161188772218.log"
+          }
+        ]
       },
       "planet_fauna": {
         "packet": "M4-PLANETENFAUNA",

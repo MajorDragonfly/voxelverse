@@ -1,0 +1,284 @@
+﻿2026-12-27T15:12:28.1191980Z Current runner version: '2.338.2'
+2026-12-27T15:12:28.1215247Z ##[group]Runner Image Provisioner
+2026-12-27T15:12:28.1216159Z Hosted Compute Agent
+2026-12-27T15:12:28.1216809Z Version: 20261207.648
+2026-12-27T15:12:28.1217441Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-27T15:12:28.1218219Z Build Date: 2026-12-07T12:11:09Z
+2026-12-27T15:12:28.1218920Z Worker ID: {8d0a6fcd-3bae-41da-99ec-dafa6faf69b1}
+2026-12-27T15:12:28.1219698Z Region: westus
+2026-12-27T15:12:28.1220476Z Cloud: Azure
+2026-12-27T15:12:28.1221027Z ##[endgroup]
+2026-12-27T15:12:28.1222876Z ##[group]Operating System
+2026-12-27T15:12:28.1223542Z Ubuntu
+2026-12-27T15:12:28.1224088Z 26.04.1
+2026-12-27T15:12:28.1224709Z LTS
+2026-12-27T15:12:28.1225215Z ##[endgroup]
+2026-12-27T15:12:28.1225788Z ##[group]Runner Image
+2026-12-27T15:12:28.1226428Z Image: ubuntu-26.04
+2026-12-27T15:12:28.1226969Z Version: 20261214.36.1
+2026-12-27T15:12:28.1228238Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-27T15:12:28.1229805Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-27T15:12:28.1231054Z ##[endgroup]
+2026-12-27T15:12:28.1232209Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T15:12:28.1234087Z Contents: read
+2026-12-27T15:12:28.1234685Z Metadata: read
+2026-12-27T15:12:28.1235347Z ##[endgroup]
+2026-12-27T15:12:28.1237358Z Secret source: Actions
+2026-12-27T15:12:28.1238437Z Cache mode: write
+2026-12-27T15:12:28.1239137Z Prepare workflow directory
+2026-12-27T15:12:28.1594732Z Prepare all required actions
+2026-12-27T15:12:28.1690455Z Getting action download info
+2026-12-27T15:12:28.5781603Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-27T15:12:28.6910591Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-27T15:12:28.7508332Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-27T15:12:28.8276937Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-27T15:12:29.0230013Z Complete job name: export (ubuntu-latest, linux, Godot_v4.6.3-stable_linux.x86_64, 60)
+2026-12-27T15:12:29.1193054Z ##[group]Run actions/checkout@v4
+2026-12-27T15:12:29.1194008Z with:
+2026-12-27T15:12:29.1194511Z   repository: MajorDragonfly/voxelverse
+2026-12-27T15:12:29.1198492Z   token: ***
+2026-12-27T15:12:29.1198970Z   ssh-strict: true
+2026-12-27T15:12:29.1199442Z   ssh-user: git
+2026-12-27T15:12:29.1199938Z   persist-credentials: true
+2026-12-27T15:12:29.1200652Z   clean: true
+2026-12-27T15:12:29.1201137Z   sparse-checkout-cone-mode: true
+2026-12-27T15:12:29.1201709Z   fetch-depth: 1
+2026-12-27T15:12:29.1202177Z   fetch-tags: false
+2026-12-27T15:12:29.1202659Z   show-progress: true
+2026-12-27T15:12:29.1203144Z   lfs: false
+2026-12-27T15:12:29.1203600Z   submodules: false
+2026-12-27T15:12:29.1204084Z   set-safe-directory: true
+2026-12-27T15:12:29.1204650Z   allow-unsafe-pr-checkout: false
+2026-12-27T15:12:29.1205473Z ##[endgroup]
+2026-12-27T15:12:29.2285984Z Syncing repository: MajorDragonfly/voxelverse
+2026-12-27T15:12:29.2289090Z ##[group]Getting Git version info
+2026-12-27T15:12:29.2290896Z Working directory is '/home/runner/work/voxelverse/voxelverse'
+2026-12-27T15:12:29.2392239Z [command]/usr/bin/git version
+2026-12-27T15:12:29.2629908Z git version 2.56.1
+2026-12-27T15:12:29.2677350Z ##[endgroup]
+2026-12-27T15:12:29.2688173Z Temporarily overriding HOME='/home/runner/work/_temp/e0da753e-677e-45bf-a58b-891a7364e07b' before making global git config changes
+2026-12-27T15:12:29.2691300Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T15:12:29.2693854Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/voxelverse/voxelverse
+2026-12-27T15:12:29.2793448Z Deleting the contents of '/home/runner/work/voxelverse/voxelverse'
+2026-12-27T15:12:29.2823185Z ##[group]Initializing the repository
+2026-12-27T15:12:29.2839395Z [command]/usr/bin/git init /home/runner/work/voxelverse/voxelverse
+2026-12-27T15:12:29.3006768Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T15:12:29.3112628Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T15:12:29.3114502Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T15:12:29.3115926Z hint: call:
+2026-12-27T15:12:29.3116697Z hint:
+2026-12-27T15:12:29.3117692Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T15:12:29.3118926Z hint:
+2026-12-27T15:12:29.3120100Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T15:12:29.3121981Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T15:12:29.3123372Z hint:
+2026-12-27T15:12:29.3124164Z hint: 	git branch -m <name>
+2026-12-27T15:12:29.3125067Z hint:
+2026-12-27T15:12:29.3126245Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T15:12:29.3128332Z Initialized empty Git repository in /home/runner/work/voxelverse/voxelverse/.git/
+2026-12-27T15:12:29.3133762Z [command]/usr/bin/git remote add origin https://github.com/MajorDragonfly/voxelverse
+2026-12-27T15:12:29.3171597Z ##[endgroup]
+2026-12-27T15:12:29.3173475Z ##[group]Disabling automatic garbage collection
+2026-12-27T15:12:29.3176287Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T15:12:29.3284323Z ##[endgroup]
+2026-12-27T15:12:29.3286369Z ##[group]Setting up auth
+2026-12-27T15:12:29.3288531Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T15:12:29.3329563Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T15:12:29.4391865Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T15:12:29.4428104Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T15:12:29.4715020Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T15:12:29.4757424Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T15:12:29.5032004Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T15:12:29.6238881Z ##[endgroup]
+2026-12-27T15:12:29.6240542Z ##[group]Fetching the repository
+2026-12-27T15:12:29.6251024Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3ed87bc5a7775d7d41e782586b439e67ed44babf:refs/remotes/pull/382/merge
+2026-12-27T15:12:33.6106276Z From https://github.com/MajorDragonfly/voxelverse
+2026-12-27T15:12:33.6109031Z  * [new ref]         3ed87bc5a7775d7d41e782586b439e67ed44babf -> pull/382/merge
+2026-12-27T15:12:33.6117135Z ##[endgroup]
+2026-12-27T15:12:33.6119321Z ##[group]Determining the checkout info
+2026-12-27T15:12:33.6121894Z ##[endgroup]
+2026-12-27T15:12:33.6126900Z [command]/usr/bin/git sparse-checkout disable
+2026-12-27T15:12:33.6213805Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-27T15:12:33.6242467Z ##[group]Checking out the ref
+2026-12-27T15:12:33.6247480Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/382/merge
+2026-12-27T15:12:34.0769779Z Note: switching to 'refs/remotes/pull/382/merge'.
+2026-12-27T15:12:34.0771903Z 
+2026-12-27T15:12:34.0772352Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T15:12:34.0773349Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T15:12:34.0774411Z state without impacting any branches by switching back to a branch.
+2026-12-27T15:12:34.0775463Z 
+2026-12-27T15:12:34.0775912Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T15:12:34.0776934Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T15:12:34.0777568Z 
+2026-12-27T15:12:34.0777828Z   git switch -c <new-branch-name>
+2026-12-27T15:12:34.0778237Z 
+2026-12-27T15:12:34.0778491Z Or undo this operation with:
+2026-12-27T15:12:34.0778874Z 
+2026-12-27T15:12:34.0779102Z   git switch -
+2026-12-27T15:12:34.0779463Z 
+2026-12-27T15:12:34.0779962Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T15:12:34.0780911Z 
+2026-12-27T15:12:34.0781693Z HEAD is now at 3ed87bc Merge 356314fd0812e4ca971f20471c60ca80c4d3980e into 77cf1041ea7bb0919277437113269ff19c7b64d3
+2026-12-27T15:12:34.0808390Z ##[endgroup]
+2026-12-27T15:12:34.0857916Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T15:12:34.0882912Z 3ed87bc5a7775d7d41e782586b439e67ed44babf
+2026-12-27T15:12:34.1171114Z ##[group]Run actions/setup-python@v5
+2026-12-27T15:12:34.1171521Z with:
+2026-12-27T15:12:34.1171788Z   python-version: 3.12
+2026-12-27T15:12:34.1172089Z   check-latest: false
+2026-12-27T15:12:34.1174691Z   token: ***
+2026-12-27T15:12:34.1174964Z   update-environment: true
+2026-12-27T15:12:34.1175267Z   allow-prereleases: false
+2026-12-27T15:12:34.1175570Z   freethreaded: false
+2026-12-27T15:12:34.1175836Z ##[endgroup]
+2026-12-27T15:12:34.2510873Z ##[group]Installed versions
+2026-12-27T15:12:34.2639617Z (node:2321) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T15:12:34.2640939Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T15:12:34.2641560Z Successfully set up CPython (3.12.16)
+2026-12-27T15:12:34.2642288Z ##[endgroup]
+2026-12-27T15:12:34.3518836Z ##[group]Run actions/cache@v4
+2026-12-27T15:12:34.3519186Z with:
+2026-12-27T15:12:34.3519718Z   path: /home/runner/work/_temp/godot-export-toolchain/*.zip
+/home/runner/work/_temp/godot-export-toolchain/*.tpz
+
+2026-12-27T15:12:34.3520907Z   key: godot-desktop-archives-Linux-5885d59645dadd285929dd7d5f6cfe84ff5d5f764de43c4d9f092dad44c58ac1
+2026-12-27T15:12:34.3521531Z   enableCrossOsArchive: false
+2026-12-27T15:12:34.3521844Z   fail-on-cache-miss: false
+2026-12-27T15:12:34.3522130Z   lookup-only: false
+2026-12-27T15:12:34.3522388Z   save-always: false
+2026-12-27T15:12:34.3522639Z env:
+2026-12-27T15:12:34.3522940Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:34.3523446Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-27T15:12:34.3523926Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:34.3524361Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:34.3524852Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:34.3525291Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-27T15:12:34.3525665Z ##[endgroup]
+2026-12-27T15:12:34.4625063Z (node:2341) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T15:12:34.4626079Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T15:12:34.7070445Z Cache hit for: godot-desktop-archives-Linux-5885d59645dadd285929dd7d5f6cfe84ff5d5f764de43c4d9f092dad44c58ac1
+2026-12-27T15:12:34.7178988Z (node:2341) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-27T15:12:35.9760694Z Received 25165824 of 1327246089 (1.9%), 24.0 MBs/sec
+2026-12-27T15:12:36.9815725Z Received 130023424 of 1327246089 (9.8%), 62.0 MBs/sec
+2026-12-27T15:12:37.9776731Z Received 226492416 of 1327246089 (17.1%), 72.0 MBs/sec
+2026-12-27T15:12:38.9781405Z Received 335544320 of 1327246089 (25.3%), 80.0 MBs/sec
+2026-12-27T15:12:39.9790172Z Received 452984832 of 1327246089 (34.1%), 86.3 MBs/sec
+2026-12-27T15:12:40.9813324Z Received 578813952 of 1327246089 (43.6%), 91.9 MBs/sec
+2026-12-27T15:12:41.9821408Z Received 692060160 of 1327246089 (52.1%), 94.2 MBs/sec
+2026-12-27T15:12:42.9885022Z Received 805306368 of 1327246089 (60.7%), 95.8 MBs/sec
+2026-12-27T15:12:44.0082984Z Received 939524096 of 1327246089 (70.8%), 99.2 MBs/sec
+2026-12-27T15:12:45.0091443Z Received 1061158912 of 1327246089 (80.0%), 100.9 MBs/sec
+2026-12-27T15:12:46.0088964Z Received 1178599424 of 1327246089 (88.8%), 101.9 MBs/sec
+2026-12-27T15:12:47.0131424Z Received 1308622848 of 1327246089 (98.6%), 103.7 MBs/sec
+2026-12-27T15:12:47.1853781Z Received 1327246089 of 1327246089 (100.0%), 103.7 MBs/sec
+2026-12-27T15:12:47.1856334Z Cache Size: ~1266 MB (1327246089 B)
+2026-12-27T15:12:47.1986700Z [command]/usr/bin/tar -xf /home/runner/work/_temp/aaccc54c-8e0c-4b38-bd36-8ffe99b387ec/cache.tzst -P -C /home/runner/work/voxelverse/voxelverse --use-compress-program unzstd
+2026-12-27T15:12:48.9614145Z Cache restored successfully
+2026-12-27T15:12:49.3381985Z Cache restored from key: godot-desktop-archives-Linux-5885d59645dadd285929dd7d5f6cfe84ff5d5f764de43c4d9f092dad44c58ac1
+2026-12-27T15:12:49.5176881Z ##[group]Run python tools/install_godot.py --directory "/home/runner/work/_temp/godot-export-toolchain" --platform linux
+2026-12-27T15:12:49.5178005Z [36;1mpython tools/install_godot.py --directory "/home/runner/work/_temp/godot-export-toolchain" --platform linux[0m
+2026-12-27T15:12:49.5813262Z shell: /usr/bin/bash -e {0}
+2026-12-27T15:12:49.5813543Z env:
+2026-12-27T15:12:49.5813835Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:49.5814297Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-27T15:12:49.5814767Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:49.5815173Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:49.5815579Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:49.5816016Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-27T15:12:49.5816381Z ##[endgroup]
+2026-12-27T15:12:52.6323243Z {"version": "4.6.3", "editor": "/home/runner/work/_temp/godot-export-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64", "templates": "/home/runner/work/_temp/godot-export-toolchain/editor/editor_data/export_templates/4.6.3.stable"}
+2026-12-27T15:12:52.6479380Z ##[group]Run python tools/validate_export.py --parallel-production --godot "/home/runner/work/_temp/godot-export-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64" --platform linux --output "/home/runner/work/_temp/voxelverse-export"
+2026-12-27T15:12:52.6482551Z [36;1mpython tools/validate_export.py --parallel-production --godot "/home/runner/work/_temp/godot-export-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64" --platform linux --output "/home/runner/work/_temp/voxelverse-export"[0m
+2026-12-27T15:12:52.6534431Z shell: /usr/bin/bash -e {0}
+2026-12-27T15:12:52.6534872Z env:
+2026-12-27T15:12:52.6535346Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:52.6536156Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-27T15:12:52.6536950Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:52.6537645Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:52.6538398Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:12:52.6539124Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-27T15:12:52.6539710Z ##[endgroup]
+2026-12-27T15:13:03.8753797Z {"name": "import", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 10.001, "command": ["/home/runner/work/_temp/godot-export-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--path", "/home/runner/work/voxelverse/voxelverse", "--import"], "source_status": "import_preparation", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "61009e30c8158d8036e57e9d94422473cd5e61d0ab31d61c31e52f987a4c2b26"}
+2026-12-27T15:13:13.6772796Z {"name": "release_export", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 9.559, "command": ["/home/runner/work/_temp/godot-export-toolchain/editor/Godot_v4.6.3-stable_linux.x86_64", "--headless", "--path", "/home/runner/work/voxelverse/voxelverse", "--export-release", "Linux Desktop", "/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "25164d6667d565b3e82d0c3bbbdcf9bd78c22b7dd45637b765e99889477b11bc"}
+2026-12-27T15:13:17.7604540Z {"name": "packaged_main", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 3.841, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--runtime-exit-frames", "300"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "a94fe32e597fb94d51955c8880f2c2a16feee8497e43113daa3d574c831ff57b"}
+2026-12-27T15:13:25.5582372Z {"name": "packaged_planet_lab", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 7.559, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--planet-lab", "--runtime-exit-frames", "600"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "f0ab1da40f4e75c063ccac20c34616871f6804a8460b07b546e238a030a4e12d"}
+2026-12-27T15:13:56.4174790Z {"name": "packaged_menu_input", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 30.617, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--input-smoke"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "ab9f088234eb49335a63383f1e629964ef31eb77d6b3ee7e7739a3e88ecf13b9"}
+2026-12-27T15:16:07.5585774Z {"name": "packaged_frontend", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 130.899, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--frontend-smoke"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "582262d3839538e25a6da558550cbc7738fddb1d6e5e34532b9237702c0232da"}
+2026-12-27T15:18:11.4089504Z {"name": "packaged_spherical_campaign", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 123.615, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--sphere-smoke"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "d5574852436e0c0901b174007c034bd66d1146481ac2dc6337dcb3a61856bb13"}
+2026-12-27T15:19:06.0365147Z {"name": "packaged_pause_menu", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 54.389, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--pause-menu-smoke"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "dff9180380f2b4d8ed1170cd289210a7718a958f9549bcd963bda2bbdadc0453"}
+2026-12-27T15:19:48.0668893Z {"name": "packaged_spherical_creature", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 41.793, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--sphere-creature-smoke"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "2d5324f5fbee9f7741321f516bb345bf369b27f7b6868f4955aa96d774122228"}
+2026-12-27T15:22:55.0894310Z {"name": "packaged_body_travel", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 186.783, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--body-travel-smoke"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "82f1f2b5922277abd02c24429264d1ec3662f2b34c2a3517e682304a17e79395"}
+2026-12-27T15:28:42.8503856Z {"name": "packaged_spherical_egg_production", "process_passed": false, "passed": false, "exit_code": 1, "seconds": 347.517, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--sphere-gameplay-smoke", "--egg-production"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "cd8407c8fc3b5693e110567a9ae46b7e4e7838ab081824c7935c66c69f9a349a"}
+2026-12-27T15:28:42.8515167Z cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000114995111, "v": -0.88000125329965, "height": 25.5484998282045, "radius": 6371000.0 }, "pending_output": 0 }, "carrier": { "blocked": false, "care_pen_id": "", "cargo": "", "construction_id": "", "destination": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000031362283, "v": -0.88000000000006, "height": 25.5599980084226, "radius": 6371000.0 }, "faction_id": "faction_3059596cfeedd0a8bd84229896f58a14", "hunger": 64.6506666666355, "hydration": 73.487999999965, "id": "object_de4c012d744b416b758829951a3504db", "name": "Lumi", "order": "eggs", "paused_order": "", "position": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000031879563, "v": -0.88000007552572, "height": 25.4958768840879, "radius": 6371000.0 }, "profession": "egg_carrier", "species_id": "species_3059596cfeedd0a8bd84229896f58a14", "stage": "outbound", "task": "", "work": 0.0 }, "route": [(-4.158212, -4.795271, 1.130581)], "status": "Auftrag gespeichert.", "navigation_pending": false }
+2026-12-27T15:28:42.8541317Z SPHERE_PRODUCTION physics_seconds=58.0 { "attendance": "", "animal_distance": 1.76902318000793, "animal": { "object_id": "object_06532b43017a35b36d8eade7582fa2e1", "species_id": "species_d5f9610010a1f3ef40ed518089c4b299", "body_id": "body_9498942613420b932d887e33f0d0739a", "design_ref": { "id": "design_bca90dc7efa385d3768c8a10d3915277", "revision": 0 }, "surface_mode": "cube_sphere_m1_v1", "position": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000121439045, "v": -0.88000111331199, "height": 25.4275611676276, "radius": 6371000.0 }, "home": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.0, "v": -0.88000000000006, "height": 25.3285921309143, "radius": 6371000.0 }, "wait_position": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000121439045, "v": -0.88000111331199, "height": 25.4275611676276, "radius": 6371000.0 }, "owner_faction_id": "faction_3059596cfeedd0a8bd84229896f58a14", "claim_faction_id": "", "status": "tamed", "trust": 100.0, "health": 100.0, "hunger": 0.0, "thirst": 0.0, "order": "wait", "handler_id": "", "pending": {  }, "equipment": {  }, "cargo": {  } }, "pen": { "id": "pen_b3e478f4cb9b782222f82acc5681050e", "kind": "laying_site", "position": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000156811515, "v": -0.88000125329965, "height": 25.5484995134175, "radius": 6371000.0 }, "entrance": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000114995111, "v": -0.88000125329965, "height": 25.5484998282045, "radius": 6371000.0 }, "animal_id": "object_06532b43017a35b36d8eade7582fa2e1", "food": 2.22533333333293, "water": 4.90133333333463 }, "production": { "species_id": "species_d5f9610010a1f3ef40ed518089c4b299", "design_ref": { "id": "design_bca90dc7efa385d3768c8a10d3915277", "revision": 0 }, "recipe": { "egg_yield": 1.0, "egg_interval": 300.0, "water_need": 4.0, "recipe_id": "husbandry.eggs", "recipe_revision": 1 }, "clock": 232.399999999992, "cycles": 0, "produced": 0, "handed_over": 0, "sequence": 0, "pickup": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000114995111, "v": -0.88000125329965, "height": 25.5484998282045, "radius": 6371000.0 }, "pending_output": 0 }, "carrier": { "blocked": false, "care_pen_id": "", "cargo": "", "construction_id": "", "destination": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000031362283, "v": -0.88000000000006, "height": 25.5599980084226, "radius": 6371000.0 }, "faction_id": "faction_3059596cfeedd0a8bd84229896f58a14", "hunger": 60.970666666635, "hydration": 70.7279999999616, "id": "object_de4c012d744b416b758829951a3504db", "name": "Lumi", "order": "eggs", "paused_order": "", "position": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000031879563, "v": -0.88000007552572, "height": 25.4958768840879, "radius": 6371000.0 }, "profession": "egg_carrier", "species_id": "species_3059596cfeedd0a8bd84229896f58a14", "stage": "outbound", "task": "", "work": 0.0 }, "route": [(-4.158212, -4.795271, 1.130581)], "status": "Auftrag gespeichert.", "navigation_pending": false }
+2026-12-27T15:28:42.8579242Z SPHERE_PRODUCTION physics_seconds=69.2333333333333 { "attendance": "", "animal_distance": 1.76902318000793, "animal": { "object_id": "object_06532b43017a35b36d8eade7582fa2e1", "species_id": "species_d5f9610010a1f3ef40ed518089c4b299", "body_id": "body_9498942613420b932d887e33f0d0739a", "design_ref": { "id": "design_bca90dc7efa385d3768c8a10d3915277", "revision": 0 }, "surface_mode": "cube_sphere_m1_v1", "position": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000121439045, "v": -0.88000111331199, "height": 25.4275611676276, "radius": 6371000.0 }, "home": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.0, "v": -0.88000000000006, "height": 25.3285921309143, "radius": 6371000.0 }, "wait_position": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000121439045, "v": -0.88000111331199, "height": 25.4275611676276, "radius": 6371000.0 }, "owner_faction_id": "faction_3059596cfeedd0a8bd84229896f58a14", "claim_faction_id": "", "status": "tamed", "trust": 100.0, "health": 100.0, "hunger": 0.0, "thirst": 0.0, "order": "wait", "handler_id": "", "pending": {  }, "equipment": {  }, "cargo": {  } }, "pen": { "id": "pen_b3e478f4cb9b782222f82acc5681050e", "kind": "laying_site", "position": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000156811515, "v": -0.88000125329965, "height": 25.5484995134175, "radius": 6371000.0 }, "entrance": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000114995111, "v": -0.88000125329965, "height": 25.5484998282045, "radius": 6371000.0 }, "animal_id": "object_06532b43017a35b36d8eade7582fa2e1", "food": 2.07555555555507, "water": 4.30222222222378 }, "production": { "species_id": "species_d5f9610010a1f3ef40ed518089c4b299", "design_ref": { "id": "design_bca90dc7efa385d3768c8a10d3915277", "revision": 0 }, "recipe": { "egg_yield": 1.0, "egg_interval": 300.0, "water_need": 4.0, "recipe_id": "husbandry.eggs", "recipe_revision": 1 }, "clock": 277.333333333323, "cycles": 0, "produced": 0, "handed_over": 0, "sequence": 0, "pickup": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000114995111, "v": -0.88000125329965, "height": 25.5484998282045, "radius": 6371000.0 }, "pending_output": 0 }, "carrier": { "blocked": false, "care_pen_id": "", "cargo": "", "construction_id": "", "destination": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000031362283, "v": -0.88000000000006, "height": 25.5599980084226, "radius": 6371000.0 }, "faction_id": "faction_3059596cfeedd0a8bd84229896f58a14", "hunger": 57.3759999999687, "hydration": 68.0319999999583, "id": "object_de4c012d744b416b758829951a3504db", "name": "Lumi", "order": "eggs", "paused_order": "", "position": { "mode": "cube_sphere_m1_v1", "body_id": "body_9498942613420b932d887e33f0d0739a", "face": 0, "u": 0.00000031879563, "v": -0.88000007552572, "height": 25.4958768840879, "radius": 6371000.0 }, "profession": "egg_carrier", "species_id": "species_3059596cfeedd0a8bd84229896f58a14", "stage": "outbound", "task": "", "work": 0.0 }, "route": [(-4.158212, -4.795271, 1.130581)], "status": "Auftrag gespeichert.", "navigation_pending": false }
+2026-12-27T15:28:42.8598930Z SPHERE_PRODUCTION_TIMING {"complete":true,"physics_seconds":75.4833333333333,"wall_seconds":131.104}
+2026-12-27T15:28:42.8599982Z SPHERE_GAMEPLAY_STAGE block_loaded_carrier elapsed_seconds=346.522
+2026-12-27T15:28:42.8603517Z SPHERE_CARRIER_OBSTACLE_CANDIDATE { "distance": 0.9, "carrier_position": (-7.04105, -7.915965, -4.368687), "anchor": (-4.331932, -4.642398, 2.630581), "up": (0.750713, -0.660628, -0.000001), "direction": (0.342715, 0.389447, 0.854913), "transform": [X: (0.56478, 0.641795, -0.518771), Y: (0.750713, -0.660628, -0.000001), Z: (-0.342715, -0.389447, -0.854914), O: (-5.981894, -8.22609, -3.599266)], "occupants": [{ "path": "/root/SphericalCampaign/Nest/Tribe/Domestication/@CharacterBody3D@5195", "position": (-6.898412, -7.708657, -3.177621), "layer": 4 }] }
+2026-12-27T15:28:42.8607909Z SPHERE_CARRIER_OBSTACLE_CANDIDATE { "distance": 1.3, "carrier_position": (-7.04105, -7.915965, -4.368687), "anchor": (-4.331932, -4.642398, 2.630581), "up": (0.750713, -0.660628, -0.000001), "diERROR: No collision-free obstruction for the actual loaded carrier.
+2026-12-27T15:28:42.8609681Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-27T15:28:42.8612105Z rection": (0.342715, 0.389447, 0.854913), "transform": [X: (0.56478, 0.641795, -0.518771), Y: (0.750713, -0.660628, -0.000001), Z: (-0.342715, -0.389447, -0.854914), O: (-5.844808, -8.070312, -3.257301)], "occupants": [{ "path": "/root/SphericalCampaign/Nest/Tribe/Domestication/@CharacterBody3D@5195", "position": (-6.898412, -7.708657, -3.177621), "layer": 4 }] }
+2026-12-27T15:28:42.8617837Z SPHERE_CARRIER_OBSTACLE_CANDIDATE { "distance": 1.7, "carrier_position": (-7.04105, -7.915965, -4.368687), "anchor": (-4.331932, -4.642398, 2.630581), "up": (0.750713, -0.660628, -0.000001), "direction": (0.342715, 0.389447, 0.854913), "transform": [X: (0.56478, 0.641795, -0.518771), Y: (0.750713, -0.660628, -0.000001), Z: (-0.342715, -0.389447, -0.854914), O: (-5.707722, -7.914533, -2.915335)], "occupants": [{ "path": "/root/SphericalCampaign/@CharacterBody3D@4149", "position": (-6.770149, -8.14351, -1.978168), "layer": 4 }, { "path": "/root/SphericalCampaign/Nest/Tribe/Domestication/@CharacterBody3D@5195", "position": (-6.898412, -7.708657, -3.177621), "layer": 4 }] }
+2026-12-27T15:28:42.8624401Z SPHERE_CARRIER_OBSTACLE_CANDIDATE { "distance": 2.1, "carrier_position": (-7.04105, -7.915965, -4.368687), "anchor": (-4.331932, -4.642398, 2.630581), "up": (0.750713, -0.660628, -0.000001), "direction": (0.342715, 0.389447, 0.854913), "transform": [X: (0.56478, 0.641795, -0.518771), Y: (0.750713, -0.660628, -0.000001), Z: (-0.342715, -0.389447, -0.854914), O: (-5.570635, -7.758754, -2.57337)], "occupants": [{ "path": "/root/SphericalCampaign/@CharacterBody3D@4149", "position": (-6.770149, -8.14351, -1.978168), "layer": 4 }] }
+2026-12-27T15:28:42.8630739Z SPHERE_CARRIER_OBSTACLE_CANDIDATE { "distance": 2.5, "carrier_position": (-7.04105, -7.915965, -4.368687), "anchor": (-4.331932, -4.642398, 2.630581), "up": (0.750713, -0.660628, -0.000001), "direction": (0.342715, 0.389447, 0.854913), "transform": [X: (0.56478, 0.641795, -0.518771), Y: (0.750713, -0.660628, -0.000001), Z: (-0.342715, -0.389447, -0.854914), O: (-5.433549, -7.602975, -2.231405)], "occupants": [{ "path": "/root/SphericalCampaign/@CharacterBody3D@4149", "position": (-6.770149, -8.14351, -1.978168), "layer": 4 }, { "path": "/root/SphericalCampaign/@CharacterBody3D@4227", "position": (-6.913306, -7.656124, -1.104797), "layer": 4 }] }
+2026-12-27T15:28:42.8637141Z SPHERE_CARRIER_OBSTACLE_CANDIDATE { "distance": 2.9, "carrier_position": (-7.04105, -7.915965, -4.368687), "anchor": (-4.331932, -4.642398, 2.630581), "up": (0.750713, -0.660628, -0.000001), "direction": (0.342715, 0.389447, 0.854913), "transform": [X: (0.56478, 0.641795, -0.518771), Y: (0.750713, -0.660628, -0.000001), Z: (-0.342715, -0.389447, -0.854914), O: (-5.296463, -7.447196, -1.889439)], "occupants": [{ "path": "/root/SphericalCampaign/@CharacterBody3D@4227", "position": (-6.913306, -7.656124, -1.104797), "layer": 4 }] }
+2026-12-27T15:28:42.8640714Z Loading resource: res://.godot/exported/133200997/export-d30e63e8981b7be95e86593e3205a4e7-main_menu.scn
+2026-12-27T15:28:42.8641648Z XR: Clearing primary interface
+2026-12-27T15:28:42.8642140Z XR: Removed interface "Native mobile"
+2026-12-27T15:28:42.8642654Z XR: Removed interface "OpenXR"
+2026-12-27T15:28:42.8642953Z 
+2026-12-27T15:31:48.3207124Z {"name": "packaged_spherical_gameplay", "process_passed": true, "passed": true, "exit_code": 0, "seconds": 532.742, "command": ["/tmp/voxelverse-export-51tssslu/package/voxelverse.x86_64", "--headless", "--verbose", "--", "--sphere-gameplay-smoke"], "source_status": "unchanged", "source_sha256": "32f5e5320e3daccc9f593b85d223b38b619aebc9af7f3d8d37647ab2acc0991c", "log_sha256": "fc8771196d9873d9eee411935f36abdff9e5202d15ac254c630a236b66bae737"}
+2026-12-27T15:31:48.5543332Z Export validation failed: packaged_spherical_egg_production
+2026-12-27T15:31:49.0695324Z {"source_integrity": "prepared", "passed": false}
+2026-12-27T15:31:49.0852018Z ##[error]Process completed with exit code 1.
+2026-12-27T15:31:49.0939059Z ##[group]Run actions/upload-artifact@v4
+2026-12-27T15:31:49.0939392Z with:
+2026-12-27T15:31:49.0939649Z   name: export-diagnostics-linux-pull_request
+2026-12-27T15:31:49.0940452Z   path: /home/runner/work/_temp/voxelverse-export/logs
+/home/runner/work/_temp/voxelverse-export/results.json
+
+2026-12-27T15:31:49.0941025Z   retention-days: 14
+2026-12-27T15:31:49.0941272Z   if-no-files-found: warn
+2026-12-27T15:31:49.0941523Z   compression-level: 6
+2026-12-27T15:31:49.0941756Z   overwrite: false
+2026-12-27T15:31:49.0941985Z   include-hidden-files: false
+2026-12-27T15:31:49.0942233Z env:
+2026-12-27T15:31:49.0942506Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:31:49.0942968Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-27T15:31:49.0943420Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:31:49.0943824Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:31:49.0944247Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-27T15:31:49.0944657Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-27T15:31:49.0945000Z ##[endgroup]
+2026-12-27T15:31:49.2646616Z (node:3062) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T15:31:49.2647974Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T15:31:49.2725433Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-27T15:31:49.2727991Z The least common ancestor is /home/runner/work/_temp/voxelverse-export. This will be the root directory of the artifact
+2026-12-27T15:31:49.2729167Z With the provided path, there will be 13 files uploaded
+2026-12-27T15:31:49.2734872Z Artifact name is valid!
+2026-12-27T15:31:49.2735419Z Root directory input is valid!
+2026-12-27T15:31:49.6293259Z Beginning upload of artifact content to blob storage
+2026-12-27T15:31:49.6782050Z (node:3062) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-27T15:31:50.1567232Z Uploaded bytes 107559
+2026-12-27T15:31:50.2375086Z Finished uploading artifact content to blob storage!
+2026-12-27T15:31:50.2376852Z SHA256 digest of uploaded artifact zip is 6075b19c72ecbf6d926864bdd1fa228a462657d238e0c68bcea54b2fa3a4a27c
+2026-12-27T15:31:50.2378879Z Finalizing artifact upload
+2026-12-27T15:31:50.6080526Z Artifact export-diagnostics-linux-pull_request.zip successfully finalized. Artifact ID 17984745801
+2026-12-27T15:31:50.6082707Z Artifact export-diagnostics-linux-pull_request has been successfully uploaded! Final size is 107559 bytes. Artifact ID is 17984745801
+2026-12-27T15:31:50.6088329Z Artifact download URL: https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131444/artifacts/17984745801
+2026-12-27T15:31:50.6322085Z Post job cleanup.
+2026-12-27T15:31:50.7248872Z [command]/usr/bin/git version
+2026-12-27T15:31:50.7297494Z git version 2.56.1
+2026-12-27T15:31:50.7341670Z Temporarily overriding HOME='/home/runner/work/_temp/3063d401-1a54-4a40-ae69-77a5589f8c98' before making global git config changes
+2026-12-27T15:31:50.7343265Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T15:31:50.7347399Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/voxelverse/voxelverse
+2026-12-27T15:31:50.7389453Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T15:31:50.7431737Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T15:31:50.7752606Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T15:31:50.7782729Z http.https://github.com/.extraheader
+2026-12-27T15:31:50.7808273Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-27T15:31:50.7839130Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T15:31:50.8179599Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T15:31:50.8223191Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T15:31:50.8641979Z Cleaning up orphan processes
+2026-12-27T15:31:50.9037456Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
