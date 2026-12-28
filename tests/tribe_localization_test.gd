@@ -25,6 +25,7 @@ func _run() -> void:
 	_expect(home.establish_home().ok, "Could not establish tribe locale fixture")
 	await _frames(15)
 	await _click(tribe.panel.entry)
+	await _founding_dialog()
 	await _click(tribe.panel.confirm)
 	await _until(func() -> bool: return tribe.is_active() and not tribe.navigation.pending, 1200)
 	if not tribe.is_active():
@@ -157,6 +158,39 @@ func _run() -> void:
 	_expect(tribe.village().members.all(func(m: Dictionary) -> bool: return m.profession == "forester" and m.order == "wood"), "Translated profession action changed the wrong job ID")
 	await _cleanup()
 	_finish()
+
+func _founding_dialog() -> void:
+	var panel: CanvasLayer = tribe.panel
+	var settings := root.get_node("DisplaySettings")
+	var size := root.size
+	var scale: float = settings.ui_scale
+	var token: String = tribe._token
+	var before: Dictionary = home.group_state().duplicate(true)
+	var file := FileAccess.get_file_as_string(SAVE)
+	root.size = Vector2i(800, 600)
+	settings.ui_scale = 1.5
+	for language: String in ["de", "en"]:
+		root.get_node("LocaleManager")._apply(language)
+		panel._layout()
+		await _frames(8)
+		var port: ScrollContainer = panel._dialog_scroll
+		var bar := port.get_v_scroll_bar()
+		_expect(panel._supplies_row.is_visible_in_tree() and panel._supplies_row.get_child(0).text == ("Aus dem Nest" if language == "de" else "From the nest"), "Missing translated nest heading.")
+		_expect(panel._supply_labels.food.text == ("0 Nahrung" if language == "de" else "0 food") and panel._supply_labels.water.text == ("0 Wasser" if language == "de" else "0 water"), "Empty provisions were hidden or incorrectly translated.")
+		_expect(bar.max_value > bar.page and port.scroll_vertical == 0, "Large text fixture needs scrolling.")
+		_key(KEY_PAGEDOWN)
+		_expect(port.scroll_vertical > 0, "Cannot read the rest of the founding dialog with the keyboard.")
+		_key(KEY_END)
+		_expect(absf(port.scroll_vertical - (bar.max_value - bar.page)) < 1.1, "End did not reach the last line.")
+		_key(KEY_PAGEUP)
+		_expect(port.scroll_vertical < bar.max_value - bar.page, "Page Up did not return toward the supplies.")
+		_key(KEY_HOME)
+		_expect(port.scroll_vertical == 0 and panel.confirm.has_focus(), "Lost the selected action while reading the founding dialog.")
+		_expect(tribe._token == token and paused and home.group_state() == before and FileAccess.get_file_as_string(SAVE) == file, "Reading the preview changed the handoff or saved state.")
+	root.size = size
+	settings.ui_scale = scale
+	panel._layout()
+	await _frames(5)
 
 func _layouts() -> void:
 	var panel: CanvasLayer = tribe.panel

@@ -1118,6 +1118,19 @@ func _input(event: InputEvent) -> void:
 	var settings := get_node_or_null("/root/DisplaySettings")
 	if (flow != null and flow.pause_open) or (settings != null and settings.is_menu_open()):
 		return # A nested menu owns input, even over our tactical pause.
+	# Page and navigation keys normally move the camera. In the founding
+	# dialog they scroll the explanation without moving focus off the choice.
+	if confirmation_open:
+		if event is InputEventKey and event.pressed and event.keycode not in [KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+			var page := maxi(1, int(_dialog_scroll.size.y * 0.85))
+			match event.keycode:
+				KEY_ESCAPE: cancel_confirmation()
+				KEY_PAGEDOWN: _dialog_scroll.scroll_vertical += page
+				KEY_PAGEUP: _dialog_scroll.scroll_vertical -= page
+				KEY_HOME: _dialog_scroll.scroll_vertical = 0
+				KEY_END: _dialog_scroll.scroll_vertical = ceili(_dialog_scroll.get_v_scroll_bar().max_value)
+			get_viewport().set_input_as_handled()
+		return
 	# An area drag owns motion/release, but ordinary GUI clicks still reach controls.
 	if controller.is_active() and controller.resource_areas != null and controller.resource_areas.drawing and (event is InputEventKey or controller.resource_areas._center != null):
 		if controller.resource_areas.handle_input(event):
@@ -1152,13 +1165,6 @@ func _input(event: InputEvent) -> void:
 			_finish_selection(event)
 			get_viewport().set_input_as_handled()
 			return
-	if confirmation_open:
-		if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-			cancel_confirmation()
-			get_viewport().set_input_as_handled()
-		elif event is InputEventKey and event.pressed and event.keycode not in [KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
-			get_viewport().set_input_as_handled()
-		return
 	if controller._active and (not get_tree().paused or _owns_pause) and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
 		toggle_game_pause()
 		get_viewport().set_input_as_handled()
