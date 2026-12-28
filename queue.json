@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 922,
+  "revision": 923,
   "paused": false,
-  "intake_since_utc": "2026-12-28T21:35:15.000Z",
+  "intake_since_utc": "2026-12-28T21:49:14.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "10dbca9da56f5590a040f7e80804c6b7b7a0af4d",
       "head_sha": "69dc4eb4755df64aa184f1a801e16fa0fa75977e",
       "pr": 380,
-      "checkpoint": "M4 · #379 ist in main. #380 auf 69dc4eb in Prüfung. Danach #381 bis #384 nacheinander aktualisieren. Eigener Folgebranch agent/m4-far-call-20261228 auf #384 mit 64d6ee4 gesichert. Nestchor, Wachsamkeit und Kreaturenverhalten bestanden. Zweisprachiger Grafiktest mit Neustart auf Windows und OpenGL erfolgreich. Export und kombinierte Prüfung offen.",
+      "checkpoint": "M4 · #379 ist in main. #380 auf 69dc4eb in Prüfung. Danach #381 bis #384 nacheinander aktualisieren. #384 mit aktuellem main und Korrektur für bedrängte Begleiter am Ufer auf c35cead. Drei gezielte Quelltests und der kombinierte Windows-Wassertest bestanden. Vier GitHub-Prüfungen angelaufen. Fernruf in beiden Grafikmodi geprüft. Auf die neue Basis von #384 aktualisieren. Anschließend den kombinierten Stand einschließlich Fernruf und Ufer prüfen, dann PR auf #384 und offizielle Prüfungen. Ziel-PC, Bildrate und freie Spielprobe bleiben offen.",
       "blocker": null,
-      "updated_at": "2026-12-28T21:35:15.000Z",
+      "updated_at": "2026-12-28T21:49:14.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6256,7 +6256,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "Den Fernruf im exportierten Spiel mit beiden Bewohnern, zwei Duetten und dem Neustart prüfen. Anschließend die Antwort eines laufenden Tiers im Gelände leichter verfolgbar machen, ohne verdeckte Tiere zu verraten.",
+      "next_playable_step": "Uferausweichen in der Windows-Spielansicht prüfen. Fernruf auf dem korrigierten Stand von #384 weiterführen und die Antwort des laufenden Tiers im Gelände leichter verfolgbar machen, ohne verdeckte Tiere zu verraten.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -15856,38 +15856,38 @@
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/384",
         "branch": "agent/m4-nest-encore-20261228",
         "basis_sha": "4c1cea295f698ad41268f83fd647e95d9a1b4ad7",
-        "head_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
-        "tree_sha": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
+        "head_sha": "c35cead223d10c90666df3843d73612db125932a",
+        "tree_sha": "393e5e5244e2940f03e6729589e88160aa6e6857",
         "depends_on": 383,
-        "observed_at": "2026-12-28T21:35:15.000Z",
+        "observed_at": "2026-12-28T21:49:14.000Z",
         "official_gates": [
           {
-            "id": 52384065688,
-            "name": "Project dashboard",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065688"
+            "id": 52392702137,
+            "name": "Desktop export validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52392702137"
           },
           {
-            "id": 52384065675,
+            "id": 52392701929,
+            "name": "Project dashboard",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701929"
+          },
+          {
+            "id": 52392701861,
+            "name": "Environment render validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701861"
+          },
+          {
+            "id": 52392701825,
             "name": "Godot validation",
             "status": "in_progress",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065675"
-          },
-          {
-            "id": 52384065700,
-            "name": "Environment render validation",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065700"
-          },
-          {
-            "id": 52384065766,
-            "name": "Desktop export validation",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065766"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701825"
           }
         ],
         "stage_goal": "Am Heimatnest nach einem Neustart oder einer Aufführung mit einem offenen Lied fortfahren. Das zuletzt neu gelernte Duett und die freie Wahl mit C erhalten.",
@@ -15896,23 +15896,67 @@
         "platform": "Windows x86_64 headless",
         "godot": "4.6.3.stable.official.7d41c59c4",
         "local": {
-          "tree": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
-          "commit": "0957750d014d4763917ce75a6b3e2db11a20b495",
-          "source_sha256": "5ef80552e8d171fc37e916ee5814d43b65c70f7255c966685dfee9ec2c9ab720",
+          "tree": "393e5e5244e2940f03e6729589e88160aa6e6857",
+          "commit": "4f3f66f93f5e8501ce22b02fc6d081622a0c6879",
+          "source_sha256": "1e47c6ad599a061ab0fd00719d43f5b70f124f587284cb940008aea417a53978",
           "tests": [
-            "nest_chorus_test",
-            "spherical_creature_test",
-            "creature_behavior_gameplay_test",
-            "r32_11_friendship_test"
+            "home_group_water_world_test",
+            "living_companion_test",
+            "spherical_creature_test"
           ],
-          "logs": {
-            "nest_chorus_test": "740f39f39b5b09dc7428a2141089b996c992af83a0db6f9aa62cd0c9c76ef934",
-            "spherical_creature_test": "44b235ec53688d9f60e064cc93f918756016bc0beba0eba74b50f45f1470ccfb",
-            "creature_behavior_gameplay_test": "35158060854a01cd5ad99b2ae85d2a27d8d43f9c2c4cf11455d5c50ed78e1012",
-            "r32_11_friendship_test": "e3e8776438347e11708e4734e247f6f415104c4c0495e783e424dffd0b0f0695"
-          }
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.438,
+              "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 18.297,
+              "log_sha256": "7a9ac4a342a6f0386d05396058a01d5cab2a0bb6fad7600bcd9081f0883aed6f",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.281,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "home_group_water_world_test",
+              "passed": true,
+              "seconds": 40.672,
+              "log_sha256": "138c849d7745bb800efa49aaeca6a509ba7448d5ec6d182acbcd332cfa078795",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_companion_test",
+              "passed": true,
+              "seconds": 40.407,
+              "log_sha256": "eb426bac11a39ffddae3b7901663cef990c6aa19af8970ba50d3c5377ad6a700",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "spherical_creature_test",
+              "passed": true,
+              "seconds": 24.281,
+              "log_sha256": "3293de026769bc43995863ce830784047c3b5d5090767f13676066c124c573ca",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
         },
-        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests nest_chorus_test spherical_creature_test creature_behavior_gameplay_test r32_11_friendship_test",
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests home_group_water_world_test living_companion_test spherical_creature_test",
         "preview": {
           "local_commit": "62b4bb7663020f411dfd4096c39d0768ffb625df",
           "tree": "e8e55cd4805041ee650ce8cc842e183f756799cd",
@@ -16091,6 +16135,94 @@
           "sha256": "1c6c410c173ee9fdc30eebec36211b66daaea25fc9784e8cdce982d47e70aa2f",
           "source": 379,
           "notes": "Sieben Spielschritte, 14 Kampagnenbilder DE/EN, offline in Chromium mit Tastatur, Vergrößerung und fünf Fensterbreiten geprüft."
+        },
+        "original_tests": {
+          "head_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
+          "tree_sha": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
+          "official_gates": [
+            {
+              "id": 52384065688,
+              "name": "Project dashboard",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065688"
+            },
+            {
+              "id": 52384065700,
+              "name": "Environment render validation",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065700"
+            },
+            {
+              "id": 52384065766,
+              "name": "Desktop export validation",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065766"
+            },
+            {
+              "id": 52384065675,
+              "name": "Godot validation",
+              "status": "completed",
+              "conclusion": "failure",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065675"
+            }
+          ],
+          "observed_at": "2026-12-28T21:49:14.000Z",
+          "ci_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065675/job/162032153746",
+          "local": {
+            "tree": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
+            "commit": "0957750d014d4763917ce75a6b3e2db11a20b495",
+            "source_sha256": "5ef80552e8d171fc37e916ee5814d43b65c70f7255c966685dfee9ec2c9ab720",
+            "tests": [
+              "nest_chorus_test",
+              "spherical_creature_test",
+              "creature_behavior_gameplay_test",
+              "r32_11_friendship_test"
+            ],
+            "logs": {
+              "nest_chorus_test": "740f39f39b5b09dc7428a2141089b996c992af83a0db6f9aa62cd0c9c76ef934",
+              "spherical_creature_test": "44b235ec53688d9f60e064cc93f918756016bc0beba0eba74b50f45f1470ccfb",
+              "creature_behavior_gameplay_test": "35158060854a01cd5ad99b2ae85d2a27d8d43f9c2c4cf11455d5c50ed78e1012",
+              "r32_11_friendship_test": "e3e8776438347e11708e4734e247f6f415104c4c0495e783e424dffd0b0f0695"
+            }
+          },
+          "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests nest_chorus_test spherical_creature_test creature_behavior_gameplay_test r32_11_friendship_test"
+        },
+        "shore_spacing": {
+          "stage": "M4-SHORE-SPACING",
+          "pivot": "173820aee5e74b12ea368310ea8e52c5c80fb0ac",
+          "merged_main": "10dbca9da56f5590a040f7e80804c6b7b7a0af4d",
+          "goal": "Im normalen Spiel neben Lumi treten, während sie Wasser schöpft. Der Begleiter weicht auf trockenem Grund aus. Nach dem Laden bleiben beide am Ufer stehen, bis die Gruppe aufbricht.",
+          "test_case": "Die Wasserstelle auf der Kugel finden, trinken, mit Umschalt + G sammeln, beim Schöpfen stören, dicht an Lumi heranlaufen, erneut laden und drei Blätter heimbringen. Teilen und nochmals laden.",
+          "evidence": "Der ursprüngliche Linux-Test in #384 scheiterte am Abstand vor und nach dem Laden. Darin fehlte #379. Ein zusätzlicher Abstandfehler trat auch im kombinierten Windows-Paket auf. Gesteuerte Bewegung reproduzierte ihn mit 0,76 m. Der neue Test erreicht beim Annähern 0,78 m, nach dem Ausweichen und Laden 1,16 m. Beide Begleiter stehen trocken, 4,44 m voneinander entfernt. Drei Wasserportionen kommen an, nach dem Teilen bleiben zwei. Windows-Quelltest und derselbe Ablauf mit kombiniertem Export bestanden.",
+          "package": {
+            "commit": "c85a8f686c6912bf979e9b3a4415c4548a7a8454",
+            "tree": "dbf5764dc89e0c04e3ac54cc96f3e942c113b8fa",
+            "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+            "pack": "6e596f9eb2d50392c3423cb5c179ac5c594cf38c3b5461b0395eee51cb53d2f3",
+            "checks": [
+              {
+                "name": "export",
+                "passed": true,
+                "seconds": 11.06,
+                "exit_code": 0,
+                "marker": "",
+                "log_sha256": "1d219fdfd043929439a841f789dbdfa7c13776501fa66ba03905513d44788179",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              },
+              {
+                "name": "water",
+                "passed": true,
+                "seconds": 39.52,
+                "exit_code": 0,
+                "marker": "\"test\":\"home_group_water_world\"",
+                "log_sha256": "50f5bb354c3e4009a6fa5b9421b29af42ccc0341ddf809546aa6e3f9ad0afbf1",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              }
+            ]
+          }
         }
       },
       "far_call": {
@@ -16102,7 +16234,7 @@
         "tree_sha": "1f7668f5feca298e00b9da2c32befcf0f81e64be",
         "depends_on": 384,
         "status": "in_review_locally",
-        "observed_at": "2026-12-28T21:35:15.000Z",
+        "observed_at": "2026-12-28T21:49:14.000Z",
         "integrated": false,
         "test_case": "Zwei Freundschaften, Duette und Windlied am Heimatnest, Neustart, Strg + V, C für die Liedwahl, Fernruf, angepeiltes Tier hinter einer näheren Kreatur. Mit Lied 27 m, ohne 18 m. Keine Vertrauenspunkte für das Rufen.",
         "proof": "Sowohl die verdeckte Rückkehrhilfe als auch das zu kurze Kameraziel reproduziert. Der Regressionstest trennt das näher stehende vom getroffenen Tier und prüft das Ende des Bonus. Auf dem lokalen Gesamtstand ohne das aktualisierte Lichtprüfwerkzeug beide Sprachen im Spiel getestet. OpenGL, RTX 4070 Ti, 24 Bilder in 1280 × 720 und 1920 × 1080 bei 100 und 150 Prozent. 22,02 m Abstand. Nur mit aktivem Fernruf antwortete das anvisierte Tier, auch wenn die automatische Auswahl ein anderes bevorzugte. Kontrollierte Besetzung und Eingaben.",
@@ -16165,10 +16297,79 @@
             "tests/nest_chorus_test.gd",
             "ui/encounter_prompt.gd"
           ],
-          "open_gl_commit": "c17850b29e99eb55207dcad691a019c95d400823"
+          "open_gl_commit": "c17850b29e99eb55207dcad691a019c95d400823",
+          "before_shore": {
+            "tree": "1e1324b3029681ef7fdaed477dd544b0b9bd181d",
+            "source_sha256": "50eea0cd4aff20fd6a17cf47403471bff625ec659c3c5a66b02a56a7d95cf137",
+            "commit": "9cec36d4c7b28b0284e9d5fc998080004520ff1f",
+            "passed": true,
+            "checks": [
+              {
+                "name": "source_contracts",
+                "passed": true,
+                "seconds": 0.484,
+                "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832"
+              },
+              {
+                "name": "nest_chorus_test",
+                "passed": true,
+                "seconds": 31.062,
+                "log_sha256": "4cbbc421940d1647bdc749b93cffd964e69c634c7df7fc80383ae8b39678232c"
+              },
+              {
+                "name": "wildlife_vigilance_test",
+                "passed": true,
+                "seconds": 25.282,
+                "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252"
+              },
+              {
+                "name": "spherical_creature_test",
+                "passed": true,
+                "seconds": 27.032,
+                "log_sha256": "34250e8b485d9a4381c87ac89bbc46a7ae82a8860762f7cfc29d6f88bbe4aa77"
+              },
+              {
+                "name": "hud_layout_test",
+                "passed": true,
+                "seconds": 26.188,
+                "log_sha256": "a1ab397565521ec5c3ca19dd54d9e825e65ff4c3592aa2e25766985566833bf7"
+              },
+              {
+                "name": "creature_scan_test",
+                "passed": true,
+                "seconds": 6.422,
+                "log_sha256": "cbee2d3644c3a2809b9b5c2cecfe5b6f2326bf66c032d98818ac50e1e9729327"
+              },
+              {
+                "name": "encounter_archive_test",
+                "passed": true,
+                "seconds": 43.515,
+                "log_sha256": "1443fa53a15281d57e250de3805c3973c44327c7896ca2efa107a7de6a2c4d39"
+              },
+              {
+                "name": "living_creatures_world_test",
+                "passed": true,
+                "seconds": 34.422,
+                "log_sha256": "c9cdd8143346482444b42b5cd0a84eff0ded051b3dbab48cc3a7c491f605fdff"
+              },
+              {
+                "name": "home_group_water_world_test",
+                "passed": true,
+                "seconds": 40.265,
+                "log_sha256": "efdfd0287c9e5f414459c1587a063798de2a277857f758628b936f8dcafd39e4"
+              },
+              {
+                "name": "source_integrity",
+                "passed": true,
+                "seconds": null,
+                "log_sha256": null
+              }
+            ]
+          },
+          "forward_plus": "Direct3D 12 auf RTX 4070 Ti im exportierten Paket 683e24cc7ece10ac2ab4797e53972fc8f7a4aad2ea66e5c4260f068c0de6f559. Getrennte Prozesse, 24 Bilder, 1280 × 720 und 1920 × 1080 bei 100 und 150 Prozent in DE und EN. Fernruf bestanden, separater Ufertest vor der Korrektur fehlgeschlagen."
         },
         "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests nest_chorus_test wildlife_vigilance_test creature_behavior_gameplay_test",
-        "open": "Weitere Integrationsprüfungen, zweiter Renderer und Win64-Export des kombinierten Standes. Danach PR auf #384 und offizielle Prüfungen. Ziel-PC, Bildrate und freie Spielprobe bleiben offen."
+        "open": "Auf die neue Basis von #384 aktualisieren. Anschließend den kombinierten Stand einschließlich Fernruf und Ufer prüfen, dann PR auf #384 und offizielle Prüfungen. Ziel-PC, Bildrate und freie Spielprobe bleiben offen."
       }
     }
   ],
@@ -16223,20 +16424,20 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-28T21:35:15.000Z",
-    "updated_at": "2026-12-28T21:35:15.000Z",
+    "last_handoff_at": "2026-12-28T21:49:14.000Z",
+    "updated_at": "2026-12-28T21:49:14.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-28T21:35:15.000Z",
+      "started": "2026-12-28T21:49:14.000Z",
       "received": 2,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-28T21:35:17.000Z"
+      "completed_at": "2026-12-28T21:49:16.000Z"
     },
     "handoff": {
-      "at": "2026-12-28T21:35:15.000Z",
+      "at": "2026-12-28T21:49:14.000Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-PIXEL-DAYLIGHT",
@@ -16345,9 +16546,9 @@
       },
       "nest_encore": {
         "pr": 384,
-        "head_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
+        "head_sha": "c35cead223d10c90666df3843d73612db125932a",
         "basis_sha": "4c1cea295f698ad41268f83fd647e95d9a1b4ad7",
-        "tree_sha": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
+        "tree_sha": "393e5e5244e2940f03e6729589e88160aa6e6857",
         "branch": "agent/m4-nest-encore-20261228",
         "status": "waiting_ci"
       },
@@ -16356,10 +16557,10 @@
         "head_sha": "64d6ee4f85b07895539364692411bf4845e222a3",
         "basis_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
         "tree_sha": "1f7668f5feca298e00b9da2c32befcf0f81e64be",
-        "next": "Weitere Integrationsprüfungen, zweiter Renderer und Win64-Export des kombinierten Standes. Danach PR auf #384 und offizielle Prüfungen. Ziel-PC, Bildrate und freie Spielprobe bleiben offen."
+        "next": "Auf die neue Basis von #384 aktualisieren. Anschließend den kombinierten Stand einschließlich Fernruf und Ufer prüfen, dann PR auf #384 und offizielle Prüfungen. Ziel-PC, Bildrate und freie Spielprobe bleiben offen."
       }
     }
   },
-  "updated_at": "2026-12-28T21:35:15.000Z",
+  "updated_at": "2026-12-28T21:49:14.000Z",
   "current_milestone": "M4 · Kreaturenphase und Tageslicht"
 }
