@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 934,
+  "revision": 935,
   "paused": false,
-  "intake_since_utc": "2026-12-28T23:51:36.000Z",
+  "intake_since_utc": "2026-12-28T23:58:24.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
       "head_sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
       "pr": 382,
-      "checkpoint": "M4 · #381 in main, #382 auf aktueller Basis in CI. #386 auf alter Basis mit vier grünen Gates. M5 · #388 auf #387 eröffnet. Erstes Lager in Windows-Testversion mit Brunnen und Garten bis zur gesicherten Selbstversorgung gespielt und erneut geladen. Sieben kombinierte und zehn Paketprüfungen erfolgreich. M5 → M6 · Mit der versorgten Gründergruppe Hütten errichten und vier bis sechs Dorfbewohner erreichen. Den Bauplan nach dem vierten Schlafplatz weiter nutzbar machen. Fortschritt und echte Hindernisse beim Zuzug anzeigen. Belegung, Auftrag, Nahrung und Wasser vor und nach Neustart prüfen.",
+      "checkpoint": "M4 · #382 wartet auf die vier Pflichtprüfungen. M5 · #388 hinter #387. M6 · Neuer Zuzugsplan mit vier bis sechs Schlafplätzen auf eigenem Branch, drei Tests bestanden. M6 · Weiter zum fünften und sechsten Bewohner auf der Kugel mit freien Eingängen, Einteilung nach Zuzug und Kaltstarts. Vier und sechs Betten in beiden Sprachen und Schriftgrößen prüfen. Dorf- und Siedlungstests auf dem kombinierten Stand, Windows-Export und Gameplay-Prüfung.",
       "blocker": null,
-      "updated_at": "2026-12-28T23:51:36.000Z",
+      "updated_at": "2026-12-28T23:58:24.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5509,7 +5509,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "M5 → M6 · Mit der versorgten Gründergruppe Hütten errichten und vier bis sechs Dorfbewohner erreichen. Den Bauplan nach dem vierten Schlafplatz weiter nutzbar machen. Fortschritt und echte Hindernisse beim Zuzug anzeigen. Belegung, Auftrag, Nahrung und Wasser vor und nach Neustart prüfen.",
+      "next_playable_step": "M6 · Weiter zum fünften und sechsten Bewohner auf der Kugel mit freien Eingängen, Einteilung nach Zuzug und Kaltstarts. Vier und sechs Betten in beiden Sprachen und Schriftgrößen prüfen. Dorf- und Siedlungstests auf dem kombinierten Stand, Windows-Export und Gameplay-Prüfung.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -6724,7 +6724,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-28T23:51:36.000Z",
+      "checks_observed_at": "2026-12-28T23:58:24.000Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -12157,7 +12157,7 @@
           {"id":52407745963,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"},
           {"id":52407745981,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"}
         ],
-        "observed_at": "2026-12-28T23:51:36.000Z",
+        "observed_at": "2026-12-28T23:58:24.000Z",
         "delivery": {
           "windows": "Voxelverse-2026-12-27-Wildreiche-Win64.zip",
           "bytes": 47245422,
@@ -13090,7 +13090,7 @@
         "basis_sha": "8fc6617d1acfcfefe58d78d30275eb0aaca925d3",
         "head_sha": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
         "tree_sha": "0de8e0f4f87fa19b66c60ecb8aec2fa4d30b224d",
-        "observed_at": "2026-12-28T23:51:36.000Z",
+        "observed_at": "2026-12-28T23:58:24.000Z",
         "status": "waiting_ci",
         "integrated": false,
         "test_case": "Ein wartender Freund beantwortete C vier Sekunden lang ohne sich zu nähern (4,82 m). Jetzt kehrt er auf 2,83 m zurück und führt nach der Antwort zum selben Fund. Keine zweite Entdeckung. Gefahr, Nahrung und Revier beachten.",
@@ -13358,8 +13358,8 @@
         "official_gates": [
           {"id":52406104383,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104383"},
           {"id":52406104563,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563"},
-          {"id":52406104535,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104535"},
-          {"id":52406104406,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104406"}
+          {"id":52406104406,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104406"},
+          {"id":52406104535,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104535"}
         ]
       },
       "camp_supply": {
@@ -13379,7 +13379,7 @@
           "world/tribe/resource_area_runtime.gd",
           "world/tribe/tribe_controller.gd"
         ],
-        "observed_at": "2026-12-28T23:51:36.000Z",
+        "observed_at": "2026-12-28T23:58:24.000Z",
         "preview": {
           "sha": "09be5fb6efc419b4c2532bd6dbdc94eec2692b25",
           "tree": "f724e013c07ad4b30da444421ec0b55b03d8b716",
@@ -13659,6 +13659,66 @@
           {"id":52411667718,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667718"},
           {"id":52411667802,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667802"}
         ]
+      },
+      "growing_village": {
+        "packet": "M6-GROWING-VILLAGE",
+        "branch": "agent/m6-growing-village-20261229",
+        "basis_sha": "b3b725865484f23a35e8b92c795ff869fadc59e5",
+        "base_branch": "agent/m5-first-supplies-20261229",
+        "head_sha": "43fdbb2ba8c389cb213c61e9fe40f97d1348f4ce",
+        "tree_sha": "3f24678013c9567060598b189fafcc160e6a5758",
+        "paths": [
+          "tests/tribal_building_preview_world_test.gd",
+          "ui/tribe/tribe_panel.gd",
+          "world/tribe/tribe_controller.gd",
+          "world/tribe/village_housing.gd"
+        ],
+        "observed_at": "2026-12-28T23:58:24.000Z",
+        "status": "prepared",
+        "goal": "Den Bauplan nach dem vierten Schlafplatz weiter nutzen. Zuzug, Sperren, Ankunft und Aufträge über Kaltstarts prüfen. Gemeinsames Limit für mehrere Siedlungen beachten.",
+        "baseline": "Auf #388 aus dem versorgten Dorf mit 38 Nahrung, 12 Wasser und vier Holz zwei Hütten gebaut. Nach Neustart vierter eigener Bewohner, danach kein geführter Weg zur nächsten Hütte und kein Zuzugshinweis im Bauplan.",
+        "local": {
+          "commit": "0659a1a78c86d13de3e365760a8eb81b1290c861",
+          "tree": "3f24678013c9567060598b189fafcc160e6a5758",
+          "tests": [
+            "tribal_building_preview_world_test",
+            "tribe_localization_test",
+            "settlement_save_test"
+          ],
+          "checks": [
+            {"name":"source_contracts","passed":true,"seconds":0.437,"log_sha256":"ebdbd2a930a625194d5bf5a0eef9d09aac6ce3fe942e3b7880a916efe89d4867","source_status":"unchanged"},
+            {"name":"import","passed":true,"seconds":18.422,"log_sha256":"e571b7cc9e864c543596d6ccc9d247dddf2ddccbda5dbff4e8f973ff5bfd000f","source_status":"import_preparation"},
+            {"name":"art_sources","passed":true,"seconds":5.421,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
+            {"name":"tribal_building_preview_world_test","passed":true,"seconds":24.5,"log_sha256":"995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7","source_status":"unchanged"},
+            {"name":"tribe_localization_test","passed":true,"seconds":39.766,"log_sha256":"1d818645682936bae209f185ef2bbca957b68c44257fc1c84b51267525da3162","source_status":"unchanged"},
+            {"name":"settlement_save_test","passed":true,"seconds":9.968,"log_sha256":"eb043c25eb126ade3bdb57ac197bddeb9fddf0486dae2c7c538e408e08a77f77","source_status":"unchanged"},
+            {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
+          ],
+          "source_sha256": "55162091453ab41755b93c94bf8f98e75c7f89329b8d0f2f7e942f2f718bb950",
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        },
+        "plan": "Gezielt. 246 von 354 Testzuordnungen. Erster Test tribal_building_preview_world_test. Drei direkte Prüfungen bestanden.",
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_building_preview_world_test tribe_localization_test settlement_save_test",
+        "preview": {
+          "sha": "ee16f2ed65cba3ef54f164770b12604069d1bfb9",
+          "tree": "3ac3313562c7abac5faf1131cf61159f67618baa",
+          "parent": "09be5fb6efc419b4c2532bd6dbdc94eec2692b25",
+          "source": "0659a1a78c86d13de3e365760a8eb81b1290c861",
+          "planned_tests": [
+            "tribal_building_preview_world_test",
+            "tribal_age_growth_contract_test",
+            "tribal_age_housing_recovery_test",
+            "tribal_age_growth_test",
+            "settlement_collection_test",
+            "settlement_save_test",
+            "settlement_runtime_test",
+            "village_work_observation_test",
+            "tribal_age_supply_test",
+            "tribe_localization_test"
+          ]
+        },
+        "trial": "OpenGL RTX 4070 Ti im Dorf aus dem vorherigen Durchlauf. Vierten Bewohner zweimal mit Enter erst ausgewählt und dann zur Versorgung eingeteilt. Zwei Gründer sammeln Material und errichten die dritte Hütte. Nach 14,5 Spielsekunden Zuzug pausiert und gespeichert. Kaltstart mit identischen vier Bewohnern, sechs Betten und laufendem Zuzug bestätigt.",
+        "open": "M6 · Weiter zum fünften und sechsten Bewohner auf der Kugel mit freien Eingängen, Einteilung nach Zuzug und Kaltstarts. Vier und sechs Betten in beiden Sprachen und Schriftgrößen prüfen. Dorf- und Siedlungstests auf dem kombinierten Stand, Windows-Export und Gameplay-Prüfung."
       }
     }
   ],
@@ -13713,20 +13773,20 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-28T23:51:36.000Z",
-    "updated_at": "2026-12-28T23:51:36.000Z",
+    "last_handoff_at": "2026-12-28T23:58:24.000Z",
+    "updated_at": "2026-12-28T23:58:24.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-28T23:51:36.000Z",
+      "started": "2026-12-28T23:58:24.000Z",
       "received": 3,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-28T23:51:39.000Z"
+      "completed_at": "2026-12-28T23:58:26.000Z"
     },
     "handoff": {
-      "at": "2026-12-28T23:51:36.000Z",
+      "at": "2026-12-28T23:58:24.000Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-WILD-REALMS",
@@ -13885,9 +13945,15 @@
         "next": "M5 → M6 · Mit der versorgten Gründergruppe Hütten errichten und vier bis sechs Dorfbewohner erreichen. Den Bauplan nach dem vierten Schlafplatz weiter nutzbar machen. Fortschritt und echte Hindernisse beim Zuzug anzeigen. Belegung, Auftrag, Nahrung und Wasser vor und nach Neustart prüfen.",
         "pr": 388,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/388"
+      },
+      "growing_village": {
+        "branch": "agent/m6-growing-village-20261229",
+        "head_sha": "43fdbb2ba8c389cb213c61e9fe40f97d1348f4ce",
+        "tree_sha": "3f24678013c9567060598b189fafcc160e6a5758",
+        "next": "M6 · Weiter zum fünften und sechsten Bewohner auf der Kugel mit freien Eingängen, Einteilung nach Zuzug und Kaltstarts. Vier und sechs Betten in beiden Sprachen und Schriftgrößen prüfen. Dorf- und Siedlungstests auf dem kombinierten Stand, Windows-Export und Gameplay-Prüfung."
       }
     }
   },
-  "updated_at": "2026-12-28T23:51:36.000Z",
+  "updated_at": "2026-12-28T23:58:24.000Z",
   "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
