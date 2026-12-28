@@ -93,6 +93,7 @@ func _run() -> void:
 	await _check_grid_drag(editor)
 	await _click(editor.get("_mode_buttons")["body"].get_global_rect().get_center())
 	_expect(str(editor.get("_studio_mode")) == "body", "The Body tab is not clickable through the GUI.")
+	_check_orbit(editor)
 	await _check_direct_sculpt(editor)
 	editor.call("_apply_body_preset", "grazer")
 	var shaped: Dictionary = editor.get("blueprint").duplicate(true)
@@ -359,6 +360,59 @@ func _check_starter() -> void:
 	_expect(card[0].get_meta("voxel_size") > full[0].get_meta("voxel_size"), "Palette resolution leaked into the actual mouth.")
 
 
+func _expect_feet(editor: Node, count: int) -> void:
+	var floor_y: float = editor.get_node("SculptingPlinth").global_position.y
+	var seen := 0
+	for child in editor._preview.get_children():
+		if child.get_meta("creature_part_category", "") != "legs" or not child.has_meta("sculpt_limb_rig"): continue
+		var sole: Node3D = child.get_meta("sculpt_limb_rig").foot
+		_expect(absf(sole.global_position.y - floor_y) < 0.001, "A planted foot left the turntable")
+		seen += 1
+	_expect(seen == count, "Did not check all feet on the turntable")
+
+
+func _check_orbit(editor: Node) -> void:
+	var original: Dictionary = editor.blueprint.duplicate(true)
+	var camera: Camera3D = editor._camera
+	for pairs in [1, 2, 3]:
+		var design := Assembly.create_default()
+		for i in pairs - 1: Assembly.BaseBlueprint.add_part(design, "legs_walker")
+		Anatomy.reset_all_anchors(design)
+		editor.blueprint = design
+		editor._refresh_preview()
+		editor._frame_creature()
+		editor._set_view(2)
+		editor._zoom_camera(-0.4)
+		var focus := Vector3(0, editor._focus_y, 0)
+		var distance := camera.position.distance_to(focus)
+		var start := camera.position
+		var before := JSON.stringify(editor.blueprint)
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_RIGHT
+		event.pressed = true
+		event.position = Vector2(220, 160)
+		editor.handle_canvas_input(event)
+		for delta in [Vector2(0, 130), Vector2(-67, -280), Vector2(163, 300)]:
+			var motion := InputEventMouseMotion.new()
+			motion.button_mask = MOUSE_BUTTON_MASK_RIGHT
+			motion.position = event.position + delta
+			motion.relative = delta
+			editor.handle_canvas_input(motion)
+			_expect_feet(editor, 2 * pairs)
+			_expect(editor._preview_pivot.basis.y.is_equal_approx(Vector3.UP), "Orbit tipped the creature")
+			_expect(camera.position.distance_to(start) > 0.1 and camera.position.y > focus.y, "Vertical drag did not orbit above the stage")
+			_expect(is_equal_approx(distance, camera.position.distance_to(focus)), "Orbit changed zoom")
+			_expect(camera.basis.z.dot((camera.position - focus).normalized()) > 0.9999, "Camera lost its focus")
+		event.pressed = false
+		editor.handle_canvas_input(event)
+		_expect(not is_equal_approx(editor._preview_pivot.rotation.y, PI / 2.0), "Horizontal orbit was lost")
+		editor._set_view(2)
+		_expect(camera.position.distance_to(start) < 0.001 and JSON.stringify(editor.blueprint) == before, "Resetting the angle lost zoom or edited the blueprint")
+	editor.blueprint = original
+	editor._refresh_preview()
+	editor._frame_creature()
+
+
 func _check_direct_sculpt(editor: Node) -> void:
 	var before_view := JSON.stringify(editor.blueprint)
 	var camera: Camera3D = editor._camera
@@ -380,6 +434,7 @@ func _check_direct_sculpt(editor: Node) -> void:
 	_motion(point + Vector2(1, -1), Vector2(0, -23))
 	_expect(preview.transient and preview.get_node("BodyV4/SculptedSkin").mesh.get_meta("voxel_size") > full_size, "Dragging the skin did not use the light preview.")
 	_motion(point + Vector2(1, -24), Vector2(0, -8))
+	_expect_feet(editor, editor._preview.find_children("RuntimeFootContact", "Marker3D", true, false).size())
 	_pointer(point + Vector2(1, -32), false)
 	var shaped: Array = Spine.get_segments(editor.blueprint).duplicate(true)
 	_expect(not preview.transient and editor._history._undo_stack.size() == depth + 1, "Release did not commit exactly one gesture.")

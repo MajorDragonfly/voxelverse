@@ -112,7 +112,7 @@ static func preview_shape(record: Dictionary, pivot: Vector3, end: Vector3, grou
 	if is_finite(ground) and end.length() > 0.05:
 		var root: Node3D = record.root
 		var point := root.transform * end
-		if point.y + record.sole_offset > ground:
+		if not is_equal_approx(point.y + record.sole_offset, ground):
 			point.y = ground - record.sole_offset
 			var fitted := root.transform.affine_inverse() * point
 			var stretch := fitted.length() / end.length()

@@ -147,6 +147,9 @@ func _stage(scene: Node3D, record: Dictionary, offset: float) -> CharacterBody3D
 	_expect(moved, "Generated staging identity could not move: " + population.storage.store.last_error)
 	if not moved: return null
 	record.home = point.duplicate(true)
+	# We explicitly moved the saved animal. Its preloaded walker is still at
+	# the old site and would override that move during a live handoff.
+	population.distant.remove(record.id)
 	_expect(await _spawn_prepared(population, record), "Generated identity could not spawn on loaded radial terrain: " + str({"id": record.id,
 		"location": record.location, "encounter": record.get("encounter", {}), "retry": population._spawn_offsets.get(record.id, 0)}))
 	var actor: CharacterBody3D = population.animals.get(record.id)

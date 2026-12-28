@@ -64,11 +64,7 @@ static func remember_skin(design: Dictionary, mesh: ArrayMesh) -> ArrayMesh:
 	return mesh
 
 
-func rebuild() -> void:
-	if not Blueprint.Contract.version_error(blueprint, "creature").is_empty(): return
-	_articulation.unbind()
-	_motion.unbind()
-	_pending_boxes.clear()
+func _prepare_render_design() -> void:
 	_render_design = SculptSurface.WildForm.model(blueprint) if sculpted_surface else blueprint
 	if juvenile and _render_design.has("_wild_coat"):
 		# Change root scales only. Retain the shared skin and prepared meshes.
@@ -77,7 +73,19 @@ func rebuild() -> void:
 				"horns": part.scale *= 0.24
 				"ears": part.scale *= 1.14
 				"eyes": part.scale *= 1.09
+
+
+func rebuild() -> void:
+	if not Blueprint.Contract.version_error(blueprint, "creature").is_empty(): return
+	_articulation.unbind()
+	_motion.unbind()
+	_pending_boxes.clear()
+	_prepare_render_design()
 	super.rebuild()
+	_finish_render_design()
+
+
+func _finish_render_design() -> void:
 	for parent: Node3D in _pending_boxes:
 		var boxes: Array = _pending_boxes[parent]
 		var mm := MultiMesh.new()

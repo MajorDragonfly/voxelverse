@@ -63,7 +63,7 @@ func bind(preview: Node3D) -> void:
 	_stride_span = _profile.stride
 	_pace = 0.0
 	_flight = 0.0
-	if preview.sculpted_surface and preview.get_parent() != null and preview.get_parent().name == &"SpeciesVisual" and preview.get_parent().get_parent() is CharacterBody3D:
+	if preview.sculpted_surface and preview.get_parent() != null and preview.get_parent().name == &"SpeciesVisual":
 		_spine = WildlifeSpine.new()
 		_spine.bind(preview, _parts)
 

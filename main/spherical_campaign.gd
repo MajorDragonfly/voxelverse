@@ -159,6 +159,13 @@ func _process(_delta: float) -> void:
 		if _arrival_deadline == 0: _arrival_deadline = now + 850
 		if now < _arrival_deadline and not _arrival_verge.near_cover_ready(): return
 		_arrival_verge = null
+	# The camera settles on the restored pose as control returns. Warm
+	# the edge of the frame and immediate turns too, with a shared cap
+	# so a slow worker cannot hold the loading screen indefinitely.
+	if get_node("/root/SessionFlow").loading and population.preparing_arrival():
+		var now := Time.get_ticks_msec()
+		if _arrival_deadline == 0: _arrival_deadline = now + 850
+		if now < _arrival_deadline + 2050: return
 	# Apply after the restored transform and the loading gate. Do not hand out
 	# a repeatable immunity window when reloading in the middle of a hunt.
 	var current: Dictionary = get_node("/root/GameState").get_current_body_record()

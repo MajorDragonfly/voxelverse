@@ -25,11 +25,14 @@ class PrimitivePlan extends Node3D:
 		Surface.Voxels.request_primitive(requests, size, kind)
 
 
-static func missing_primitives(blueprint: Dictionary) -> Dictionary:
+static func missing_primitives(blueprint: Dictionary, ears: Dictionary = {}) -> Dictionary:
 	var plan := PrimitivePlan.new()
 	blueprint = Surface.WildForm.model(blueprint)
 	for part: Dictionary in blueprint.get("parts", []):
 		var definition := Surface.Parts.get_part(str(part.get("part_id", "")))
+		if part.get("category") == "ears":
+			var palette := Surface.colors(blueprint)
+			EarGeometry.capture(ears, definition.id, palette[0], palette[1], Blueprint.get_part_shape(part))
 		build(plan, definition, part, blueprint, true)
 	var requests := plan.requests
 	plan.free()

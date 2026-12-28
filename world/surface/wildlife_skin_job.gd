@@ -4,6 +4,8 @@ extends RefCounted
 const Preview = preload("res://creatures/runtime/creature_runtime_preview.gd")
 const Sculpt = preload("res://creatures/editor/creature_sculpt_surface.gd")
 const Voxels = preload("res://creatures/editor/creature_voxel_mesh.gd")
+const Ears = preload("res://creatures/editor/creature_ear_geometry.gd")
+var _ears := {}
 var _task: int = -1
 var _design: Dictionary = {}
 var _input: Dictionary = {}
@@ -17,20 +19,27 @@ func request(design: Dictionary) -> bool:
 	if Preview.cached_skin(design) != null: return true
 	if _task >= 0 or not _design.is_empty(): return false
 	_design = design.duplicate(true)
-	_parts = Preview.PartGeometry.missing_primitives(_design)
+	_parts = Preview.PartGeometry.missing_primitives(_design, _ears)
 	_input = Sculpt.capture_skin(design.duplicate(true))
 	_task = WorkerThreadPool.add_task(_build, false, "Wildlife voxel surface")
-	if _task >= 0 or not _design.is_empty(): return false
+	if _task >= 0: return false
 	# If submission fails, the preview can still use its synchronous path.
 	_clear()
 	return true
 
 
 func _build() -> void:
+	for key: String in _ears:
+		var plan: Dictionary = _ears[key]
+		_ears[key] = Ears.Raster.surface_data(plan.recipe, plan.skin, plan.accent, plan.shape, plan.side)
 	_result = Sculpt.skin_data(_input)
 	for key: String in _parts:
 		var request: Dictionary = _parts[key]
 		_parts[key] = Voxels.primitive_data(request.size, request.kind)
+
+
+func worker_busy() -> bool:
+	return _task >= 0 and not WorkerThreadPool.is_task_completed(_task)
 
 
 func receive() -> bool:
@@ -44,6 +53,12 @@ func receive() -> bool:
 		return false
 	# Two small uploads per frame. The final skin acts as a ready flag,
 	# so an actor can never see a partially prepared body.
+	if not _ears.is_empty():
+		var key: String = _ears.keys()[0]
+		Ears.publish(key, _ears[key])
+		_ears.erase(key)
+		published_part = true
+		return false
 	if not _uploads.is_empty():
 		for index in mini(2, _uploads.size()):
 			var key: String = _uploads.pop_back()
@@ -68,5 +83,6 @@ func _clear() -> void:
 	_input = {}
 	_result = {}
 	_parts = {}
+	_ears.clear()
 	_uploads.clear()
 	published_part = false

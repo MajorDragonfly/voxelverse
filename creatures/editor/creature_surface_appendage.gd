@@ -18,6 +18,18 @@ static func bounds(recipe: Dictionary) -> AABB:
 	return AABB(low, high-low)
 
 static func build(recipe: Dictionary, skin: Color, accent: Color, shape: Vector3, side: float) -> Array[ArrayMesh]:
+	return materialize(surface_data(recipe, skin, accent, shape, side))
+
+
+static func materialize(data: Array[Dictionary]) -> Array[ArrayMesh]:
+	var meshes: Array[ArrayMesh] = []
+	for surface: Dictionary in data: meshes.append(Voxels.materialize(surface))
+	return meshes
+
+
+# Capture plain voxel arrays off-thread. The caller publishes meshes on
+# the owner thread, using the very same raster as the workshop.
+static func surface_data(recipe: Dictionary, skin: Color, accent: Color, shape: Vector3, side: float) -> Array[Dictionary]:
 	var a: Vector3i = axes(recipe.layout)
 	var box: AABB = bounds(recipe)
 	var step: float = maxf(0.02*minf(shape.x,minf(shape.y,shape.z)), pow(box.size.x*box.size.y*box.size.z*shape.x*shape.y*shape.z/90000.0,1.0/3.0))
@@ -31,7 +43,7 @@ static func build(recipe: Dictionary, skin: Color, accent: Color, shape: Vector3
 				if p.length_squared() > 1: continue
 				if side < 0: cell.x = -cell.x-1
 				cells[cell] = skin.darkened(maxf(0,Voxels.shade(cell)))
-	var result: Array[ArrayMesh] = [Voxels.from_cells(cells,step,true)]
+	var result: Array[Dictionary] = [Voxels.surface_data(cells, step, true, [])]
 	cells = {}
 	var polygon := PackedVector2Array()
 	for point: Array in recipe.outline: polygon.append(Vector2(point[0],point[1]))
@@ -67,7 +79,7 @@ static func build(recipe: Dictionary, skin: Color, accent: Color, shape: Vector3
 				if ear and edge > 0.048 and p.length() > 0.16 and (w+0.5)*step < center:
 					color = skin.lerp(Color("d3999a"),0.72).darkened(minf(edge,0.16)*0.8)
 				cells[cell] = color.darkened(maxf(0,Voxels.shade(cell)))
-	result.append(Voxels.from_cells(cells,step,true))
+	result.append(Voxels.surface_data(cells, step, true, []))
 	return result
 
 static func distance(p: Vector2, start: Vector2, end: Vector2) -> float:

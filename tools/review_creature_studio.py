@@ -36,7 +36,7 @@ def main():
              "spike_symmetry", "hand_controls", "four_leg_feet", "scales_surface", "fur_surface",
              "rotate_handles", "joint_controls", "elbow_controls", "slope_walk", "steps_run"]
     views = {f"{joint}_{lang}_{width}": (width, width * 9 // 16)
-             for joint in ("elbow", "knee") for lang in ("de", "en") for width in (1280, 1920)}
+             for joint in ("elbow", "knee", "stance_high", "stance_low") for lang in ("de", "en") for width in (1280, 1920)}
     names.extend(views)
     for name in names:
         path = output / f"{name}.png"
