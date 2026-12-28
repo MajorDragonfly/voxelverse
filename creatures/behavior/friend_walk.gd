@@ -318,7 +318,6 @@ func _sniff() -> void:
 		if not _reported.has(id):
 			_reported[id] = true
 			found.emit(companion, "trail" if group == NESTS else "nectar")
-		leader.show_gameplay_message(Text.text("WALK_NEST" if group == NESTS else "WALK_BERRIES"), 2.6)
 		return
 
 func _can_point_at(point: Node3D) -> bool:
@@ -335,6 +334,14 @@ func showing_find() -> bool:
 	return active() and _clear and is_instance_valid(signal_target) and signal_target.is_inside_tree() \
 		and not signal_target.is_queued_for_deletion() and signal_target.is_in_group(signal_group) \
 		and signal_target.is_visible_in_tree() and signal_target.get_world_3d() == companion.get_world_3d()
+
+func guide_prompt() -> Dictionary:
+	var nest := signal_group == NESTS
+	var caption := "WALK_NEST" if nest else "WALK_BERRIES"
+	if _arrived: caption = "WALK_SCAN" if nest else "WALK_RIPE"
+	elif waiting: caption = "WALK_WAIT_NEST" if nest else "WALK_WAIT_FRUIT"
+	elif returning: caption = "WALK_RESUME_NEST" if nest else "WALK_RESUME_FRUIT"
+	return {"task":Text.text(caption), "task_icon":"trail" if nest else "nectar"}
 
 func recall_guide(animal: Node3D) -> bool:
 	# The caller already passed the ordinary voice, reach and sight checks.

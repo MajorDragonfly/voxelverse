@@ -2,6 +2,7 @@ extends "res://tests/creature_behavior_gameplay_test.gd"
 ## Real friend, terrain collision and ordinary movement. No permanent pet.
 const OutingSight = preload("res://creatures/ai/wildlife_steering.gd")
 const WalkLayout = preload("res://ui/hud_layout.gd")
+const WalkText = preload("res://core/localization/ui_text.gd")
 const WildNest = preload("res://world/resources/nests/wildlife_nest.gd")
 class Fruit extends Node3D:
 	var ripe := true
@@ -141,6 +142,8 @@ func _run() -> void:
 	_expect(signs.size() == 1, "Find interrupted a duet")
 	outing.advance(1.0, false)
 	_expect(signs == ["nectar","trail"] and outing.signal_target == nest and not progression.has_nest_scan("walk_den",body,seed_value), "Friend silently scanned a nest or missed it")
+	behavior._refresh_hud()
+	_expect(behavior._hud.visible and behavior._hud._view.task_icon == "trail" and behavior._hud._view.task == WalkText.text("WALK_NEST"), "Missing nest guide")
 	_expect(not progression.has_nest_scan("hidden_walk_den", body, seed_value), "Occluded nest was silently scanned")
 	hidden_nest.queue_free()
 	nest_wall.queue_free()
@@ -266,7 +269,11 @@ func _recall_checks(outing: RefCounted) -> void:
 	var remaining: float = outing.guide_left
 	behavior._refresh_hud()
 	_expect(outing.waiting and gap >= 4.7 and outing.signal_target == fruit and "C" in behavior._hud._view.effect, "No recall offered for the waiting guide")
+	_expect(behavior._hud._view.task_icon == "nectar" and behavior._hud._view.trust < 0 and behavior._hud._view.tag.is_empty(), "Guide covered by the full encounter panel")
+	_expect(behavior._guide_prompt(player, null).is_empty() and behavior._guide_prompt(null, player).is_empty(), "Guide hid an unrelated encounter or answer")
 	_expect(behavior.call_animal() and behavior._answer_target() == wildlife and outing.returning, "Call did not reach our guide")
+	behavior._refresh_hud()
+	_expect(behavior._hud._view.task == WalkText.text("WALK_RESUME_FRUIT") and "5 m" in behavior._hud._view.effect, "Missing destination or reply distance")
 	paused = true
 	behavior._process(5.0)
 	social._process(5.0)
@@ -284,7 +291,14 @@ func _recall_checks(outing: RefCounted) -> void:
 		if outing.waiting or not outing.showing_find(): break
 	_expect(closest <= 3.0 and wildlife.is_on_floor(), "Friend answered without approaching within singing range")
 	_expect(outing.waiting and not outing.returning and outing.signal_target == fruit and outing.guide_left < remaining, "Call lost or restarted the trail")
+	behavior._refresh_hud()
+	var cue: String = WalkText.text("WALK_RECALL") if behavior._call_left <= 0.0 else WalkText.format_text("WALK_COOLDOWN", {"s":ceili(behavior._call_left)})
+	_expect(behavior._hud._view.effect == cue, "Unrelated hint replaced the waiting guide")
 	_expect(social.entry().trust == trust and signs.size() == reports and fruit.ripe, "Recall duplicated trust, a discovery or a meal")
+	fruit.ripe = false
+	behavior._process(0.35)
+	behavior._refresh_hud()
+	_expect(not outing.returning and not outing.showing_find() and behavior._hud._view.task.is_empty(), "Harvest left stale guide directions")
 	print("WALK_RECALL ", {"from":gap, "closest":closest, "resumed":outing.waiting, "repeat_reports":signs.size()-reports})
 	outing.finish()
 	fruit.queue_free()

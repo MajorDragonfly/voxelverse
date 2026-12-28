@@ -168,7 +168,7 @@ func call_animal(guide_only := false) -> bool:
 		_signs.reply_at(target)
 		_hud_timer = 0.0
 		player.return_greeting(target)
-		player.show_gameplay_message(Text.text("WALK_COMING" if recalled else "AW_LISTEN"), 2.2)
+		if not recalled: player.show_gameplay_message(Text.text("AW_LISTEN"), 2.2)
 		trail.animal("C")
 		return true
 	for site in get_tree().get_nodes_in_group(&"resonant_site"):
@@ -490,8 +490,6 @@ func attack_windows(target: Node) -> Dictionary:
 func _field_hints(answer: Node3D) -> Dictionary:
 	if answer != null: return {"effect":_answer_hint(answer)}
 	var guidance := chorus.hint()
-	if outing.waiting and outing.showing_find() and _call_left <= 0.0:
-		guidance = Text.text("WALK_RECALL")
 	if chorus.seconds > 0.0:
 		var title := Text.text("CHORUS_" + chorus.active_song)
 		if chorus.active_song == "CALL":
@@ -502,6 +500,29 @@ func _field_hints(answer: Node3D) -> Dictionary:
 	if guidance.is_empty() and echo_game.tailwind > 0.0:
 		guidance = Text.format_text("ECHO_TAILWIND", {"time":ceili(echo_game.tailwind)})
 	return {"effect":guidance}
+
+
+func _guide_prompt(target: Node, answer: Node3D) -> Dictionary:
+	# Keep the guide visible. An encounter with another animal or a chance
+	# to help an injured friend still takes priority over trail directions.
+	if not outing.showing_find() or player.inspection_mode_enabled: return {}
+	if target != null and target != outing.companion: return {}
+	if answer != null and answer != outing.companion: return {}
+	if target != null:
+		var data: Dictionary = target.get_node("SocialBehavior").entry()
+		if data.get("relation") != "ally" or data.get("need_origin") in ["environment", "third_party"]: return {}
+	var hint := outing.guide_prompt()
+	if answer != null:
+		hint.effect = _answer_hint(answer)
+	elif outing.waiting:
+		hint.effect = Text.text("WALK_RECALL") if _call_left <= 0.0 else Text.format_text("WALK_COOLDOWN", {"s":ceili(_call_left)})
+	else:
+		hint.search = outing.search_hint()
+	if chorus.seconds > 0.0:
+		var song: String = _field_hints(null).effect
+		if hint.has("effect"): hint.guidance = hint.effect
+		hint.effect = song
+	return hint
 
 
 func _can_invite() -> bool:
@@ -534,6 +555,11 @@ func _refresh_hud() -> void:
 		_hud.present(stamina, {}, {}, field)
 		return
 	var target: Node = echo_game.partner if echo_game.playing() else find_target()
+	if not echo_game.playing() and _counter_left <= 0.0 and _chain_left <= 0.0:
+		var guide := _guide_prompt(target, answer)
+		if not guide.is_empty():
+			_hud.present(stamina, {}, {}, guide)
+			return
 	var walk_hint := ""
 	var search_hint := ""
 	if outing.active() and not echo_game.playing():

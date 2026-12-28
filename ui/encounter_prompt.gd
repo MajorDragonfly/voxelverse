@@ -31,6 +31,7 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	view["effect"] = context.get("effect", "")
 	view["guidance"] = context.get("guidance", "")
 	view["task"] = context.get("task", "")
+	view["task_icon"] = context.get("task_icon", "chase")
 	view["field"] = context.get("field", {})
 	view["tag"] = context.get("tag", "")
 	view["walk"] = context.get("walk", "")
@@ -103,7 +104,7 @@ static func describe(data: Dictionary, status: Dictionary, context: Dictionary) 
 	return view
 
 func present(stamina: float, data: Dictionary = {}, status: Dictionary = {}, context: Dictionary = {}) -> void:
-	if data.is_empty() and stamina >= 100.0 and context.get("effect", "").is_empty() and context.get("walk", "").is_empty() and not context.has("field") and not context.has("chorus"):
+	if data.is_empty() and stamina >= 100.0 and context.get("effect", "").is_empty() and context.get("walk", "").is_empty() and not context.has("task") and not context.has("field") and not context.has("chorus"):
 		hide()
 		return
 	var next := describe(data,status,context)
@@ -129,15 +130,15 @@ func _fit() -> bool:
 	var height := 0.0 if _view.trust < 0 else (88.0 if _view.extra else 63.0)
 	if not _view.field.is_empty(): height += 69.0
 	if _view.walk: height += 25.0 if height else 34.0
+	if _view.task: height += 28.0 if height else 35.0
 	if _view.search: height += 25.0
-	if _view.task: height += 28.0
 	if _view.tag: height += 25.0
 	height += 25.0 * _view.windows.size()
 	if _view.effect: height += 23.0 if height else 33.0
 	if _view.guidance: height += 23.0
 	if _view.stamina < 100: height += 23.0 if height else 33.0
 	var width := 220.0 if _view.trust < 0 else 320.0
-	if _view.walk or _view.effect: width = 320.0
+	if _view.walk or _view.task or _view.effect: width = 320.0
 	if not _view.chorus.is_empty():
 		height = 142.0
 		width = 366.0
@@ -244,7 +245,7 @@ func _draw() -> void:
 	var top := 17.0 if _view.trust < 0 else (96.0 if _view.extra else 71.0)
 	if not _view.field.is_empty(): top += 69.0
 	if _view.task:
-		draw_texture_rect(Plates.icon("chase"), Rect2(Vector2(15,6)*_scale,Vector2(23,23)*_scale),false)
+		draw_texture_rect(Plates.icon(_view.task_icon), Rect2(Vector2(15,6)*_scale,Vector2(23,23)*_scale),false)
 		_line(_view.task,46,top,16,GOLD,260)
 		top += 28.0
 	if _view.walk:
