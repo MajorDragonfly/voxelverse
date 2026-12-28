@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 120,
-  "owner": "codex-win-m4-20261228-2049-chorus",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-28T20:49:18.000Z",
-  "updated_at": "2026-12-28T21:16:34.000Z",
-  "expires_at": "2026-12-28T22:19:18.000Z",
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": null,
+  "expires_at": null,
   "renewed_at": null,
-  "base_tree_sha": "3a71c0a95bb05ae6f0af65b945ae9519c7ef415f"
+  "base_tree_sha": "8719e211625b630bf1f5119cd43fe9826410ef4a"
 }
