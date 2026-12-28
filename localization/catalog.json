@@ -3708,6 +3708,31 @@
       "en": "Camp · {count} of {goal} beds"
     },
     {
+      "key": "CAMP_TO_SUPPLIES",
+      "de": "Brunnen & Garten",
+      "en": "Well & garden"
+    },
+    {
+      "key": "CAMP_TO_SHELTERS",
+      "de": "Zelt & Hütte",
+      "en": "Tent & hut"
+    },
+    {
+      "key": "CAMP_STOCK",
+      "de": "Vorrat · {food} Nahrung · {water} Wasser",
+      "en": "Stock · {food} food · {water} water"
+    },
+    {
+      "key": "CAMP_DELIVERY",
+      "de": "{resource} unterwegs · {count} von {total} im Lager",
+      "en": "In storage · {count} of {total} {resource} · Rest on the way"
+    },
+    {
+      "key": "CAMP_IN_TRANSIT",
+      "de": "{order} · noch {amount} · {carried} unterwegs",
+      "en": "{order} · {amount} to go · {carried} on the way"
+    },
+    {
       "key": "CAMP_TENT",
       "de": "Zelt · 1 Platz",
       "en": "Tent · 1 bed"

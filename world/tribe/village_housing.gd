@@ -65,6 +65,16 @@ static func camp_order(data: Dictionary, kind: String, recipes: Dictionary) -> D
 		if missing > 0: return {"order": material, "missing": missing, "target": target}
 	return {"order": target, "missing": 0, "target": target}
 
+## Only an active return to storage can cover a missing camp material.
+## This hint never changes the recipe or makes held goods spendable.
+static func camp_incoming(data: Dictionary, material: String) -> int:
+	var count := 0
+	for member: Dictionary in data.members:
+		if member.cargo != material or member.stage != "return" or member.order == "wait" or member.blocked: continue
+		if member.construction_id != "" or member.care_pen_id != "": continue
+		count += 1
+	return count
+
 static func obstacles(data: Dictionary) -> Array:
 	var result: Array = data.get("housing", {}).get("homes", []).duplicate()
 	if data.get("project", {}).get("kind", "") in BUILDS and data["project"].has("entrance"):
