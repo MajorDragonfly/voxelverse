@@ -119,7 +119,7 @@ func _physics_process(delta: float) -> void:
 	var dt: float = get_node("/root/GameState").simulation_delta(delta)
 	if dt <= 0.0 or get_tree().paused: return
 	if not is_instance_valid(controller) or not controller.is_active():
-		_animator.stop_meal()
+		_interrupt_meal()
 		_stop_play("inactive")
 		_cancel_answer()
 		_away_time = 0.0
@@ -138,7 +138,7 @@ func _physics_process(delta: float) -> void:
 	if not member.is_empty(): member.hydration = maxf(0.0, State.hydration(member) - dt * 0.06)
 	super._physics_process(dt)
 	if not visible:
-		_animator.stop_meal()
+		_interrupt_meal()
 		_stop_play("unloaded")
 		_cancel_answer()
 		return
@@ -205,14 +205,19 @@ func take_water() -> void:
 	_animator.show_meal("drink", personality, controller.player, "water")
 	water_delivered()
 
+func _interrupt_meal() -> void:
+	# Only a completed gesture may finish the pending drink or fill.
+	# Keep the trip itself so the carrier can try again on a safe bank.
+	_water_sip = 0.0
+	_animator.stop_meal()
+
 func on_nest_order(order: String) -> void:
 	_leave_bank = false
 	_by_water = false
-	_water_sip = 0.0
 	_water_trip_key = ""
 	_seek_seconds = 0.0
 	# May run in the paused panel. Motion and voice start on a live tick.
-	_animator.stop_meal()
+	_interrupt_meal()
 	_cancel_answer()
 	if order == "follow":
 		_call_delay = 0.18 if personality == "guardian" else 0.66
@@ -283,7 +288,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		_sense_party(member.order)
 	if is_instance_valid(_enemy) and (_enemy.is_dead or _enemy.is_queued_for_deletion()): _enemy = null
 	_quiet = 0.0 if is_instance_valid(_enemy) else _quiet + delta
-	if is_instance_valid(_enemy): _animator.stop_meal()
+	if is_instance_valid(_enemy): _interrupt_meal()
 	var meal := _animator.meal_action()
 	if not meal.is_empty():
 		var at_nest: bool = meal == "drink" and member.get("water_trip", {}).is_empty()
@@ -475,7 +480,7 @@ func receive_damage(damage: float) -> void:
 	controller.member_record(member_id).health = current_health
 	_recovering = current_health <= 30.0
 	_quiet = 0.0
-	_animator.stop_meal()
+	_interrupt_meal()
 	_stop_play("hurt")
 	_cancel_answer()
 	get_node("ExpressionBehavior").react("hurt")
