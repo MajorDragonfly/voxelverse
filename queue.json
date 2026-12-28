@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 931,
+  "revision": 932,
   "paused": false,
-  "intake_since_utc": "2026-12-28T23:14:15.000Z",
+  "intake_since_utc": "2026-12-28T23:25:01.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -34,19 +34,19 @@
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "waiting_ci",
-      "branch": "agent/m4-adaptive-motion-20261227",
-      "basis_sha": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a",
-      "head_sha": "3d35bf3834dd1946e66f7f8b25d626a21b43d728",
-      "pr": 381,
-      "checkpoint": "M4 · #381 wartet auf den Renderlauf. Bei #385 fehlt der deterministische Herdentest aus #382. #387 und integrierte Vorschau mit Rückruf, Weg zum Strauch, G, Vorrat und Neustart bestanden. Zehn integrierte Prüfungen plus Herdenwechsel, zehn Windows-Prüfungen und zweimal 60 Aufnahmen. M5 · Auf #387 eigenständig die ersten Tage des Stammes mit drei Gründern prüfen. Die Versorgung, Aufträge, Rückkehr zum Lager und die Rückmeldung für hungrige oder durstige Bewohner im frühen Dorf bis zur Selbstversorgung verbessern.",
+      "branch": "agent/m4-wild-realms-20261227",
+      "basis_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
+      "head_sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
+      "pr": 382,
+      "checkpoint": "M4 · #381 nach vier erfolgreichen Pflichtprüfungen integriert, Tree geprüft. Wildtierformen und Abstand zwischen den Gruppen mit integriertem #381. Der deterministische Neustart für wandernde und sesshafte Tiere ist enthalten. PR-Tree stimmt mit lokalem Merge überein. Acht gezielte Windows-Prüfungen sowie vollständige CI gegen main stehen an. Danach #383 bis #387 in Reihenfolge aktualisieren. M5 · Brunnen und Garten ab Dorfgründung planbar. Eingehende Lieferungen und gesperrte Wege im Plan berücksichtigt. Auf dem Streifzug-Spielstand die Kette vom Werkzeug zum Brunnen und Garten über die regulären Aufträge weiter prüfen. Fehler bei der Versorgung beheben, integrierte Prüfungen, Export und Bildkontrolle anschließen. PR auf #387 nach stabilem Paket.",
       "blocker": null,
-      "updated_at": "2026-12-28T23:14:15.000Z",
+      "updated_at": "2026-12-28T23:25:01.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
       "milestone": "M4 · Kreaturenphase",
-      "stage_goal": "Kreaturenbewegungen des Videos prüfen und auf individuell gebaute Voxelverse-Körper übertragen.",
+      "stage_goal": "Stärker unterscheidbare Tiere, weniger Begegnungen, seltene Alphas und sehr seltene furchteinflößende oder majestätische Bestien.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/370",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/51378107208",
@@ -199,7 +199,14 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899957",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899927",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900139",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382",
+        "https://github.com/MajorDragonfly/voxelverse/commit/ec518751189173e4d83dcc768af7c4cdf64e3b00",
+        "https://github.com/MajorDragonfly/voxelverse/pull/382",
+        "https://github.com/MajorDragonfly/voxelverse/commit/e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
       ],
       "stages": [
         {
@@ -2442,9 +2449,9 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Prüfungen und Review für #381 auf 3d35bf3 gegen main 80ea4e9 abschließen. Nach Integration #382 bis #387 in dieser Reihenfolge jeweils aktualisieren, neu prüfen und bei erfüllten Bedingungen übernehmen. Der Herdentest aus #382 gehört in alle Folgestände. Referenz-PC separat.",
-      "stage_test_case": "Greifziel nach Erreichbarkeit, Zweigelenklösung ohne Armstreckung, Verhalten ohne Arme, eigene Schrittzeiten je Fuß, Gesten in Relation zur Armlänge. Verschiedene Körperformen prüfen und Windows-Testversion ausliefern.",
-      "stage_testcase": "Greifziel nach Erreichbarkeit, Zweigelenklösung ohne Armstreckung, Verhalten ohne Arme, eigene Schrittzeiten je Fuß, Gesten in Relation zur Armlänge. Verschiedene Körperformen prüfen und Windows-Testversion ausliefern.",
+      "next_step": "Die vier Pflichtprüfungen für #382 auf e8f5365 gegen main ec51875 und Review-Hinweise prüfen. Nach Integration #383 bis #387 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann der frühe Dorfplan. Ältere Prüfungen gelten für ihre jeweiligen Stände. Referenz-PC-Abnahme offen.",
+      "stage_test_case": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
+      "stage_testcase": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
       "common_integration": {
         "pr": 299,
         "branch": "agent/roadmap-flint-tools-20261201",
@@ -6137,35 +6144,35 @@
         }
       },
       "current_milestone": "M4",
-      "merge_sha": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a",
+      "merge_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
       "current_official_runs": [
         {
-          "id": 52397900139,
-          "name": "Project dashboard",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900139"
-        },
-        {
-          "id": 52397900382,
-          "name": "Desktop export validation",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382"
-        },
-        {
-          "id": 52397899957,
-          "name": "Environment render validation",
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899957"
-        },
-        {
-          "id": 52397899927,
+          "id": 52407745915,
           "name": "Godot validation",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899927"
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
+        },
+        {
+          "id": 52407745963,
+          "name": "Environment render validation",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"
+        },
+        {
+          "id": 52407745917,
+          "name": "Project dashboard",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917"
+        },
+        {
+          "id": 52407745981,
+          "name": "Desktop export validation",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
         }
       ],
       "ci_failure_history": [
@@ -6263,7 +6270,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "M5 · Auf #387 eigenständig die ersten Tage des Stammes mit drei Gründern prüfen. Die Versorgung, Aufträge, Rückkehr zum Lager und die Rückmeldung für hungrige oder durstige Bewohner im frühen Dorf bis zur Selbstversorgung verbessern.",
+      "next_playable_step": "Auf dem Streifzug-Spielstand die Kette vom Werkzeug zum Brunnen und Garten über die regulären Aufträge weiter prüfen. Fehler bei der Versorgung beheben, integrierte Prüfungen, Export und Bildkontrolle anschließen. PR auf #387 nach stabilem Paket.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -7691,7 +7698,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-28T23:14:15.000Z",
+      "checks_observed_at": "2026-12-28T23:25:01.000Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8335,10 +8342,10 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "628bc4623ac2789f24f649f63d2f647254d15c0d",
-      "main_sha": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a",
+      "tree_sha": "780a989d5c55e3ea0f11aa149e7e0852c10c5e66",
+      "main_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
       "candidate_tree": "aaa901dc1e4469e08f6aff855296ebbcdaf550f3",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/381",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/382",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -8808,36 +8815,36 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "at": "2026-12-28T22:22:43.000Z",
-        "head_sha": "3d35bf3834dd1946e66f7f8b25d626a21b43d728",
+        "at": "2026-12-28T23:25:01.000Z",
+        "head_sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
         "runs": [
           {
-            "id": 52397899957,
-            "name": "Environment render validation",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899957"
-          },
-          {
-            "id": 52397899927,
+            "id": 52407745915,
             "name": "Godot validation",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899927"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
           },
           {
-            "id": 52397900139,
+            "id": 52407745963,
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"
+          },
+          {
+            "id": 52407745917,
             "name": "Project dashboard",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900139"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917"
           },
           {
-            "id": 52397900382,
+            "id": 52407745981,
             "name": "Desktop export validation",
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
           }
         ]
       },
@@ -11670,9 +11677,9 @@
         "plow_validation": "Erster Lauf 51001214057, Job 157456320503 meldete field_plow_world_test. Gleicher Tree unter Godot 4.6.3 Linux separat inkl. neuem Prozess grün. Nur fehlgeschlagene Jobs erneut gestartet.",
         "merge_sha": "79c2a1f253d740adf81a921a2db4a4a84262c4f2"
       },
-      "local_commit": "6b532c3527380364136cb0fc1a4320a9288f2ad0",
-      "merge_test_sha": "61eb47b1e9cd560d6a74af6d085b8185179773b5",
-      "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests creature_reach_test creature_animation_continuity_test creature_animal_feet_test creature_part_articulation_test creature_expression_test creature_hand_provider_test living_companion_test home_group_water_world_test spherical_creature_test",
+      "local_commit": "574bb3f9a27d0112e2ee067f95fba0584292897e",
+      "merge_test_sha": "d397096da2dcdc580f9093f157f5fbf591e3ef38",
+      "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests herd_route_save_test wildlife_colony_test species_appearance_test creature_instincts_test wildlife_hunting_world_test wildlife_drinking_world_test home_group_water_world_test herd_transfer_test",
       "testflight": {
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7944820977",
         "stage": "SPACE-TESTFLIGHT",
@@ -11836,7 +11843,7 @@
         "review_threads": 0,
         "merge_sha": "74746746a59c4a6bb8c4e6f914fd01a4d71d9a01"
       },
-      "stage": "M4-ADAPTIVE-MOTION",
+      "stage": "M4-WILD-REALMS",
       "landfall": {
         "stage": "SPACE-LANDFALL",
         "status": "done",
@@ -12323,35 +12330,35 @@
       },
       "checks": [
         {
-          "id": 52397899957,
-          "name": "Environment render validation",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899957"
-        },
-        {
-          "id": 52397899927,
+          "id": 52407745915,
           "name": "Godot validation",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899927"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
         },
         {
-          "id": 52397900139,
+          "id": 52407745963,
+          "name": "Environment render validation",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"
+        },
+        {
+          "id": 52407745917,
           "name": "Project dashboard",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900139"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917"
         },
         {
-          "id": 52397900382,
+          "id": 52407745981,
           "name": "Desktop export validation",
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
         }
       ],
-      "observed_at": "2026-12-28T22:22:43.000Z",
+      "observed_at": "2026-12-28T23:25:01.000Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -12607,7 +12614,7 @@
           "no_leaks_on_exit": true
         }
       },
-      "integrated_at": "2026-12-28T22:19:04Z",
+      "integrated_at": "2026-12-28T23:22:09Z",
       "playtest_flight": {
         "stage": "FLIGHT-CREATURE-PLAYTEST",
         "status": "done",
@@ -13130,7 +13137,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Die vier Pflichtprüfungen für #381 auf 3d35bf3 gegen main 80ea4e9 und Review-Hinweise prüfen. Nach der Integration #382 bis #385 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann die Nestvorräte aus M5. Grüne Läufe gegen alte Basen gelten für jene Stände. Referenz-PC-Abnahme offen.",
+      "next": "Die vier Pflichtprüfungen für #382 auf e8f5365 gegen main ec51875 und Review-Hinweise prüfen. Nach Integration #383 bis #387 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann der frühe Dorfplan. Ältere Prüfungen gelten für ihre jeweiligen Stände. Referenz-PC-Abnahme offen.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -15226,8 +15233,8 @@
         "source_comment_id": 8121250276,
         "source_index": 0,
         "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8121250276",
-        "status": "waiting_ci",
-        "updated_at": "2026-12-28T22:22:43.000Z",
+        "status": "integrated",
+        "updated_at": "2026-12-28T23:25:01.000Z",
         "goal": "Kreaturenbewegungen des Videos prüfen und auf individuell gebaute Voxelverse-Körper übertragen.",
         "acceptance": "Greifziel nach Erreichbarkeit, Zweigelenklösung ohne Armstreckung, Verhalten ohne Arme, eigene Schrittzeiten je Fuß, Gesten in Relation zur Armlänge. Verschiedene Körperformen prüfen und Windows-Testversion ausliefern.",
         "head": "3d35bf3834dd1946e66f7f8b25d626a21b43d728",
@@ -15258,7 +15265,7 @@
           "world/visuals/scenery/resource_visual_factory.gd"
         ],
         "checkpoint": "Greifen, Gesten und Gangarten mit integriertem #380 und #379. Neuer Merge-Tree auf GitHub und lokal gleich. Neun Windows-Tests einschließlich Greifen, Körperanimationen, Wasserholen und Kugelwelt bestanden. Vollständige CI auf aktueller Basis offen.",
-        "next_step": "Die vier Pflichtprüfungen für #381 auf 3d35bf3 gegen main 80ea4e9 und Review-Hinweise prüfen. Nach der Integration #382 bis #385 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann die Nestvorräte aus M5. Grüne Läufe gegen alte Basen gelten für jene Stände. Referenz-PC-Abnahme offen.",
+        "next_step": "Greifen, Gesten und Gangarten sind in main. Freies Spielen und Referenzgerät separat.",
         "validation_links": [
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116270092",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/52116269977",
@@ -15333,35 +15340,35 @@
         ],
         "official_gates": [
           {
-            "id": 52397899957,
-            "name": "Environment render validation",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899957"
+            "id": 52397900139,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900139"
           },
           {
             "id": 52397899927,
             "name": "Godot validation",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899927"
-          },
-          {
-            "id": 52397900139,
-            "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900139"
           },
           {
             "id": 52397900382,
             "name": "Desktop export validation",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382"
+          },
+          {
+            "id": 52397899957,
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899957"
           }
         ],
-        "observed_at": "2026-12-28T22:22:43.000Z",
+        "observed_at": "2026-12-28T23:25:01.000Z",
         "merge_test_sha": "61eb47b1e9cd560d6a74af6d085b8185179773b5",
         "source_checks": [
           "creature_reach_test",
@@ -15495,7 +15502,7 @@
           ]
         },
         "basis_sha": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a",
-        "stage_status": "waiting_ci",
+        "stage_status": "integrated",
         "windows_20261228": {
           "sha": "3d35bf3834dd1946e66f7f8b25d626a21b43d728",
           "tree_sha": "628bc4623ac2789f24f649f63d2f647254d15c0d",
@@ -15600,14 +15607,78 @@
           "source_sha256": "54166bd4f708c8036f35b9546c171ab55428c6e6580a872c50f6a9b84eebffbb",
           "passed": true,
           "open": false
-        }
+        },
+        "integration_20261229": {
+          "pr": 381,
+          "head_sha": "3d35bf3834dd1946e66f7f8b25d626a21b43d728",
+          "tree_sha": "628bc4623ac2789f24f649f63d2f647254d15c0d",
+          "basis_sha": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a",
+          "merge_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
+          "merged_at": "2026-12-28T23:22:09Z",
+          "gates": [
+            {
+              "id": 52397900139,
+              "name": "Project dashboard",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900139"
+            },
+            {
+              "id": 52397899927,
+              "name": "Godot validation",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899927"
+            },
+            {
+              "id": 52397900382,
+              "name": "Desktop export validation",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382"
+            },
+            {
+              "id": 52397899957,
+              "name": "Environment render validation",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899957"
+            }
+          ],
+          "gate_checks": [
+            {
+              "id": 162106031569,
+              "context": "Godot validation gate",
+              "conclusion": "success"
+            },
+            {
+              "id": 162078632658,
+              "context": "Project dashboard gate",
+              "conclusion": "success"
+            },
+            {
+              "id": 162110575699,
+              "context": "Environment render gate",
+              "conclusion": "success"
+            },
+            {
+              "id": 162101697191,
+              "context": "Desktop export gate",
+              "conclusion": "success"
+            }
+          ],
+          "review_threads": 0,
+          "integrated": true,
+          "stage": "M4-ADAPTIVE-MOTION"
+        },
+        "integrated": true
       },
       "wild_realms": {
         "packet": "M4-WILD-REALMS",
-        "base": "77cf1041ea7bb0919277437113269ff19c7b64d3",
-        "base_tree": "c91a2efd8def158f5d6151af0c89ac95aaa6f514",
+        "base": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
+        "base_tree": "628bc4623ac2789f24f649f63d2f647254d15c0d",
         "branch": "agent/m4-wild-realms-20261227",
-        "base_branch": "agent/m4-adaptive-motion-20261227",
+        "base_branch": "main",
         "sources": [
           {
             "task_id": "USER-0007",
@@ -15635,12 +15706,12 @@
         "goal": "Stärker unterscheidbare Tiere, weniger Begegnungen, seltene Alphas und sehr seltene furchteinflößende oder majestätische Bestien.",
         "acceptance": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
         "status": "waiting_ci",
-        "updated_at": "2026-12-28T20:18:17.000Z",
-        "checkpoint": "Die Tierart hängt auch von der Körper-ID ab. Drei von fünf frischen Kampagnen mit 15838 hatten im Testgebiet nur feste Nester. Die feste Testkampagne herd-route-save erzeugt mit dem regulären Generator Wanderherden und ein Nest. Migration, falsche Zielwelt, unbekannte Version und Neustart bleiben geprüft.",
-        "next_step": "Prüfungen auf e9a88ac auswerten. Vor der Übernahme die aktualisierten Vorgänger einschließlich #381 integrieren und dann den aktuellen Prüfmerge validieren.",
-        "local": "68eecd0849329cff115d99f197876a94940cf8b0",
-        "head": "e9a88acf2f3ba2fafddb5503d82b492f8fb697ad",
-        "tree": "94f896f01b07a2b66b3d2ad03a8914f61be35388",
+        "updated_at": "2026-12-28T23:25:01.000Z",
+        "checkpoint": "Wildtierformen und Abstand zwischen den Gruppen mit integriertem #381. Der deterministische Neustart für wandernde und sesshafte Tiere ist enthalten. PR-Tree stimmt mit lokalem Merge überein. Acht gezielte Windows-Prüfungen sowie vollständige CI gegen main stehen an.",
+        "next_step": "Die vier Pflichtprüfungen für #382 auf e8f5365 gegen main ec51875 und Review-Hinweise prüfen. Nach Integration #383 bis #387 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann der frühe Dorfplan. Ältere Prüfungen gelten für ihre jeweiligen Stände. Referenz-PC-Abnahme offen.",
+        "local": "574bb3f9a27d0112e2ee067f95fba0584292897e",
+        "head": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
+        "tree": "780a989d5c55e3ea0f11aa149e7e0852c10c5e66",
         "paths": [
           "creatures/editor/creature_sculpt_surface.gd",
           "creatures/wildlife/procedural_wildlife_v7.gd",
@@ -15674,42 +15745,49 @@
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493198",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493223",
           "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493188",
-          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493289"
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493289",
+          "https://github.com/MajorDragonfly/voxelverse/commit/ec518751189173e4d83dcc768af7c4cdf64e3b00",
+          "https://github.com/MajorDragonfly/voxelverse/pull/382",
+          "https://github.com/MajorDragonfly/voxelverse/commit/e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917",
+          "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
         ],
         "pr": 382,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/382",
-        "head_sha": "e9a88acf2f3ba2fafddb5503d82b492f8fb697ad",
+        "head_sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
         "official_gates": [
           {
-            "id": 52376493223,
-            "name": "Project dashboard",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493223"
-          },
-          {
-            "id": 52376493289,
-            "name": "Desktop export validation",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493289"
-          },
-          {
-            "id": 52376493198,
-            "name": "Environment render validation",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493198"
-          },
-          {
-            "id": 52376493188,
+            "id": 52407745915,
             "name": "Godot validation",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493188"
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
+          },
+          {
+            "id": 52407745963,
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"
+          },
+          {
+            "id": 52407745917,
+            "name": "Project dashboard",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917"
+          },
+          {
+            "id": 52407745981,
+            "name": "Desktop export validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
           }
         ],
-        "observed_at": "2026-12-28T21:16:27.000Z",
+        "observed_at": "2026-12-28T23:25:01.000Z",
         "delivery": {
           "windows": "Voxelverse-2026-12-27-Wildreiche-Win64.zip",
           "bytes": 47245422,
@@ -15795,7 +15873,7 @@
         ],
         "previous_head": "68b0bf6da404e1ed87a4b6d8f91ce5e09274dedf",
         "fixture_correction": "Landeseed 23757 übernimmt den auf #383 verwendeten Testaufbau für zwei echte Nester bei unveränderter Dichte. Die unveränderte Prüfsperre für den geladenen Eierträger darf beidseitig bis 0,9 m versetzt werden, sofern alle Kapseln frei bleiben und die Route weiter versperrt wird.",
-        "merge_test_sha": "de001eeb7b17866268fbee161800c63f7ab31d61",
+        "merge_test_sha": "d397096da2dcdc580f9093f157f5fbf591e3ef38",
         "windows_20261228": {
           "previous_failure": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323274501/job/161823798356",
           "previous_head": "68b0bf6da404e1ed87a4b6d8f91ce5e09274dedf",
@@ -15823,6 +15901,68 @@
               "surface_population_budget_test": "83732f70e049456fd0d9b2fdf3cc5d988fc1851436513d966db528045ff9499b"
             }
           }
+        },
+        "previous_20261229": {
+          "head": "e9a88acf2f3ba2fafddb5503d82b492f8fb697ad",
+          "tree": "94f896f01b07a2b66b3d2ad03a8914f61be35388",
+          "local": "68eecd0849329cff115d99f197876a94940cf8b0",
+          "base": "77cf1041ea7bb0919277437113269ff19c7b64d3",
+          "base_tree": "c91a2efd8def158f5d6151af0c89ac95aaa6f514",
+          "base_branch": "agent/m4-adaptive-motion-20261227",
+          "official_gates": [
+            {
+              "id": 52376493223,
+              "name": "Project dashboard",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493223"
+            },
+            {
+              "id": 52376493188,
+              "name": "Godot validation",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493188"
+            },
+            {
+              "id": 52376493289,
+              "name": "Desktop export validation",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493289"
+            },
+            {
+              "id": 52376493198,
+              "name": "Environment render validation",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493198"
+            }
+          ],
+          "merge_test_sha": "de001eeb7b17866268fbee161800c63f7ab31d61",
+          "checkpoint": "Die Tierart hängt auch von der Körper-ID ab. Drei von fünf frischen Kampagnen mit 15838 hatten im Testgebiet nur feste Nester. Die feste Testkampagne herd-route-save erzeugt mit dem regulären Generator Wanderherden und ein Nest. Migration, falsche Zielwelt, unbekannte Version und Neustart bleiben geprüft.",
+          "local_checks": {
+            "engine": "4.6.3.stable.official.7d41c59c4",
+            "wildlife": 11,
+            "campaign": 6,
+            "pack": 14,
+            "image_pairs": 60,
+            "plan": 354,
+            "clean_tree": true,
+            "note": "Reguläres Beenden erfolgreich. Beim zusätzlichen erzwungenen Abbruch bleibt die Menümusik in der alten und der neuen Version offen. Galeriedaten und Bedienlogik geprüft, keine Browser-Sichtprüfung."
+          }
+        },
+        "basis_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
+        "followup": "Die vier Pflichtprüfungen für #382 auf e8f5365 gegen main ec51875 und Review-Hinweise prüfen. Nach Integration #383 bis #387 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann der frühe Dorfplan. Ältere Prüfungen gelten für ihre jeweiligen Stände. Referenz-PC-Abnahme offen.",
+        "windows_20261229": {
+          "sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
+          "tree_sha": "780a989d5c55e3ea0f11aa149e7e0852c10c5e66",
+          "parent": "e9a88acf2f3ba2fafddb5503d82b492f8fb697ad",
+          "main": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
+          "local": "574bb3f9a27d0112e2ee067f95fba0584292897e",
+          "engine": "Godot 4.6.3 Windows x86_64",
+          "command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests herd_route_save_test wildlife_colony_test species_appearance_test creature_instincts_test wildlife_hunting_world_test wildlife_drinking_world_test home_group_water_world_test herd_transfer_test",
+          "open": true
         }
       },
       "planet_fauna": {
@@ -16915,7 +17055,7 @@
         "tree_sha": "93fa831ff18e71c85343835f2e18db2a822950a5",
         "basis_sha": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
         "depends_on": 385,
-        "observed_at": "2026-12-28T23:14:15.000Z",
+        "observed_at": "2026-12-28T23:25:01.000Z",
         "status": "waiting_ci",
         "integrated": false,
         "proof": "Fehler mit der Eingabe G an einem natürlichen Strauch reproduziert. Beerenstand 30 → 15 → 0, Tasche 0 → 1 → 2, Dorfvorrat vor der Änderung 0. OpenGL-Vorprobe mit vorbereiteten Positionen und separatem Neustart ergab jetzt 2 Nahrung, 0 Wasser, unveränderte Fundstelle 48, drei Bewohner und Holzauftrag. DE/EN 1280 × 720 und 1920 × 1080. Danach Breite der Überschrift bei großer Schrift angepasst. Endgültige Grafikprüfung offen. Anschließend den Hinweis zum dauerhaften Wechsel vorgezogen und Tastaturbedienung ergänzt. Übersetzung und Epochenübergabe bestanden.",
@@ -17422,18 +17562,18 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882195"
           },
           {
-            "id": 52398882064,
-            "name": "Environment render validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882064"
-          },
-          {
             "id": 52398881965,
             "name": "Godot validation",
             "status": "in_progress",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398881965"
+          },
+          {
+            "id": 52398882064,
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882064"
           }
         ]
       },
@@ -17444,7 +17584,7 @@
         "basis_sha": "8fc6617d1acfcfefe58d78d30275eb0aaca925d3",
         "head_sha": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
         "tree_sha": "0de8e0f4f87fa19b66c60ecb8aec2fa4d30b224d",
-        "observed_at": "2026-12-28T23:14:15.000Z",
+        "observed_at": "2026-12-28T23:25:01.000Z",
         "status": "waiting_ci",
         "integrated": false,
         "test_case": "Ein wartender Freund beantwortete C vier Sekunden lang ohne sich zu nähern (4,82 m). Jetzt kehrt er auf 2,83 m zurück und führt nach der Antwort zum selben Fund. Keine zweite Entdeckung. Gefahr, Nahrung und Revier beachten.",
@@ -18253,18 +18393,18 @@
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/387",
         "official_gates": [
           {
+            "id": 52406104563,
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563"
+          },
+          {
             "id": 52406104535,
             "name": "Environment render validation",
             "status": "queued",
             "conclusion": null,
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104535"
-          },
-          {
-            "id": 52406104383,
-            "name": "Project dashboard",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104383"
           },
           {
             "id": 52406104406,
@@ -18274,13 +18414,135 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104406"
           },
           {
-            "id": 52406104563,
-            "name": "Godot validation",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563"
+            "id": 52406104383,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104383"
           }
         ]
+      },
+      "camp_supply": {
+        "packet": "M5-FIRST-SUPPLIES",
+        "branch": "agent/m5-first-supplies-20261229",
+        "basis_sha": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
+        "base_branch": "agent/m4-guide-recall-20261228",
+        "head_sha": "a15e26d48e0b670aed01afb57e7141947bc56c6d",
+        "tree_sha": "ccef0245e074d4513e525138b1216ca54001da44",
+        "paths": [
+          "localization/catalog.json",
+          "localization/de.po",
+          "localization/en.po",
+          "ui/tribe/tribe_panel.gd",
+          "world/tribe/village_housing.gd",
+          "tests/tribal_building_preview_world_test.gd"
+        ],
+        "observed_at": "2026-12-28T23:25:01.000Z",
+        "preview": {
+          "sha": "05e1b1395f0b21c23c60785c5dba49fe0882969b",
+          "tree": "b3e5e57dfc13d9ce40752a305f58bea3135cc86d",
+          "parent": "6afe1d7bf8dd2fa3bc440f847227a47b65e65c89",
+          "source": "798b0cbeefc426745c01681b7e9f11a01bc1ddc1"
+        },
+        "status": "prepared",
+        "goal": "Früher Zugang zum Versorgungsplan und klare Unterscheidung zwischen Vorrat und Material auf dem Rückweg. Der Bau verbraucht nur tatsächlich gelieferten Bestand.",
+        "initial": {
+          "local": "480dc4855b39f95719a354b36e7a168c830029f9",
+          "tree": "3a267e90a51e395d758312afdf51db3005f9c3d8",
+          "tests": [
+            "tribal_building_preview_world_test",
+            "tribe_localization_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.438,
+              "log_sha256": "0944174288f1b91cf7fd2cbdb121719d11ce12b633406741ce1379184b1cc330",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 18.109,
+              "log_sha256": "587e9f67c35769155cc5c2089cc2edd69d9f45485e00fb2aaf80b1aaf1516dd5",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.297,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_building_preview_world_test",
+              "passed": true,
+              "seconds": 22.437,
+              "log_sha256": "995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribe_localization_test",
+              "passed": true,
+              "seconds": 37.14,
+              "log_sha256": "f2ea47f4bb7c07baec72c366ce073a4b93ac6300820c6174589e1b31f4745822",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "83eef32bf7c3867495541115a65e2fb42f4a9cc130e7da91237e1dfe8eab018c",
+          "graphics": "OpenGL RTX 4070 Ti im gespeicherten Dorf aus dem Streifzug. 12 Ansichten von Bau und Versorgung in DE/EN bei 1280 × 720 (100 und 150 Prozent) und 1920 × 1080 (150 Prozent). Eingabe per Maus und Tastatur, Pause, Auswahl, echte Holzlieferungen und Feuersteinschritt geprüft. Bruchzahlen in der Anzeige nach dem Laden entdeckt."
+        },
+        "local": {
+          "commit": "798b0cbeefc426745c01681b7e9f11a01bc1ddc1",
+          "tree": "ccef0245e074d4513e525138b1216ca54001da44",
+          "source_sha256": "23b6b97762d7591671cfa4c1e7e37f7bc956f7af5c2ace35d678eae4d188cb67",
+          "tests": [
+            "tribal_building_preview_world_test",
+            "tribal_playtest_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.422,
+              "log_sha256": "0944174288f1b91cf7fd2cbdb121719d11ce12b633406741ce1379184b1cc330",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_building_preview_world_test",
+              "passed": true,
+              "seconds": 22.687,
+              "log_sha256": "995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_playtest_test",
+              "passed": true,
+              "seconds": 72.297,
+              "log_sha256": "a41817cfc7860da07d06176892a00f809c0efecc99c0af75196c8b8544f6f4b1",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_building_preview_world_test tribal_playtest_test",
+        "proof": "Bauplan ab Gründung wechseln, kein Auftrag beim Blättern, kein doppeltes Sammeln bei ausreichenden Lieferungen. Wartende, blockierte oder bereits gebundene Träger zählen nicht. Nach dem Laden ganze Stückzahlen. Bauprobe und Stammesstart mit Holz, zwei Feuersteinen und Neustart bestanden.",
+        "open": "Auf dem Streifzug-Spielstand die Kette vom Werkzeug zum Brunnen und Garten über die regulären Aufträge weiter prüfen. Fehler bei der Versorgung beheben, integrierte Prüfungen, Export und Bildkontrolle anschließen. PR auf #387 nach stabilem Paket."
       }
     }
   ],
@@ -18335,32 +18597,32 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-28T23:14:15.000Z",
-    "updated_at": "2026-12-28T23:14:15.000Z",
+    "last_handoff_at": "2026-12-28T23:25:01.000Z",
+    "updated_at": "2026-12-28T23:25:01.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-28T23:14:15.000Z",
+      "started": "2026-12-28T23:25:01.000Z",
       "received": 3,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-28T23:14:17.000Z"
+      "completed_at": "2026-12-28T23:25:03.000Z"
     },
     "handoff": {
-      "at": "2026-12-28T23:14:15.000Z",
+      "at": "2026-12-28T23:25:01.000Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
-      "stage": "M4-ADAPTIVE-MOTION",
-      "next_step": "Die vier Pflichtprüfungen für #381 auf 3d35bf3 gegen main 80ea4e9 und Review-Hinweise prüfen. Nach der Integration #382 bis #385 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann die Nestvorräte aus M5. Grüne Läufe gegen alte Basen gelten für jene Stände. Referenz-PC-Abnahme offen.",
-      "main": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a",
-      "branch": "agent/m4-adaptive-motion-20261227",
-      "head_sha": "3d35bf3834dd1946e66f7f8b25d626a21b43d728",
-      "active_pr": 381,
+      "stage": "M4-WILD-REALMS",
+      "next_step": "Die vier Pflichtprüfungen für #382 auf e8f5365 gegen main ec51875 und Review-Hinweise prüfen. Nach Integration #383 bis #387 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann der frühe Dorfplan. Ältere Prüfungen gelten für ihre jeweiligen Stände. Referenz-PC-Abnahme offen.",
+      "main": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
+      "branch": "agent/m4-wild-realms-20261227",
+      "head_sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
+      "active_pr": 382,
       "needs_merge": true,
-      "merged_pr": 380,
-      "merge_sha": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a",
-      "tree_sha": "628bc4623ac2789f24f649f63d2f647254d15c0d",
+      "merged_pr": 381,
+      "merge_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
+      "tree_sha": "780a989d5c55e3ea0f11aa149e7e0852c10c5e66",
       "stage_status": "waiting_ci",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/pull/379",
@@ -18403,7 +18665,14 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899957",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397899927",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900139",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382",
+        "https://github.com/MajorDragonfly/voxelverse/commit/ec518751189173e4d83dcc768af7c4cdf64e3b00",
+        "https://github.com/MajorDragonfly/voxelverse/pull/382",
+        "https://github.com/MajorDragonfly/voxelverse/commit/e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
       ],
       "daylight": {
         "pr": 380,
@@ -18485,9 +18754,22 @@
         "tree_sha": "93fa831ff18e71c85343835f2e18db2a822950a5",
         "basis_sha": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
         "next": "Vollständigen Gründungsdialog im kombinierten Stand mit Bild auf/ab, Pos1, Ende, Escape und Maus prüfen. Dann Windows-Export, Neustart und PR auf #385."
+      },
+      "adaptive_motion": {
+        "head_sha": "3d35bf3834dd1946e66f7f8b25d626a21b43d728",
+        "tree_sha": "628bc4623ac2789f24f649f63d2f647254d15c0d",
+        "status": "integrated",
+        "merge_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
+        "next_step": "Greifen, Gesten und Gangarten sind in main. Freies Spielen und Referenzgerät separat."
+      },
+      "camp_supply": {
+        "branch": "agent/m5-first-supplies-20261229",
+        "head_sha": "a15e26d48e0b670aed01afb57e7141947bc56c6d",
+        "tree_sha": "ccef0245e074d4513e525138b1216ca54001da44",
+        "next": "Auf dem Streifzug-Spielstand die Kette vom Werkzeug zum Brunnen und Garten über die regulären Aufträge weiter prüfen. Fehler bei der Versorgung beheben, integrierte Prüfungen, Export und Bildkontrolle anschließen. PR auf #387 nach stabilem Paket."
       }
     }
   },
-  "updated_at": "2026-12-28T23:14:15.000Z",
+  "updated_at": "2026-12-28T23:25:01.000Z",
   "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
