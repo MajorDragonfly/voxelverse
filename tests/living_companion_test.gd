@@ -125,20 +125,27 @@ func _run() -> void:
 func _shared_meal(a: Node, b: Node, food: Node3D) -> void:
 	await _ticks(24)
 	_expect(b._food_source == food and home.needs_berries(), "Scout ignored a hungry companion while the player was full")
+	_expect(home.packing_status(food).code == "WALK_CLOSER", "The guide offered G before the bush was reachable")
 	_expect(not home.collect_portion().ok and food.get_food_remaining() == 30.0, "Harvested from a distance")
 	player.position.z = -1.85
 	await _ticks(4)
+	var offer: Dictionary = home.packing_status(food)
+	_expect(offer.code == "WALK_PACK" and offer.params == {"count":0, "max":2}, "Missing first packing prompt")
 	var path: String = saves.save_path
 	saves.save_path = "user://missing_parent/food.json"
 	_expect(home.collect_portion().code == "home.save_failed" and food.get_food_remaining() == 30.0 and food._entry().regrow_at == 0.0, "Failed write depleted a shrub or started regrowth")
 	saves.save_path = path
+	_expect(home.packing_status(food) == offer, "A failed save changed the packing prompt")
 	state.set_simulation_speed(0.0)
+	_expect(home.packing_status(food).is_empty(), "Gathering was offered during a time stop")
 	_key(KEY_G)
 	state.set_simulation_speed(1.0)
 	_expect(food.get_food_remaining() == 30.0, "Time stop allowed harvest")
 	_key(KEY_G)
 	_expect(food.get_food_remaining() == 15.0 and home.group_state().get("portions") == 1 and player.current_hunger == 100.0, "G did not move one portion into the group stock")
+	_expect(home.packing_status(food).params.count == 1, "The guide did not count the first packed portion")
 	_key(KEY_G)
+	_expect(home.packing_status(food).code == "WALK_PACK_FULL", "A full bag still invited another harvest")
 	_expect(home.collect_portion().code == "home.full" and food.get_food_remaining() == 0.0 and food.is_depleted, "Full bag or depleted bush yielded a third helping")
 	player.position = Vector3(8, 100.05, 0)
 	_expect(home.offer_portion(a.member_id).code == "home.too_far", "Shared away from the nest")

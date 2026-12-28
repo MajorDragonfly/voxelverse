@@ -293,6 +293,18 @@ func nearest_food(seeker: Node3D) -> Node3D:
 func _can_share() -> bool:
 	return is_active() and not _transaction and _state.simulation_delta(1.0) > 0.0 and not actors.is_empty()
 
+func packing_status(food: Node3D) -> Dictionary:
+	# Read one indicated shrub. G still checks the nearest usable plant and
+	# commits the actual portion with the ordinary collection transaction.
+	if not _can_share() or not is_instance_valid(food) or food.is_queued_for_deletion(): return {}
+	if not food.is_in_group(&"wildlife_plant_food") or not food.has_method("pack_portion"): return {}
+	if not player.can_perform_action(food.required_ability): return {}
+	var count := int(group_state().get("portions", 0))
+	if count >= State.CAPACITY: return {"code":"WALK_PACK_FULL"}
+	if food.get_food_remaining() < State.PORTION_SIZE: return {"code":"WALK_FEW_BERRIES"}
+	if not food.can_feed(player): return {"code":"WALK_CLOSER"}
+	return {"code":"WALK_PACK", "params":{"count":count, "max":State.CAPACITY}}
+
 func collect_portion() -> Dictionary:
 	if not _can_share(): return _result(false, "home.unavailable", "")
 	var count := int(group_state().get("portions", 0))

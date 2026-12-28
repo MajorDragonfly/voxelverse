@@ -516,7 +516,7 @@ func _guide_prompt(target: Node, answer: Node3D) -> Dictionary:
 		hint.effect = _answer_hint(answer)
 	elif outing.waiting:
 		hint.effect = Text.text("WALK_RECALL") if _call_left <= 0.0 else Text.format_text("WALK_COOLDOWN", {"s":ceili(_call_left)})
-	else:
+	elif not hint.has("effect"):
 		hint.search = outing.search_hint()
 	if chorus.seconds > 0.0:
 		var song: String = _field_hints(null).effect

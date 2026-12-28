@@ -246,6 +246,7 @@ func _run() -> void:
 
 func _recall_checks(outing: RefCounted) -> void:
 	# A separate encounter leaves the previous guide's hunger and route intact.
+	player.collision_mask = 1 | 2 | 4 # Same wildlife collisions as spherical_campaign.gd.
 	player.position = Vector3(0,30.05,0)
 	player.velocity = Vector3.ZERO
 	player.camera_pivot.rotation = Vector3.ZERO
@@ -296,6 +297,25 @@ func _recall_checks(outing: RefCounted) -> void:
 	_expect(behavior._hud._view.effect == cue, "Unrelated hint replaced the waiting guide")
 	_expect(social.entry().trust == trust and signs.size() == reports and fruit.ripe, "Recall duplicated trust, a discovery or a meal")
 	print("WALK_RECALL ", {"from":gap, "closest":closest, "resumed":outing.waiting, "repeat_reports":signs.size()-reports})
+	# Approach on the guide's exact line, without steering around the body.
+	# Keep physical collisions enabled even as the guide makes room.
+	player.global_basis = Basis.IDENTITY
+	var mask: int = player.collision_mask
+	var layer: int = wildlife.collision_layer
+	Input.action_press("move_forward")
+	for tick in 240:
+		await physics_frame
+		behavior._process(1.0/60.0)
+		_expect(last.distance_to(wildlife.position) < 0.25, "Guide teleported to make room")
+		last = wildlife.position
+		if player.position.distance_to(fruit.position) <= 1.65 or not outing.showing_find(): break
+	Input.action_release("move_forward")
+	await physics_frame
+	_expect(outing._arrived and player.position.distance_to(fruit.position) <= 1.7 and absf(wildlife.position.x) > 0.75, "Guide blocked the approach to the fruit")
+	_expect((mask & layer) != 0 and player.collision_mask == mask and wildlife.collision_layer == layer and not player.get_collision_exceptions().has(wildlife), "Approach skipped collisions")
+	behavior._refresh_hud()
+	_expect(behavior._hud._view.task == WalkText.text("WALK_RIPE") and not "G " in behavior._hud._view.effect, "Picking was offered without a nest")
+	print("WALK_PASSAGE ", {"distance":player.position.distance_to(fruit.position), "flank":absf(wildlife.position.x)})
 	fruit.ripe = false
 	behavior._process(0.35)
 	behavior._refresh_hud()

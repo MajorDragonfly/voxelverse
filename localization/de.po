@@ -10194,6 +10194,18 @@ msgstr "Folge deinem Freund zu den Beeren"
 msgid "WALK_RIPE"
 msgstr "Reife Beeren gefunden"
 
+msgid "WALK_CLOSER"
+msgstr "Geh zum Pflücken näher an den Strauch."
+
+msgid "WALK_PACK"
+msgstr "G · Fürs Nest einpacken · {count}/{max}"
+
+msgid "WALK_PACK_FULL"
+msgstr "Beutel voll · Am Nest mit N teilen"
+
+msgid "WALK_FEW_BERRIES"
+msgstr "Für eine ganze Portion reicht es hier nicht."
+
 msgid "WALK_SCAN"
 msgstr "Nest gefunden · Jetzt scannen"
 

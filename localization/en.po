@@ -10194,6 +10194,18 @@ msgstr "Follow your friend to the berries"
 msgid "WALK_RIPE"
 msgstr "Ripe berries found"
 
+msgid "WALK_CLOSER"
+msgstr "Move closer to pick the berries."
+
+msgid "WALK_PACK"
+msgstr "G · Pack for the nest · {count}/{max}"
+
+msgid "WALK_PACK_FULL"
+msgstr "Bag full · Share at the nest with N"
+
+msgid "WALK_FEW_BERRIES"
+msgstr "Too few berries for a full portion."
+
 msgid "WALK_SCAN"
 msgstr "Nest found · Scan it now"
 

@@ -16993,6 +16993,26 @@
       "en": "Ripe berries found"
     },
     {
+      "key": "WALK_CLOSER",
+      "de": "Geh zum Pflücken näher an den Strauch.",
+      "en": "Move closer to pick the berries."
+    },
+    {
+      "key": "WALK_PACK",
+      "de": "G · Fürs Nest einpacken · {count}/{max}",
+      "en": "G · Pack for the nest · {count}/{max}"
+    },
+    {
+      "key": "WALK_PACK_FULL",
+      "de": "Beutel voll · Am Nest mit N teilen",
+      "en": "Bag full · Share at the nest with N"
+    },
+    {
+      "key": "WALK_FEW_BERRIES",
+      "de": "Für eine ganze Portion reicht es hier nicht.",
+      "en": "Too few berries for a full portion."
+    },
+    {
       "key": "WALK_SCAN",
       "de": "Nest gefunden · Jetzt scannen",
       "en": "Nest found · Scan it now"
