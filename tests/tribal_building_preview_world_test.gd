@@ -83,6 +83,28 @@ func _run() -> void:
 	plan = data.duplicate(true)
 	plan.stock.wood = 3
 	_expect(housing.camp_order(plan, "tent", recipes).order == "flint", "Tool guide skipped flint")
+	var sources = preload("res://world/tribe/local_resource_source_model.gd")
+	var areas: Node = tribe.resource_areas
+	plan.economy.erase(sources.FIELD)
+	var before_search: Dictionary = plan.duplicate(true)
+	var prior := [areas._source_village, areas._source_cursor, areas._source_failed]
+	areas._source_village = plan.id
+	areas._source_cursor = 28
+	areas._source_failed = false
+	panel._refresh_camp_plan(plan)
+	_expect(panel._camp_order == "flint" and panel._camp_step.disabled and "28/81" in panel._camp_step.text and plan == before_search, "Camp offered an uncommitted flint route")
+	areas._source_failed = true
+	panel._refresh_camp_plan(plan)
+	_expect(panel._camp_order == "retry_search" and not panel._camp_step.disabled, "Failed source save left a permanently locked plan")
+	var other: Dictionary = plan.duplicate(true)
+	other.id += "_different"
+	_expect(not areas.source_search(other).failed and areas.source_search(other).checked == 0, "Village switch inherited a failed scan")
+	sources.install(plan)
+	panel._refresh_camp_plan(plan)
+	_expect(areas.source_search(plan).is_empty() and panel._camp_order == "flint" and "28/81" not in panel._camp_step.text, "Completed source bank still shows an old scan")
+	areas._source_village = prior[0]
+	areas._source_cursor = prior[1]
+	areas._source_failed = prior[2]
 	plan.stock.flint = 2
 	_expect(housing.camp_order(plan, "tent", recipes).order == "tool", "Tool guide missed a complete recipe")
 	plan.tools = 1

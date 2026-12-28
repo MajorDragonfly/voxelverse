@@ -3748,6 +3748,16 @@
       "en": "Select residents first"
     },
     {
+      "key": "CAMP_FLINT_SEARCH",
+      "de": "Feuerstein suchen · {checked}/{total} Orte geprüft",
+      "en": "Looking for flint · {checked}/{total} sites checked"
+    },
+    {
+      "key": "CAMP_FLINT_RETRY",
+      "de": "Fundorte nicht gespeichert · Suche wiederholen",
+      "en": "Sites could not be saved · Search again"
+    },
+    {
       "key": "CAMP_FLINT_TRAVEL",
       "de": "Feuerstein unterwegs · {count} von {total} im Lager",
       "en": "Flint on the way · {count} of {total} in storage"

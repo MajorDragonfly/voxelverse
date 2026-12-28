@@ -2247,6 +2247,12 @@ msgstr "Hut · 2 beds"
 msgid "CAMP_SELECT"
 msgstr "Select residents first"
 
+msgid "CAMP_FLINT_SEARCH"
+msgstr "Looking for flint · {checked}/{total} sites checked"
+
+msgid "CAMP_FLINT_RETRY"
+msgstr "Sites could not be saved · Search again"
+
 msgid "CAMP_FLINT_TRAVEL"
 msgstr "Flint on the way · {count} of {total} in storage"
 

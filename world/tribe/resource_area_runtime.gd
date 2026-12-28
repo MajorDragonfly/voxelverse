@@ -30,6 +30,7 @@ var _source_clock: float = 0.0
 var _source_failed: bool = false
 const Source = Model.LocalSources
 const ADMISSION_STEPS: int = 2
+const SEARCH_RADIUS := 4
 
 func _ready() -> void:
 	_marker = MeshInstance3D.new()
@@ -210,6 +211,22 @@ func _process(_delta: float) -> void:
 	mesh.surface_end()
 	_marker.mesh = mesh
 
+## A missing survey is different from a completed survey with no free flint.
+## Only the committed bank exposes usable sources. Never expose proposals.
+func source_search(data: Dictionary) -> Dictionary:
+	if not data.anchor is Dictionary or data.economy.has(Source.FIELD): return {}
+	if int(data.economy.schema) not in [6, 7, Economy.SCHEMA]: return {}
+	var current: bool = _source_village == data.id
+	var side := SEARCH_RADIUS * 2 + 1
+	return {"checked": _source_cursor if current else 0, "total": side * side, "failed": current and _source_failed}
+
+func retry_source_search() -> void:
+	if not controller.is_active() or not source_search(controller.village()).get("failed", false): return
+	# Rebuild from the anchor on the next active tick, with the usual budget.
+	_source_village = ""
+	_source_clock = 0.0
+	controller.panel.refresh()
+
 func _admit_sources() -> void:
 	# Canonical admission follows the authoritative village lifecycle. UI-only
 	# frames during a frozen handoff/read probe may still refresh loose props.
@@ -225,8 +242,8 @@ func _admit_sources() -> void:
 		_source_proposals.clear()
 		_source_cursor = 0
 		_source_failed = false
-		for dy in range(-4, 5):
-			for dx in range(-4, 5): _source_candidates.append(Source.candidate(data.anchor, dx, dy))
+		for dy in range(-SEARCH_RADIUS, SEARCH_RADIUS + 1):
+			for dx in range(-SEARCH_RADIUS, SEARCH_RADIUS + 1): _source_candidates.append(Source.candidate(data.anchor, dx, dy))
 	if data.economy.has(Source.FIELD) or _source_failed: return
 	# Admission follows the fixed village, never camera visibility. The existing
 	# graph and physical floor certify up to two candidates per 0.25-second tick.
@@ -259,7 +276,13 @@ func _admit_sources() -> void:
 			_source_failed = true
 			return
 	# Publish sources/props only after the ordinary shared save transaction.
-	if not controller._save_economy(before): _source_failed = true
+	var previous_status: String = controller.status
+	if controller._save_economy(before):
+		# This background save is not a receipt for the player's last order.
+		controller.status = previous_status
+	else:
+		_source_failed = true
+	controller.panel.refresh()
 
 func source_workers(identity: String, change: int) -> bool:
 	if not controller.is_active() or change not in [-1, 1]: return false

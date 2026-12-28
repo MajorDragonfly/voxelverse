@@ -707,6 +707,9 @@ func _request_camp_step() -> void:
 	_refresh_camp_plan(controller.village())
 	# A delivery can land between mouse-down and release.
 	if _camp_plan.is_visible_in_tree() and not _camp_step.disabled and shown == _camp_order:
+		if shown == "retry_search":
+			controller.resource_areas.retry_source_search()
+			return
 		controller.request_panel_order(shown)
 
 func _refresh_camp_plan(data: Dictionary) -> void:
@@ -759,9 +762,20 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		button.disabled = get_tree().paused
 	_camp_step.disabled = step.is_empty() or controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 	var order: String = step.get("order", "")
+	var search: Dictionary = {}
+	if order == "flint" and not data.economy.has(Economy.LocalSources.FIELD):
+		# A paused carrier can still finish bringing imported flint home.
+		var trips := Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint, controller.selected)
+		if trips.missing > 0 and trips.orders.is_empty():
+			search = controller.resource_areas.source_search(data)
+			if search.get("failed", false): order = "retry_search"
 	if order != _camp_order:
 		_camp_order = order
 		Symbols.apply(_camp_step, ORDER_SYMBOLS.get(order, "stone"), 18)
+	if not search.is_empty():
+		_camp_step.text = Text.text("CAMP_FLINT_RETRY") if search.failed else Text.format_text("CAMP_FLINT_SEARCH", search)
+		_camp_step.disabled = not search.failed or controller.gathering_pending or get_tree().paused
+		return
 	_camp_step.text = Text.text("CAMP_SELECT")
 	if step.is_empty() or controller.selected.is_empty(): return
 	if order == "flint" and Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint).missing == 0:

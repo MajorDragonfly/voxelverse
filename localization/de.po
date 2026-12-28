@@ -2247,6 +2247,12 @@ msgstr "Hütte · 2 Plätze"
 msgid "CAMP_SELECT"
 msgstr "Wähle zuerst Bewohner aus"
 
+msgid "CAMP_FLINT_SEARCH"
+msgstr "Feuerstein suchen · {checked}/{total} Orte geprüft"
+
+msgid "CAMP_FLINT_RETRY"
+msgstr "Fundorte nicht gespeichert · Suche wiederholen"
+
 msgid "CAMP_FLINT_TRAVEL"
 msgstr "Feuerstein unterwegs · {count} von {total} im Lager"
 
