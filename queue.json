@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 921,
+  "revision": 922,
   "paused": false,
-  "intake_since_utc": "2026-12-28T21:16:27.000Z",
+  "intake_since_utc": "2026-12-28T21:35:15.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "10dbca9da56f5590a040f7e80804c6b7b7a0af4d",
       "head_sha": "69dc4eb4755df64aa184f1a801e16fa0fa75977e",
       "pr": 380,
-      "checkpoint": "M4 · #379 nach allen vier Pflichtprüfungen in main integriert und Tree verifiziert. #380 auf diesem Stand aktualisiert. Der Vergleich von Fell und Licht funktioniert wieder mit PT17. 36 Bilder in zwei Grafikmodi geprüft. #382 bestand alle vier Prüfungen gegen #381. #384 enthält die neue Vorauswahl beim Nestchor. Windows-Testpaket und zweisprachige Anleitung geprüft. #380 bis #384 noch nicht in main.",
+      "checkpoint": "M4 · #379 ist in main. #380 auf 69dc4eb in Prüfung. Danach #381 bis #384 nacheinander aktualisieren. Eigener Folgebranch agent/m4-far-call-20261228 auf #384 mit 64d6ee4 gesichert. Nestchor, Wachsamkeit und Kreaturenverhalten bestanden. Zweisprachiger Grafiktest mit Neustart auf Windows und OpenGL erfolgreich. Export und kombinierte Prüfung offen.",
       "blocker": null,
-      "updated_at": "2026-12-28T21:16:27.000Z",
+      "updated_at": "2026-12-28T21:35:15.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -6256,7 +6256,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "In der Kugelkampagne mit zwei verschiedenen Freunden Duette lernen, das erste Lied am Heimatnest aufführen, speichern und nach dem Neustart Fernruf mit Strg + V auswählen. Vorschlag, manuelles Umschalten und Rufweite in DE/EN auf beiden Auflösungen prüfen.",
+      "next_playable_step": "Den Fernruf im exportierten Spiel mit beiden Bewohnern, zwei Duetten und dem Neustart prüfen. Anschließend die Antwort eines laufenden Tiers im Gelände leichter verfolgbar machen, ohne verdeckte Tiere zu verraten.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -15859,7 +15859,7 @@
         "head_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
         "tree_sha": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
         "depends_on": 383,
-        "observed_at": "2026-12-28T21:16:27.000Z",
+        "observed_at": "2026-12-28T21:35:15.000Z",
         "official_gates": [
           {
             "id": 52384065688,
@@ -15867,13 +15867,6 @@
             "status": "completed",
             "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065688"
-          },
-          {
-            "id": 52384065766,
-            "name": "Desktop export validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065766"
           },
           {
             "id": 52384065675,
@@ -15885,9 +15878,16 @@
           {
             "id": 52384065700,
             "name": "Environment render validation",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065700"
+          },
+          {
+            "id": 52384065766,
+            "name": "Desktop export validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065766"
           }
         ],
         "stage_goal": "Am Heimatnest nach einem Neustart oder einer Aufführung mit einem offenen Lied fortfahren. Das zuletzt neu gelernte Duett und die freie Wahl mit C erhalten.",
@@ -16092,6 +16092,83 @@
           "source": 379,
           "notes": "Sieben Spielschritte, 14 Kampagnenbilder DE/EN, offline in Chromium mit Tastatur, Vergrößerung und fünf Fensterbreiten geprüft."
         }
+      },
+      "far_call": {
+        "stage": "M4-FAR-CALL",
+        "stage_goal": "Im regulären Spiel wählt C ein direkt anvisiertes Tier auch jenseits der alten Kamerareichweite. Nach dem Windlied bleibt der Weg zur nächsten Aufführung sichtbar.",
+        "branch": "agent/m4-far-call-20261228",
+        "head_sha": "64d6ee4f85b07895539364692411bf4845e222a3",
+        "basis_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
+        "tree_sha": "1f7668f5feca298e00b9da2c32befcf0f81e64be",
+        "depends_on": 384,
+        "status": "in_review_locally",
+        "observed_at": "2026-12-28T21:35:15.000Z",
+        "integrated": false,
+        "test_case": "Zwei Freundschaften, Duette und Windlied am Heimatnest, Neustart, Strg + V, C für die Liedwahl, Fernruf, angepeiltes Tier hinter einer näheren Kreatur. Mit Lied 27 m, ohne 18 m. Keine Vertrauenspunkte für das Rufen.",
+        "proof": "Sowohl die verdeckte Rückkehrhilfe als auch das zu kurze Kameraziel reproduziert. Der Regressionstest trennt das näher stehende vom getroffenen Tier und prüft das Ende des Bonus. Auf dem lokalen Gesamtstand ohne das aktualisierte Lichtprüfwerkzeug beide Sprachen im Spiel getestet. OpenGL, RTX 4070 Ti, 24 Bilder in 1280 × 720 und 1920 × 1080 bei 100 und 150 Prozent. 22,02 m Abstand. Nur mit aktivem Fernruf antwortete das anvisierte Tier, auch wenn die automatische Auswahl ein anderes bevorzugte. Kontrollierte Besetzung und Eingaben.",
+        "local": {
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "commit": "4343952362e8f40c320224d5356aec66ce2cb51d",
+          "tree": "1f7668f5feca298e00b9da2c32befcf0f81e64be",
+          "source_sha256": "35a53adfce21758a325b96328d4730546b8d54ea7d4c8bc5f223c56092a1729b",
+          "tests": [
+            "nest_chorus_test",
+            "wildlife_vigilance_test",
+            "creature_behavior_gameplay_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.563,
+              "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 33.016,
+              "log_sha256": "4cbbc421940d1647bdc749b93cffd964e69c634c7df7fc80383ae8b39678232c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_vigilance_test",
+              "passed": true,
+              "seconds": 23.594,
+              "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_behavior_gameplay_test",
+              "passed": true,
+              "seconds": 15.61,
+              "log_sha256": "35158060854a01cd5ad99b2ae85d2a27d8d43f9c2c4cf11455d5c50ed78e1012",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "preview": {
+          "sha": "9cec36d4c7b28b0284e9d5fc998080004520ff1f",
+          "tree": "1e1324b3029681ef7fdaed477dd544b0b9bd181d",
+          "parent": "c17850b29e99eb55207dcad691a019c95d400823",
+          "list": [
+            "creatures/behavior/nest_chorus.gd",
+            "creatures/behavior/player_behavior_controller.gd",
+            "creatures/player/player_controller_v2.gd",
+            "tests/nest_chorus_test.gd",
+            "ui/encounter_prompt.gd"
+          ],
+          "open_gl_commit": "c17850b29e99eb55207dcad691a019c95d400823"
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests nest_chorus_test wildlife_vigilance_test creature_behavior_gameplay_test",
+        "open": "Weitere Integrationsprüfungen, zweiter Renderer und Win64-Export des kombinierten Standes. Danach PR auf #384 und offizielle Prüfungen. Ziel-PC, Bildrate und freie Spielprobe bleiben offen."
       }
     }
   ],
@@ -16146,20 +16223,20 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-28T21:16:27.000Z",
-    "updated_at": "2026-12-28T21:16:27.000Z",
+    "last_handoff_at": "2026-12-28T21:35:15.000Z",
+    "updated_at": "2026-12-28T21:35:15.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-28T21:16:27.000Z",
-      "received": 1,
+      "started": "2026-12-28T21:35:15.000Z",
+      "received": 2,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-28T21:16:32.000Z"
+      "completed_at": "2026-12-28T21:35:17.000Z"
     },
     "handoff": {
-      "at": "2026-12-28T21:16:27.000Z",
+      "at": "2026-12-28T21:35:15.000Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-PIXEL-DAYLIGHT",
@@ -16273,9 +16350,16 @@
         "tree_sha": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
         "branch": "agent/m4-nest-encore-20261228",
         "status": "waiting_ci"
+      },
+      "far_call": {
+        "branch": "agent/m4-far-call-20261228",
+        "head_sha": "64d6ee4f85b07895539364692411bf4845e222a3",
+        "basis_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
+        "tree_sha": "1f7668f5feca298e00b9da2c32befcf0f81e64be",
+        "next": "Weitere Integrationsprüfungen, zweiter Renderer und Win64-Export des kombinierten Standes. Danach PR auf #384 und offizielle Prüfungen. Ziel-PC, Bildrate und freie Spielprobe bleiben offen."
       }
     }
   },
-  "updated_at": "2026-12-28T21:16:27.000Z",
+  "updated_at": "2026-12-28T21:35:15.000Z",
   "current_milestone": "M4 · Kreaturenphase und Tageslicht"
 }
