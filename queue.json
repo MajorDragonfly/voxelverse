@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 933,
+  "revision": 934,
   "paused": false,
-  "intake_since_utc": "2026-12-28T23:38:55.000Z",
+  "intake_since_utc": "2026-12-28T23:51:36.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
       "head_sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
       "pr": 382,
-      "checkpoint": "M4 · #382 wartet auf aktuelle CI. Acht Windows-Prüfungen auf identischem Tree bestanden. M5 · Nach dem Streifzug mit echten Lieferungen aus dem ersten Dorf die dauerhafte Selbstversorgung erreicht, mit Pause und Neustart bestätigt. Feuersteinsuche und Wiederholung nach Speicherfehler korrigiert. Integrierte Dorfprüfung auf aktualisiertem Tree und Windows-Export. Grafik in beiden Sprachen und Größen prüfen. Danach PR auf #387. Weitere Schritte mit Hütten und dauerhaftem Wachstum im weitergespielten Dorf.",
+      "checkpoint": "M4 · #381 in main, #382 auf aktueller Basis in CI. #386 auf alter Basis mit vier grünen Gates. M5 · #388 auf #387 eröffnet. Erstes Lager in Windows-Testversion mit Brunnen und Garten bis zur gesicherten Selbstversorgung gespielt und erneut geladen. Sieben kombinierte und zehn Paketprüfungen erfolgreich. M5 → M6 · Mit der versorgten Gründergruppe Hütten errichten und vier bis sechs Dorfbewohner erreichen. Den Bauplan nach dem vierten Schlafplatz weiter nutzbar machen. Fortschritt und echte Hindernisse beim Zuzug anzeigen. Belegung, Auftrag, Nahrung und Wasser vor und nach Neustart prüfen.",
       "blocker": null,
-      "updated_at": "2026-12-28T23:38:55.000Z",
+      "updated_at": "2026-12-28T23:51:36.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2033,7 +2033,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Die vier Pflichtprüfungen für #382 auf e8f5365 gegen main ec51875 und Review-Hinweise prüfen. Nach Integration #383 bis #387 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann der frühe Dorfplan. Ältere Prüfungen gelten für ihre jeweiligen Stände. Referenz-PC-Abnahme offen.",
+      "next_step": "Die vier Pflichtprüfungen für #382 auf e8f5365 gegen main ec51875 und Review-Hinweise prüfen. Nach Integration #383 bis #388 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Ältere Prüfungen gelten für ihre jeweiligen Stände. Referenz-PC-Abnahme offen.",
       "stage_test_case": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
       "stage_testcase": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
       "common_integration": {
@@ -5400,18 +5400,18 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
         },
         {
-          "id": 52407745981,
-          "name": "Desktop export validation",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
-        },
-        {
           "id": 52407745963,
           "name": "Environment render validation",
           "status": "queued",
           "conclusion": null,
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"
+        },
+        {
+          "id": 52407745981,
+          "name": "Desktop export validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
         }
       ],
       "ci_failure_history": [
@@ -5509,7 +5509,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "Integrierte Dorfprüfung auf aktualisiertem Tree und Windows-Export. Grafik in beiden Sprachen und Größen prüfen. Danach PR auf #387. Weitere Schritte mit Hütten und dauerhaftem Wachstum im weitergespielten Dorf.",
+      "next_playable_step": "M5 → M6 · Mit der versorgten Gründergruppe Hütten errichten und vier bis sechs Dorfbewohner erreichen. Den Bauplan nach dem vierten Schlafplatz weiter nutzbar machen. Fortschritt und echte Hindernisse beim Zuzug anzeigen. Belegung, Auftrag, Nahrung und Wasser vor und nach Neustart prüfen.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -6724,7 +6724,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-28T23:38:55.000Z",
+      "checks_observed_at": "2026-12-28T23:51:36.000Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -9879,18 +9879,18 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
         },
         {
-          "id": 52407745981,
-          "name": "Desktop export validation",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
-        },
-        {
           "id": 52407745963,
           "name": "Environment render validation",
           "status": "queued",
           "conclusion": null,
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"
+        },
+        {
+          "id": 52407745981,
+          "name": "Desktop export validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
         }
       ],
       "observed_at": "2026-12-28T23:25:01.000Z",
@@ -12154,10 +12154,10 @@
         "official_gates": [
           {"id":52407745917,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917"},
           {"id":52407745915,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"},
-          {"id":52407745981,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"},
-          {"id":52407745963,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"}
+          {"id":52407745963,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"},
+          {"id":52407745981,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"}
         ],
-        "observed_at": "2026-12-28T23:38:55.000Z",
+        "observed_at": "2026-12-28T23:51:36.000Z",
         "delivery": {
           "windows": "Voxelverse-2026-12-27-Wildreiche-Win64.zip",
           "bytes": 47245422,
@@ -12911,7 +12911,7 @@
         "tree_sha": "93fa831ff18e71c85343835f2e18db2a822950a5",
         "basis_sha": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
         "depends_on": 385,
-        "observed_at": "2026-12-28T23:38:55.000Z",
+        "observed_at": "2026-12-28T23:51:36.000Z",
         "status": "waiting_ci",
         "integrated": false,
         "proof": "Fehler mit der Eingabe G an einem natürlichen Strauch reproduziert. Beerenstand 30 → 15 → 0, Tasche 0 → 1 → 2, Dorfvorrat vor der Änderung 0. OpenGL-Vorprobe mit vorbereiteten Positionen und separatem Neustart ergab jetzt 2 Nahrung, 0 Wasser, unveränderte Fundstelle 48, drei Bewohner und Holzauftrag. DE/EN 1280 × 720 und 1920 × 1080. Danach Breite der Überschrift bei großer Schrift angepasst. Endgültige Grafikprüfung offen. Anschließend den Hinweis zum dauerhaften Wechsel vorgezogen und Tastaturbedienung ergänzt. Übersetzung und Epochenübergabe bestanden.",
@@ -13079,8 +13079,8 @@
         "official_gates": [
           {"id":52398882059,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882059"},
           {"id":52398882195,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882195"},
-          {"id":52398881965,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52398881965"},
-          {"id":52398882064,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882064"}
+          {"id":52398882064,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882064"},
+          {"id":52398881965,"name":"Godot validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52398881965"}
         ]
       },
       "guide_recall": {
@@ -13090,7 +13090,7 @@
         "basis_sha": "8fc6617d1acfcfefe58d78d30275eb0aaca925d3",
         "head_sha": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
         "tree_sha": "0de8e0f4f87fa19b66c60ecb8aec2fa4d30b224d",
-        "observed_at": "2026-12-28T23:38:55.000Z",
+        "observed_at": "2026-12-28T23:51:36.000Z",
         "status": "waiting_ci",
         "integrated": false,
         "test_case": "Ein wartender Freund beantwortete C vier Sekunden lang ohne sich zu nähern (4,82 m). Jetzt kehrt er auf 2,83 m zurück und führt nach der Antwort zum selben Fund. Keine zweite Entdeckung. Gefahr, Nahrung und Revier beachten.",
@@ -13356,10 +13356,10 @@
         "pr": 387,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/387",
         "official_gates": [
-          {"id":52406104406,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104406"},
           {"id":52406104383,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104383"},
-          {"id":52406104535,"name":"Environment render validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104535"},
-          {"id":52406104563,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563"}
+          {"id":52406104563,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563"},
+          {"id":52406104535,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104535"},
+          {"id":52406104406,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104406"}
         ]
       },
       "camp_supply": {
@@ -13379,14 +13379,147 @@
           "world/tribe/resource_area_runtime.gd",
           "world/tribe/tribe_controller.gd"
         ],
-        "observed_at": "2026-12-28T23:38:55.000Z",
+        "observed_at": "2026-12-28T23:51:36.000Z",
         "preview": {
           "sha": "09be5fb6efc419b4c2532bd6dbdc94eec2692b25",
           "tree": "f724e013c07ad4b30da444421ec0b55b03d8b716",
           "parent": "05e1b1395f0b21c23c60785c5dba49fe0882969b",
-          "source": "a5beb3acd177a4707bebc681382f248dada1bf2e"
+          "source": "a5beb3acd177a4707bebc681382f248dada1bf2e",
+          "source_sha256": "179c81350d7bd60ea2da8c75cc4a79578caf2a13afc422dfdc688a53757a23e4",
+          "tests": [
+            "tribal_building_preview_world_test",
+            "flint_tool_test",
+            "r33_05_local_sources_test",
+            "tribal_playtest_test",
+            "tribe_localization_test",
+            "village_work_observation_test",
+            "tribal_age_economy_contract_test"
+          ],
+          "checks": [
+            {"name":"source_contracts","passed":true,"seconds":0.593,"log_sha256":"ebdbd2a930a625194d5bf5a0eef9d09aac6ce3fe942e3b7880a916efe89d4867","source_status":"unchanged"},
+            {"name":"import","passed":true,"seconds":22.391,"log_sha256":"d62ddaf94c37a9ee214fab4ce4068e72ad65d760a6a2c99df40058d797ca8d0c","source_status":"import_preparation"},
+            {"name":"art_sources","passed":true,"seconds":6.875,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
+            {"name":"tribal_building_preview_world_test","passed":true,"seconds":23.735,"log_sha256":"995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7","source_status":"unchanged"},
+            {"name":"flint_tool_test","passed":true,"seconds":8,"log_sha256":"8972f176edb8d728870ffc3342e4c79bb5db4f193169c6fec4dc8fcc5fd304e7","source_status":"unchanged"},
+            {"name":"r33_05_local_sources_test","passed":true,"seconds":12.297,"log_sha256":"f68ef9d28c59989d3973de9ca1bf4d7ab644923b22e688be1af76c76481bec1c","source_status":"unchanged"},
+            {"name":"tribal_playtest_test","passed":true,"seconds":94.64,"log_sha256":"a41817cfc7860da07d06176892a00f809c0efecc99c0af75196c8b8544f6f4b1","source_status":"unchanged"},
+            {"name":"tribe_localization_test","passed":true,"seconds":42.515,"log_sha256":"178055bc3855f8d388f6dfc5395c3b062a84ab9fb4ebf328d39b862a3645fa28","source_status":"unchanged"},
+            {"name":"village_work_observation_test","passed":true,"seconds":6.375,"log_sha256":"af3b1b16afdd2bd3b23c86e635a1df4cbd96c5744b4cf02187ed124f160b3f78","source_status":"unchanged"},
+            {"name":"tribal_age_economy_contract_test","passed":true,"seconds":6.375,"log_sha256":"98eccf94b60c10ab83af13e8cf4c9611dae2064ae4310e50b417dfe7099565ff","source_status":"unchanged"},
+            {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
+          ],
+          "package": [
+            {"name":"export","passed":true,"seconds":18.11,"exit_code":0,"marker":"","log_sha256":"ee28640b8a9b802e404ba1538b00544fff694ab59f1dafb12ef90f8fd121abd1","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+            {"name":"menu","passed":true,"seconds":4.83,"exit_code":0,"marker":"-main_menu.scn","log_sha256":"7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4","engine":"Voxelverse.exe"},
+            {"name":"input","passed":true,"seconds":15.3,"exit_code":0,"marker":"MENU_INPUT_PASSED","log_sha256":"209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba","engine":"Voxelverse.exe"},
+            {"name":"creature","passed":true,"seconds":26.53,"exit_code":0,"marker":"SPHERICAL_CREATURE_PASSED","log_sha256":"1f391bd454b6052e1746bb32be8fddbcfa3ce7d313da7697898e6ba70914b09c","engine":"Voxelverse.exe"},
+            {"name":"water","passed":true,"seconds":51.14,"exit_code":0,"marker":"\"test\":\"home_group_water_world\"","log_sha256":"bc6e4990d37cca8192bf014f61304a0d8f18b6978fd9592cdbf3681f10d03b5b","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+            {"name":"nest","passed":true,"seconds":24.62,"exit_code":0,"marker":"\"passed\":true","log_sha256":"904c382dd3341ad9833edd59d4331d09004ed94a9229829e895d626137c3f934","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+            {"name":"frontend","passed":true,"seconds":56.77,"exit_code":0,"marker":"FRONTEND_PASSED","log_sha256":"1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc","engine":"Voxelverse.exe"},
+            {"name":"planet","passed":true,"seconds":7.89,"exit_code":0,"marker":"PLANET_LAB_READY","log_sha256":"be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326","engine":"Voxelverse.exe"},
+            {"name":"tribe","passed":true,"seconds":27.45,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+            {"name":"tribe_restart","passed":true,"seconds":13.16,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12","engine":"Godot_v4.6.3-stable_win64_console.exe"}
+          ],
+          "bundle": {
+            "guide": {
+              "filename": "Voxelverse-Erstes-Lager.html",
+              "sha256": "a8a18f80bfb96a9ddec77f96154536d70fa8ebda675892bb77f5b595208080aa",
+              "views": 28,
+              "creature_source": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
+              "village_source": "b3b725865484f23a35e8b92c795ff869fadc59e5"
+            },
+            "filename": "Voxelverse-2026-12-29-Erstes-Lager-Win64.zip",
+            "bytes": 73651880,
+            "zip_sha256": "39e0d1dbd929323dc6307e3a036d81d83ccfc4a69ab7ab327b240b3e44c9cf7f",
+            "pck_sha256": "5788a71c38ca7fb6c4ad13694607242afc73615e2ec99a1f60c4caed1e591a86",
+            "tree": "f724e013c07ad4b30da444421ec0b55b03d8b716",
+            "checks": [
+              "export",
+              "menu",
+              "input",
+              "creature",
+              "water",
+              "nest",
+              "frontend",
+              "planet",
+              "tribe",
+              "tribe_restart"
+            ]
+          },
+          "graphics": [
+            {
+              "api": "OpenGL",
+              "source": "project",
+              "gpu": "NVIDIA GeForce RTX 4070 Ti",
+              "views": 14,
+              "locales": [
+                "de",
+                "en"
+              ],
+              "screens": [
+                "1280x720 100%",
+                "1280x720 150%",
+                "1920x1080 150%"
+              ],
+              "logs": {
+                "intro": "bf714db9d34d118e9b496ab0c85325bd8609b31e8e913bcaec81fc6179bf38c5"
+              }
+            },
+            {
+              "api": "Direct3D 12",
+              "source": "pack",
+              "gpu": "NVIDIA GeForce RTX 4070 Ti",
+              "views": 14,
+              "locales": [
+                "de",
+                "en"
+              ],
+              "screens": [
+                "1280x720 100%",
+                "1280x720 150%",
+                "1920x1080 150%"
+              ],
+              "logs": {
+                "intro": "9700897c55f5835e6fe2a66808300c5c9c35f3a8431276f57240146e955efa7a"
+              }
+            },
+            {
+              "api": "Direct3D 12",
+              "source": "pack",
+              "gpu": "NVIDIA GeForce RTX 4070 Ti",
+              "views": 36,
+              "locales": [
+                "de",
+                "en"
+              ],
+              "screens": [
+                "1280x720 100%"
+              ],
+              "logs": {
+                "camp": "2a4b22abff0d98e87914a4b676dd847d0b7a14a989662e3e827e1c2123df9c3c",
+                "back": "0541814a6f864a3e0dadc6f0e2294407b9b63a489e24916aa4e24d9ae42143e5",
+                "live": "940ff750add34b08a3a9aae2d442c73bce5d1651c4515c821997fb88fc78e8c8",
+                "village": "5d0c21402d506c71258b522145c38b79858d332b541e7eec44777856c7842399"
+              }
+            }
+          ],
+          "failed_save": {
+            "source": "project",
+            "injected_save_failure": true,
+            "api": "Direct3D 12",
+            "before": 23,
+            "after": 21,
+            "log_sha256": "e18efddb4493780205f853a52ab7d9adf824a6f76a2b8cdcf0ddcfc83ffd0248"
+          },
+          "harness": {
+            "camp_tour.gd": "c5ec123faa97cc730c283c9c720e219f358c56559ad4584c75141af92f37bac7",
+            "camp_switch_final.gd": "9769aa80ae60a7c333bbe57faf50729ba52bbe90c6a56b79ba2ee0f6eeb07a2d",
+            "camp_retry_status.gd": "699b58663dd112114433672c6b0c754eba2e7dbaca811f5648f357b949dac56b"
+          },
+          "passed": true,
+          "trial": "Automatisierter Spielstand aus dem Streifzug auf Seed 15838 nach der ersten Mahlzeit. Drei Gründer. Bei dreifachem Tempo im exportierten Paket auf RTX 4070 Ti Feuersteinsuche 26/81 abgewartet, zwei von 23 geholt, Werkzeug, Brunnen mit freier Platzierung und Wurzelgarten. Nach Kaltstart 12 Nahrung und 6 Wasser. Aufträge aus Sicherung. Ernte nachgewachsen. Pause hält die Simulation an. Nach weiteren 592 Spielsekunden 180/180, gegessen 3/3, getrunken 3/3, 38 Nahrung, 10 Wasser. Nächster Kaltstart mit Versorgung und unterwegs befindlichem Wasser, danach 38 und 12. Identitäten erhalten, keine zweite Belohnung. DE und EN, je 14 Ansichten OpenGL und Direct3D 12 für den Plan, 36 weitere Ansichten im Paket. Offline-Spielhilfe für beide Abschnitte mit 28 Aufnahmen in fünf Fensterbreiten und zwei Sprachen geprüft."
         },
-        "status": "prepared",
+        "status": "waiting_ci",
         "goal": "Früher Zugang zum Versorgungsplan und klare Unterscheidung zwischen Vorrat und Material auf dem Rückweg. Der Bau verbraucht nur tatsächlich gelieferten Bestand.",
         "initial": {
           "local": "480dc4855b39f95719a354b36e7a168c830029f9",
@@ -13428,7 +13561,7 @@
         },
         "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_building_preview_world_test tribe_localization_test tribal_age_economy_contract_test",
         "proof": "Bauplan ab Gründung wechseln, kein Auftrag beim Blättern, kein doppeltes Sammeln bei ausreichenden Lieferungen. Wartende, blockierte oder bereits gebundene Träger zählen nicht. Nach dem Laden ganze Stückzahlen. Bauprobe und Stammesstart mit Holz, zwei Feuersteinen und Neustart bestanden.",
-        "open": "Integrierte Dorfprüfung auf aktualisiertem Tree und Windows-Export. Grafik in beiden Sprachen und Größen prüfen. Danach PR auf #387. Weitere Schritte mit Hütten und dauerhaftem Wachstum im weitergespielten Dorf.",
+        "open": "CI und Integration in Reihenfolge, freie Spielprobe, Bildrate und Abnahme am Referenz-PC.",
         "plan": {
           "head_sha": "a15e26d48e0b670aed01afb57e7141947bc56c6d",
           "tree_sha": "ccef0245e074d4513e525138b1216ca54001da44",
@@ -13517,7 +13650,15 @@
           "camp_first_visible.gd": "fcac8c89103c9ddb2f32f18b861b033aa381445cc733c356c6927c2540e71a04",
           "camp_retry_status.gd": "699b58663dd112114433672c6b0c754eba2e7dbaca811f5648f357b949dac56b"
         },
-        "graphics": "Direct3D 12 RTX 4070 Ti im Projekt bei 1280 × 720, EN 150 Prozent. Isolierter Speicherausfall erneut getestet. Keine Teilbuchung, Pause und Enter zur Wiederholung, nach erfolgreichem Abschluss kein alter Fehler mehr. 23 → 21 Quellen bei zwei gelieferten Feuersteinen. Erneute Suche füllt keine erschöpfte Quelle auf."
+        "graphics": "Direct3D 12 RTX 4070 Ti im Projekt bei 1280 × 720, EN 150 Prozent. Isolierter Speicherausfall erneut getestet. Keine Teilbuchung, Pause und Enter zur Wiederholung, nach erfolgreichem Abschluss kein alter Fehler mehr. 23 → 21 Quellen bei zwei gelieferten Feuersteinen. Erneute Suche füllt keine erschöpfte Quelle auf.",
+        "pr": 388,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/388",
+        "official_gates": [
+          {"id":52411667770,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667770"},
+          {"id":52411667706,"name":"Project dashboard","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667706"},
+          {"id":52411667718,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667718"},
+          {"id":52411667802,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667802"}
+        ]
       }
     }
   ],
@@ -13572,20 +13713,20 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-28T23:38:55.000Z",
-    "updated_at": "2026-12-28T23:38:55.000Z",
+    "last_handoff_at": "2026-12-28T23:51:36.000Z",
+    "updated_at": "2026-12-28T23:51:36.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-28T23:38:55.000Z",
-      "received": 1,
+      "started": "2026-12-28T23:51:36.000Z",
+      "received": 3,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-28T23:38:57.000Z"
+      "completed_at": "2026-12-28T23:51:39.000Z"
     },
     "handoff": {
-      "at": "2026-12-28T23:38:55.000Z",
+      "at": "2026-12-28T23:51:36.000Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-WILD-REALMS",
@@ -13741,10 +13882,12 @@
         "branch": "agent/m5-first-supplies-20261229",
         "head_sha": "b3b725865484f23a35e8b92c795ff869fadc59e5",
         "tree_sha": "9b4b43b75d014822bf29ae5a8bbf4b9b6605325a",
-        "next": "Integrierte Dorfprüfung auf aktualisiertem Tree und Windows-Export. Grafik in beiden Sprachen und Größen prüfen. Danach PR auf #387. Weitere Schritte mit Hütten und dauerhaftem Wachstum im weitergespielten Dorf."
+        "next": "M5 → M6 · Mit der versorgten Gründergruppe Hütten errichten und vier bis sechs Dorfbewohner erreichen. Den Bauplan nach dem vierten Schlafplatz weiter nutzbar machen. Fortschritt und echte Hindernisse beim Zuzug anzeigen. Belegung, Auftrag, Nahrung und Wasser vor und nach Neustart prüfen.",
+        "pr": 388,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/388"
       }
     }
   },
-  "updated_at": "2026-12-28T23:38:55.000Z",
+  "updated_at": "2026-12-28T23:51:36.000Z",
   "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
