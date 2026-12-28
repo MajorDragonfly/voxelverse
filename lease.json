@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "epoch": 119,
-  "owner": "codex-win-m4-20261228-2005-bc91",
-  "task_id": "USER-0007",
-  "acquired_at": "2026-12-28T20:05:28.000Z",
-  "updated_at": "2026-12-28T20:18:17.000Z",
-  "expires_at": "2026-12-28T21:35:28.000Z",
+  "owner": null,
+  "task_id": null,
+  "acquired_at": null,
+  "updated_at": null,
+  "expires_at": null,
   "renewed_at": null,
-  "base_tree_sha": "38ee8085a717cbb85dc064fb56e98aec78166e64"
+  "base_tree_sha": "98190ce8a949f652134bfd0b6176f76b0d10e44e"
 }
