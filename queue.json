@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 917,
+  "revision": 918,
   "paused": false,
   "intake_since_utc": "2026-12-28T15:09:12.928Z",
   "next_task_number": 8,
@@ -36,11 +36,11 @@
       "status": "waiting_ci",
       "branch": "agent/m4-grounded-live-wildlife-20261226",
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
-      "head_sha": "a7833288851a921dabb755b900711a244fc06c20",
+      "head_sha": "931a7a4d31717c3681cda42dd1689bbc9641aefa",
       "pr": 379,
-      "checkpoint": "M4 #379: Quelltests, Win64-Export und Dashboard auf a783328 grün. GL-Kugelprobe meldet ausgetauschtes Tier bei Wiederbelebung. #382: Startwelt hat nicht zwei Nester; Eierträger-Testwand kollidiert mit Umstehenden. #383 vier Gates auf gestapelter Basis grün. Originalprotokolle gesichert; keine Übernahme.",
+      "checkpoint": "M4: #379 und #382 haben gezielte Korrekturen der fehlgeschlagenen Spielproben. Wiederbelebung verlangt durchgehend dasselbe Tier und Modell bei erlaubter Nah-/Fernübergabe. Wildreiche behält zwei echte Startnester in der Referenzwelt und eine reale blockierte Eierlieferung ohne überlappende Prüfsperre. Neue vollständige Prüfungen laufen; nichts integriert. #383 vier Prüfungen am bisherigen gestapelten Stand grün, danach aktuelle Basis erforderlich.",
       "blocker": null,
-      "updated_at": "2026-12-28T15:11:05.279Z",
+      "updated_at": "2026-12-28T15:13:08.671Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -159,7 +159,15 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131466",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131440",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131444",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131499"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131499",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257377",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257443",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257356",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257423",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323274501",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323274650",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323274414",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323274510"
       ],
       "stages": [
         {
@@ -2402,7 +2410,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Wiederbelebung im selben Weltgebiet von zulässiger Nah-/Fernübergabe unterscheiden; #382 getrennt prüfen und konkrete Testaufbauten reparieren.",
+      "next_step": "Auf #379 931a7a4 zuerst Tier-/Nestproben, Wiederbelebung und alle vier aktuellen Gates inkl. echter DE/EN-Sichtprüfung/Win64 prüfen; erst dann abhängig #380 Tageslicht, #381 Bewegungen, #382 Wildreiche (68b0bf6 mit Nest-/Eierträgerprobe) und #383 Planetenfauna nacheinander auf main führen. Native Ziel-PC- und Spielspaßprüfung separat offen.",
       "stage_test_case": "Vertikale und horizontale Bewegung und Gelenke mit bestehender Werkstatt; DE/EN 720p und 1080p. Ankunft, Kamerawechsel/Scan und Übergabe an dieselbe Kreatur ohne Leerbild, physische Begrenzung oder Speicherverhalten zu ändern.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -6101,31 +6109,31 @@
       "current_official_runs": [
         {
           "name": "Desktop export validation",
-          "id": 52128197246,
-          "status": "queued",
+          "id": 52323257377,
+          "status": "in_progress",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197246"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257377"
         },
         {
           "name": "Project dashboard",
-          "id": 52128197271,
-          "status": "queued",
+          "id": 52323257443,
+          "status": "in_progress",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197271"
-        },
-        {
-          "name": "Environment render validation",
-          "id": 52128197187,
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197187"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257443"
         },
         {
           "name": "Godot validation",
-          "id": 52128197192,
-          "status": "queued",
+          "id": 52323257356,
+          "status": "in_progress",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197192"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257356"
+        },
+        {
+          "name": "Environment render validation",
+          "id": 52323257423,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257423"
         }
       ],
       "ci_failure_history": [
@@ -8295,7 +8303,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "52dc410d4147359a240f394211d66083a97b324d",
+      "tree_sha": "e4019613d286803c8a26ec8e311596667e1e6fee",
       "main_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "candidate_tree": "e7ea4fe189405fec7a98f9300a3d1333e97a094f",
       "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/379",
@@ -13066,7 +13074,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "#379 auf a783328 mit exaktem main-Prüfmerge, vier vollständigen Gates, aktueller Bild- und Win64-Abnahme, Reviews; anschließend #380 und #381 in ihrer Reihenfolge auf tatsächliches main umstellen. #382 auf 356314f zuerst Tier-/Nesttests und Jagdprobe (Fressen, Entladen, Kaltstart) prüfen, danach mit allen Vorgängern abnehmen.",
+      "next": "Auf #379 931a7a4 zuerst Tier-/Nestproben, Wiederbelebung und alle vier aktuellen Gates inkl. echter DE/EN-Sichtprüfung/Win64 prüfen; erst dann abhängig #380 Tageslicht, #381 Bewegungen, #382 Wildreiche (68b0bf6 mit Nest-/Eierträgerprobe) und #383 Planetenfauna nacheinander auf main führen. Native Ziel-PC- und Spielspaßprüfung separat offen.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -14426,11 +14434,11 @@
         "base_tree": "9c9ecaad63c38335e92fe1205fda7d5b5d2eac06",
         "branch": "agent/m4-grounded-live-wildlife-20261226",
         "status": "waiting_ci",
-        "updated_at": "2026-12-27T15:13:56.015Z",
+        "updated_at": "2026-12-28T15:13:08.671Z",
         "goal": "Kreatur auf der Bühne aufrecht mit Bodenkontakt bearbeiten. Tiere im Blickfeld vollständig mit echten Gliedmaßen und sichtbarer Fortbewegung statt statischer Ersatzkörper darstellen.",
         "acceptance": "Vertikal und horizontal ziehen, Gelenke bearbeiten und stehen. Entfernte Tiere mit Modell und Gang beim Kameraschwenk, Übergabe in die Nähe ohne Dopplung oder Positionssprung, Pause und Herkunft prüfen.",
-        "head": "a7833288851a921dabb755b900711a244fc06c20",
-        "tree": "52dc410d4147359a240f394211d66083a97b324d",
+        "head": "931a7a4d31717c3681cda42dd1689bbc9641aefa",
+        "tree": "e4019613d286803c8a26ec8e311596667e1e6fee",
         "local": "7ff8a6d5e265a31a35117cecfd075a1c9c16a535",
         "paths": [
           "creatures/editor/creature_editor.gd",
@@ -14543,31 +14551,31 @@
         "official_gates": [
           {
             "name": "Desktop export validation",
-            "id": 52128197246,
-            "status": "queued",
+            "id": 52323257377,
+            "status": "in_progress",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197246"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257377"
           },
           {
             "name": "Project dashboard",
-            "id": 52128197271,
-            "status": "queued",
+            "id": 52323257443,
+            "status": "in_progress",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197271"
-          },
-          {
-            "name": "Environment render validation",
-            "id": 52128197187,
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197187"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257443"
           },
           {
             "name": "Godot validation",
-            "id": 52128197192,
-            "status": "queued",
+            "id": 52323257356,
+            "status": "in_progress",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197192"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257356"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 52323257423,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323257423"
           }
         ],
         "source_checks": [
@@ -14654,7 +14662,10 @@
           "run": 52128197187,
           "job": 161188781495,
           "log": "history/USER-0007/m4-20261228/pr379-161188781495.log"
-        }
+        },
+        "previous_head": "a7833288851a921dabb755b900711a244fc06c20",
+        "head_sha": "931a7a4d31717c3681cda42dd1689bbc9641aefa",
+        "respawn_fix": "Gleiche Welt, gleicher kanonischer Tierdatensatz und eingefrorener Bauplan, dasselbe sichtbare Modell und genau eine aktive Darstellung nach Wiederbelebung. Eine reguläre Übergabe des vorhandenen Modells zwischen Fern- und Nahsimulation ist erlaubt."
       },
       "pixel_daylight": {
         "packet": "M4-PIXEL-DAYLIGHT",
@@ -15084,12 +15095,12 @@
         "goal": "Stärker unterscheidbare Tiere, weniger Begegnungen, seltene Alphas und sehr seltene furchteinflößende oder majestätische Bestien.",
         "acceptance": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
         "status": "waiting_ci",
-        "updated_at": "2026-12-27T15:13:56.015Z",
+        "updated_at": "2026-12-28T15:13:08.671Z",
         "checkpoint": "M4-WILD-REALMS #382 auf #381. 13 Wildtierformen und zwei Bestien. Sechs Vergleichsstrecken mit 565 → 124 Wildtieren im 20-m-Radius, 19 Bestien bei zusätzlicher Prüfung von 16.384 Weltzellen. 17 lokale Spieltests, 60 Bildpaare und 14 Proben am Datenpaket bestanden. Win64-Testversion, Video und interaktive Galerie bereit. GitHub-Prüfungen laufen.",
         "next_step": "Ausstehende Prüfungen von #381 und #382 nachverfolgen. Erst #379 und #380 integrieren, anschließend #381 und #382 auf main mit aktuellen Pflichtprüfungen prüfen. Native Windows- und Ziel-PC-Abnahme offen.",
         "local": "bf33a8e25f709c2a870dbec893e19b459291364b",
-        "head": "356314fd0812e4ca971f20471c60ca80c4d3980e",
-        "tree": "19427822c155f3088202c7263d013daa2944372b",
+        "head": "68b0bf6da404e1ed87a4b6d8f91ce5e09274dedf",
+        "tree": "ec076096fb9230fdfbf37b82a83a42b53567fbd7",
         "paths": [
           "creatures/editor/creature_sculpt_surface.gd",
           "creatures/wildlife/procedural_wildlife_v7.gd",
@@ -15121,35 +15132,35 @@
         ],
         "pr": 382,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/382",
-        "head_sha": "356314fd0812e4ca971f20471c60ca80c4d3980e",
+        "head_sha": "68b0bf6da404e1ed87a4b6d8f91ce5e09274dedf",
         "official_gates": [
           {
-            "name": "Project dashboard",
-            "id": 52128131466,
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131466"
-          },
-          {
-            "name": "Environment render validation",
-            "id": 52128131440,
+            "name": "Godot validation",
+            "id": 52323274501,
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131440"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323274501"
           },
           {
             "name": "Desktop export validation",
-            "id": 52128131444,
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131444"
-          },
-          {
-            "name": "Godot validation",
-            "id": 52128131499,
+            "id": 52323274650,
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128131499"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323274650"
+          },
+          {
+            "name": "Environment render validation",
+            "id": 52323274414,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323274414"
+          },
+          {
+            "name": "Project dashboard",
+            "id": 52323274510,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52323274510"
           }
         ],
         "observed_at": "2026-12-27T14:26:00.021Z",
@@ -15235,7 +15246,9 @@
             "job": 161188772218,
             "log": "history/USER-0007/m4-20261228/pr382-161188772218.log"
           }
-        ]
+        ],
+        "previous_head": "356314fd0812e4ca971f20471c60ca80c4d3980e",
+        "fixture_correction": "Landeseed 23757 übernimmt den auf #383 verwendeten Testaufbau für zwei echte Nester bei unveränderter Dichte. Die unveränderte Prüfsperre für den geladenen Eierträger darf beidseitig bis 0,9 m versetzt werden, sofern alle Kapseln frei bleiben und die Route weiter versperrt wird."
       },
       "planet_fauna": {
         "packet": "M4-PLANETENFAUNA",
@@ -15403,6 +15416,32 @@
           "case": "packaged_spherical_egg_production",
           "error": "No collision-free obstruction for the actual loaded carrier.",
           "detail": "Linux. Fracht korrekt aufgenommen. An allen 6 Kandidaten von 0,9 bis 2,9 m standen reale Akteure auf Ebene 4. Windows-Job 161188490422 erfolgreich. Probe core/diagnostics/spherical_gameplay_probe.gd, Zeilen 306 bis 328. Standortsuche im Vorgänger untersuchen, ohne Belegungs-, Blockade-, Fracht- oder Anwesenheitsprüfungen abzuschwächen."
+        },
+        "previous_base_green": {
+          "base": "356314fd0812e4ca971f20471c60ca80c4d3980e",
+          "head": "4c1cea295f698ad41268f83fd647e95d9a1b4ad7",
+          "runs": [
+            {
+              "id": 52131835361,
+              "name": "Project dashboard",
+              "conclusion": "success"
+            },
+            {
+              "id": 52131835446,
+              "name": "Environment render validation",
+              "conclusion": "success"
+            },
+            {
+              "id": 52131835378,
+              "name": "Desktop export validation",
+              "conclusion": "success"
+            },
+            {
+              "id": 52131835380,
+              "name": "Godot validation",
+              "conclusion": "success"
+            }
+          ]
         }
       }
     }
