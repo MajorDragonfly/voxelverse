@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 926,
+  "revision": 927,
   "paused": false,
-  "intake_since_utc": "2026-12-28T22:22:43.000Z",
+  "intake_since_utc": "2026-12-28T22:37:11.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a",
       "head_sha": "3d35bf3834dd1946e66f7f8b25d626a21b43d728",
       "pr": 381,
-      "checkpoint": "M4 · #380 nach vier erfolgreichen Pflichtprüfungen integriert, Tree geprüft. Greifen, Gesten und Gangarten mit integriertem #380 und #379. Neuer Merge-Tree auf GitHub und lokal gleich. Neun Windows-Tests einschließlich Greifen, Körperanimationen, Wasserholen und Kugelwelt bestanden. Vollständige CI auf aktueller Basis offen. Die gezielten Rufe und Nestlieder bleiben Teil der nachfolgenden PRs. M5 · Nahrung im ersten Lager verbraucht und nach zwei Neustarts korrekt abgerechnet. Tastatur im Gründungsfenster repariert. Vollständigen Gründungsdialog im kombinierten Stand mit Bild auf/ab, Pos1, Ende, Escape und Maus prüfen. Dann Windows-Export, Neustart und PR auf #385.",
+      "checkpoint": "M4 · #379 und #380 integriert. #381 auf aktuellem main in der Prüfung. #384 alle vier Prüfungen auf bisheriger Basis bestanden. M5 · #386 mit Vorräten, Tastatur und Gründung nach zwei Neustarts in beiden Grafikmodi geprüft. Zehn Prüfungen des kombinierten Windows-Pakets bestanden. M4 · Der Rückruf am Beerenstrauch ist separat auf ab44203 gesichert. Den wartenden Begleiter auf der Kugel mit C zurückrufen, den Fund im Blick behalten und die Fortsetzung prüfen. Auflösung, große Schrift, Tastatur, beide Sprachen, Grafikmodi und Übergang in die nächste Begegnung prüfen.",
       "blocker": null,
-      "updated_at": "2026-12-28T22:22:43.000Z",
+      "updated_at": "2026-12-28T22:37:11.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2442,7 +2442,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Die vier Pflichtprüfungen für #381 auf 3d35bf3 gegen main 80ea4e9 und Review-Hinweise prüfen. Nach der Integration #382 bis #385 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann die Nestvorräte aus M5. Grüne Läufe gegen alte Basen gelten für jene Stände. Referenz-PC-Abnahme offen.",
+      "next_step": "Die vier Pflichtprüfungen für #381 auf 3d35bf3 gegen main 80ea4e9 und Review-Hinweise prüfen. Nach der Integration #382 bis #386 einzeln auf die jeweils integrierte Vorgängerversion bringen und neu testen. Dann der Rückruf. Erfolge auf früheren Basen gelten für jene Stände. Referenz-PC-Abnahme offen.",
       "stage_test_case": "Greifziel nach Erreichbarkeit, Zweigelenklösung ohne Armstreckung, Verhalten ohne Arme, eigene Schrittzeiten je Fuß, Gesten in Relation zur Armlänge. Verschiedene Körperformen prüfen und Windows-Testversion ausliefern.",
       "stage_testcase": "Greifziel nach Erreichbarkeit, Zweigelenklösung ohne Armstreckung, Verhalten ohne Arme, eigene Schrittzeiten je Fuß, Gesten in Relation zur Armlänge. Verschiedene Körperformen prüfen und Windows-Testversion ausliefern.",
       "common_integration": {
@@ -6140,6 +6140,13 @@
       "merge_sha": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a",
       "current_official_runs": [
         {
+          "id": 52397900382,
+          "name": "Desktop export validation",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382"
+        },
+        {
           "id": 52397899957,
           "name": "Environment render validation",
           "status": "queued",
@@ -6156,16 +6163,9 @@
         {
           "id": 52397900139,
           "name": "Project dashboard",
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900139"
-        },
-        {
-          "id": 52397900382,
-          "name": "Desktop export validation",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52397900382"
         }
       ],
       "ci_failure_history": [
@@ -6263,7 +6263,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "Vollständigen Gründungsdialog im kombinierten Stand mit Bild auf/ab, Pos1, Ende, Escape und Maus prüfen. Dann Windows-Export, Neustart und PR auf #385.",
+      "next_playable_step": "Den wartenden Begleiter auf der Kugel mit C zurückrufen, den Fund im Blick behalten und die Fortsetzung prüfen. Auflösung, große Schrift, Tastatur, beide Sprachen, Grafikmodi und Übergang in die nächste Begegnung prüfen.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -7691,7 +7691,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-28T22:22:43.000Z",
+      "checks_observed_at": "2026-12-28T22:37:11.000Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -16091,13 +16091,13 @@
         "head_sha": "c35cead223d10c90666df3843d73612db125932a",
         "tree_sha": "393e5e5244e2940f03e6729589e88160aa6e6857",
         "depends_on": 383,
-        "observed_at": "2026-12-28T22:22:43.000Z",
+        "observed_at": "2026-12-28T22:37:11.000Z",
         "official_gates": [
           {
             "id": 52392702137,
             "name": "Desktop export validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52392702137"
           },
           {
@@ -16108,18 +16108,18 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701929"
           },
           {
-            "id": 52392701825,
-            "name": "Godot validation",
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701825"
-          },
-          {
             "id": 52392701861,
             "name": "Environment render validation",
             "status": "completed",
             "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701861"
+          },
+          {
+            "id": 52392701825,
+            "name": "Godot validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701825"
           }
         ],
         "stage_goal": "Am Heimatnest nach einem Neustart oder einer Aufführung mit einem offenen Lied fortfahren. Das zuletzt neu gelernte Duett und die freie Wahl mit C erhalten.",
@@ -16467,7 +16467,7 @@
         "tree_sha": "d6b02ee8207dc59cccaaa1cd8c5dec371f46108f",
         "depends_on": 384,
         "status": "waiting_ci",
-        "observed_at": "2026-12-28T22:22:43.000Z",
+        "observed_at": "2026-12-28T22:37:11.000Z",
         "integrated": false,
         "test_case": "Zwei Freundschaften, Duette und Windlied am Heimatnest, Neustart, Strg + V, C für die Liedwahl, Fernruf, angepeiltes Tier hinter einer näheren Kreatur. Mit Lied 27 m, ohne 18 m. Keine Vertrauenspunkte für das Rufen.",
         "proof": "Auf der Kugel zwei Freundschaften mit Duetten und Windlied, nach Prozessneustart den Fernruf ausgewählt. 22,02 m entferntes Ziel mit C erreicht, trotz näherem Tier. Das Tier läuft bis 20,99 m heran. Symbol nach der Antwortnote, Richtung nach dem Umdrehen, Deckung und Rückkehr zur normalen Rufweite von 18 m geprüft. Kontrollierte Besetzung und Eingaben, je 28 Bilder aus OpenGL im Projekt und Direct3D 12 im exportierten Paket auf RTX 4070 Ti in DE/EN bei 1280 × 720 und 1920 × 1080, 100/150 %.",
@@ -16894,8 +16894,8 @@
           {
             "id": 52394577012,
             "name": "Environment render validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52394577012"
           }
         ],
@@ -16910,8 +16910,8 @@
         "tree_sha": "93fa831ff18e71c85343835f2e18db2a822950a5",
         "basis_sha": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
         "depends_on": 385,
-        "observed_at": "2026-12-28T22:22:43.000Z",
-        "status": "in_review_locally",
+        "observed_at": "2026-12-28T22:37:11.000Z",
+        "status": "waiting_ci",
         "integrated": false,
         "proof": "Fehler mit der Eingabe G an einem natürlichen Strauch reproduziert. Beerenstand 30 → 15 → 0, Tasche 0 → 1 → 2, Dorfvorrat vor der Änderung 0. OpenGL-Vorprobe mit vorbereiteten Positionen und separatem Neustart ergab jetzt 2 Nahrung, 0 Wasser, unveränderte Fundstelle 48, drei Bewohner und Holzauftrag. DE/EN 1280 × 720 und 1920 × 1080. Danach Breite der Überschrift bei großer Schrift angepasst. Endgültige Grafikprüfung offen. Anschließend den Hinweis zum dauerhaften Wechsel vorgezogen und Tastaturbedienung ergänzt. Übersetzung und Epochenübergabe bestanden.",
         "local": {
@@ -16969,7 +16969,7 @@
           ]
         },
         "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribe_localization_test phase_handoff_test",
-        "open": "Vollständigen Gründungsdialog im kombinierten Stand mit Bild auf/ab, Pos1, Ende, Escape und Maus prüfen. Dann Windows-Export, Neustart und PR auf #385.",
+        "open": "Nach #385 auf die integrierte Fassung bringen. Vier Pflichtprüfungen, Review und Merge-Tree prüfen.",
         "initial": {
           "head_sha": "35fa303bc659ea23e9d1808b405e86bd308bd42a",
           "tree_sha": "a086728600fcf6e6fab649aabe184d31eb17a030",
@@ -17094,7 +17094,111 @@
             "sha": "28e1dd107b22f4871241f8650c8e3982bb6739f1",
             "tree": "b2f5ad3799f278ae9f037822c7566578319858ce",
             "parent": "bd6c54f79d62d153dfaeb0ff10a92c1dbb7283c9",
-            "source": "c5b7595ee39b4760479bb8ce490bc9981a1c24ff"
+            "source": "c5b7595ee39b4760479bb8ce490bc9981a1c24ff",
+            "tests": [
+              "phase_handoff_test",
+              "tribal_age_supply_test",
+              "tribe_localization_test",
+              "settlement_save_test",
+              "settlement_runtime_test",
+              "home_group_test",
+              "home_group_world_test",
+              "spherical_gameplay_test",
+              "medieval_phase_handoff_test"
+            ],
+            "checks": [
+              {
+                "name": "source_contracts",
+                "passed": true,
+                "seconds": 0.468,
+                "log_sha256": "1162c9d7a09c483576d4a01ecb44150d4f99caccbdacaa870dbac16df5af30da",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "import",
+                "passed": true,
+                "seconds": 18.296,
+                "log_sha256": "8fba0fbc55e843fd1cc33deeb0f901a38ad9d2e7e147e0e5e0b21870c11b66ab",
+                "source_status": "import_preparation"
+              },
+              {
+                "name": "art_sources",
+                "passed": true,
+                "seconds": 5.562,
+                "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "phase_handoff_test",
+                "passed": true,
+                "seconds": 16.469,
+                "log_sha256": "9710e022e44958fb5f5353204d279829f1080f51e2f98c6f8479e8f9d59e63eb",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "tribal_age_supply_test",
+                "passed": true,
+                "seconds": 39.781,
+                "log_sha256": "5f66937da50ddf0c89c41774d4737cefd081398d7a18f3e0e3f2c617d9a9c398",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "tribe_localization_test",
+                "passed": true,
+                "seconds": 36.015,
+                "log_sha256": "dfadd4ca1c166f792478f37020d2d2441a6a3d1659700472da42b934f85fc38b",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "settlement_save_test",
+                "passed": true,
+                "seconds": 10.797,
+                "log_sha256": "eb043c25eb126ade3bdb57ac197bddeb9fddf0486dae2c7c538e408e08a77f77",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "settlement_runtime_test",
+                "passed": true,
+                "seconds": 126.875,
+                "log_sha256": "69fd5ddbc84fd9b9df7dc8f974d3d368507e1ab74d2619668b6d6fd2b13038a8",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "home_group_test",
+                "passed": true,
+                "seconds": 21.703,
+                "log_sha256": "fe6e2c03081558bf909874b6569b1490b099f26245a550114e0e2f40966765e0",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "home_group_world_test",
+                "passed": true,
+                "seconds": 16.297,
+                "log_sha256": "9ef4ab769c5bb04b43d9a11cd625022af5eed48a77004914f8bd05f00aab6edb",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "spherical_gameplay_test",
+                "passed": true,
+                "seconds": 403.422,
+                "log_sha256": "f6f963822333db326ca37a689377e8e5f713a938edf75e5c52652464567b834d",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "medieval_phase_handoff_test",
+                "passed": true,
+                "seconds": 5.953,
+                "log_sha256": "a78e94aadaf0cf3eda1e2e5ffa1a40c75a3bb3ba49f5b4bcf94a5bbe563627f9",
+                "source_status": "unchanged"
+              },
+              {
+                "name": "source_integrity",
+                "passed": true,
+                "seconds": null,
+                "log_sha256": null,
+                "source_status": null
+              }
+            ]
           },
           "graphics": "OpenGL mit zwei echten Neustarts. Auf der Kugel zwei Portionen am Strauch geerntet, Vorschau und Escape, per Maus gegründet, neu geladen. Mahlzeit erhöht Sättigung von 74,98 auf 99,88. Im dritten Prozess eine Portion übrig und Holztransport möglich. Bei großer Schrift war die Erklärung mit der Tastatur nicht erreichbar."
         },
@@ -17175,8 +17279,228 @@
               "source_status": null
             }
           ],
-          "source_sha256": "f0dae764ce83c87433ccef7ddc2fc36df1732036b3f52683f7f581f3eabd6eff"
-        }
+          "source_sha256": "f0dae764ce83c87433ccef7ddc2fc36df1732036b3f52683f7f581f3eabd6eff",
+          "package": {
+            "commit": "14ecadbb176e0002d12b2c7bd5000fef437d658f",
+            "tree": "b8ea9ccf2dcc7f3a9a23fd5eddf258cd636d8265",
+            "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+            "pack": "407ef12c130f140e04417a8f25b671ce0a98101be3e864790931def52cb5ef7b",
+            "checks": [
+              {
+                "name": "export",
+                "passed": true,
+                "seconds": 19.8,
+                "exit_code": 0,
+                "marker": "",
+                "log_sha256": "ee28640b8a9b802e404ba1538b00544fff694ab59f1dafb12ef90f8fd121abd1",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              },
+              {
+                "name": "menu",
+                "passed": true,
+                "seconds": 5.52,
+                "exit_code": 0,
+                "marker": "-main_menu.scn",
+                "log_sha256": "7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "input",
+                "passed": true,
+                "seconds": 15.17,
+                "exit_code": 0,
+                "marker": "MENU_INPUT_PASSED",
+                "log_sha256": "209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "creature",
+                "passed": true,
+                "seconds": 21.11,
+                "exit_code": 0,
+                "marker": "SPHERICAL_CREATURE_PASSED",
+                "log_sha256": "77b8c75550b632076ebe29bf4c3e07101b23b9042a69da1a1708128c9f3cf0bb",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "water",
+                "passed": true,
+                "seconds": 47.66,
+                "exit_code": 0,
+                "marker": "\"test\":\"home_group_water_world\"",
+                "log_sha256": "5b5c2f8149356deeed54e55483ef65d83a0aa45c730111eb13ee6e0c7c3a6763",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              },
+              {
+                "name": "nest",
+                "passed": true,
+                "seconds": 29.86,
+                "exit_code": 0,
+                "marker": "\"passed\":true",
+                "log_sha256": "ac7e745104ff5a26e78f7c3c9d2ed30085cab6539c254433d51bd32491f5d5da",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              },
+              {
+                "name": "frontend",
+                "passed": true,
+                "seconds": 51.42,
+                "exit_code": 0,
+                "marker": "FRONTEND_PASSED",
+                "log_sha256": "1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "planet",
+                "passed": true,
+                "seconds": 6.95,
+                "exit_code": 0,
+                "marker": "PLANET_LAB_READY",
+                "log_sha256": "be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "tribe",
+                "passed": true,
+                "seconds": 23.5,
+                "exit_code": 0,
+                "marker": "\"test\":\"tribal_age_world\"",
+                "log_sha256": "66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              },
+              {
+                "name": "tribe_restart",
+                "passed": true,
+                "seconds": 10.27,
+                "exit_code": 0,
+                "marker": "\"test\":\"tribal_age_world\"",
+                "log_sha256": "1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              }
+            ]
+          },
+          "bundle": {
+            "filename": "Voxelverse-2026-12-28-Dorfgruendung-Win64.zip",
+            "bytes": 47264983,
+            "zip_sha256": "23037c567431d2f8242c8c97057271a25031b3526153f14cb7c88619239c6184",
+            "pck_sha256": "407ef12c130f140e04417a8f25b671ce0a98101be3e864790931def52cb5ef7b",
+            "tree": "b8ea9ccf2dcc7f3a9a23fd5eddf258cd636d8265",
+            "checks": [
+              "export",
+              "menu",
+              "input",
+              "creature",
+              "water",
+              "nest",
+              "frontend",
+              "planet",
+              "tribe",
+              "tribe_restart"
+            ]
+          },
+          "graphics": "Windows 11, RTX 4070 Ti. OpenGL und D3D12 je sechs Aufnahmen. Gründung auf dem Kugelplaneten, Deutsch und Englisch, 1280 × 720 und 1920 × 1080, bis 150 Prozent. Tastatur und Maus, Abbruch, Übernahme von zwei Beerenportionen und Mahlzeit nach Neustart, nach zweitem Neustart weiterhin eine Portion. Keine FPS-Abnahme."
+        },
+        "pr": 386,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/386",
+        "official_gates": [
+          {
+            "id": 52398882195,
+            "name": "Desktop export validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882195"
+          },
+          {
+            "id": 52398882059,
+            "name": "Project dashboard",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882059"
+          },
+          {
+            "id": 52398882064,
+            "name": "Environment render validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882064"
+          },
+          {
+            "id": 52398881965,
+            "name": "Godot validation",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398881965"
+          }
+        ]
+      },
+      "guide_recall": {
+        "stage": "M4 · Gemeinsam zum Fund",
+        "depends_on": 386,
+        "branch": "agent/m4-guide-recall-20261228",
+        "basis_sha": "8fc6617d1acfcfefe58d78d30275eb0aaca925d3",
+        "head_sha": "ab44203859eff7159c2e28ab7424a3631770a562",
+        "tree_sha": "ed866370c10416a4bd40a50423428ea0da0f50ec",
+        "observed_at": "2026-12-28T22:37:11.000Z",
+        "status": "in_review_locally",
+        "integrated": false,
+        "test_case": "Ein wartender Freund beantwortete C vier Sekunden lang ohne sich zu nähern (4,82 m). Jetzt kehrt er auf 2,83 m zurück und führt nach der Antwort zum selben Fund. Keine zweite Entdeckung. Gefahr, Nahrung und Revier beachten.",
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests creature_walk_test nest_chorus_test wildlife_vigilance_test creature_behavior_gameplay_test",
+        "local": {
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "commit": "234b55ba4c1d194e5246bacbac83884bdaa361c8",
+          "tree": "ed866370c10416a4bd40a50423428ea0da0f50ec",
+          "source_sha256": "d483e368ac611ad35994054f97b5251bbf0d9c90b0ec8b00b009e3af6a2cde6b",
+          "tests": [
+            "creature_walk_test",
+            "nest_chorus_test",
+            "wildlife_vigilance_test",
+            "creature_behavior_gameplay_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.438,
+              "log_sha256": "3f20a5afcb0963ccab7fd6b68524a5a4e2641aebca2b1d8f6be4bf911bc0e1fb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 23.969,
+              "log_sha256": "7ce0f809f707141cee73eb355ab269c62bf74b300273f06bdb8621ff3ba0ab29",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 24.328,
+              "log_sha256": "fff09f1e78869ef64207556b5d6e6bc0eb7010dbbf1be1010dee56d9f35b1329",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_vigilance_test",
+              "passed": true,
+              "seconds": 21.812,
+              "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_behavior_gameplay_test",
+              "passed": true,
+              "seconds": 12.781,
+              "log_sha256": "35158060854a01cd5ad99b2ae85d2a27d8d43f9c2c4cf11455d5c50ed78e1012",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "open": "Den wartenden Begleiter auf der Kugel mit C zurückrufen, den Fund im Blick behalten und die Fortsetzung prüfen. Auflösung, große Schrift, Tastatur, beide Sprachen, Grafikmodi und Übergang in die nächste Begegnung prüfen."
       }
     }
   ],
@@ -17231,20 +17555,20 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-28T22:22:43.000Z",
-    "updated_at": "2026-12-28T22:22:43.000Z",
+    "last_handoff_at": "2026-12-28T22:37:11.000Z",
+    "updated_at": "2026-12-28T22:37:11.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-28T22:22:43.000Z",
-      "received": 2,
+      "started": "2026-12-28T22:37:11.000Z",
+      "received": 3,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-28T22:22:45.000Z"
+      "completed_at": "2026-12-28T22:37:13.000Z"
     },
     "handoff": {
-      "at": "2026-12-28T22:22:43.000Z",
+      "at": "2026-12-28T22:37:11.000Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-ADAPTIVE-MOTION",
@@ -17384,6 +17708,6 @@
       }
     }
   },
-  "updated_at": "2026-12-28T22:22:43.000Z",
+  "updated_at": "2026-12-28T22:37:11.000Z",
   "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
