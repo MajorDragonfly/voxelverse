@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 919,
+  "revision": 920,
   "paused": false,
-  "intake_since_utc": "2026-12-28T20:18:17.000Z",
+  "intake_since_utc": "2026-12-28T21:02:30.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "head_sha": "8c1cb2fc2a79f6f238bfb8d1155020a556946b9a",
       "pr": 379,
-      "checkpoint": "M4 · #379 und #382 korrigiert. Nach einem Treffer setzt der Begleiter beim Wasserholen neu an. Die Herdenprobe nutzt eine feste Kampagnen-ID. Auf den beiden Zweigen bestanden 4 und 5 Spieltests unter Windows. Im lokalen Gesamtstand mit #383 bestanden weitere 4 Spieltests. Der Windows-Testbuild ist geprüft, die vollständigen CI-Läufe sind offen. Keine Übernahme in main.",
+      "checkpoint": "M4 · #379 auf 8c1cb2f mit 3/4 Pflichtprüfungen, Werkstatt- und Nestchorbilder gesichtet. #382 auf e9a88ac mit 4/4 Prüfungen gegen #381. #384 auf 89becba mit 1/4 gegen #383. Nach dem Neustart schlägt der Chor ein noch offenes Lied vor. Vier gezielte Spieltests auf #384 und acht auf dem gemeinsamen Windows-Stand bestanden. Win64-Paket Nestchor geprüft. Keine Übernahme in main.",
       "blocker": null,
-      "updated_at": "2026-12-28T20:18:17.000Z",
+      "updated_at": "2026-12-28T21:02:30.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -177,7 +177,14 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493198",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493223",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493188",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493289"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493289",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767631",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767683/job/162009937441",
+        "https://github.com/MajorDragonfly/voxelverse/pull/384",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065688",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065700",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065766",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065675"
       ],
       "stages": [
         {
@@ -2420,7 +2427,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Zuerst die vier Pflichtprüfungen für #379 auf 8c1cb2f sowie die DE/EN-Bilder beider Auflösungen und die Review-Threads prüfen. Anschließend #380, #381, #382 und #383 in dieser Reihenfolge jeweils mit den Korrekturen der Vorgänger auf den aktuellen main-Stand bringen und erneut prüfen. Bei #382 die Läufe auf e9a88ac für die Diagnose verwenden. Grafik und Leistung am Ziel-PC bleiben offen.",
+      "next_step": "Zuerst #379 auf 8c1cb2f gegen main 03993f0 prüfen und erst nach vier grünen Gates sowie abschließender Review-Prüfung integrieren. Dann #380, #381, #382, #383 und #384 in Reihenfolge mit allen Vorgängeränderungen auf den jeweiligen main-Stand bringen und neu prüfen. Erwartete Trees unter nest_encore.preview.stack. Die Tests gegen die alten Basen reichen dafür nicht.",
       "stage_test_case": "Vertikale und horizontale Bewegung und Gelenke mit bestehender Werkstatt; DE/EN 720p und 1080p. Ankunft, Kamerawechsel/Scan und Übergabe an dieselbe Kreatur ohne Leerbild, physische Begrenzung oder Speicherverhalten zu ändern.",
       "stage_testcase": "Schwenk mit Scan, Gefährten einladen und zu Fund/Nest begleiten, Gelenke in der Werkstatt bewegen, testen und wieder laden. Vier Pflichtprüfungen, Werkstatt und Sitz am gemeinsamen Stand.",
       "common_integration": {
@@ -6118,20 +6125,6 @@
       "merge_sha": null,
       "current_official_runs": [
         {
-          "id": 52376767683,
-          "name": "Godot validation",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767683"
-        },
-        {
-          "id": 52376767616,
-          "name": "Environment render validation",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767616"
-        },
-        {
           "id": 52376767643,
           "name": "Project dashboard",
           "status": "completed",
@@ -6139,10 +6132,24 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767643"
         },
         {
+          "id": 52376767616,
+          "name": "Environment render validation",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767616"
+        },
+        {
+          "id": 52376767683,
+          "name": "Godot validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767683"
+        },
+        {
           "id": 52376767621,
           "name": "Desktop export validation",
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767621"
         }
       ],
@@ -6241,7 +6248,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "Die vollständige Anlocken-Vertrauen-Duett-Nestlied-Sequenz in beiden Sprachen ohne deutsche Rückmeldung im englischen Spielweg.",
+      "next_playable_step": "In der Kugelkampagne mit zwei verschiedenen Freunden Duette lernen, das erste Lied am Heimatnest aufführen, speichern und nach dem Neustart Fernruf mit Strg + V auswählen. Vorschlag, manuelles Umschalten und Rufweite in DE/EN auf beiden Auflösungen prüfen.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -7669,7 +7676,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-28T20:18:17.000Z",
+      "checks_observed_at": "2026-12-28T21:02:30.000Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -8786,13 +8793,37 @@
       },
       "phase": "roadmap",
       "ci_snapshot": {
-        "at": "2026-12-22T23:03:22.700Z",
-        "head_sha": "71a8cfe4cf3a206c4bcba68da2f866e630213da7",
+        "at": "2026-12-28T21:02:30.000Z",
+        "head_sha": "8c1cb2fc2a79f6f238bfb8d1155020a556946b9a",
         "runs": [
-          "Project dashboard=success",
-          "Environment render validation=success",
-          "Desktop export validation=success",
-          "Godot validation=success"
+          {
+            "id": 52376767643,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767643"
+          },
+          {
+            "id": 52376767616,
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767616"
+          },
+          {
+            "id": 52376767683,
+            "name": "Godot validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767683"
+          },
+          {
+            "id": 52376767621,
+            "name": "Desktop export validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767621"
+          }
         ]
       },
       "creature_life": {
@@ -12277,35 +12308,35 @@
       },
       "checks": [
         {
-          "name": "Godot validation",
-          "status": "in_progress",
-          "id": 52014302883,
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52014302883"
-        },
-        {
+          "id": 52376767643,
           "name": "Project dashboard",
           "status": "completed",
-          "id": 52014302886,
           "conclusion": "success",
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52014302886"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767643"
         },
         {
-          "name": "Desktop export validation",
-          "status": "in_progress",
-          "id": 52014302892,
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52014302892"
-        },
-        {
+          "id": 52376767616,
           "name": "Environment render validation",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767616"
+        },
+        {
+          "id": 52376767683,
+          "name": "Godot validation",
           "status": "in_progress",
-          "id": 52014302894,
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52014302894"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767683"
+        },
+        {
+          "id": 52376767621,
+          "name": "Desktop export validation",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767621"
         }
       ],
-      "observed_at": "2026-12-28T20:18:17.000Z",
+      "observed_at": "2026-12-28T21:02:30.000Z",
       "review_threads": 0,
       "campaign_flight": {
         "stage": "SPACE-CAMPAIGN",
@@ -13084,7 +13115,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Zuerst die vier Pflichtprüfungen für #379 auf 8c1cb2f sowie die DE/EN-Bilder beider Auflösungen und die Review-Threads prüfen. Anschließend #380, #381, #382 und #383 in dieser Reihenfolge jeweils mit den Korrekturen der Vorgänger auf den aktuellen main-Stand bringen und erneut prüfen. Bei #382 die Läufe auf e9a88ac für die Diagnose verwenden. Grafik und Leistung am Ziel-PC bleiben offen.",
+      "next": "Zuerst #379 auf 8c1cb2f gegen main 03993f0 prüfen und erst nach vier grünen Gates sowie abschließender Review-Prüfung integrieren. Dann #380, #381, #382, #383 und #384 in Reihenfolge mit allen Vorgängeränderungen auf den jeweiligen main-Stand bringen und neu prüfen. Erwartete Trees unter nest_encore.preview.stack. Die Tests gegen die alten Basen reichen dafür nicht.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -14650,9 +14681,9 @@
             "max_distance_m": 65.12
           }
         ],
-        "next_step": "Zuerst die vier Pflichtprüfungen für #379 auf 8c1cb2f sowie die DE/EN-Bilder beider Auflösungen und die Review-Threads prüfen. Anschließend #380, #381, #382 und #383 in dieser Reihenfolge jeweils mit den Korrekturen der Vorgänger auf den aktuellen main-Stand bringen und erneut prüfen. Bei #382 die Läufe auf e9a88ac für die Diagnose verwenden. Grafik und Leistung am Ziel-PC bleiben offen.",
+        "next_step": "Zuerst #379 auf 8c1cb2f gegen main 03993f0 prüfen und erst nach vier grünen Gates sowie abschließender Review-Prüfung integrieren. Dann #380, #381, #382, #383 und #384 in Reihenfolge mit allen Vorgängeränderungen auf den jeweiligen main-Stand bringen und neu prüfen. Erwartete Trees unter nest_encore.preview.stack. Die Tests gegen die alten Basen reichen dafür nicht.",
         "fixture_correction": "Alte Fernfigur beim absichtlichen Ortswechsel im Jagdtest abmelden. Fehler auf c5f7045 lokal reproduziert, auf f035967 mit Fressen, Entladen und Neustart bestanden. Produktionsverhalten unverändert.",
-        "latest_ci": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52128197192",
+        "latest_ci": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767683",
         "planner_failure": {
           "old_merge": "64686e8b847b7babf67df0f315370b36396c3fc9",
           "old_parent": "2f85ff1c43cfa1c08324089eeec0e9fa023dc2ee",
@@ -14708,6 +14739,29 @@
               "home_group_test": "fe6e2c03081558bf909874b6569b1490b099f26245a550114e0e2f40966765e0"
             }
           }
+        },
+        "review_20261228": {
+          "head": "8c1cb2fc2a79f6f238bfb8d1155020a556946b9a",
+          "merge_sha": "328e94d2bf7569bc2fa760094f7bcfef543dbe13",
+          "tree": "aaa901dc1e4469e08f6aff855296ebbcdaf550f3",
+          "studio": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767631",
+          "studio_artifact": 18083218408,
+          "studio_digest": "sha256:a87527d04071f7c9f5919fc2a7f02aaa6f1b6595c00f7ea56afc5a0b1e3049e6",
+          "campaign": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767616",
+          "campaign_artifact": 18086337516,
+          "campaign_digest": "sha256:53a8c8c691f8435998dbfdf9086ca49694c925440a982d35c65047b610ef4d64",
+          "editor": "GL Compatibility, Werkstatt. Alle 30 PNGs gegen Manifest und Auflösung geprüft. Kamerastand und Gelenke in DE/EN bei 1280 × 720 und 1920 × 1080 verglichen. Seitlicher Abstand mindestens 35,9 px. Untere Bedienelemente bei 720p teils im Scrollbereich.",
+          "home": "Forward+ auf dem Prüfstand #379. Ruf, Vertrauensaufbau, Rückweg und Album stichprobenartig, Windlied mit Antwort in DE/EN bei 1280 × 720 und 1920 × 1080 gesichtet. Kein Bildbeleg für den neuen zweiten Liedvorschlag auf #384.",
+          "limits": "Bedienung am Referenz-PC, Bildrate, Spielgefühl und Sichtprüfung nach der Integration offen.",
+          "threads": 0,
+          "observed_at": "2026-12-28T21:02:30.000Z"
+        },
+        "water_job": {
+          "id": 162009937441,
+          "test": "home_group_water_world_test",
+          "passed": true,
+          "head_sha": "8c1cb2fc2a79f6f238bfb8d1155020a556946b9a",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767683/job/162009937441"
         }
       },
       "pixel_daylight": {
@@ -15184,13 +15238,6 @@
         "head_sha": "e9a88acf2f3ba2fafddb5503d82b492f8fb697ad",
         "official_gates": [
           {
-            "id": 52376493198,
-            "name": "Environment render validation",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493198"
-          },
-          {
             "id": 52376493223,
             "name": "Project dashboard",
             "status": "completed",
@@ -15198,21 +15245,28 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493223"
           },
           {
-            "id": 52376493188,
-            "name": "Godot validation",
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493188"
-          },
-          {
             "id": 52376493289,
             "name": "Desktop export validation",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493289"
+          },
+          {
+            "id": 52376493198,
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493198"
+          },
+          {
+            "id": 52376493188,
+            "name": "Godot validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493188"
           }
         ],
-        "observed_at": "2026-12-28T20:18:17.000Z",
+        "observed_at": "2026-12-28T21:02:30.000Z",
         "delivery": {
           "windows": "Voxelverse-2026-12-27-Wildreiche-Win64.zip",
           "bytes": 47245422,
@@ -15584,6 +15638,243 @@
         "native": "Godot 4.6.3 Win64 aus Wiedersehen vom 26.12., unveränderte EXE mit neuem Windows Desktop-PCK. Native Start-, Eingabe-, Frontend-, Kreaturen- und Planetenlaborproben bestanden. Wasserprobe mit Editor und demselben PCK bestanden. Drei Portionen am Nest, nach Teilen und Laden zwei.",
         "limits": "Ohne Bildausgabe, keine FPS- oder Spielspaßabnahme. Die vollständigen GitHub-Prüfungen laufen getrennt.",
         "integrated": false
+      },
+      "nest_encore": {
+        "stage": "M4-NEST-ENCORE",
+        "pr": 384,
+        "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/384",
+        "branch": "agent/m4-nest-encore-20261228",
+        "basis_sha": "4c1cea295f698ad41268f83fd647e95d9a1b4ad7",
+        "head_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
+        "tree_sha": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
+        "depends_on": 383,
+        "observed_at": "2026-12-28T21:02:30.000Z",
+        "official_gates": [
+          {
+            "id": 52384065688,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065688"
+          },
+          {
+            "id": 52384065700,
+            "name": "Environment render validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065700"
+          },
+          {
+            "id": 52384065766,
+            "name": "Desktop export validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065766"
+          },
+          {
+            "id": 52384065675,
+            "name": "Godot validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065675"
+          }
+        ],
+        "stage_goal": "Am Heimatnest nach einem Neustart oder einer Aufführung mit einem offenen Lied fortfahren. Das zuletzt neu gelernte Duett und die freie Wahl mit C erhalten.",
+        "test_case": "Mit C rufen, Vertrauen aufbauen, mit V Duette bei drei Freunden lernen. Windlied zuerst aufführen. Nach dem Neustart öffnet der Chor mit Fernruf statt des gemeisterten Windlieds. Zweimal C führt wieder zum Windlied. Drei getrennte Neustarts. Keine gespeicherten Boni oder neuen Speicherfelder.",
+        "proof": "Fehler vor der Änderung am bisherigen lokalen Gesamtstand mit einem Neustart reproduziert. Der Test prüft die Meldungen zu Ruf, Vertrauen, Freundschaft, Duett und Aufführung auf Deutsch und Englisch. Die Kugelkampagne prüft die erste Aufführung. Die drei Freunde und Neustarts nutzen eine kontrollierte Testgruppe.",
+        "platform": "Windows x86_64 headless",
+        "godot": "4.6.3.stable.official.7d41c59c4",
+        "local": {
+          "tree": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
+          "commit": "0957750d014d4763917ce75a6b3e2db11a20b495",
+          "source_sha256": "5ef80552e8d171fc37e916ee5814d43b65c70f7255c966685dfee9ec2c9ab720",
+          "tests": [
+            "nest_chorus_test",
+            "spherical_creature_test",
+            "creature_behavior_gameplay_test",
+            "r32_11_friendship_test"
+          ],
+          "logs": {
+            "nest_chorus_test": "740f39f39b5b09dc7428a2141089b996c992af83a0db6f9aa62cd0c9c76ef934",
+            "spherical_creature_test": "44b235ec53688d9f60e064cc93f918756016bc0beba0eba74b50f45f1470ccfb",
+            "creature_behavior_gameplay_test": "35158060854a01cd5ad99b2ae85d2a27d8d43f9c2c4cf11455d5c50ed78e1012",
+            "r32_11_friendship_test": "e3e8776438347e11708e4734e247f6f415104c4c0495e783e424dffd0b0f0695"
+          }
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests nest_chorus_test spherical_creature_test creature_behavior_gameplay_test r32_11_friendship_test",
+        "preview": {
+          "local_commit": "62b4bb7663020f411dfd4096c39d0768ffb625df",
+          "tree": "e8e55cd4805041ee650ce8cc842e183f756799cd",
+          "stack": {
+            "379": {
+              "base": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
+              "head": "8c1cb2fc2a79f6f238bfb8d1155020a556946b9a",
+              "tree": "aaa901dc1e4469e08f6aff855296ebbcdaf550f3",
+              "changed": 0
+            },
+            "380": {
+              "base": "f0359675bb6717769a817655f471e6d4ba6ff928",
+              "head": "4329714386b46e707c8b754125cd5b11f733e68a",
+              "tree": "c76518bc2a734eb0ad4b953ddd2692627cc521f8",
+              "changed": 3
+            },
+            "381": {
+              "base": "4329714386b46e707c8b754125cd5b11f733e68a",
+              "head": "77cf1041ea7bb0919277437113269ff19c7b64d3",
+              "tree": "c6d656932868f6147406384489874fcb336af0b8",
+              "changed": 3
+            },
+            "382": {
+              "base": "77cf1041ea7bb0919277437113269ff19c7b64d3",
+              "head": "e9a88acf2f3ba2fafddb5503d82b492f8fb697ad",
+              "tree": "2f7b037c9dbf9816ea48e205d4a5522b428adae0",
+              "changed": 3
+            },
+            "383": {
+              "base": "356314fd0812e4ca971f20471c60ca80c4d3980e",
+              "head": "4c1cea295f698ad41268f83fd647e95d9a1b4ad7",
+              "tree": "53d92b767815e4ae874ae99d964ce66f02719b2c",
+              "changed": 5
+            },
+            "384": {
+              "base": "4c1cea295f698ad41268f83fd647e95d9a1b4ad7",
+              "head": "89becbab733c98bc569f00c63074fef0f46c269f",
+              "tree": "e8e55cd4805041ee650ce8cc842e183f756799cd",
+              "changed": 5
+            }
+          },
+          "method": "Lokale Git-Dreiwegzusammenführung der sechs geprüften Änderungen auf ihren jeweiligen Ausgangsständen ergibt exakt den Tree des Win64-Pakets.",
+          "tests": [
+            {
+              "tree": "e8e55cd4805041ee650ce8cc842e183f756799cd",
+              "commit": "62b4bb7663020f411dfd4096c39d0768ffb625df",
+              "source_sha256": "9253380738c6f9c335e5061b09b21e3437e0683d9b8be554cd43261e9d8f7caa",
+              "tests": [
+                "nest_chorus_test",
+                "spherical_creature_test",
+                "creature_behavior_gameplay_test",
+                "r32_11_friendship_test"
+              ],
+              "logs": {
+                "nest_chorus_test": "740f39f39b5b09dc7428a2141089b996c992af83a0db6f9aa62cd0c9c76ef934",
+                "spherical_creature_test": "9017ebc8d069acc48ace05453cf51d8ff1b67561031d9fe9876adfa8f49c184f",
+                "creature_behavior_gameplay_test": "35158060854a01cd5ad99b2ae85d2a27d8d43f9c2c4cf11455d5c50ed78e1012",
+                "r32_11_friendship_test": "e3e8776438347e11708e4734e247f6f415104c4c0495e783e424dffd0b0f0695"
+              }
+            },
+            {
+              "tree": "e8e55cd4805041ee650ce8cc842e183f756799cd",
+              "commit": "62b4bb7663020f411dfd4096c39d0768ffb625df",
+              "source_sha256": "9253380738c6f9c335e5061b09b21e3437e0683d9b8be554cd43261e9d8f7caa",
+              "tests": [
+                "encounter_archive_test",
+                "living_creatures_world_test",
+                "home_group_water_world_test",
+                "herd_route_save_test"
+              ],
+              "logs": {
+                "encounter_archive_test": "9fae06e0e8888503c6c569819c49f5e801348be91316eb2ba1f582c913166d65",
+                "living_creatures_world_test": "d80813cb74b6fce761ddfde26c6acef84dde48f0b7e775d9584b7e11d8bf07ac",
+                "home_group_water_world_test": "a965a43896e8e35ad7b677bda4b51b10738b8ff2295c6d71c67db1e8f7371cca",
+                "herd_route_save_test": "ed34e66f8000320ce516abb88151268d57f1852e3824847b86d5ca0c53b2bcde"
+              }
+            }
+          ],
+          "checks": [
+            {
+              "name": "export",
+              "passed": true,
+              "seconds": 12.28,
+              "exit_code": 0,
+              "marker": "",
+              "log_sha256": "1d219fdfd043929439a841f789dbdfa7c13776501fa66ba03905513d44788179",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "menu",
+              "passed": true,
+              "seconds": 4.99,
+              "exit_code": 0,
+              "marker": "-main_menu.scn",
+              "log_sha256": "7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "input",
+              "passed": true,
+              "seconds": 13.28,
+              "exit_code": 0,
+              "marker": "MENU_INPUT_PASSED",
+              "log_sha256": "209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "creature",
+              "passed": true,
+              "seconds": 17.72,
+              "exit_code": 0,
+              "marker": "SPHERICAL_CREATURE_PASSED",
+              "log_sha256": "1d4741a7a5d85b8c688a89f26cc9d7dc0b81958f45ae01da5cb265e85adfaab6",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "water",
+              "passed": true,
+              "seconds": 40.66,
+              "exit_code": 0,
+              "marker": "\"test\":\"home_group_water_world\"",
+              "log_sha256": "5c837e351f48475435252af47f7a87ecc2250313ff287c30f6e10d42709da6c5",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "nest",
+              "passed": true,
+              "seconds": 19.11,
+              "exit_code": 0,
+              "marker": "\"passed\":true",
+              "log_sha256": "5bcbdefaa98caf9e11d98d0ba41e70fec20383f3026aaa827df3fc59b46c7540",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "frontend",
+              "passed": true,
+              "seconds": 48.73,
+              "exit_code": 0,
+              "marker": "FRONTEND_PASSED",
+              "log_sha256": "1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "planet",
+              "passed": true,
+              "seconds": 7.16,
+              "exit_code": 0,
+              "marker": "PLANET_LAB_READY",
+              "log_sha256": "be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326",
+              "engine": "Voxelverse.exe"
+            }
+          ],
+          "delivery": {
+            "filename": "Voxelverse-2026-12-28-Nestchor-Win64.zip",
+            "bytes": 47259306,
+            "zip_sha256": "1f4e11d37b50b6065deef3ae2135a78d1d73b2561379e3cf0f6588142dc113a0",
+            "pck_sha256": "6ef6254c401563c7b2eeb2df1bd9ab8d59e80b063e5f2d8116b16ca1404eee54",
+            "tree": "e8e55cd4805041ee650ce8cc842e183f756799cd",
+            "checks": [
+              "export",
+              "menu",
+              "input",
+              "creature",
+              "water",
+              "nest",
+              "frontend",
+              "planet"
+            ]
+          },
+          "notes": "Fünf native Prüfungen der Windows-EXE. Nestchor einschließlich Neustarts und Wasserprobe mit Godot-Editor gegen denselben exportierten Windows-PCK. Getrennte Testspielstände. Keine Grafik- oder FPS-Freigabe."
+        },
+        "integrated": false,
+        "status": "waiting_ci"
       }
     }
   ],
@@ -15638,24 +15929,24 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-28T20:18:17.000Z",
-    "updated_at": "2026-12-28T20:18:17.000Z",
+    "last_handoff_at": "2026-12-28T21:02:30.000Z",
+    "updated_at": "2026-12-28T21:02:30.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-28T20:18:17.000Z",
-      "received": 2,
+      "started": "2026-12-28T21:02:30.000Z",
+      "received": 3,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-28T20:18:17.000Z"
+      "completed_at": "2026-12-28T21:02:32.000Z"
     },
     "handoff": {
-      "at": "2026-12-28T20:18:17.000Z",
+      "at": "2026-12-28T21:02:30.000Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-GROUND-LIVE",
-      "next_step": "Zuerst die vier Pflichtprüfungen für #379 auf 8c1cb2f sowie die DE/EN-Bilder beider Auflösungen und die Review-Threads prüfen. Anschließend #380, #381, #382 und #383 in dieser Reihenfolge jeweils mit den Korrekturen der Vorgänger auf den aktuellen main-Stand bringen und erneut prüfen. Bei #382 die Läufe auf e9a88ac für die Diagnose verwenden. Grafik und Leistung am Ziel-PC bleiben offen.",
+      "next_step": "Zuerst #379 auf 8c1cb2f gegen main 03993f0 prüfen und erst nach vier grünen Gates sowie abschließender Review-Prüfung integrieren. Dann #380, #381, #382, #383 und #384 in Reihenfolge mit allen Vorgängeränderungen auf den jeweiligen main-Stand bringen und neu prüfen. Erwartete Trees unter nest_encore.preview.stack. Die Tests gegen die alten Basen reichen dafür nicht.",
       "main": "03993f00cae0b08d77fcfcda32e6ef0aec1539ab",
       "branch": "agent/m4-grounded-live-wildlife-20261226",
       "head_sha": "8c1cb2fc2a79f6f238bfb8d1155020a556946b9a",
@@ -15684,7 +15975,14 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493198",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493223",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493188",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493289"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376493289",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767631",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52376767683/job/162009937441",
+        "https://github.com/MajorDragonfly/voxelverse/pull/384",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065688",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065700",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065766",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52384065675"
       ],
       "daylight": {
         "pr": 380,
@@ -15719,23 +16017,32 @@
         "next_step": "Bestehende Läufe von #380 auf 4329714 weiterverwenden und prüfen. Erst nach #379 auf main umstellen, dann aktuellen Prüfmerge und alle vier Gates verifizieren. Bei geändertem Inhalt den Export erneuern."
       },
       "delivery": {
-        "filename": "Voxelverse-2026-12-28-Wasserholen-Win64.zip",
-        "bytes": 47258888,
-        "zip_sha256": "3332d7078f11fa331725d8119828af7d6547115930ef1e7e8134a7b0ba0e4ce7",
-        "pck_sha256": "ea4aea11abeb5043c533d244b9329e47bd62bfb58ce228db2d7ccdbdfb026291",
-        "tree": "53d92b767815e4ae874ae99d964ce66f02719b2c",
+        "filename": "Voxelverse-2026-12-28-Nestchor-Win64.zip",
+        "bytes": 47259306,
+        "zip_sha256": "1f4e11d37b50b6065deef3ae2135a78d1d73b2561379e3cf0f6588142dc113a0",
+        "pck_sha256": "6ef6254c401563c7b2eeb2df1bd9ab8d59e80b063e5f2d8116b16ca1404eee54",
+        "tree": "e8e55cd4805041ee650ce8cc842e183f756799cd",
         "checks": [
           "export",
-          "water",
-          "frontend",
-          "planet",
           "menu",
           "input",
-          "creature"
+          "creature",
+          "water",
+          "nest",
+          "frontend",
+          "planet"
         ]
+      },
+      "nest_encore": {
+        "pr": 384,
+        "head_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
+        "basis_sha": "4c1cea295f698ad41268f83fd647e95d9a1b4ad7",
+        "tree_sha": "ca506be575a1ea7b60927fc3a9c6e0d4d47e27a6",
+        "branch": "agent/m4-nest-encore-20261228",
+        "status": "waiting_ci"
       }
     }
   },
-  "updated_at": "2026-12-28T20:18:17.000Z",
+  "updated_at": "2026-12-28T21:02:30.000Z",
   "current_milestone": "M4 · Körperabhängige Kreaturenbewegungen"
 }
