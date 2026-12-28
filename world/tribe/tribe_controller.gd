@@ -49,6 +49,7 @@ var local_path: Node3D
 var husbandry := HusbandryRuntime.new()
 const SELECTION_HINT := "Wähle Bewohner und erteile gemeinsame oder einzelne Aufträge."
 const ECONOMY_SAVE_FAILURE := "Speichern fehlgeschlagen. Der bisherige Stand bleibt erhalten."
+const GROWTH_ENTRANCE := "Dorfwachstum wartet auf einen freien, erreichbaren Eingang."
 var status: String = ""
 var _state: Node
 var _saves: Node
@@ -438,6 +439,7 @@ func _hide_creature_ui(node: Node) -> void:
 		_hide_creature_ui(child)
 
 func _deactivate() -> void:
+	_growth_retry = 0.0
 	if is_instance_valid(riding): riding.clear_runtime()
 	if is_instance_valid(local_path): local_path.clear_runtime()
 	if not _active:
@@ -1617,8 +1619,19 @@ func _update_selection() -> void:
 			cargo.multimesh = _carried_loads[kind]
 		if not cargo.visible: cargo.show()
 
+func _shared_residents() -> int:
+	var record := body()
+	return Settlements.resident_count(record) if record.has("settlements") else 0
+
+func growth_blocker(data: Dictionary) -> String:
+	var reason := Housing.growth_blocker(data, _shared_residents())
+	if not reason.is_empty(): return reason
+	if _growth_retry > 0.0: return ECONOMY_SAVE_FAILURE
+	if float(data.housing.clock) >= Housing.GROW_SECONDS: return GROWTH_ENTRANCE
+	return ""
+
 func _grow_residents(delta: float) -> void:
-	if body().has("settlements") and Settlements.resident_count(body()) >= Housing.MAX_RESIDENTS: return
+	if _shared_residents() >= Housing.MAX_RESIDENTS: return
 	_growth_retry = maxf(0.0, _growth_retry - delta)
 	if not Housing.tick(village(), delta) or _growth_retry > 0:
 		return
@@ -1635,7 +1648,7 @@ func _grow_residents(delta: float) -> void:
 			location = candidate
 			break
 	if not location.is_finite():
-		status = "Dorfwachstum wartet auf einen freien, erreichbaren Eingang."
+		status = GROWTH_ENTRANCE
 		return
 	var before: Dictionary = village().duplicate(true)
 	var member: Dictionary = Housing.add_resident(village(), Space.encode(self, location), Settlements.next_resident_id(body()) if body().has("settlements") else "")

@@ -114,8 +114,11 @@ var _release_animal: Button
 var _change_site: Button
 var _camp_plan: VBoxContainer
 var _camp_beds: Label
+var _camp_growth: Label
 var _camp_switch: Button
-var _early_supplies := false
+var _camp_village := ""
+var _camp_bed_goal := 0
+var _show_supplies := false
 var _camp_need: Button
 var _waiting_id := ""
 var _pressed_id := ""
@@ -611,6 +614,10 @@ func _build_camp_plan() -> void:
 	_camp_switch.size_flags_stretch_ratio = 0.75
 	_camp_switch.pressed.connect(_switch_camp_plan)
 	heading.add_child(_camp_switch)
+	_camp_growth = Style.label("", 16)
+	_camp_growth.name = "CampGrowth"
+	_camp_growth.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_camp_plan.add_child(_camp_growth)
 	var choices := HBoxContainer.new()
 	_camp_plan.add_child(choices)
 	var group := ButtonGroup.new()
@@ -658,8 +665,8 @@ func _switch_camp_plan() -> void:
 	var data: Dictionary = controller.village()
 	_refresh_camp_plan(data)
 	if not _camp_switch.is_visible_in_tree() or _camp_switch.disabled: return
-	_early_supplies = not _early_supplies
-	if _early_supplies:
+	_show_supplies = not _show_supplies
+	if _show_supplies:
 		_camp_supply = "garden" if data.economy.stations.has("well") else "well"
 	_refresh_camp_plan(data)
 	_scroll_to_detail(_camp_switch)
@@ -712,14 +719,28 @@ func _request_camp_step() -> void:
 			return
 		controller.request_panel_order(shown)
 
+func _growth_hint(data: Dictionary) -> String:
+	var reason: String = controller.growth_blocker(data)
+	if not reason.is_empty(): return Presentation.legacy_status(reason)
+	return Text.format_text("TRIBE_GROWTH_READY", {"seconds": ceili(Housing.GROW_SECONDS - float(data.housing.clock))})
+
 func _refresh_camp_plan(data: Dictionary) -> void:
 	_camp_plan.visible = int(get_node("/root/GameState").current_phase) == 1 and data.project.is_empty()
 	if not _camp_plan.visible or _tabs.get_current_tab_control() != _build_page: return
 	var beds := Housing.beds(data)
 	var early := beds < Housing.CAMP_BEDS
-	var building := early and not _early_supplies
-	_camp_switch.visible = early
-	if early:
+	var goal := Housing.CAMP_BEDS if early else Housing.MAX_RESIDENTS
+	# At four beds, offer supplies once. Returning to shelters remains a
+	# player choice until there is room for the entire tribe.
+	if _camp_village != data.id or _camp_bed_goal != goal:
+		_camp_village = data.id
+		_camp_bed_goal = goal
+		_show_supplies = not early
+	_camp_growth.visible = not early
+	if _camp_growth.visible: _camp_growth.text = _growth_hint(data)
+	_camp_switch.visible = beds < Housing.MAX_RESIDENTS
+	var building := _camp_switch.visible and not _show_supplies
+	if _camp_switch.visible:
 		_camp_switch.disabled = get_tree().paused or controller.gathering_pending
 		_camp_switch.text = Text.text("CAMP_TO_SUPPLIES" if building else "CAMP_TO_SHELTERS")
 		var icon := "water" if building else "house"
@@ -735,7 +756,7 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 	var step := Housing.camp_order(data, choice, Model.order_costs(data))
 	var captions := {"tent": Text.text("CAMP_TENT"), "hut": Text.text("CAMP_HUT")}
 	if building:
-		_camp_beds.text = Text.format_text("CAMP_BEDS", {"count": beds, "goal": Housing.CAMP_BEDS})
+		_camp_beds.text = Text.format_text("CAMP_BEDS", {"count": beds, "goal": goal})
 	else:
 		var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
 		if _camp_provision.visible:
@@ -989,8 +1010,7 @@ func refresh() -> void:
 		else:
 			_goal.text = Text.text("TRIBE_GOAL_SUPPLY")
 	if data["project"].is_empty() and int(data["tools"]) > 0:
-		var reason: String = Housing.growth_blocker(data)
-		_goal.text = Presentation.legacy_status(reason) if not reason.is_empty() else Text.format_text("TRIBE_GROWTH_READY", {"seconds": ceili(Housing.GROW_SECONDS - float(data["housing"]["clock"]))})
+		_goal.text = _growth_hint(data)
 	var identities: Array = data["members"].map(func(member: Dictionary) -> String: return str(member["id"]))
 	# Keep a valid single detail visible while its popup is open.
 	if controller.selected.size() != 1 or controller.selected[0] not in identities:

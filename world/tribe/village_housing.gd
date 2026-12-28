@@ -114,9 +114,9 @@ static func tool_project(data: Dictionary) -> Dictionary:
 		"position": data.anchor.duplicate(true), "entrance": data.anchor.duplicate(true),
 		"progress": 0.0, "materials": TOOL_COSTS.duplicate(), "delivered_materials": {"wood": 0, "flint": 0}}
 
-static func growth_blocker(data: Dictionary) -> String:
+static func growth_blocker(data: Dictionary, shared_residents: int = 0) -> String:
 	var count: int = data["members"].size()
-	if count >= MAX_RESIDENTS:
+	if maxi(count, shared_residents) >= MAX_RESIDENTS:
 		return "Dein Stamm zählt sechs Bewohner."
 	if beds(data) <= count:
 		return "Dorfwachstum: Baue zusätzliche Schlafplätze."
