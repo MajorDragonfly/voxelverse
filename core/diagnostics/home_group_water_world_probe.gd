@@ -25,6 +25,10 @@ func _run() -> void:
 	if not _expect_world(): await _finish(); return
 	var scene: Node3D = tree.current_scene
 	var player: CharacterBody3D = scene.player
+	# Keep this outing peaceful across reloads, which clear arrival grace.
+	# A random chase pulls both carriers off the bank. Combat and the normal
+	# grace timeout are exercised by living_companion_test and player_recovery_test.
+	tree.physics_frame.connect(player.recovery.begin_arrival)
 	var surface: RefCounted = scene.terrain.surface
 	var start: Dictionary = player.location()
 	var lake: Dictionary = {}
@@ -106,6 +110,7 @@ func _run() -> void:
 	_expect(result.ok, "Spherical watering-hole group failed: " + str(result))
 	if not result.get("ok", false): await _finish(); return
 	await _until_local(func() -> bool: return home.actors.size() == 2, 12000)
+	_expect(home.actors.size() == 2, "Both residents must arrive for the water outing.")
 	if home.actors.size() != 2: await _finish(); return
 	_expect(home.issue_order("follow").ok, "Koru and Lumi could not start the outing.")
 	bank_place.height += 1.1
@@ -222,9 +227,23 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	var deadline := Time.get_ticks_msec() + (26000 if _output.is_empty() else 120000)
 	while Time.get_ticks_msec() < deadline:
 		await tree.process_frame
-		if not filled and home.actors.values().any(func(a: Node) -> bool: return a.status_code == "fill"):
-			filled = true
-			await _sequence("fill", 24)
+		if not filled:
+			for carrier: Node in home.actors.values():
+				var animator: Node = carrier.get_node("AdaptiveLocomotionAnimator")
+				if carrier.status_code != "fill" or animator.meal_action() != "fill": continue
+				filled = true
+				# Interrupt a real scoop. The next step must start it again,
+				# without crediting a leaf or dropping the reservation.
+				carrier.receive_damage(1.0)
+				_expect(animator.meal_action().is_empty(), "A hit did not interrupt the scoop.")
+				await tree.physics_frame
+				await tree.physics_frame
+				var member: Dictionary = home.member_record(carrier.member_id)
+				_expect(not member.get("water_load", false) and member.get("water_trip", {}).get("fetch", false), "Interrupted scoop turned into cargo or lost its reservation.")
+				_expect(animator.meal_action() == "fill", "Carrier did not restart the interrupted scoop.")
+				await _approach_carrier(home, player, identities[1])
+				await _sequence("fill", 24)
+				break
 		if Group.carried(home.group_state()) == 3: break
 	group = home.group_state()
 	var left: CharacterBody3D = home.actors[identities[0]]
@@ -233,6 +252,9 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	var center := minf(player.global_position.distance_to(left.global_position), player.global_position.distance_to(right.global_position))
 	print("WATER_SPACE ", gap, " nearest=",center)
 	_expect(gap > 2.0 and center > 1.0, "Carriers overlapped at the lake.")
+	for carrier: CharacterBody3D in [left, right]:
+		_expect(not Shore.dry_floor(carrier, home.water_provider(), carrier.global_position).is_empty(),
+			"Making room sent a carrier into the lake.")
 	print("WATER_LEAVES ", filled, " carried=", Group.carried(group), " booked=", Group.reserved(group), " stored=", group.get("water_store",0))
 	_expect(filled and Group.carried(group) == 3 and group.get("water_store",0) == 0, "A loaded follower did not fill a real leaf at the shore.")
 	_expect(group.members.all(func(m: Dictionary) -> bool: return m.hydration <= 82.0), "Satisfied followers drank while gathering.")
@@ -241,6 +263,23 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	await _until_local(func() -> bool: return home.actors.size() == 2, 12000)
 	_expect(Group.carried(home.group_state()) == 3, "Return journey did not keep all three leaves.")
 	await _wait_at_bank(home, player, identities, 3)
+
+func _approach_carrier(home: Node, player: CharacterBody3D, identity: String) -> void:
+	# Walk along the bank while the scout fills a leaf. Neither a displaced
+	# player nor a reload may make the group abandon its spacing or its cargo.
+	var scout: CharacterBody3D = home.actors[identity]
+	var heading := player.global_basis
+	player.global_basis = Cube.frame(player.up_direction, scout.global_position - player.global_position)
+	Input.action_press("move_forward")
+	for step in 26:
+		await tree.physics_frame
+		if player.global_position.distance_to(scout.global_position) < 0.8: break
+	Input.action_release("move_forward")
+	player.global_basis = heading
+	var distance := player.global_position.distance_to(scout.global_position)
+	print("WATER_STEP nearest=", distance, " carried=", Group.carried(home.group_state()))
+	_expect(distance < 1.0 and home.member_record(identity).get("water_trip", {}).get("fetch", false)
+		and not home.member_record(identity).get("water_load", false), "Did not approach during a reserved scoop.")
 
 func _wait_at_bank(home: Node, player: CharacterBody3D, identities: Array, leaves: int) -> void:
 	# Wait past the old four-second regroup timer, including on slow frames.
