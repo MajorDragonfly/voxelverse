@@ -7,7 +7,9 @@ func _run() -> void:
 	flow = tree.root.get_node("SessionFlow")
 	saves.session_managed = true
 	saves.autosave_enabled = false
-	var path: String = saves.create_slot("Lebendige Kreaturen", 15838, Cube.MODE)
+	# Two dry family sites inside arrival clearance stay settled for every
+	# campaign ID. A more distant grazer can instead become a roaming herd.
+	var path: String = saves.create_slot("Lebendige Kreaturen", 23757, Cube.MODE)
 	_stage("living_creatures_open")
 	await _open(path)
 	if not _expect_world(): await _finish(); return
