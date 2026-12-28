@@ -55,6 +55,7 @@ func _run() -> void:
 		"Campaign time did not move the sun to the home hemisphere's night side.")
 	_expect(air.sky_material.get_shader_parameter("sun_direction").is_equal_approx(air._sun_direction),
 		"Sky sun did not follow the real light.")
+	_expect(is_zero_approx(air.sky_material.get_shader_parameter("clear_day")), "Night sky retained a daylight override.")
 	_expect(air.night_fill.visible and air.night_fill.light_energy > 0.0 and air.night_fill.basis.z.dot(sample.up) > 0.5
 		and not air.night_fill.shadow_enabled, "Missing radial night light or extra shadow maps")
 	sample.weather = {"atmosphere_present": false}
@@ -117,11 +118,16 @@ func _run() -> void:
 	# Integration: the same weather snapshot drives rain clouds, light and haze.
 	sample.weather = {"cloud_cover": 0.16, "precipitation": 0.0, "visibility_m": 18000.0}
 	air.update_view(0.1,true)
+	var clear_weight: float = air.sky_material.get_shader_parameter("clear_day")
+	_expect(clear_weight > 0.1 and clear_weight <= 1.0, "Clear afternoon did not engage the daylight profile.")
+	var clear_sky: Color = air.sky_material.get_shader_parameter("horizon_color")
+	_expect(clear_sky.b > clear_sky.r, "Clear horizon lost its blue depth cue.")
 	var clear_energy: float = air.sun.light_energy
 	var clear_fill: float = air.environment.ambient_light_energy
 	var clear_distance: float = air.environment.fog_depth_end
 	sample.weather = {"cloud_cover": 0.96, "precipitation": 0.65, "visibility_m": 8000.0}
 	air.update_view(0.1,true)
+	_expect(is_zero_approx(air.sky_material.get_shader_parameter("clear_day")), "Daylight override leaked into rain.")
 	_expect(float(air.sky_material.get_shader_parameter("cloud_cover")) > 0.9, "Rain weather did not reach the shader sky.")
 	_expect(air.sun.light_energy < clear_energy and air.environment.fog_depth_end < clear_distance, "Rain did not soften light and visibility.")
 	_expect(air.environment.ambient_light_energy > clear_fill,
@@ -131,6 +137,7 @@ func _run() -> void:
 	sample.weather = {"atmosphere_present": false, "cloud_cover": 0.0, "precipitation": 0.0}
 	for quality in [0, 1, 2]:
 		air.set_quality(quality)
+		_expect(is_zero_approx(air.sky_material.get_shader_parameter("clear_day")), "Atmospheric daylight leaked into vacuum.")
 		_expect(not air.environment.fog_enabled and not air.environment.volumetric_fog_enabled, "Vacuum retained atmospheric fog after graphics change.")
 		_expect(is_zero_approx(air.environment.fog_density) and is_zero_approx(air.environment.volumetric_fog_density), "Vacuum retained fog density.")
 		_expect(not air.sky_material.get_shader_parameter("atmosphere_present") and not air.sky_material.get_shader_parameter("clouds_enabled"), "Vacuum retained sky scattering/clouds.")

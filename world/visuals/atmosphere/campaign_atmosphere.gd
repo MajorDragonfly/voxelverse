@@ -195,9 +195,18 @@ func update_view(delta: float, immediate: bool = false) -> void:
 	var cloud_cover: float = clampf(float(weather.get("cloud_cover", clampf(float(_profile.get("cloud_density",0.5))*0.75+_moisture*0.22,0.15,0.78))),0.0,1.0)
 	if not atmosphere_present: cloud_cover = 0.0
 	var overcast: float = smoothstep(0.4, 1.0, cloud_cover)
+	# "Klares Tageslicht": the same solar altitude, air and weather that
+	# drive the sky also modulate the sun, sky fill and depth haze. No extra
+	# light or full-screen filter. Dawn, rain, vacuum and night remain intact.
+	var clear_day := air * smoothstep(0.10, 0.44, elevation) * (1.0 - smoothstep(0.40, 0.85, cloud_cover))
+	clear_day *= 1.0 - smoothstep(0.0, 0.28, precipitation)
+	top = top.lerp(Color("1679da"), 0.70 * clear_day)
+	horizon = horizon.lerp(Color("c3e3ff"), 0.84 * clear_day)
+	sky_material.set_shader_parameter("clear_day", clear_day)
 	var warm: Color = _profile.get("sun_color", Color("fff0da"))
 	warm = warm.lerp(Color("ffb76d"), sunset * 0.65 * (1.0 - overcast))
 	warm = warm.lerp(Color("ffdbab"), 0.36 * daylight * air * (1.0 - overcast))
+	warm = warm.lerp(Color("fff3db"), 0.64 * clear_day)
 	sky_material.set_shader_parameter("radial_up", up)
 	sky_material.set_shader_parameter("zenith_color", top.lerp(Color("050c20"),1.0-air))
 	sky_material.set_shader_parameter("horizon_color", horizon.lerp(Color("1c2942"),1.0-air))
@@ -212,6 +221,7 @@ func update_view(delta: float, immediate: bool = false) -> void:
 	sun.light_color = warm
 	sun.light_energy = lerpf(0.0, 1.1 if _forward_plus else 0.72, smoothstep(-0.035,0.3,elevation)) * float(_profile.get("sun_energy_scale",1.0))
 	sun.light_energy *= lerpf(1.0, 0.6, overcast)
+	sun.light_energy *= 1.0 + (0.29 if _forward_plus else 0.12) * clear_day
 	var fill := (1.0 - smoothstep(-0.15, 0.11, elevation)) * air * lerpf(1.0, 0.58, overcast)
 	night_fill.visible = fill > 0.001
 	night_fill.light_energy = fill * (0.057 if _forward_plus else 0.155)
@@ -223,9 +233,11 @@ func update_view(delta: float, immediate: bool = false) -> void:
 	# the bright horizon colour. Clear-day relief reads against a cooler fill;
 	# under overcast skies that fill broadens as the direct light softens.
 	var sky_fill: Color = top.lerp(Color("b1c9ee"), 0.76)
+	sky_fill = sky_fill.lerp(Color("bddbff"), clear_day * 0.67)
 	environment.ambient_light_color = Color("6582b0").lerp(sky_fill,daylight)
-	environment.ambient_light_energy = lerpf(0.12,lerpf(0.36,0.42,overcast),daylight) * float(_profile.get("ambient_scale",1.0))
+	environment.ambient_light_energy = lerpf(0.12,lerpf(0.36 + 0.035 * clear_day,0.42,overcast),daylight) * float(_profile.get("ambient_scale",1.0))
 	var haze_color: Color = horizon.lerp(top.lerp(Color("a7c7ec"),0.78),0.69)
+	haze_color = haze_color.lerp(Color("88bfed"), clear_day * 0.72)
 	environment.fog_light_color = Color("17253d").lerp(haze_color,daylight)
 	environment.fog_light_energy = lerpf(0.4,0.9,daylight)
 	# Use the existing depth-fog pass to separate middle/far silhouettes. The
@@ -235,6 +247,11 @@ func update_view(delta: float, immediate: bool = false) -> void:
 	environment.fog_density = lerpf(lerpf(0.14,0.30,_moisture),lerpf(0.42,0.68,_moisture),daylight) * float(_profile.get("fog_density_scale",1.0)) * air
 	environment.fog_depth_begin = lerpf(lerpf(220.0,90.0,_moisture),lerpf(56.0,42.0,_moisture),daylight)
 	environment.fog_depth_end = lerpf(lerpf(6200.0,3400.0,_moisture),lerpf(395.0,240.0,_moisture),daylight)
+	# Hold the contrast on approaching creatures, then soften the ridges.
+	environment.fog_depth_begin += 12.0 * clear_day
+	environment.fog_depth_end *= 1.0 + 0.23 * clear_day
+	environment.fog_density *= 1.0 - 0.24 * clear_day
+	environment.fog_depth_curve += 0.13 * clear_day
 	if not weather.is_empty():
 		environment.fog_depth_end = minf(environment.fog_depth_end, maxf(float(weather.get("visibility_m",18000.0)),500.0))
 		environment.fog_depth_end *= lerpf(1.0,0.65,precipitation)

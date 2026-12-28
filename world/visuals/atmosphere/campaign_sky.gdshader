@@ -12,6 +12,7 @@ uniform vec3 night_horizon_color : source_color;
 uniform vec3 night_zenith_color : source_color;
 uniform vec3 night_cloud_color : source_color;
 uniform float daylight = 1.0;
+uniform float clear_day = 0.0;
 uniform float sunset = 0.0;
 uniform float cloud_cover = 0.5;
 uniform vec3 cloud_offset = vec3(0.0);
@@ -52,7 +53,10 @@ void sky() {
 	float elevation = dot(ray, radial_up);
 	float sun_dot = clamp(dot(ray, sun_direction), 0.0, 1.0);
 	vec3 night = mix(night_horizon_color, night_zenith_color, max(elevation,0.0));
-	vec3 day = mix(horizon_color, zenith_color, pow(smoothstep(0.0, 0.58, max(elevation,0.0)), 0.34));
+	// Keep a narrow, pale horizon with blue sky in the gameplay camera's
+	// low field of view. Leave the existing sunset and storm gradient alone.
+	float rise = smoothstep(0.0, mix(0.58, 0.40, clear_day), max(elevation, 0.0));
+	vec3 day = mix(horizon_color, zenith_color, pow(rise, mix(0.34, 0.29, clear_day)));
 	vec3 color = atmosphere_present ? mix(night, day, daylight) : vec3(0.0);
 	float horizon_band = exp(-abs(elevation) * 5.5);
 	// A warmer lower sky opposite the sunset as well. Ground haze, sky
@@ -81,12 +85,13 @@ void sky() {
 			// the silhouette, pale edge and softly shaded base of each cloud.
 			vec3 p = ray * 6.3 + radial_up * (elevation * 10.5) + cloud_offset;
 			float field = clouds(p);
-			float threshold = mix(0.615, 0.355, cloud_cover);
+			float threshold = mix(0.615, 0.355, cloud_cover) + 0.039 * clear_day;
 			float fringe = field - threshold;
 			float opacity = smoothstep(-0.011, 0.037, fringe) * smoothstep(0.015, 0.105, elevation);
 			opacity *= smoothstep(0.0, 0.08, cloud_cover);
 			vec3 shade = mix(night_cloud_color, mix(horizon_color, zenith_color, 0.28) * 0.87, daylight);
 			shade = mix(shade, vec3(0.34,0.27,0.44), evening * 0.51);
+			shade = mix(shade, mix(horizon_color, vec3(1.0), 0.38), clear_day * 0.64);
 			vec3 lit = mix(shade, mix(vec3(1.04),sunlight_color * vec3(1.15,0.81,0.70),evening), daylight);
 			// Broad, stepped cloud faces with a sunward rim. Use the same
 			// density sample at every detail level, including low settings.

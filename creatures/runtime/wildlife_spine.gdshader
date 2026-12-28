@@ -6,7 +6,7 @@ render_mode diffuse_lambert_wrap, specular_disabled;
 uniform mat4 chest;
 uniform mat4 neck;
 uniform float span = 1.0;
-uniform sampler2D coat : source_color, filter_nearest, repeat_enable, hint_default_white;
+uniform sampler2D coat : source_color, filter_nearest_mipmap, repeat_enable, hint_default_white;
 uniform float tiling = 0.0;
 varying vec3 rest_position;
 varying vec3 rest_normal;

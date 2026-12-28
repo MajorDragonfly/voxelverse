@@ -52,6 +52,9 @@ func _run() -> void:
 	for child in scene.get_children():
 		if child != air and child != camera: child.process_mode = Node.PROCESS_MODE_DISABLED
 	var noon := Vector3(0.35, 0.82, 0.44).normalized()
+	# A near reading of the fixture's coat and the ground, at the same
+	# exposure and sun direction as the distant views.
+	await _capture("coat-noon", Vector3(9.35, 1.12, 5.55), Vector3(7, 0.76, 4), noon)
 	await _capture("slope-noon", Vector3(15, 10, 21), Vector3(8, 3, -12), noon)
 	await _capture("forest-noon", Vector3(-15, 4, 13), Vector3(-16, 3, -15), noon)
 	await _capture("horizon-noon", Vector3(0, 8, 20), Vector3(0, 20, -250), noon)
@@ -66,6 +69,11 @@ func _run() -> void:
 	sample.weather.precipitation = 0.0
 	await _capture("slope-sunset", Vector3(15, 10, 21), Vector3(8, 3, -12), Vector3(-0.5, 0.09, -0.85).normalized())
 	await _capture("forest-night", Vector3(-15, 4, 13), Vector3(-16, 3, -15), Vector3(-0.5, -0.8, -0.3).normalized())
+	if captures.size() != 9:
+		push_error("Incomplete light review: saved %d of 9 views." % captures.size())
+		scene.free()
+		await preload("res://core/runtime_shutdown.gd").finish(self, 1)
+		return
 	var report := {"seed": 15838, "clock_seconds": sample.seconds, "renderer": RenderingServer.get_current_rendering_method(),
 		"adapter": RenderingServer.get_video_adapter_name(), "engine": Engine.get_version_info().string,
 		"image_size": str(root.get_texture().get_size()),
@@ -109,7 +117,13 @@ func _fixture() -> void:
 	for at: Vector3 in [Vector3(7, 0, 4), Vector3(-14, 0, -5)]:
 		var creature := Preview.new()
 		scene.add_child(creature)
-		creature.set_editor_state(Assembly.create_default(), -1, -1, false)
+		# This script also runs inside the archived PT17 project. Keep the
+		# same shared body and fur sample on both sides of the comparison.
+		var design := Assembly.create_default()
+		if at.x > 0:
+			design.appearance = {"base_color": "cc663b", "accent_color": "522d3b", "belly_color": "ffe2ad",
+				"eye_color": "62c5b9", "horn_color": "ffeac0", "skin_type": "fur", "skin_strength": 0.45, "skin_scale": 0.70}
+		creature.set_editor_state(design, -1, -1, false)
 		creature.position = at
 		if creature.has_meta("ground_y"): creature.position.y = -float(creature.get_meta("ground_y"))
 
@@ -134,16 +148,23 @@ func _box(at: Vector3, size: Vector3, color: Color) -> void:
 func _capture(id: String, at: Vector3, target: Vector3, sunlight: Vector3) -> void:
 	camera.position = at
 	camera.look_at(target)
-	# Explicit fixture basis: update_view derives the final sun from the clock.
-	air._base_sun_direction = sunlight.rotated(air._day_axis, -TAU * fposmod(float(sample.seconds), air.DAY_SECONDS) / air.DAY_SECONDS)
-	air._sun_direction = sunlight
-	air.sun.basis = Basis.looking_at(-sunlight, Vector3.UP)
-	air.sky_material.set_shader_parameter("sun_direction", sunlight)
+	# PT17 uses a fixed sun. Later controllers rotate it with the campaign clock.
+	if "_base_sun_direction" in air:
+		air._base_sun_direction = sunlight.rotated(air._day_axis, -TAU * fposmod(float(sample.seconds), air.DAY_SECONDS) / air.DAY_SECONDS)
+	else:
+		air._sun_direction = sunlight
+		air.sun.basis = Basis.looking_at(-sunlight, Vector3.UP)
+		air.sky_material.set_shader_parameter("sun_direction", sunlight)
 	air.update_view(0.0, true)
+	if not air._sun_direction.is_equal_approx(sunlight):
+		push_error("Light review sun direction changed for " + id)
+		return
 	for i in range(12): await process_frame
 	await RenderingServer.frame_post_draw
 	var picture := root.get_texture().get_image()
-	assert(picture.save_png(output.path_join(id + ".png")) == OK)
+	if picture == null or picture.is_empty() or picture.save_png(output.path_join(id + ".png")) != OK:
+		push_error("Could not save light review view " + id)
+		return
 	var clipped: int = 0
 	var dark: int = 0
 	var total: int = 0

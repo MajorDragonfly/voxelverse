@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_back, diffuse_lambert;
 #include "res://world/surface/visuals/surface_detail.gdshaderinc"
+#include "res://world/visuals/voxel/pixel_relief.gdshaderinc"
 uniform vec3 soil_color : source_color = vec3(0.35, 0.27, 0.17);
 uniform vec3 rock_color : source_color = vec3(0.39, 0.42, 0.41);
 uniform vec3 grass_color : source_color = vec3(0.31, 0.45, 0.28);
@@ -185,6 +186,10 @@ void fragment() {
 	float wet_line = surface_altitude + 0.34 * patch + 0.16 * mid + 0.12 * fine;
 	float damp = max(fresh, 1.0 - smoothstep(0.0, 1.1, wet_line)) * (1.0 - smoothstep(500.0, 1200.0, camera_distance));
 	base *= mix(vec3(1.0), vec3(0.55,0.66,0.70), damp);
+	// Finer than the 12.5 cm pigment cells. Wrap the projected coordinate
+	// before hashing, but after derivatives, to survive origin shifts.
+	float relief = voxel_pixel_relief(surface_position * 16.0);
+	grain += relief * (0.13 + rock * 0.08 - snow * 0.07) * (OUTPUT_IS_SRGB ? 0.5 : 1.0);
 	ALBEDO = clamp(base * (1.0 + grain), vec3(0.0), vec3(1.0));
 	ROUGHNESS = clamp(0.97 - rock * 0.04 - snow * 0.07 - damp * 0.14, 0.78, 0.98);
 	SPECULAR = 0.06;

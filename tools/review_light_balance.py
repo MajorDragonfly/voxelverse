@@ -68,7 +68,8 @@ def main():
                                          stderr=subprocess.STDOUT, timeout=240)
             log = (directory / 'render.log').read_text()
             ok = (run.returncode == 0 and not ERROR.search(log)
-                  and 'LIGHT_BALANCE_RENDER_PASSED' in log and len(list(directory.glob('*.png'))) == 8)
+                  and 'LIGHT_BALANCE_RENDER_PASSED' in log and len(list(directory.glob('*.png'))) == 9
+                  and (directory / 'coat-noon.png').is_file())
             passed &= ok
             print(f'{label}: {"passed" if ok else "FAILED"}', flush=True)
             if not ok:

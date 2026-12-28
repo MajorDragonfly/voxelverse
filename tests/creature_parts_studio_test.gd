@@ -156,10 +156,15 @@ func _check_skin_and_storage() -> void:
 		var material: StandardMaterial3D = Surface.material(Color.WHITE, true, blueprint)
 		_expect(Surface.build_skin(blueprint).surface_get_arrays(0)[Mesh.ARRAY_VERTEX] == vertices, "SkinStyle style added geometry.")
 		_expect(Blueprint.calculate_stats(blueprint) == stats, "Cosmetic skin changed stats.")
-		if kind != "smooth":
+		if kind == "smooth":
+			_expect(material.albedo_texture == null, "Smooth skin acquired surface markings.")
+		else:
 			_expect(material.albedo_texture != null and material.uv1_triplanar, "SkinStyle texture absent: " + kind)
 			if material.albedo_texture != null:
-				hashes.append(hash(material.albedo_texture.get_image().get_data()))
+				var tile := material.albedo_texture.get_image()
+				_expect(tile.has_mipmaps() and material.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS,
+					"Pixel coat needs a sharp near sample and filtered distant levels: " + kind)
+				hashes.append(hash(tile.get_data()))
 	var unique: Dictionary = {}
 	for value: int in hashes:
 		unique[value] = true
