@@ -141,6 +141,7 @@
         "creature_foot_provider_test",
         "creature_hand_provider_test",
         "creature_joint_studio_test",
+        "creature_reach_test",
         "creature_mouth_provider_test",
         "creature_part_articulation_test",
         "creature_part_revisions_test",

@@ -53,6 +53,16 @@ static func configure(root: Node3D, upper: MeshInstance3D, lower: MeshInstance3D
 		var hinge := Vector3(record.pole).cross(axis)
 		record["hinge"] = hinge.normalized() if hinge.length_squared() > 0.000001 else Vector3.RIGHT
 		record["rest_flex"] = knee.position.angle_to(socket.position)
+		if str(socket.get_meta("geometry_id", "")).begins_with("hands_"):
+			var hand := bounds(socket)
+			if hand.has_volume():
+				record["wrist_rest"] = socket.basis
+				record["grasp"] = Vector3(hand.get_center().x, hand.position.y * 0.72, hand.get_center().z)
+
+
+static func reset_wrist(rig: Dictionary) -> void:
+	if rig.erase("aimed"):
+		rig.socket.basis = rig.wrist_rest
 
 
 static func swing_arm(root: Node3D, phase: float, movement: float, run: float, time: float) -> float:
@@ -62,6 +72,7 @@ static func swing_arm(root: Node3D, phase: float, movement: float, run: float, t
 	# slightly later. Always sample from rest so scrubbing cannot drift.
 	var shoulder := -cos(cycle - 0.24) * lerpf(0.30, 0.53, run) * movement
 	var rig: Dictionary = root.get_meta("sculpt_limb_rig")
+	reset_wrist(rig)
 	var rest: float = rig.rest_flex
 	var wave := -cos(cycle - 0.65)
 	var idle := deg_to_rad(1.6) * sin(time * 2.0 + 0.28 * side)

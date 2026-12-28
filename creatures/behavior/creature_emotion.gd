@@ -156,9 +156,11 @@ func pose() -> Dictionary:
 		+ feeding * (0.10 if drinking else 0.18)
 	# A brief delayed response, independent of the ambient tail oscillator.
 	var answer := 0.0
+	var gesture_phase := 0.0
 	if _remaining > 0.0 and state in ["affectionate", "playful"]:
 		var elapsed := (2.6 if state == "affectionate" else 2.2) - _remaining
 		var t := clampf((elapsed - 0.16) / 0.85, 0.0, 1.0)
+		gesture_phase = t
 		answer = pow(sin(PI * t), 2.0) * sin(2.0 * PI * t)
 		if state == "playful" and _gesture == "bow":
 			var dip := smoothstep(0.0, 0.3, t) * (1.0 - smoothstep(0.55, 1.0, t))
@@ -179,6 +181,9 @@ func pose() -> Dictionary:
 		"breath": breath * 0.012 * expressiveness, "arm_pitch": arms * expressiveness,
 		"mouth_open": maxf(maxf(mouth, 0.52 * _brace), 0.48 * maxf(0.0, answer))}
 
+	if state == "playful" and gesture_phase > 0.0 and gesture_phase < 1.0:
+		result.gesture = _gesture
+		result.gesture_phase = gesture_phase
 	if _graze > 0.001:
 		var nibble := (0.5 + 0.5*cos(clock*6.2 + phase))*_graze
 		result.head_pitch -= 0.39*_graze + 0.14*nibble

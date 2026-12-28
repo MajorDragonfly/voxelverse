@@ -3,6 +3,9 @@ extends RefCounted
 ## Uses authored local frames; no meshes, colliders, sockets or blueprints change.
 
 
+const Reach = preload("res://creatures/runtime/creature_reach.gd")
+
+
 static func apply(preview: Node3D, parts: Array[Dictionary], pose: Dictionary) -> void:
 	if pose.is_empty(): return
 	preview.position.y -= float(pose.get("body_drop", 0.0)) * preview.scale.y
@@ -15,6 +18,7 @@ static func apply(preview: Node3D, parts: Array[Dictionary], pose: Dictionary) -
 			pivot += part.position
 			count += 1
 	if count > 0: pivot = pivot / float(count) + Vector3(0, 0, 0.12)
+	var ranks := Vector2i.ZERO
 	var face := Basis.from_euler(Vector3(pose.get("head_pitch", 0.0), pose.get("look_yaw", 0.0), pose.get("head_roll", 0.0)))
 	for part: Dictionary in parts:
 		var node: Node3D = part.node
@@ -32,3 +36,7 @@ static func apply(preview: Node3D, parts: Array[Dictionary], pose: Dictionary) -
 			node.rotation = part.rotation + Vector3(pose.get("tail_pitch", 0.0), pose.get("tail_yaw", 0.0), 0)
 		elif category == "arms":
 			node.rotation.x += float(pose.get("arm_pitch", 0.0))
+			if pose.has("gesture_phase"):
+				var row := 0 if float(node.get_meta("creature_part_side", 1.0)) < 0.0 else 1
+				Reach.gesture(node, pose.gesture, pose.gesture_phase, ranks[row])
+				ranks[row] += 1

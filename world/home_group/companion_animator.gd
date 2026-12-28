@@ -67,6 +67,8 @@ func _greeting(pose: Dictionary, t: float) -> void:
 	pose.head_roll = -0.07 * weight if guard else 0.23 * beat
 	pose.tail_pitch = -0.44 * weight
 	pose.tail_yaw = float(pose.get("tail_yaw", 0.0)) + beat * (0.55 if reunion else 0.32)
+	pose.gesture = "bow" if guard else "greet"
+	pose.gesture_phase = t
 	pose.arm_pitch = -weight * (0.22 if guard else 0.48)
 	for part in _parts:
 		var node: Node3D = part.node

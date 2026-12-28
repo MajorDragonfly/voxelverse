@@ -7,6 +7,8 @@ var _time: float = 0.0
 var _duration: float = 0.0
 var _mouth: float = 0.0
 var _grip: float = 0.0
+var _held_by: Node3D
+var _hold := 0.0
 var _fin: float = 0.0
 var _ear: float = 0.0
 var _wing: float = 0.0
@@ -34,7 +36,7 @@ func _collect(root: Node) -> void:
 						break
 			if members.is_empty(): continue
 			# Axes are pseudovectors: reflecting X reverses rotations about Y/Z.
-			_joints.append({"members": members, "channel": profile.channel,
+			_joints.append({"socket": root, "members": members, "channel": profile.channel,
 				"pivot": profile.pivot * shape * Vector3(side, 1, 1),
 				"axis": profile.axis * Vector3(1, side, side),
 				"angle": deg_to_rad(float(profile.degrees))})
@@ -47,6 +49,8 @@ func unbind() -> void:
 
 
 func reset() -> void:
+	_held_by = null
+	_hold = 0.0
 	_action = ""
 	_time = 0.0
 	_duration = 0.0
@@ -169,9 +173,17 @@ func debug_state() -> Dictionary:
 		"mouth": _mouth, "grip": _grip, "fin": _fin, "ear": _ear, "wing": _wing, "manual": _manual}
 
 
+func set_hold(socket: Node3D, amount: float) -> void:
+	if _held_by == socket and _hold == amount: return
+	_held_by = socket
+	_hold = clampf(amount, 0.0, 1.0)
+	_apply()
+
+
 func _apply() -> void:
 	for joint: Dictionary in _joints:
 		var amount: float = {"mouth": _mouth, "grip": _grip, "fin": _fin, "ear": _ear, "wing": _wing}.get(joint.channel, 0.0)
+		if joint.channel == "grip" and joint.socket == _held_by: amount = maxf(amount, _hold)
 		var rotation := Basis(joint.axis, float(joint.angle) * amount)
 		var pivot: Vector3 = joint.pivot
 		for member: Dictionary in joint.members:

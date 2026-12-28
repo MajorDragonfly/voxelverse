@@ -71,6 +71,7 @@ static func forage(seed_value: int, span: float, tall: float, count: int, voxel:
 	# Pick an exposed rim for each cluster, alternating shoulder and crown.
 	# A high-contrast fruit, a sunlit tip and a small calyx read at walk zoom.
 	var fruit: Dictionary = {}
+	var clusters := PackedVector3Array()
 	var fruit_cell: Vector3 = cell * 0.94
 	var fruit_palette: Array[Color] = [Color("ed384d"), Color("ff972f"), Color("7384ed"), Color("fa5530"), Color("d64aab")]
 	var fruit_color: Color = fruit_palette[posmod(int(style.species_seed / 7), fruit_palette.size())]
@@ -98,11 +99,16 @@ static func forage(seed_value: int, span: float, tall: float, count: int, voxel:
 		occupied.append(tip)
 		var center := Vector3i(((tip + outward * cell.x * 1.05 + Vector3.UP * cell.y * 0.65) / fruit_cell).round())
 		var side := Vector3i.RIGHT if absf(outward.z) > absf(outward.x) else Vector3i.BACK
+		clusters.append(Vector3(center) * fruit_cell)
 		fruit[center] = fruit_color.lightened(0.26)
 		fruit[center + side] = fruit_color
 		fruit[center + Vector3i.DOWN] = fruit_color.darkened(0.16)
 		fruit[center + Vector3i.UP] = high.lightened(0.22)
-	return {"foliage": Voxels.build(cells, cell), "fruit": Voxels.build(fruit, fruit_cell),
+	var fruit_mesh := Voxels.build(fruit, fruit_cell)
+	# Keep local cluster centres with the mesh even when harvest hides it.
+	fruit_mesh.set_meta("fruit_centers", clusters)
+	fruit_mesh.set_meta("fruit_color", fruit_color)
+	return {"foliage": Voxels.build(cells, cell), "fruit": fruit_mesh,
 		"form": FORMS[form], "species_id": style.species_id, "occupied_cells": cells.size()}
 
 static func nest(seed_value: int, radius: float, voxel: float, strands: int, layers: int,
