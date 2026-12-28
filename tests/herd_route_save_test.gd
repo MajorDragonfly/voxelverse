@@ -15,7 +15,12 @@ func _run() -> void:
 		_verify_trip(preload("res://core/persistence/atomic_json.gd").parse_dictionary(FileAccess.get_file_as_string(NOTE)))
 		await _finish()
 		return
-	state.start_world_with_seed(15838, Cube.MODE)
+	# Species rolls include the body ID. The terrain seed alone can leave
+	# all three family sites settled in a new, randomly named campaign.
+	state.campaign.reset("herd-route-save")
+	state.campaign.data.surface_policy = Cube.MODE
+	state.initialize_world_seed(15838, true)
+	state.campaign.ensure_space_catalog(state.system_seed, state.active_body_id)
 	saves._pending_player_state = {"surface_address": state.get_current_body_record().surface_context.spawn.duplicate(true), "surface_forward": [0.0, 0.0, 1.0], "surface_velocity": [0.0, 0.0, 0.0], "surface_pitch": -0.18, "health": 100.0, "hunger": 100.0, "thirst": 100.0}
 	_bind()
 	terrain = TerrainFixture.new()
@@ -36,7 +41,8 @@ func _run() -> void:
 		if page.colony.get("wandering", false): camp = cell.id
 		else: nest = cell.id
 		if not camp.is_empty() and not nest.is_empty(): break
-	_expect(not camp.is_empty() and not nest.is_empty(), "Expected both a wandering herd and a fixed nest")
+	_expect(not camp.is_empty(), "No wandering herd generated for " + host.descriptor.id)
+	_expect(not nest.is_empty(), "No fixed nest generated for " + host.descriptor.id)
 	if not camp.is_empty() and not nest.is_empty():
 		_save_trip(camp, nest, start)
 	host.adapter.close()
