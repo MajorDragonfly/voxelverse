@@ -379,6 +379,17 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 					_water_sip = 1.0
 			return _choice(global_position, false, action)
 		_water_sip = 0.0
+		# A sidestep can leave the water just out of reach. Walking straight
+		# back to an occupied bank would undo the clearance we just made.
+		# Follow the shore around the player first, then allow the usual
+		# approach on a narrow bank. Every step still needs safe ground.
+		if occupied and _seek_seconds < 3.0 and global_position.distance_to(_water_source.water) > Shore.REACH:
+			var offset: Vector3 = (global_position - controller.player.global_position).slide(up_direction)
+			if offset.length() <= SHORE_CLEAR + 0.15:
+				var tangent := up_direction.cross(offset).normalized()
+				var toward_water: Vector3 = _water_source.water - global_position
+				if tangent.dot(toward_water) < 0.0: tangent = -tangent
+				return _choice(global_position + tangent * 1.3, true, "seeking_water", 0.2)
 		return _choice(_water_source.bank, true, "seeking_water", 0.45)
 	_water_sip = 0.0
 	_water_trip_key = ""
