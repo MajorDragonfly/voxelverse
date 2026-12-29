@@ -229,9 +229,17 @@ func approach_hint(id: String) -> Dictionary:
 		and animal._threat_timer <= 0.0 and Steering.clear_sight(handler, animal)
 	return {"key": "RIDE_OFFER" if ready else "RIDE_APPROACH", "meters": distance}
 
+func carrying_goods() -> bool:
+	return tribe.member_record(chosen_handler()).get("cargo", "") != ""
+
 func approach(id: String) -> bool:
 	if not is_active() or chosen_handler().is_empty():
 		_show({"ok": false, "code": "choose_one_handler"}, id)
+		return false
+	# A move would replace the delivery, then the invitation would immediately
+	# cancel because its handler is carrying goods. Keep the original route.
+	if carrying_goods():
+		_show({"ok": false, "code": "handler_busy"}, id)
 		return false
 	var actor: Node3D = actor_for(id)
 	if actor == null or actor.is_dead:

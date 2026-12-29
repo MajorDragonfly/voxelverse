@@ -122,21 +122,41 @@ func _run() -> void:
 	print("D2_WORLD: tribe active; gathering")
 	tribe.select_all()
 	_expect(tribe.issue_order("food"), "Cannot gather actual taming food")
-	for frame in range(1800):
-		await _frames(1)
-		if tribe.village()["stock"]["food"] >= 12: break
-	_expect(tribe.village()["stock"]["food"] >= 12, "Real residents cannot deliver taming food")
-	tribe.issue_order("wait")
-	await _frames(10)
-	var handler: String = tribe.village()["members"][0]["id"]
-	tribe.select_member(handler)
+	var checked_load := false
+	var handler := ""
 	var animal_id: String = identity["object_id"]
-	var food_before: int = tribe.village().stock.food
-	var origin: Vector3 = animal.global_position
 	var tabs: TabContainer = tribe.panel._tabs
 	var previous_tab: int = tabs.current_tab
+	for frame in range(1800):
+		await _frames(1)
+		for member: Dictionary in tribe.village().members:
+			if not checked_load and member.cargo == "food":
+				tribe.select_member(member.id)
+				tabs.current_tab = tabs.get_tab_idx_from_control(d2.controls)
+				d2.controls.refresh()
+				var before: Dictionary = member.duplicate(true)
+				_expect(d2.controls.buttons.approach.disabled and d2.controls.buttons.offer.disabled and not d2.controls.buttons.approach.tooltip_text.is_empty(), "Taming available during a food delivery")
+				_expect(not d2.approach(animal_id) and member == before and not d2.showing_food_to(animal_id), "Approach interrupted the loaded gatherer")
+				tabs.current_tab = previous_tab
+				tribe.select_all()
+				checked_load = true
+			if tribe.village().stock.food >= 12 and member.cargo == "" and handler.is_empty():
+				handler = member.id
+		if not handler.is_empty(): break
+	_expect(checked_load, "No physical taming food delivery observed")
+	_expect(tribe.village()["stock"]["food"] >= 12, "Real residents cannot deliver taming food")
+	_expect(not handler.is_empty(), "No resident finished a food delivery")
+	if handler.is_empty():
+		await _done()
+		return
+	_expect(tribe.issue_order("wait"), "Cannot pause food gathering")
+	await _frames(10)
+	tribe.select_member(handler)
+	var food_before: int = tribe.village().stock.food
+	var origin: Vector3 = animal.global_position
 	tabs.current_tab = tabs.get_tab_idx_from_control(d2.controls)
 	d2.controls.refresh()
+	_expect(not d2.controls.buttons.approach.disabled and d2.controls.buttons.approach.tooltip_text.is_empty(), "Empty-handed resident retained the delivery lock")
 	d2.controls.targets.select(d2.controls._ids.find(animal_id))
 	d2.controls.buttons.approach.pressed.emit()
 	d2.controls.refresh()
