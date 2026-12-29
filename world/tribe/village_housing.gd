@@ -62,10 +62,17 @@ static func camp_order(data: Dictionary, kind: String, recipes: Dictionary) -> D
 		target = "fiberbed"
 	var cost: Dictionary = recipes[target]
 	if cost.is_empty(): return {}
+	var shortage := next_material(data, target, cost)
+	if not shortage.is_empty(): return shortage
+	return {"order": target, "missing": 0, "target": target}
+
+## Research and construction share the same stock. A material suggestion
+## never places a building or spends the research price.
+static func next_material(data: Dictionary, target: String, cost: Dictionary) -> Dictionary:
 	for material: String in cost:
 		var missing := int(cost[material]) - int(data.stock.get(material, 0))
 		if missing > 0: return {"order": material, "missing": missing, "target": target}
-	return {"order": target, "missing": 0, "target": target}
+	return {}
 
 ## Only an active return to storage can cover a missing camp material.
 ## This hint never changes the recipe or makes held goods spendable.

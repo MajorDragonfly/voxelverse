@@ -140,6 +140,9 @@ var _camp_step: Button
 var _camp_provision: Button
 var _camp_order := ""
 var _housing_technology_status: Label
+var _housing_material: Button
+var _housing_offer := {}
+var _housing_pressed := {}
 var _housing_technology_acquire: Button
 var _storage_technology_status: Label
 var _storage_technology_acquire: Button
@@ -333,6 +336,14 @@ func _build() -> void:
 	_housing_technology_status.name = "MedievalHousingStatus"
 	_housing_technology_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_build_page.add_child(_housing_technology_status)
+	_housing_material = Style.button("")
+	_housing_material.name = "HousingMaterial"
+	_housing_material.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_housing_material.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_housing_material.hide()
+	_housing_material.button_down.connect(func() -> void: _housing_pressed = _housing_offer)
+	_housing_material.pressed.connect(_request_housing_material)
+	_build_page.add_child(_housing_material)
 	var housing_actions := HFlowContainer.new()
 	_build_page.add_child(housing_actions)
 	_housing_technology_acquire = Style.button("")
@@ -874,8 +885,10 @@ func _growth_hint(data: Dictionary) -> String:
 	return Text.format_text("TRIBE_GROWTH_READY", {"seconds": ceili(Housing.GROW_SECONDS - float(data.housing.clock))})
 
 func _refresh_camp_plan(data: Dictionary) -> void:
-	_camp_plan.visible = int(get_node("/root/GameState").current_phase) == 1 and data.project.is_empty()
+	_camp_plan.visible = controller.camp_plan_available(data)
 	if not _camp_plan.visible or _tabs.get_current_tab_control() != _build_page: return
+	var outpost: bool = data.id != controller.Settlements.origin_id(controller.body())
+	var progression := get_node("/root/ProgressionService")
 	var beds := Housing.beds(data)
 	var early := beds < Housing.CAMP_BEDS
 	var goal := Housing.CAMP_BEDS if early else Housing.MAX_RESIDENTS
@@ -884,9 +897,17 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 	if _camp_village != data.id or _camp_bed_goal != goal:
 		_camp_village = data.id
 		_camp_bed_goal = goal
-		_show_supplies = not early
-	_camp_growth.visible = not early
-	if _camp_growth.visible: _camp_growth.text = _growth_hint(data)
+		_show_supplies = outpost or not early
+		if outpost: _camp_supply = "well" if int(data.garden) > 0 else "garden"
+	_camp_growth.visible = outpost or not early
+	if outpost:
+		var supplied: bool = progression.has_tribal_milestone("sustained_supply", data.id)
+		_camp_growth.text = Text.text("SETTLEMENT_OUTPOST") + "  ·  " + Text.text("EPOCH_NODE_SUPPLY") + (" ✓" if supplied else " …")
+		if int(get_node("/root/GameState").current_phase) >= 2:
+			var housed: bool = Economy.MedievalTechnology.unlocked(data)
+			_camp_growth.text += "  ·  " + Text.text("MEDTECH_HOUSING") + (" ✓" if housed else " …")
+	elif _camp_growth.visible:
+		_camp_growth.text = _growth_hint(data)
 	_camp_switch.visible = beds < Housing.MAX_RESIDENTS
 	var building := _camp_switch.visible and not _show_supplies
 	if _camp_switch.visible:
@@ -908,7 +929,7 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		_camp_breaks.hide()
 		_camp_beds.text = Text.format_text("CAMP_BEDS", {"count": beds, "goal": goal})
 	else:
-		var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
+		var supply: Dictionary = progression.get_active_settlement_supply()
 		_refresh_camp_breaks(data, supply)
 		if _camp_provision.visible:
 			_camp_beds.text = Text.format_text("CAMP_SUPPLY", {"time": floori(supply.seconds), "fed": supply.fed, "drunk": supply.drunk, "count": supply.count})
@@ -934,6 +955,26 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		button.disabled = get_tree().paused
 	_camp_order = _show_plan_step(_camp_step, data, step)
 
+func _refresh_housing_material(data: Dictionary, status: Dictionary) -> void:
+	_housing_offer = {}
+	var step := {}
+	if _housing_technology_acquire.visible and not status.available and data.project.is_empty():
+		step = Housing.next_material(data, Economy.MedievalTechnology.HOUSING, status.cost)
+	_housing_material.visible = not step.is_empty()
+	if step.is_empty(): return
+	var order := _show_plan_step(_housing_material, data, step)
+	_housing_offer = {"site": data.id, "order": order, "residents": controller.selected.duplicate()}
+
+func _request_housing_material() -> void:
+	var shown := _housing_pressed
+	_housing_pressed = {}
+	if shown.is_empty() or not _housing_material.is_visible_in_tree() or not controller.is_active(): return
+	var status: Dictionary = controller.medieval_housing_status()
+	if status.unlocked: return
+	_refresh_housing_material(controller.village(), status)
+	if shown == _housing_offer and not _housing_material.disabled:
+		controller.request_panel_order(shown.order)
+
 func _show_plan_step(button: Button, data: Dictionary, step: Dictionary) -> String:
 	button.disabled = step.is_empty() or controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 	var order: String = step.get("order", "")
@@ -953,14 +994,22 @@ func _show_plan_step(button: Button, data: Dictionary, step: Dictionary) -> Stri
 		return order
 	button.text = Text.text("CAMP_SELECT")
 	if step.is_empty() or controller.selected.is_empty(): return order
-	if order == "flint" and Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint).missing == 0:
-		button.text = Text.format_text("CAMP_FLINT_TRAVEL", {"count": int(data.stock.flint), "total": Housing.TOOL_COSTS.flint})
-		button.disabled = true
-		return order
+	if order == "flint":
+		# A lone founder can only pick up one loose stone per trip. Keep
+		# a free second resident available while the first is walking.
+		var trips := Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint)
+		if trips.missing == 0 or controller.selected.all(func(id: String) -> bool: return id in trips.travelling):
+			button.text = Text.format_text("CAMP_FLINT_TRAVEL", {"count": int(data.stock.flint), "total": Housing.TOOL_COSTS.flint})
+			button.disabled = true
+			return order
+		if int(data.stock.flint) == 1:
+			button.text = Text.text("CAMP_FLINT_SECOND")
+			return order
 	button.text = Presentation.order_title(order)
 	if order == "tool" and data.anchor is Array: button.text = Text.text("TRIBE_ORDER_TOOL_LEGACY")
 	if step.missing > 0:
-		button.text = Text.format_text("CAMP_GATHER", {"order": button.text, "amount": step.missing, "target": Text.text(Presentation.PROJECTS[step.target])})
+		var title: String = "MEDTECH_HOUSING" if step.target == Economy.MedievalTechnology.HOUSING else Presentation.PROJECTS[step.target]
+		button.text = Text.format_text("CAMP_GATHER", {"order": button.text, "amount": step.missing, "target": Text.text(title)})
 		if order in ["wood", "stone", "fiber"]:
 			var incoming := Housing.camp_incoming(data, order)
 			if incoming >= step.missing:
@@ -1121,6 +1170,7 @@ func refresh() -> void:
 	_housing_technology_acquire.text = Text.text("MEDIEVAL_HOUSING_ACQUIRE")
 	_housing_technology_acquire.visible = developed and not housing_technology.unlocked
 	_housing_technology_acquire.disabled = get_tree().paused or not housing_technology.available
+	_refresh_housing_material(data, housing_technology)
 	var storage_technology: Dictionary = controller.medieval_storage_status()
 	if storage_technology.unlocked:
 		_storage_technology_status.text = Text.format_text("MEDIEVAL_STORAGE_OWNED", storage_technology.ledger)
@@ -1277,7 +1327,11 @@ func _refresh_energy(data: Dictionary) -> void:
 
 func _refresh_stock(data: Dictionary) -> void:
 	var stock: Dictionary = data["stock"]
-	_stock.text = Text.text("TRIBE_STORAGE_TITLE") + " · %d/%d" % [data["members"].size(), Housing.MAX_RESIDENTS]
+	if controller.body().has("settlements"):
+		var title := "SETTLEMENT_HOME" if data.id == controller.Settlements.origin_id(controller.body()) else "SETTLEMENT_OUTPOST"
+		_stock.text = Text.text(title) + " · " + Text.format_text("REGION_PEOPLE", {"count": data.members.size()})
+	else:
+		_stock.text = Text.text("TRIBE_STORAGE_TITLE") + " · %d/%d" % [data["members"].size(), Housing.MAX_RESIDENTS]
 	_stock.tooltip_text = Text.format_text("TRIBE_STOCK", stock.merged({"eggs": stock.get("eggs", 0), "residents": data["members"].size(), "capacity": Housing.MAX_RESIDENTS, "beds": Housing.beds(data)}, true)) + "\n" + InventoryView.tooltip(data)
 	var inventory: Dictionary = InventoryView.rows(data)
 	var laying_site: bool = data["husbandry"]["pens"].any(func(pen: Dictionary) -> bool: return pen.get("kind") == "laying_site")

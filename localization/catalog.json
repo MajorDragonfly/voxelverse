@@ -3848,6 +3848,11 @@
       "en": "Flint on the way · {count} of {total} in storage"
     },
     {
+      "key": "CAMP_FLINT_SECOND",
+      "de": "1 von 2 im Lager · Zweiten Feuerstein holen",
+      "en": "1 of 2 stored · Collect the second flint"
+    },
+    {
       "key": "CAMP_FLINT_PENDING",
       "de": "Der Feuerstein für das Werkzeug ist bereits eingeplant.",
       "en": "The flint for the tool is already accounted for."

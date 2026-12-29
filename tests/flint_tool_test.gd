@@ -100,6 +100,8 @@ func _check_camp_assignment(data: Dictionary, worker: Dictionary, source: Dictio
 	var busy := data.duplicate(true)
 	busy.members[0].order = "flint"
 	busy.members[0].resource_source_id = source.id
+	var pending := Tribe.Economy.Areas.flint_trips(busy, 2)
+	_expect(pending.travelling == [busy.members[0].id] and pending.missing == 1, "The first reserved stone must occupy just its collector")
 	_expect(Tribe.Economy.Areas.plan_flint(busy, choices, 2, reachable).orders.is_empty(), "Camp took another resident's source")
 	busy.stock.flint = 1
 	_expect(Tribe.Economy.Areas.plan_flint(busy, choices, 2, reachable).covered, "Existing trip did not count toward outstanding work")

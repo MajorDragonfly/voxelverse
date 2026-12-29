@@ -2307,6 +2307,9 @@ msgstr "Fundorte nicht gespeichert · Suche wiederholen"
 msgid "CAMP_FLINT_TRAVEL"
 msgstr "Feuerstein unterwegs · {count} von {total} im Lager"
 
+msgid "CAMP_FLINT_SECOND"
+msgstr "1 von 2 im Lager · Zweiten Feuerstein holen"
+
 msgid "CAMP_FLINT_PENDING"
 msgstr "Der Feuerstein für das Werkzeug ist bereits eingeplant."
 
