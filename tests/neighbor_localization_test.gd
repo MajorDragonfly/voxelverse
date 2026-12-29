@@ -219,6 +219,10 @@ func _trader_controls(controller: Controller, page: Node, scroll: ScrollContaine
 	var second: Dictionary = village.members[1]
 	controller.selected = [second.id]
 	second.order = "wood"
+	controller.record.site_transport = {"job": {"status": "reserved", "carrier_id": first.id}}
+	page.refresh()
+	_expect(page._courier_id == village.members[2].id, "Offered the regional freight carrier for a barter trip")
+	controller.record.erase("site_transport")
 	page.refresh()
 	await _frames()
 	page.courier_button.grab_focus()

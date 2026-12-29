@@ -94,6 +94,15 @@ func _prepare_market() -> void:
 	if not failures.is_empty(): return
 	tribe.panel.refresh()
 	_expect(page.market_button.visible and not page.wood_button.visible, "Signed actions appeared before confirming")
+	page.market_button.grab_focus()
+	var offer: Dictionary = tribe.neighbors.data().barter.duplicate(true)
+	for language: String in ["en", "de"]:
+		root.get_node("LocaleManager")._apply(language)
+		tribe.panel.refresh()
+		await _frames(3)
+		_expect(page.market_button.has_focus() and not page.market_button.disabled and
+			("Sign market pact" if language == "en" else "Marktpakt schließen") in page.market_button.text and
+			tribe.neighbors.data().barter == offer, "Refresh or locale change lost the focused pact or changed its terms")
 
 func _first_market() -> void:
 	await _prepare_market()

@@ -7,6 +7,7 @@ const Style = preload("res://ui/progression_style.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/neighbor_presentation.gd")
 const Model = preload("res://world/tribe/neighbors/neighbor_state.gd")
+const SiteTransport = preload("res://world/tribe/transport/site_transport_state.gd")
 var controller: Node
 var detail: Label
 var delivery_strip: VBoxContainer
@@ -130,11 +131,16 @@ func _refresh_delivery(data: Dictionary) -> void:
 		aid_button.disabled = true
 	delivery_hint.text = Presentation.delivery_hint(delivery)
 
+func _trader_for(data: Dictionary) -> String:
+	var body: Dictionary = controller.body()
+	var reserved := str(SiteTransport.job(body).get("carrier_id", "")) if SiteTransport.active(body) else ""
+	return Model.Barter.courier_id(data, controller.village(), controller.selected, reserved)
+
 func _select_trader() -> void:
 	if not controller.is_active() or get_tree().paused or _courier_id.is_empty() or courier_button.disabled: return
 	# A job may have started or a load may have arrived after the label was drawn.
 	var data: Dictionary = controller.neighbors.data()
-	if _courier_id != Model.Barter.courier_id(data, controller.village(), controller.selected):
+	if _courier_id != _trader_for(data):
 		refresh()
 		return
 	var focus := courier_button.has_focus()
@@ -154,7 +160,7 @@ func _refresh_trader(data: Dictionary, facts: Dictionary) -> void:
 		wood_button.visible = false
 		return
 	var village: Dictionary = controller.village()
-	_courier_id = Model.Barter.courier_id(data, village, controller.selected)
+	_courier_id = _trader_for(data)
 	var member := Model.Barter.resident(village, _courier_id)
 	var chosen: bool = not member.is_empty() and controller.selected.size() == 1 and controller.selected[0] == _courier_id
 	# Don't hide and show again on every refresh. Keyboard focus must survive the tick.
@@ -227,7 +233,8 @@ func _open_council() -> void:
 func _refresh_market(facts: Dictionary) -> void:
 	var medieval := int(get_node("/root/GameState").current_phase) in [2, 3]
 	market_card.visible = medieval and facts.met
-	market_button.visible = false
+	# Hiding a focused button, even for one refresh, drops keyboard input.
+	market_button.visible = market_card.visible and not facts.market.met and facts.market.trips >= facts.market.required and not facts.trade.active
 	council_button.visible = market_card.visible and facts.market.met
 	council_button.disabled = not controller.is_active()
 	council_button.text = Text.text("COUNCIL_OPEN")
@@ -254,7 +261,6 @@ func _refresh_market(facts: Dictionary) -> void:
 		market_terms.text = Text.text("NEIGHBOR_MARKET_TRADING")
 	else:
 		market_terms.text = Text.format_text("NEIGHBOR_MARKET_READY", market)
-		market_button.visible = true
 		market_button.disabled = not controller.is_active() or get_tree().paused
 
 func _notification(what: int) -> void:

@@ -78,14 +78,15 @@ static func carrier_problem(data: Dictionary, village: Dictionary, id: String) -
 
 ## Read-only. Prefer someone in the player's group, then use village order.
 ## During a trip the only useful selection is the actual owner of the cargo.
-static func courier_id(data: Dictionary, village: Dictionary, selected: Array) -> String:
+static func courier_id(data: Dictionary, village: Dictionary, selected: Array, reserved: String = "") -> String:
 	if data.get("village_id") != village.get("id"): return ""
 	if data.get("aid", {}).get("status") != "completed" or data.get("relation") != "friendly": return ""
 	if active(data): return str(data.barter.carrier)
 	for id: String in selected:
-		if carrier_problem(data, village, id).is_empty(): return id
+		if id != reserved and carrier_problem(data, village, id).is_empty(): return id
 	for member: Dictionary in village.get("members", []):
-		if not selected.has(member.id) and carrier_problem(data, village, member.id).is_empty(): return member.id
+		if member.id == reserved or member.id in selected: continue
+		if carrier_problem(data, village, member.id).is_empty(): return member.id
 	return ""
 
 static func stock_problem(data: Dictionary, village: Dictionary, buy_wood: bool) -> String:
