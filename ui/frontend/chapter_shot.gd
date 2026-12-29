@@ -1,12 +1,14 @@
 extends CanvasLayer
 ## A short shot of the actual character and landscape, never a scene reload.
 const Style = preload("res://ui/frontend/menu_style.gd")
+const Settlement = preload("res://ui/frontend/chapter_settlement.gd")
 const HEADINGS := ["AW_HATCH", "AW_TRIBE", "AW_TOWNS", "AW_MODERN", "AW_SPACE", "AW_BEYOND"]
 var _actor: CharacterBody3D
 var _visual: Node3D
 var _previous: Camera3D
 var _camera: Camera3D
 var _shell: Node3D
+var _town: Settlement
 var _pieces: Array[Node3D] = []
 var _hidden: Array[CanvasLayer] = []
 var _elapsed := 0.0
@@ -40,6 +42,15 @@ func begin(actor: CharacterBody3D, phase: int) -> void:
 	if _hatch:
 		_visual.hide()
 		_build_egg()
+	elif phase in [2, 3]:
+		var tribe := get_parent().get_node_or_null("Nest/Tribe")
+		if tribe != null:
+			_town = Settlement.new()
+			_town.name = "ChapterSettlement"
+			add_child(_town)
+			if not _town.compose(tribe, phase, actor):
+				_town.queue_free()
+				_town = null
 	_hud = Control.new()
 	_hud.theme = Style.theme()
 	add_child(_hud)
@@ -98,6 +109,9 @@ func _build_egg() -> void:
 
 func _pose(t: float) -> void:
 	var ease := smoothstep(0.0, 1.0, t)
+	if _town != null:
+		_town.pose(_camera, ease)
+		return
 	var angle := lerpf(-0.88, 0.66, ease)
 	var radius := lerpf(5.8, 4.5, ease) if _hatch else lerpf(6.0, 19.0, ease)
 	var center := _actor.global_position + _actor.up_direction * (1.0 if _hatch else 1.5)
