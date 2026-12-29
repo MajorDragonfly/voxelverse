@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 944,
+ "revision": 945,
  "paused": false,
- "intake_since_utc": "2026-12-29T10:04:45.000Z",
+ "intake_since_utc": "2026-12-29T10:18:22.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "f95588ab9ec3541d9199afdd3897f4bae3bc52ad",
    "head_sha": "e8a759b150751d1d3f37b765b86b625f33027515",
    "pr": 383,
-   "checkpoint": "#382 nach vier erfolgreichen Pflichtprüfungen als f95588a integriert. #384 Uferkorrektur gesichert. Elf Prüfungen im neuen Win64-Paket bestanden. Vier Pflichtprüfungen und Reviews für #383 auf e8a759b gegen main f95588a prüfen. Dann #384 bis #389 einzeln aktualisieren. Die bisherigen Fehler in #385, #387 und #388 nach den Korrekturen aus #382 erneut prüfen.",
+   "checkpoint": "M6 · #390 geöffnet. ZIP für sechs Bewohner mit elf Paketprüfungen, 42 Bildern in der Anleitung und geprüften Hashes. Hilfslieferung auf 310e5cb mit fünf Branch-Prüfungen gesichert. Prüfungen und Reviews für #383 gegen main f95588a abwarten. Für #384 liegen beide Abgleiche mit #383 vor. Danach #385 bis #390 einzeln auf die jeweils integrierte Fassung bringen und neu prüfen.",
    "blocker": null,
-   "updated_at": "2026-12-29T10:04:45.000Z",
+   "updated_at": "2026-12-29T10:18:22.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -922,7 +922,7 @@
      "updated_at": "2026-12-23T15:46:15.545Z"
     }
    ],
-   "next_step": "Vier Pflichtprüfungen und Reviews für #383 auf e8a759b gegen main f95588a prüfen. Dann #384 bis #389 einzeln aktualisieren. Die bisherigen Fehler in #385, #387 und #388 nach den Korrekturen aus #382 erneut prüfen.",
+   "next_step": "Prüfungen und Reviews für #383 gegen main f95588a abwarten. Für #384 liegen beide Abgleiche mit #383 vor. Danach #385 bis #390 einzeln auf die jeweils integrierte Fassung bringen und neu prüfen.",
    "stage_test_case": "Die 13 bisherigen Grundformen dienen als anatomische Basis. Planetenspezifische Arten mit deutlich eigenen Silhouetten, unterschiedlichen Köpfen und Schnauzen, passenden Kombinationen aus zwei, vier, sechs oder acht Beinen, Hörnern, Geweihen, Panzern, Rückenkämmen und Fellzeichnungen. Klima, Schwerkraft und Lebensraum sollen sich im Körperbau und den Farben widerspiegeln. Majestätische und furchteinflößende Bestien erhalten ebenfalls planetenspezifische Gestalten. Die niedrige Begegnungsdichte und Seltenheit aus #382 beibehalten.\n\nAbnahme anhand derselben drei Planeten 15838, 23757 und 63352 in einer Kampagne. Sichtbare Unterschiede jenseits der Färbung, stimmige Laufanimationen und konsistente Formen aus der Ferne, bei Annäherung, bei der Rückkehr und nach dem Laden. Nutztiere und eigene Entwürfe schützen. Mit vergleichbaren Spielaufnahmen und spielbarer Win64-Testversion liefern. Abhängigkeiten der laufenden Integration beachten.",
    "stage_testcase": "Die 13 bisherigen Grundformen dienen als anatomische Basis. Planetenspezifische Arten mit deutlich eigenen Silhouetten, unterschiedlichen Köpfen und Schnauzen, passenden Kombinationen aus zwei, vier, sechs oder acht Beinen, Hörnern, Geweihen, Panzern, Rückenkämmen und Fellzeichnungen. Klima, Schwerkraft und Lebensraum sollen sich im Körperbau und den Farben widerspiegeln. Majestätische und furchteinflößende Bestien erhalten ebenfalls planetenspezifische Gestalten. Die niedrige Begegnungsdichte und Seltenheit aus #382 beibehalten.\n\nAbnahme anhand derselben drei Planeten 15838, 23757 und 63352 in einer Kampagne. Sichtbare Unterschiede jenseits der Färbung, stimmige Laufanimationen und konsistente Formen aus der Ferne, bei Annäherung, bei der Rückkehr und nach dem Laden. Nutztiere und eigene Entwürfe schützen. Mit vergleichbaren Spielaufnahmen und spielbarer Win64-Testversion liefern. Abhängigkeiten der laufenden Integration beachten.",
    "common_integration": {
@@ -2152,10 +2152,10 @@
    "current_milestone": "M4",
    "merge_sha": "f95588ab9ec3541d9199afdd3897f4bae3bc52ad",
    "current_official_runs": [
-    {"id":52496720343,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720343"},
+    {"id":52496720330,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720330"},
     {"id":52496720301,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720301"},
-    {"id":52496720330,"name":"Project dashboard","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720330"},
-    {"id":52496720314,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720314"}
+    {"id":52496720343,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720343"},
+    {"id":52496720314,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720314"}
    ],
    "ci_failure_history": [
     {
@@ -2222,7 +2222,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "M4 · Konflikt von #384 und #383 auflösen und Spielstand prüfen. M6 · Win64-Bilder und Paket abschließen. Nachbarhilfe und Epochenübergang.",
+   "next_playable_step": "M6 · Frachtanzeige, Fortsetzen und Ankunft der Hilfe unter Windows prüfen. Bei sechs Bewohnern fehlen nach 180 Sekunden noch drei Trinkbelege. Verbrauch im Dorf nachverfolgen und den regulären Wechsel in die Antike erproben.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2802,7 +2802,7 @@
     "checks": 52,
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
    },
-   "checks_observed_at": "2026-12-29T10:04:45.000Z",
+   "checks_observed_at": "2026-12-29T10:18:22.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -4124,7 +4124,7 @@
      {"name":"Project dashboard gate","id":152565699427,"app":15368,"head_sha":"33dec6675e4e976ce5a99e1bc365c15a766ecabd","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206667/job/152565699427"}
     ]
    },
-   "worker_handoff": "Vier Pflichtprüfungen und Reviews für #383 auf e8a759b gegen main f95588a prüfen. Dann #384 bis #389 einzeln aktualisieren. Die bisherigen Fehler in #385, #387 und #388 nach den Korrekturen aus #382 erneut prüfen.",
+   "worker_handoff": "Prüfungen und Reviews für #383 gegen main f95588a abwarten. Für #384 liegen beide Abgleiche mit #383 vor. Danach #385 bis #390 einzeln auf die jeweils integrierte Fassung bringen und neu prüfen.",
    "hud_studio": {
     "id": "HUD-STUDIO-20261215",
     "status": "done",
@@ -5244,10 +5244,10 @@
     "integrated_at": "2026-12-22T15:14:32.244Z"
    },
    "checks": [
-    {"id":52496720343,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720343"},
+    {"id":52496720330,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720330"},
     {"id":52496720301,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720301"},
-    {"id":52496720330,"name":"Project dashboard","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720330"},
-    {"id":52496720314,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720314"}
+    {"id":52496720343,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720343"},
+    {"id":52496720314,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720314"}
    ],
    "observed_at": "2026-12-29T10:04:45.000Z",
    "review_threads": 0,
@@ -5588,7 +5588,7 @@
     "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
     "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
    },
-   "next": "Vier Pflichtprüfungen und Reviews für #383 auf e8a759b gegen main f95588a prüfen. Dann #384 bis #389 einzeln aktualisieren. Die bisherigen Fehler in #385, #387 und #388 nach den Korrekturen aus #382 erneut prüfen.",
+   "next": "Prüfungen und Reviews für #383 gegen main f95588a abwarten. Für #384 liegen beide Abgleiche mit #383 vor. Danach #385 bis #390 einzeln auf die jeweils integrierte Fassung bringen und neu prüfen.",
    "scan_sweep_candidate": {
     "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
     "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -6897,12 +6897,12 @@
     ],
     "validation_plan": "python3 tools/validate_godot.py --changed-since faeb197067942af2c6613e1beb2388aca0e03bf8 --plan --summary",
     "official_gates": [
-     {"id":52496720343,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720343"},
+     {"id":52496720330,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720330"},
      {"id":52496720301,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720301"},
-     {"id":52496720330,"name":"Project dashboard","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720330"},
-     {"id":52496720314,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720314"}
+     {"id":52496720343,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720343"},
+     {"id":52496720314,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52496720314"}
     ],
-    "observed_at": "2026-12-29T10:04:45.000Z",
+    "observed_at": "2026-12-29T10:18:22.000Z",
     "delivery": {
      "windows": "Voxelverse-2026-12-27-Planetenfauna-Win64.zip",
      "bytes": 47261332,
@@ -7133,7 +7133,26 @@
      "previous_gates": [{"id":52392702137,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52392702137"},{"id":52392701929,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701929"},{"id":52392701825,"name":"Godot validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701825"},{"id":52392701861,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52392701861"}],
      "head_sha": "8981bac4ae48dbdee84f5cd00c36ff6fffb369b3",
      "basis_sha": "c35cead223d10c90666df3843d73612db125932a",
-     "pending": "Gegen #383 abgleichen. Neuere Uferlogik und Nestchor behalten, Lichtprüfung und sechs weitere Dateien aus dem Vorgänger übernehmen."
+     "pending": "Gegen #383 abgleichen. Neuere Uferlogik und Nestchor behalten, Lichtprüfung und sechs weitere Dateien aus dem Vorgänger übernehmen.",
+     "resolution": {
+      "left": "8981bac4ae48dbdee84f5cd00c36ff6fffb369b3",
+      "right": "e8a759b150751d1d3f37b765b86b625f33027515",
+      "tree": "5f126951271facf4545ea9cc81ef969010e85532",
+      "mainFiles": ["core/diagnostics/spherical_gameplay_probe.gd","creatures/ai/wildlife_brain.gd","tests/domestication_world_test.gd","tests/herd_route_save_test.gd","tools/review_light_balance.gd","world/domestication/campaign_domestication.gd","world/domestication/domestication_controls.gd"],
+      "ownFiles": ["core/diagnostics/home_group_water_world_probe.gd","creatures/behavior/nest_chorus.gd","tests/nest_chorus_test.gd","world/home_group/living_companion.gd"],
+      "local": "4171f31967fb8c3361585d7388c2585490a71c70",
+      "observed_at": "2026-12-29T10:18:22.000Z",
+      "tests": {
+       "local": "4171f31967fb8c3361585d7388c2585490a71c70",
+       "tree": "5f126951271facf4545ea9cc81ef969010e85532",
+       "tests": ["nest_chorus_test","home_group_water_world_test","herd_route_save_test","domestication_world_test","living_creatures_world_test"],
+       "checks": [{"name":"source_contracts","passed":true,"seconds":0.469,"log_sha256":"ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832","source_status":"unchanged"},{"name":"import","passed":true,"seconds":22.375,"log_sha256":"67bf5a1df74739bb3649dcf34ddb53ec8ebbf140c7e80e32b77160f0e9e3333c","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":7.312,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"nest_chorus_test","passed":true,"seconds":28.594,"log_sha256":"740f39f39b5b09dc7428a2141089b996c992af83a0db6f9aa62cd0c9c76ef934","source_status":"unchanged"},{"name":"home_group_water_world_test","passed":true,"seconds":41.078,"log_sha256":"dafbc1b5f06fd5d734c37c907f35cf910ba197f6e9fce592319fb1abbe0a26a1","source_status":"unchanged"},{"name":"herd_route_save_test","passed":true,"seconds":8.281,"log_sha256":"ed34e66f8000320ce516abb88151268d57f1852e3824847b86d5ca0c53b2bcde","source_status":"unchanged"},{"name":"domestication_world_test","passed":true,"seconds":47.829,"log_sha256":"359ad1228718e5e8de206fd051324d7f0a56c2a5b4e5a427c9dd07fd179a5f66","source_status":"unchanged"},{"name":"living_creatures_world_test","passed":true,"seconds":36.922,"log_sha256":"a60b5b6e7674a8efd8ce0b5a543d4e10de0ac8786f3d67c414ccd50f2f96b2dc","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+       "source_sha256": "501d03d7e35eba52f31f4b62986338da213db684fa15ea6e0b2151ee5059797c",
+       "passed": true,
+       "godot": "4.6.3.stable.official.7d41c59c4"
+      },
+      "proof": "Lokal und aus beiden GitHub-Dateibäumen identisch. Nur vier Änderungen für Nestchor und Ufer. Für die spätere Integration den Stand von #383 und main abgleichen."
+     }
     }
    },
    "far_call": {
@@ -7639,7 +7658,7 @@
      "tests/int30_village_resume_probe.gd",
      "tests/tribal_age_supply_test.gd"
     ],
-    "observed_at": "2026-12-29T09:44:18.000Z",
+    "observed_at": "2026-12-29T10:18:22.000Z",
     "status": "waiting_ci",
     "goal": "Den Bauplan nach dem vierten Schlafplatz weiter nutzen. Zuzug, Sperren, Ankunft und Aufträge über Kaltstarts prüfen. Gemeinsames Limit für mehrere Siedlungen beachten.",
     "baseline": "Auf #388 aus dem versorgten Dorf mit 38 Nahrung, 12 Wasser und vier Holz zwei Hütten gebaut. Nach Neustart vierter eigener Bewohner, danach kein geführter Weg zur nächsten Hütte und kein Zuzugshinweis im Bauplan.",
@@ -7872,9 +7891,9 @@
     "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/389",
     "official_gates": [
      {"id":52491780466,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780466"},
-     {"id":52491780479,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780479"},
-     {"id":52491780456,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780456"},
-     {"id":52491780455,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780455"}
+     {"id":52491780479,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780479"},
+     {"id":52491780455,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780455"},
+     {"id":52491780456,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780456"}
     ],
     "rest_preview": {
      "sha": "4c0eb4c051bb90ce8804c2c04c3105822e6ecbc5",
@@ -7926,8 +7945,8 @@
      "world/domestication/d1_taming_policy.gd",
      "world/domestication/domestication_controls.gd"
     ],
-    "observed_at": "2026-12-29T09:44:18.000Z",
-    "status": "prepared",
+    "observed_at": "2026-12-29T10:18:22.000Z",
+    "status": "waiting_ci",
     "goal": "Den Futterbedarf des gewählten Tiers zusammen mit dem Lagerbestand anzeigen. Keine verfrühte Gutschrift, keine fremden Meldungen nach Tierwechsel. Sprachwechsel und Pause erzeugen keinen Auftrag oder Ton.",
     "baseline": "Orbisaur braucht vier Portionen. Derselbe Test traf im zweiten Profil auf Arupoda, dessen erste Fütterung nur 19,44 Vertrauen einbrachte. Deutscher Erfolgstext im englischen Menü. Im pausierten Spiel irrtümlich Ritt beenden angezeigt.",
     "initial": {
@@ -7985,7 +8004,80 @@
      "logs": ["757398592d6f023198866266fcf314858d17313f6380fc592d32d460ef80233f","aa8ff8bbf31d6d7d00292205e61f6a3456b9c011adaefec8073ea0a3e235fcdf","cca8b530b9e8f39ea99f1b58b1bab1028a64ab2b5188194dd3edc66f63580f9c","35e41d6ef1404f4afcf97b0efe8a0880d1e02fb048fece7892f19001226decab"],
      "package_trial": {"passed":false,"checks":11,"failed":["home_group_water_world_test"],"reason":"Nach dem Laden 0,958 statt 1,161 m Abstand. 3 Portionen erhalten. Nicht bei jedem Start reproduzierbar.","graphics":"D3D12, beide Tierarten samt Preisen, Pausenmenü, Sprache und Kaltstarts bestanden. Keine ZIP-Freigabe."}
     },
-    "next": "M6 · Windows-Paket mit neuer Tieranzeige prüfen, separaten PR auf #389 vorbereiten. Anschließend vom versorgten Sechserdorf aus Nachbarhilfe und Epochenwechsel testen."
+    "next": "Nach #389 mit main abgleichen und neu prüfen.",
+    "pr": 390,
+    "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/390",
+    "official_gates": [
+     {"id":52497597859,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52497597859"},
+     {"id":52497598223,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52497598223"},
+     {"id":52497597844,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52497597844"},
+     {"id":52497597879,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52497597879"}
+    ],
+    "delivery": {
+     "guide": {"filename":"Voxelverse-Sechs-im-Dorf.html","sha256":"6a52130dbd2b07d36848b984a5959dd7f832253024a3bbf8b32ad362e8bf81c8","views":42,"steps":21,"earlier_milestones":true,"creature_source":"d86c6a9377328ce6cb37be65de3ff5a4e1344e95","village_source":"b3b725865484f23a35e8b92c795ff869fadc59e5","growth_branch":"43fdbb2ba8c389cb213c61e9fe40f97d1348f4ce","trade_tree":"ce6552fa88482ce53caaf8be1d475d1cbc449f55"},
+     "filename": "Voxelverse-2026-12-29-Sechs-im-Dorf-Win64.zip",
+     "bytes": 85585924,
+     "zip_sha256": "16a548d3e3cf24cca2b569e4f6c240327f0cc378a51cd09cdf1c77f80c5b064c",
+     "pck_sha256": "275e62114ff34b7908921c20deeeea183664013363aadbc436dd007934ed5173",
+     "tree": "6be80b0674cad5738ef8cd9b789cffa8cff4c56f",
+     "checks": ["export","menu","input","creature","supply","water","nest","frontend","planet","tribe","tribe_restart"]
+    },
+    "graphics": [
+     {"api":"OpenGL","source":"project","tree":"f75048447bd2c8ee30a83b27d34c3e8af7ccd928","gpu":"NVIDIA GeForce RTX 4070 Ti","views":10,"locales":["de","en"],"screens":["1280x720 100%","1920x1080 150%"],"logs":{"friend":"757398592d6f023198866266fcf314858d17313f6380fc592d32d460ef80233f","back":"aa8ff8bbf31d6d7d00292205e61f6a3456b9c011adaefec8073ea0a3e235fcdf"}},
+     {"api":"Direct3D 12","source":"pack","tree":"6be80b0674cad5738ef8cd9b789cffa8cff4c56f","gpu":"NVIDIA GeForce RTX 4070 Ti","views":10,"locales":["de","en"],"screens":["1280x720 100%","1920x1080 150%"],"logs":{"friend":"a67c6e9f7129cf65300f3b0a9e1a2da2af9369716084f61b62d098e17a562eae","back":"e6bb6b1ea8285011a404d2bbb0b0869301d86d519edf1ed8135a632295212ce2"}},
+     {"api":"OpenGL","source":"project","tree":"f75048447bd2c8ee30a83b27d34c3e8af7ccd928","gpu":"NVIDIA GeForce RTX 4070 Ti","views":8,"locales":["de","en"],"screens":["1280x720 100%","1920x1080 150%"],"logs":{"friend":"cca8b530b9e8f39ea99f1b58b1bab1028a64ab2b5188194dd3edc66f63580f9c","back":"35e41d6ef1404f4afcf97b0efe8a0880d1e02fb048fece7892f19001226decab"}},
+     {"api":"Direct3D 12","source":"pack","tree":"6be80b0674cad5738ef8cd9b789cffa8cff4c56f","gpu":"NVIDIA GeForce RTX 4070 Ti","views":8,"locales":["de","en"],"screens":["1280x720 100%","1920x1080 150%"],"logs":{"friend":"07d9d902e3578d52e54ae35b0f653dd0033ae6214eface5971872b7c4b38d4e3","back":"9ada8fb55737de3391a6e0474431ee35930e26236887f2eb93e5370b3434250b"}}
+    ]
+   },
+   "river_delivery": {
+    "packet": "M6-RIVER-DELIVERY",
+    "branch": "agent/m6-river-delivery-20261229",
+    "head_sha": "310e5cbf33638248d4dc9d122c8e980903366505",
+    "tree_sha": "b4322584e33a91c1747e9e3d1bc3f89e5276caa1",
+    "basis_sha": "4a75bacf674dac3d0f36ebb80a070797b87ab2be",
+    "base_branch": "agent/m6-animal-care-20261229",
+    "paths": [
+     "localization/catalog.json",
+     "localization/de.po",
+     "localization/en.po",
+     "tests/neighbor_localization_test.gd",
+     "tests/tribal_neighbors_contract_test.gd",
+     "tests/tribal_neighbors_world_test.gd",
+     "ui/tribe/neighbor_panel.gd",
+     "ui/tribe/neighbor_presentation.gd",
+     "world/tribe/neighbors/neighbor_state.gd"
+    ],
+    "observed_at": "2026-12-29T10:18:22.000Z",
+    "status": "prepared",
+    "goal": "Unterwegs befindliche und gelieferte Waren trennen. Angehaltene oder blockierte Helfer wiederfinden, sechs Nahrung schützen und Auswahl doppelt vergebener Bewohner vermeiden.",
+    "baseline": "Im alten Dorf trotz abgezogener Portion bis zur Ankunft nur 0/6 sichtbar. Lieferweg mit echten Aufträgen, zwei Trägern, sechs Nahrung, vier Holz, einem Unterstand und zwei Kaltstarts bis zur Freundschaft bestätigt.",
+    "local": {
+     "local": "36123337e7ca00979c08658be1ba9ffe098fd67f",
+     "tree": "b4322584e33a91c1747e9e3d1bc3f89e5276caa1",
+     "tests": ["tribal_neighbors_contract_test","neighbor_localization_test","tribal_neighbors_world_test","neighbor_barter_contract_test","localization_test"],
+     "checks": [{"name":"source_contracts","passed":true,"seconds":0.5,"log_sha256":"74b3728cc58884c8e02d989b11a8e80fea4c0785d94e9c9de1cd0d1fa1b3d75c","source_status":"unchanged"},{"name":"import","passed":true,"seconds":8.328,"log_sha256":"015544fdaab3b5b5d0f5e50425f4dcd05e2f897780df2de41a8b28e62d0bf788","source_status":"unchanged"},{"name":"art_sources","passed":true,"seconds":5.438,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"tribal_neighbors_contract_test","passed":true,"seconds":4.015,"log_sha256":"72939b644aee3b1616099f4cc3c196d034631e606b78d19b02e332fc34bab739","source_status":"unchanged"},{"name":"neighbor_localization_test","passed":true,"seconds":6.438,"log_sha256":"ddb1cc4a13c270cb42a0e16be5fb113bbdbea0f69e69d0e3027383620e8b7269","source_status":"unchanged"},{"name":"tribal_neighbors_world_test","passed":true,"seconds":50.094,"log_sha256":"2dcebef1f7a773754be1e1015c407a1b6f4a2aa1be999ca9646d56751c38aea5","source_status":"unchanged"},{"name":"neighbor_barter_contract_test","passed":true,"seconds":9.656,"log_sha256":"5b921e841a1e28889b79a7050720de21da75cf9a7fe4caf14f773c7acabc190f","source_status":"unchanged"},{"name":"localization_test","passed":true,"seconds":5.313,"log_sha256":"2eeac52424380f76423fc3bf994f217c5e60bf69a36dca33ee8e390599b1d51b","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+     "source_sha256": "d864e19ee741ebcd86d19adfce1fdb745c8562aceccfa4a03305ca33d82676d2",
+     "passed": true,
+     "godot": "4.6.3.stable.official.7d41c59c4"
+    },
+    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_neighbors_contract_test neighbor_localization_test tribal_neighbors_world_test neighbor_barter_contract_test localization_test",
+    "preview": {
+     "sha": "bdb3e872522ba431c10c68c7ba4ff4a0ce7af03e",
+     "tree": "4c15780ea660f307e6f9136df9ff1f7dce40455f",
+     "parent": "b85ac96b42065182079670ca2d9f8e7cf8c0aeed",
+     "source": "36123337e7ca00979c08658be1ba9ffe098fd67f",
+     "result": {
+      "local": "bdb3e872522ba431c10c68c7ba4ff4a0ce7af03e",
+      "tree": "4c15780ea660f307e6f9136df9ff1f7dce40455f",
+      "tests": ["neighbor_localization_test","tribal_neighbors_world_test","tribal_neighbors_generated_test","tribal_neighbors_contract_test","tribe_localization_test"],
+      "checks": [{"name":"source_contracts","passed":true,"seconds":0.485,"log_sha256":"74b3728cc58884c8e02d989b11a8e80fea4c0785d94e9c9de1cd0d1fa1b3d75c","source_status":"unchanged"},{"name":"import","passed":true,"seconds":17.89,"log_sha256":"bf1156d0eda30ec3eb3317e20fff8c671fca49aaffaaeb51f773368eee45146c","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":5.234,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"neighbor_localization_test","passed":true,"seconds":6.14,"log_sha256":"ddb1cc4a13c270cb42a0e16be5fb113bbdbea0f69e69d0e3027383620e8b7269","source_status":"unchanged"},{"name":"tribal_neighbors_world_test","passed":true,"seconds":56.687,"log_sha256":"33d34dfe6870f22342017799672d41cdc69f2cd4de1d50bc26b981be9c828024","source_status":"unchanged"},{"name":"tribal_neighbors_generated_test","passed":true,"seconds":46.578,"log_sha256":"0b9081a4d0b1177ecfb93d8b22fc20fb6a4bbfeafa31213e83fc8c8b614a5429","source_status":"unchanged"},{"name":"tribal_neighbors_contract_test","passed":true,"seconds":3.829,"log_sha256":"72939b644aee3b1616099f4cc3c196d034631e606b78d19b02e332fc34bab739","source_status":"unchanged"},{"name":"tribe_localization_test","passed":true,"seconds":37.765,"log_sha256":"b6d7bfa8c9af004e21e00a2ae975eb72e9528d705b9d847b16c124f546ccb694","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+      "source_sha256": "4eae2d7a37728021a4705dacf08ff011fc9ea96912b482e70a0fa694e656e666",
+      "passed": true,
+      "godot": "4.6.3.stable.official.7d41c59c4"
+     },
+     "graphics": "OpenGL auf RTX 4070 Ti. 16 Aufnahmen, zwei Sprachen. Beim Laden zwei Portionen bei den Trägern, davon ein Helfer gestoppt. Über Auswahl und Fortsetzen zur Freundschaft. Nach zweitem Neustart 6 Nahrung, 4 Holz, 2 Träger mit je 5 Waren, 2 Bauleute, 1 Unterkunft und unveränderte Belohnung."
+    },
+    "next": "M6 · Frachtanzeige, Fortsetzen und Ankunft der Hilfe unter Windows prüfen. Bei sechs Bewohnern fehlen nach 180 Sekunden noch drei Trinkbelege. Verbrauch im Dorf nachverfolgen und den regulären Wechsel in die Antike erproben."
    }
   }
  ],
@@ -8034,18 +8126,18 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2026-12-29T10:04:45.000Z",
-  "updated_at": "2026-12-29T10:04:45.000Z",
+  "last_handoff_at": "2026-12-29T10:18:22.000Z",
+  "updated_at": "2026-12-29T10:18:22.000Z",
   "last_projection_revision": 538,
   "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
   "last_projection_at": "2026-12-13T22:40:37.686Z",
-  "last_intake": {"started":"2026-12-29T10:04:45.000Z","received":2,"eligible":0,"applied":0,"completed_at":"2026-12-29T10:04:46.000Z"},
+  "last_intake": {"started":"2026-12-29T10:18:22.000Z","received":3,"eligible":0,"applied":0,"completed_at":"2026-12-29T10:18:22.000Z"},
   "handoff": {
-   "at": "2026-12-29T10:04:45.000Z",
+   "at": "2026-12-29T10:18:22.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M4-PLANETENFAUNA",
-   "next_step": "Vier Pflichtprüfungen und Reviews für #383 auf e8a759b gegen main f95588a prüfen. Dann #384 bis #389 einzeln aktualisieren. Die bisherigen Fehler in #385, #387 und #388 nach den Korrekturen aus #382 erneut prüfen.",
+   "next_step": "Prüfungen und Reviews für #383 gegen main f95588a abwarten. Für #384 liegen beide Abgleiche mit #383 vor. Danach #385 bis #390 einzeln auf die jeweils integrierte Fassung bringen und neu prüfen.",
    "main": "f95588ab9ec3541d9199afdd3897f4bae3bc52ad",
    "branch": "agent/m4-planetenfauna-20261227",
    "head_sha": "e8a759b150751d1d3f37b765b86b625f33027515",
@@ -8155,12 +8247,23 @@
     "merge_sha": "80ea4e9f03d63d4f00193fb3ccd5ab9c51f4106a"
    },
    "delivery": {
-    "filename": "Voxelverse-2026-12-28-Nestchor-Win64.zip",
-    "bytes": 47259306,
-    "zip_sha256": "1f4e11d37b50b6065deef3ae2135a78d1d73b2561379e3cf0f6588142dc113a0",
-    "pck_sha256": "6ef6254c401563c7b2eeb2df1bd9ab8d59e80b063e5f2d8116b16ca1404eee54",
-    "tree": "e8e55cd4805041ee650ce8cc842e183f756799cd",
-    "checks": ["export","menu","input","creature","water","nest","frontend","planet"]
+    "guide": {
+     "filename": "Voxelverse-Sechs-im-Dorf.html",
+     "sha256": "6a52130dbd2b07d36848b984a5959dd7f832253024a3bbf8b32ad362e8bf81c8",
+     "views": 42,
+     "steps": 21,
+     "earlier_milestones": true,
+     "creature_source": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
+     "village_source": "b3b725865484f23a35e8b92c795ff869fadc59e5",
+     "growth_branch": "43fdbb2ba8c389cb213c61e9fe40f97d1348f4ce",
+     "trade_tree": "ce6552fa88482ce53caaf8be1d475d1cbc449f55"
+    },
+    "filename": "Voxelverse-2026-12-29-Sechs-im-Dorf-Win64.zip",
+    "bytes": 85585924,
+    "zip_sha256": "16a548d3e3cf24cca2b569e4f6c240327f0cc378a51cd09cdf1c77f80c5b064c",
+    "pck_sha256": "275e62114ff34b7908921c20deeeea183664013363aadbc436dd007934ed5173",
+    "tree": "6be80b0674cad5738ef8cd9b789cffa8cff4c56f",
+    "checks": ["export","menu","input","creature","supply","water","nest","frontend","planet","tribe","tribe_restart"]
    },
    "nest_encore": {
     "pr": 384,
@@ -8226,10 +8329,19 @@
     "head_sha": "4a75bacf674dac3d0f36ebb80a070797b87ab2be",
     "tree_sha": "355e00d4113f729d2a0e0db76aad6c57f3efd598",
     "basis_sha": "783c32b1781a6bc757b04f24c76f265aedf372c9",
-    "next": "M6 · Windows-Paket mit neuer Tieranzeige prüfen, separaten PR auf #389 vorbereiten. Anschließend vom versorgten Sechserdorf aus Nachbarhilfe und Epochenwechsel testen."
+    "next": "Nach #389 mit main abgleichen und neu prüfen.",
+    "pr": 390,
+    "status": "waiting_ci"
+   },
+   "river_delivery": {
+    "branch": "agent/m6-river-delivery-20261229",
+    "head_sha": "310e5cbf33638248d4dc9d122c8e980903366505",
+    "tree_sha": "b4322584e33a91c1747e9e3d1bc3f89e5276caa1",
+    "basis_sha": "4a75bacf674dac3d0f36ebb80a070797b87ab2be",
+    "next": "M6 · Frachtanzeige, Fortsetzen und Ankunft der Hilfe unter Windows prüfen. Bei sechs Bewohnern fehlen nach 180 Sekunden noch drei Trinkbelege. Verbrauch im Dorf nachverfolgen und den regulären Wechsel in die Antike erproben."
    }
   }
  },
- "updated_at": "2026-12-29T10:04:45.000Z",
+ "updated_at": "2026-12-29T10:18:22.000Z",
  "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
