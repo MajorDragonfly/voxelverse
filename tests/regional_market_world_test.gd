@@ -67,6 +67,12 @@ func _prepare_market() -> void:
 		return
 	var courier: String = village.members[1].id
 	tribe.select_member(courier)
+	tribe.select_member(village.members[0].id, true)
+	tribe.panel.refresh()
+	var wood_before: int = village.stock.wood
+	_expect(page.courier_button.visible and not page.courier_button.disabled and not page.trade_button.visible, "No trader choice for a group")
+	await _click(page.courier_button)
+	_expect(tribe.selected == [courier] and village.stock.wood == wood_before and not tribe.neighbors.data().has("barter"), "Choosing a trader charged stock or selected the wrong resident")
 	print("MARKET_WORLD shelter ready ",tribe.neighbors.data().stock)
 	for trip in range(1, 4):
 		tribe.panel.refresh()

@@ -48,9 +48,49 @@ func _expect(ok: bool, message: String) -> void:
 	checks += 1
 	if not ok: failures.append(message)
 
+func _trade_preview(fixture: Dictionary) -> void:
+	var village: Dictionary = fixture.village.duplicate(true)
+	var data: Dictionary = fixture.data.duplicate(true)
+	var a: Dictionary = village.members[0]
+	var b: Dictionary = village.members[1]
+	var c: Dictionary = village.members[2]
+	for resident: Dictionary in village.members:
+		resident.order = "wait"
+		resident.paused_order = ""
+		resident.position = village.anchor.duplicate()
+	var before := {"village": village.duplicate(true), "neighbor": data.duplicate(true)}
+	_expect(Neighbor.Barter.courier_id(data, village, [c.id, a.id]) == c.id, "Lost player's preferred trader")
+	_expect(Neighbor.Barter.courier_id(data, village, []) == a.id, "No stable default trader")
+	_expect(data == before.neighbor and village == before.village, "Picking a candidate modified the simulation")
+	a.paused_order = "wood"
+	b.position = Tribe.Home.vector_array(fixture.center)
+	_expect(Neighbor.Barter.courier_id(data, village, [a.id, b.id]) == c.id, "Stole a job or offered remote pickup")
+	for key: String in ["cargo", "construction_id", "care_pen_id", "workplace_id"]:
+		c[key] = "reserved"
+		_expect(Neighbor.Barter.courier_id(data, village, []).is_empty(), "Offered a bound resident: " + key)
+		c[key] = ""
+	c.blocked = true
+	_expect(Neighbor.Barter.courier_id(data, village, []).is_empty(), "Offered an obstructed trader")
+	c.blocked = false
+	var available: Dictionary = village.stock.duplicate()
+	for kind: String in ["wood", "food"]:
+		village.stock[kind] = 0 if kind == "wood" else 48
+		var problem := Neighbor.Barter.stock_problem(data, village, false)
+		var rejected := Neighbor.Barter.begin(data, village, [c.id])
+		_expect(not rejected.ok and rejected.code == problem and not problem.is_empty(), "Stock advice diverged from trade: " + kind)
+		_expect(not data.has("barter") and c.cargo == "", "Rejected trade created cargo")
+		village.stock = available.duplicate()
+	_expect(Neighbor.Barter.stock_problem(data, village, false).is_empty() and Neighbor.Barter.begin(data, village, [c.id]).ok, "Stock advice blocked a real departure")
+	a.paused_order = ""
+	c.order = "wait"
+	_expect(Neighbor.Barter.courier_id(data, village, [a.id]) == c.id and c.cargo == "wood", "Lost the actual stopped trader")
+	village.id = "different"
+	_expect(Neighbor.Barter.courier_id(data, village, []).is_empty(), "Used another village's carrier")
+
 func _run() -> void:
 	_courier_detour()
 	var fixture := _friendly()
+	_trade_preview(fixture)
 	var campaign: Dictionary = fixture.campaign
 	var body: Dictionary = campaign.bodies["15838"]
 	var village: Dictionary = fixture.village

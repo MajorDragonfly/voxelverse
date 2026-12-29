@@ -18,6 +18,8 @@ var contact_button: Button
 var aid_button: Button
 var focus_button: Button
 var home_button: Button
+var courier_button: Button
+var _courier_id: String = ""
 var trade_button: Button
 var return_trade_button: Button
 var market_card: PanelContainer
@@ -44,6 +46,9 @@ func _ready() -> void:
 	aid_button = Style.button("")
 	focus_button = Style.button("")
 	home_button = Style.button("")
+	courier_button = Style.button("")
+	courier_button.name = "SelectTrader"
+	courier_button.pressed.connect(_select_trader)
 	trade_button = Style.button("")
 	trade_button.name = "NeighborBarter"
 	wood_button = Style.button("")
@@ -51,7 +56,7 @@ func _ready() -> void:
 	wood_button.icon = Icons.icon("wood", 22)
 	return_trade_button = Style.button("")
 	return_trade_button.name = "ReturnNeighborBarter"
-	for button: Button in [contact_button, aid_button, focus_button, home_button, trade_button, wood_button, return_trade_button]:
+	for button: Button in [contact_button, aid_button, focus_button, home_button, courier_button, trade_button, wood_button, return_trade_button]:
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size.x = 200
 		actions.add_child(button)
@@ -125,6 +130,57 @@ func _refresh_delivery(data: Dictionary) -> void:
 		aid_button.disabled = true
 	delivery_hint.text = Presentation.delivery_hint(delivery)
 
+func _select_trader() -> void:
+	if not controller.is_active() or get_tree().paused or _courier_id.is_empty() or courier_button.disabled: return
+	# A job may have started or a load may have arrived after the label was drawn.
+	var data: Dictionary = controller.neighbors.data()
+	if _courier_id != Model.Barter.courier_id(data, controller.village(), controller.selected):
+		refresh()
+		return
+	var focus := courier_button.has_focus()
+	controller.select_member(_courier_id)
+	refresh()
+	if focus:
+		for action: Button in [trade_button, wood_button]:
+			if action.visible and not action.disabled:
+				action.grab_focus()
+				break
+
+func _refresh_trader(data: Dictionary, facts: Dictionary) -> void:
+	if not facts.met:
+		_courier_id = ""
+		courier_button.visible = false
+		trade_button.visible = false
+		wood_button.visible = false
+		return
+	var village: Dictionary = controller.village()
+	_courier_id = Model.Barter.courier_id(data, village, controller.selected)
+	var member := Model.Barter.resident(village, _courier_id)
+	var chosen: bool = not member.is_empty() and controller.selected.size() == 1 and controller.selected[0] == _courier_id
+	# Don't hide and show again on every refresh. Keyboard focus must survive the tick.
+	courier_button.visible = facts.trade.active or not chosen
+	trade_button.visible = not courier_button.visible
+	wood_button.visible = trade_button.visible and market_card.visible and facts.market.met
+	if courier_button.visible:
+		courier_button.disabled = member.is_empty() or chosen or get_tree().paused or not controller.is_active()
+		courier_button.tooltip_text = Text.text("NEIGHBOR_TRADE_HINT")
+		if member.is_empty():
+			courier_button.text = Text.text("NEIGHBOR_TRADER_NEEDED")
+			return
+		var key := "NEIGHBOR_TRADER_SELECT"
+		if facts.trade.active:
+			key = "NEIGHBOR_TRADER_STOPPED" if member.order == "wait" else "NEIGHBOR_TRADER_ROAD"
+			courier_button.tooltip_text = Text.text("NEIGHBOR_TRADER_RESUME" if member.order == "wait" else "NEIGHBOR_TRADER_FOLLOW")
+		courier_button.text = Text.format_text(key, {"name": member.name})
+		return
+	for button: Button in [trade_button, wood_button]:
+		if not button.visible: continue
+		var problem := Model.Barter.stock_problem(data, village, button == wood_button)
+		if not problem.is_empty():
+			button.disabled = true
+			button.tooltip_text = Presentation.result_text(Model.Barter.result(false, problem))
+			button.text = button.tooltip_text
+
 func _build_market() -> void:
 	market_card = PanelContainer.new()
 	market_card.name = "RiverMarket"
@@ -171,10 +227,8 @@ func _open_council() -> void:
 func _refresh_market(facts: Dictionary) -> void:
 	var medieval := int(get_node("/root/GameState").current_phase) in [2, 3]
 	market_card.visible = medieval and facts.met
-	wood_button.visible = market_card.visible and facts.market.met
-	wood_button.disabled = trade_button.disabled or not wood_button.visible
 	market_button.visible = false
-	council_button.visible = wood_button.visible
+	council_button.visible = market_card.visible and facts.market.met
 	council_button.disabled = not controller.is_active()
 	council_button.text = Text.text("COUNCIL_OPEN")
 	if not market_card.visible: return
@@ -228,13 +282,12 @@ func refresh() -> void:
 	contact_button.visible = data.is_empty()
 	aid_button.visible = not data.is_empty() and data["aid"]["status"] in ["offered", "active"]
 	focus_button.visible = not data.is_empty()
-	trade_button.visible = not data.is_empty() and data["aid"]["status"] == "completed"
 	return_trade_button.visible = Model.Barter.active(data)
 	for button: Button in [contact_button, aid_button, focus_button, home_button, trade_button, wood_button, return_trade_button]:
 		button.disabled = not controller.is_active() or get_tree().paused
 	aid_button.disabled = aid_button.disabled or controller.selected.size() < 2
-	trade_button.disabled = trade_button.disabled or controller.selected.size() != 1 or Model.Barter.active(data)
 	var facts := Model.progress(data)
 	_refresh_delivery(data)
 	_refresh_market(facts)
+	_refresh_trader(data, facts)
 	detail.text = Presentation.detail_text(facts)
