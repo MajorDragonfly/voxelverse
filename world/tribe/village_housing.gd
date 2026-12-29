@@ -49,7 +49,9 @@ static func beds(data: Dictionary) -> int:
 ## caller passes the active recipe set so older tool recipes stay intact.
 static func camp_order(data: Dictionary, kind: String, recipes: Dictionary) -> Dictionary:
 	if not data.project.is_empty(): return {}
-	if kind not in KINDS and kind not in ["garden", "well"]: return {}
+	if kind in ["forester", "quarry", "fiberbed"]:
+		if data.economy.stations.has(kind): return {}
+	elif kind not in KINDS and kind not in ["garden", "well"]: return {}
 	if kind in KINDS and data.housing.homes.size() >= MAX_HOMES: return {}
 	if kind == "garden" and int(data.garden) > 0: return {"order": "food", "missing": 0, "target": kind}
 	if kind == "well" and data.economy.stations.has("well"): return {"order": "water", "missing": 0, "target": kind}

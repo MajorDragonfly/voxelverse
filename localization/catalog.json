@@ -4263,6 +4263,26 @@
       "en": "Resume profession"
     },
     {
+      "key": "TRADE_DELIVERIES",
+      "de": "{trade} · {units}/3 Lieferungen · {count}/2 Berufe",
+      "en": "{trade} · {units}/3 deliveries · {count}/2 trades"
+    },
+    {
+      "key": "TRADE_SECOND_WORKER",
+      "de": "Bisher hat nur eine Person die Berufe gemeistert. Lass einen zweiten Bewohner in einem dieser Berufe eine Lieferung abschließen.",
+      "en": "Only one resident has completed these trades. Have a second resident make a delivery in one of them."
+    },
+    {
+      "key": "TRADE_RENEWABLE",
+      "de": "Weise den Beruf zu. Lieferungen zählen, sobald der Arbeitsplatz Nachschub produziert hat.",
+      "en": "Assign the trade. Deliveries count once the workplace has produced fresh supplies."
+    },
+    {
+      "key": "TRADE_DONE",
+      "de": "Zwei Bewohner haben zusammen zwei Berufe gemeistert.",
+      "en": "Your residents have completed two trades together."
+    },
+    {
       "key": "TRIBE_PROFESSION_HINT",
       "de": "Versorger halten Nahrung und Wasser bereit. Baumeister helfen an der laufenden Baustelle. Manuelle Befehle ändern den Beruf nicht.",
       "en": "Providers maintain food and water. Builders help at the active construction site. Manual orders do not change professions."

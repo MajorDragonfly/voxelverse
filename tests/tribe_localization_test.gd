@@ -97,6 +97,8 @@ func _run() -> void:
 		_expect(panel._buttons.tool.text == ("Tool · 3 wood / 2 stone" if language == "en" else "Werkzeug · 3 Holz / 2 Stein"), "Supported planar tool caption lost legacy recipe.")
 		_expect(panel._buttons.wood.text == ("Gather wood" if language == "en" else "Holz sammeln"), "Order label not translated")
 		_expect(panel._jobs.get_item_text(2) == ("Woodworker" if language == "en" else "Holzarbeiter"), "Profession not translated")
+		_expect(panel._job_assign.disabled and panel._job_resume.disabled and panel._trade_step.disabled, "Paused work page offered a command")
+		_expect(panel._jobs.get_item_text(2) in panel._trade_hint.text and "0/3" in panel._trade_hint.text, "No translated delivery target for the selected trade")
 		_expect(panel._stock.text.begins_with("Village storage" if language == "en" else "Lager am Dorfplatz"), "Storage heading not translated")
 		_expect(panel._stock.tooltip_text.begins_with("TRIBE" if language == "en" else "STAMM"), "Storage detail not translated")
 		_expect(panel._stock_labels.wood.text.begins_with("wood " if language == "en" else "Holz "), "Resource strip not translated")

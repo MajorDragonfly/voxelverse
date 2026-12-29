@@ -2556,6 +2556,18 @@ msgstr "Assign profession"
 msgid "TRIBE_RESUME_PROFESSION"
 msgstr "Resume profession"
 
+msgid "TRADE_DELIVERIES"
+msgstr "{trade} · {units}/3 deliveries · {count}/2 trades"
+
+msgid "TRADE_SECOND_WORKER"
+msgstr "Only one resident has completed these trades. Have a second resident make a delivery in one of them."
+
+msgid "TRADE_RENEWABLE"
+msgstr "Assign the trade. Deliveries count once the workplace has produced fresh supplies."
+
+msgid "TRADE_DONE"
+msgstr "Your residents have completed two trades together."
+
 msgid "TRIBE_PROFESSION_HINT"
 msgstr "Providers maintain food and water. Builders help at the active construction site. Manual orders do not change professions."
 

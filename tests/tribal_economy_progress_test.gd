@@ -44,7 +44,13 @@ func _run() -> void:
 		_cycle(0, "forester", "wood")
 	for cycle in range(3):
 		_cycle(0, "mason", "stone")
-	_expect(not model.economy_progress(village)["professions"]["met"], "One resident cycling professions counted as community work")
+	var solo: Dictionary = model.economy_progress(village).professions
+	_expect(not solo.met and solo.completed == 2 and solo.workers == 1, "One resident cycling professions counted as community work")
+	_expect(solo.deliveries.forester == 3 and solo.deliveries.mason == 3 and solo.deliveries.weaver == 0, "Workplace counters did not follow actual deliveries")
+	var page := preload("res://ui/epoch_research.gd").new()
+	_expect(page._count({"id": "professions", "progress": solo}) == "1/2", "Development book showed a finished group before a second resident helped")
+	solo.deliveries.weaver = 3
+	_expect(model.economy_progress(village).professions.deliveries.weaver == 0, "Viewing work edited the saved receipts")
 	# Pause and reload while carrying: retain the profession that did the work.
 	_assign(1, "mason")
 	_pickup(1, "stone")
@@ -57,6 +63,9 @@ func _run() -> void:
 	_assign(1, "weaver")
 	_deliver(1)
 	_expect(model.economy_progress(village)["professions"]["met"] and model.export_state()["awards"].has("working_professions"), "Completed shared professions were not rewarded")
+	var shared: Dictionary = model.economy_progress(village).professions
+	_expect(shared.workers == 2 and page._count({"id": "professions", "progress": shared}) == "2/2", "The second worker did not complete the book objective")
+	page.free()
 	_expect(not _evidence()["jobs"].has("weaver"), "Changing the title reassigned previous work")
 	var earned: int = model.wallet()["earned"]["social"]
 	_cycle(1, "mason", "stone")

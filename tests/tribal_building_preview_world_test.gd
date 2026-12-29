@@ -119,6 +119,12 @@ func _run() -> void:
 	_expect(housing.camp_order(plan, "garden", recipes).order == "garden" and housing.camp_order(plan, "well", recipes).order == "well", "Garden or well skipped")
 	plan.garden = 1
 	plan.economy.stations.well = {}
+	_expect(housing.camp_order(plan, "forester", recipes).order == "forester" and housing.camp_order(plan, "quarry", recipes).order == "quarry", "Trade plan missed affordable workplaces")
+	_expect(housing.camp_order(plan, "fiberbed", recipes).is_empty(), "Trade plan offered a duplicate fiber bed")
+	plan.stock.wood = 2
+	var work_step: Dictionary = housing.camp_order(plan, "forester", recipes)
+	_expect(work_step.order == "wood" and work_step.missing == 2, "Trade plan skipped missing wood")
+	plan.stock.wood = 4
 	_expect(housing.camp_order(plan, "garden", recipes).order == "food" and housing.camp_order(plan, "well", recipes).order == "water", "Finished supply sites still offered construction")
 	plan.housing.homes = [{"kind": "hut"}, {"kind": "tent"}, {"kind": "tent"}]
 	panel._refresh_camp_plan(plan)

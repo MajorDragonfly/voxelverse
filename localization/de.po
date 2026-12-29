@@ -2556,6 +2556,18 @@ msgstr "Beruf zuweisen"
 msgid "TRIBE_RESUME_PROFESSION"
 msgstr "Beruf fortsetzen"
 
+msgid "TRADE_DELIVERIES"
+msgstr "{trade} · {units}/3 Lieferungen · {count}/2 Berufe"
+
+msgid "TRADE_SECOND_WORKER"
+msgstr "Bisher hat nur eine Person die Berufe gemeistert. Lass einen zweiten Bewohner in einem dieser Berufe eine Lieferung abschließen."
+
+msgid "TRADE_RENEWABLE"
+msgstr "Weise den Beruf zu. Lieferungen zählen, sobald der Arbeitsplatz Nachschub produziert hat."
+
+msgid "TRADE_DONE"
+msgstr "Zwei Bewohner haben zusammen zwei Berufe gemeistert."
+
 msgid "TRIBE_PROFESSION_HINT"
 msgstr "Versorger halten Nahrung und Wasser bereit. Baumeister helfen an der laufenden Baustelle. Manuelle Befehle ändern den Beruf nicht."
 
