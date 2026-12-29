@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 942,
+ "revision": 943,
  "paused": false,
- "intake_since_utc": "2026-12-29T09:44:18.000Z",
+ "intake_since_utc": "2026-12-29T09:59:15.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
    "head_sha": "56003dcebfa8e53b2201968b9d0c48b9bd4af40d",
    "pr": 382,
-   "checkpoint": "M4 · #382 wartet auf Godot und Export. M6 · #389 elf Paketprüfungen bestanden. Futterbedarf, Sprache und Pausenhinweis auf 4a75bac gesichert. Vier Branch- und sieben Integrationsprüfungen bestanden. M6 · Windows-Paket mit neuer Tieranzeige prüfen, separaten PR auf #389 vorbereiten. Anschließend vom versorgten Sechserdorf aus Nachbarhilfe und Epochenwechsel testen.",
+   "checkpoint": "Vier Pflichtprüfungen für #382 bestanden. Die neue Uferkorrektur besteht drei Branch- und fünf Integrationsprüfungen. M4 · #382 nach letzter Freigabeprüfung integrieren. #383 aktualisieren. #384 Uferkorrektur sichern und Windows-Paket erneut testen. M6 · Tierpflege und Nachbarhilfe.",
    "blocker": null,
-   "updated_at": "2026-12-29T09:44:18.000Z",
+   "updated_at": "2026-12-29T09:59:15.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2148,10 +2148,10 @@
    "current_milestone": "M4",
    "merge_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
    "current_official_runs": [
-    {"id":52488152496,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"},
     {"id":52488152499,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152499"},
     {"id":52488152476,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152476"},
-    {"id":52488152466,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152466"}
+    {"id":52488152466,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152466"},
+    {"id":52488152496,"name":"Godot validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"}
    ],
    "ci_failure_history": [
     {
@@ -2218,7 +2218,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "M6 · Windows-Paket mit neuer Tieranzeige prüfen, separaten PR auf #389 vorbereiten. Anschließend vom versorgten Sechserdorf aus Nachbarhilfe und Epochenwechsel testen.",
+   "next_playable_step": "M4 · #382 nach letzter Freigabeprüfung integrieren. #383 aktualisieren. #384 Uferkorrektur sichern und Windows-Paket erneut testen. M6 · Tierpflege und Nachbarhilfe.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2798,7 +2798,7 @@
     "checks": 52,
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
    },
-   "checks_observed_at": "2026-12-29T09:44:18.000Z",
+   "checks_observed_at": "2026-12-29T09:59:15.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -5240,10 +5240,10 @@
     "integrated_at": "2026-12-22T15:14:32.244Z"
    },
    "checks": [
-    {"id":52488152496,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"},
     {"id":52488152499,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152499"},
     {"id":52488152476,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152476"},
-    {"id":52488152466,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152466"}
+    {"id":52488152466,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152466"},
+    {"id":52488152496,"name":"Godot validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"}
    ],
    "observed_at": "2026-12-28T23:25:01.000Z",
    "review_threads": 0,
@@ -6633,7 +6633,7 @@
     "goal": "Stärker unterscheidbare Tiere, weniger Begegnungen, seltene Alphas und sehr seltene furchteinflößende oder majestätische Bestien.",
     "acceptance": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
     "status": "waiting_ci",
-    "updated_at": "2026-12-29T09:44:18.000Z",
+    "updated_at": "2026-12-29T09:59:15.000Z",
     "checkpoint": "Acht Windows-Tests für den neuen Merge-Tree bestanden, darunter Wanderherde mit Neustart, Kolonien, Formen, Jagd, Wasser und Artgenossen. CI gegen aktuelles main abwarten.",
     "next_step": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #389 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
     "local": "574bb3f9a27d0112e2ee067f95fba0584292897e",
@@ -6693,12 +6693,12 @@
     "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/382",
     "head_sha": "56003dcebfa8e53b2201968b9d0c48b9bd4af40d",
     "official_gates": [
-     {"id":52488152496,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"},
      {"id":52488152499,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152499"},
      {"id":52488152476,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152476"},
-     {"id":52488152466,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152466"}
+     {"id":52488152466,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152466"},
+     {"id":52488152496,"name":"Godot validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"}
     ],
-    "observed_at": "2026-12-29T09:44:18.000Z",
+    "observed_at": "2026-12-29T09:59:15.000Z",
     "delivery": {
      "windows": "Voxelverse-2026-12-27-Wildreiche-Win64.zip",
      "bytes": 47245422,
@@ -7059,6 +7059,29 @@
      "evidence": "Der ursprüngliche Linux-Test in #384 scheiterte am Abstand vor und nach dem Laden. Darin fehlte #379. Ein zusätzlicher Abstandfehler trat auch im kombinierten Windows-Paket auf. Gesteuerte Bewegung reproduzierte ihn mit 0,76 m. Der neue Test erreicht beim Annähern 0,78 m, nach dem Ausweichen und Laden 1,16 m. Beide Begleiter stehen trocken, 4,44 m voneinander entfernt. Drei Wasserportionen kommen an, nach dem Teilen bleiben zwei. Windows-Quelltest und derselbe Ablauf mit kombiniertem Export bestanden.",
      "package": {"commit":"c85a8f686c6912bf979e9b3a4415c4548a7a8454","tree":"dbf5764dc89e0c04e3ac54cc96f3e942c113b8fa","runtime":"91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6","pack":"6e596f9eb2d50392c3423cb5c179ac5c594cf38c3b5461b0395eee51cb53d2f3","checks":[{"name":"export","passed":true,"seconds":11.06,"exit_code":0,"marker":"","log_sha256":"1d219fdfd043929439a841f789dbdfa7c13776501fa66ba03905513d44788179","engine":"Godot_v4.6.3-stable_win64_console.exe"},{"name":"water","passed":true,"seconds":39.52,"exit_code":0,"marker":"\"test\":\"home_group_water_world\"","log_sha256":"50f5bb354c3e4009a6fa5b9421b29af42ccc0341ddf809546aa6e3f9ad0afbf1","engine":"Godot_v4.6.3-stable_win64_console.exe"}]},
      "graphics": "Kombinierter Stand mit dem korrigierten Ufer. Je 16 Bilder und 96 Bewegungsbilder im Windows-Paket mit OpenGL und Direct3D 12 auf RTX 4070 Ti. DE und EN bei 1280 × 720 sowie 1920 × 1080 mit 100 bzw. 150 % Schrift. Wasser holen, Lager, Fokus, Scrollen, Teilen und Laden geprüft."
+    },
+    "shore_recheck": {
+     "at": "2026-12-29T09:59:15.000Z",
+     "head": "c35cead223d10c90666df3843d73612db125932a",
+     "local": {"local":"fdfc0b47c91ca552dc2e1687d229739db5577c49","tree":"de1e739bd602bc85f10ab0fb771915bc87a254df","tests":["home_group_water_world_test","living_companion_test","spherical_creature_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.375,"log_sha256":"ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832","source_status":"unchanged"},{"name":"import","passed":true,"seconds":18.187,"log_sha256":"a00fca8c7b92e71aa4df252b8f880911140c4d8ca5248da2e48f12936bd48feb","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":5.938,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"home_group_water_world_test","passed":true,"seconds":40.625,"log_sha256":"7b24f5c3897f9af73ce610bb12d2422a394702ed9ddecac8d2308b5982a4c314","source_status":"unchanged"},{"name":"living_companion_test","passed":true,"seconds":39.187,"log_sha256":"eb426bac11a39ffddae3b7901663cef990c6aa19af8970ba50d3c5377ad6a700","source_status":"unchanged"},{"name":"spherical_creature_test","passed":true,"seconds":21,"log_sha256":"048c2d6e5888377195958aa4f165cea685c7e66e2c4424a0d12790c752cd6999","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"48f232fa4d7bc831400d7df490281173ad1b9824bd68d054ef5cdeec804098a2","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "files": ["core/diagnostics/home_group_water_world_probe.gd","world/home_group/living_companion.gd"],
+     "change": "Beim Ausweichen den Abstand über Grund prüfen und über die Eintrittsgrenze hinausgehen. Vorher erschöpften 0,208 m Annäherung den Abstand bis 0,960 m. Den ursprünglichen Auslöser des Exportfehlers nicht sicher isoliert.",
+     "preview": {
+      "sha": "b85ac96b42065182079670ca2d9f8e7cf8c0aeed",
+      "tree": "6be80b0674cad5738ef8cd9b789cffa8cff4c56f",
+      "parent": "343579aca7dc8ad1118cc082534251bb27aa67a2",
+      "source": "fdfc0b47c91ca552dc2e1687d229739db5577c49",
+      "result": {
+       "local": "b85ac96b42065182079670ca2d9f8e7cf8c0aeed",
+       "tree": "6be80b0674cad5738ef8cd9b789cffa8cff4c56f",
+       "tests": ["home_group_water_world_test","living_lake_water_test","living_companion_test","tribal_neighbors_contract_test","tribal_neighbors_world_test"],
+       "checks": [{"name":"source_contracts","passed":true,"seconds":0.516,"log_sha256":"5835c518a242737efab87de72660febe4e692f0619f295b4d1acff403e3ed2e4","source_status":"unchanged"},{"name":"import","passed":true,"seconds":19.11,"log_sha256":"7d6bb60b8fef792083b8c49843c894c8e2208025740302ccc38154006eb28fcd","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":5.438,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"home_group_water_world_test","passed":true,"seconds":39.954,"log_sha256":"cf0232840908d8f13d67cb22c36b8cce2da5e0dd43ffdf67702a9683abf7cbc2","source_status":"unchanged"},{"name":"living_lake_water_test","passed":true,"seconds":4.109,"log_sha256":"fa9bb5303b5c485f368ac86b481be9ee8c8184b69023157d0558611ee8db5a5d","source_status":"unchanged"},{"name":"living_companion_test","passed":true,"seconds":39.843,"log_sha256":"444027772114a16c08578b69312e23309b4bec2c26b8deae832aa0470e3f2d7b","source_status":"unchanged"},{"name":"tribal_neighbors_contract_test","passed":true,"seconds":3.546,"log_sha256":"72939b644aee3b1616099f4cc3c196d034631e606b78d19b02e332fc34bab739","source_status":"unchanged"},{"name":"tribal_neighbors_world_test","passed":true,"seconds":44.125,"log_sha256":"34f443f193b1fefddaa3f2ecf88ede297b26169461f3279a528b39ec9b4945a0","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+       "source_sha256": "adb7a15a4d51df684c8582e78f612a90dad6570de0adf93dcf1da9dcc4137d1f",
+       "passed": true,
+       "godot": "4.6.3.stable.official.7d41c59c4"
+      },
+      "observation": "Vor und nach dem Laden 1,390 m. Drei Portionen. Zusätzliche Prüfung des Bodenabstands beim Wasserholen."
+     }
     }
    },
    "far_call": {
@@ -7907,7 +7930,8 @@
      },
      "upstream": "56003dcebfa8e53b2201968b9d0c48b9bd4af40d",
      "graphics": "OpenGL auf RTX 4070 Ti, DE/EN 1280×720 und 1920×1080. Zehn Aufnahmen aus dem Orbisaur-Lauf. Nach der ersten bezahlten Portion blieben drei. Vier Fütterungen und eine Mahlzeit. Zweite Kopie mit Arupoda und 19,44 Vertrauen aus dem älteren Spielstand. Acht Aufnahmen. Fünf weitere Portionen von 22 bis 17. Beide Tiere nach separatem Kaltstart mit 100 % und Folgen je genau einmal vorhanden. Kein falscher Hinweis auf einen Ritt in der Pause.",
-     "logs": ["757398592d6f023198866266fcf314858d17313f6380fc592d32d460ef80233f","aa8ff8bbf31d6d7d00292205e61f6a3456b9c011adaefec8073ea0a3e235fcdf","cca8b530b9e8f39ea99f1b58b1bab1028a64ab2b5188194dd3edc66f63580f9c","35e41d6ef1404f4afcf97b0efe8a0880d1e02fb048fece7892f19001226decab"]
+     "logs": ["757398592d6f023198866266fcf314858d17313f6380fc592d32d460ef80233f","aa8ff8bbf31d6d7d00292205e61f6a3456b9c011adaefec8073ea0a3e235fcdf","cca8b530b9e8f39ea99f1b58b1bab1028a64ab2b5188194dd3edc66f63580f9c","35e41d6ef1404f4afcf97b0efe8a0880d1e02fb048fece7892f19001226decab"],
+     "package_trial": {"passed":false,"checks":11,"failed":["home_group_water_world_test"],"reason":"Nach dem Laden 0,958 statt 1,161 m Abstand. 3 Portionen erhalten. Nicht bei jedem Start reproduzierbar.","graphics":"D3D12, beide Tierarten samt Preisen, Pausenmenü, Sprache und Kaltstarts bestanden. Keine ZIP-Freigabe."}
     },
     "next": "M6 · Windows-Paket mit neuer Tieranzeige prüfen, separaten PR auf #389 vorbereiten. Anschließend vom versorgten Sechserdorf aus Nachbarhilfe und Epochenwechsel testen."
    }
@@ -7958,14 +7982,14 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2026-12-29T09:44:18.000Z",
-  "updated_at": "2026-12-29T09:44:18.000Z",
+  "last_handoff_at": "2026-12-29T09:59:15.000Z",
+  "updated_at": "2026-12-29T09:59:15.000Z",
   "last_projection_revision": 538,
   "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
   "last_projection_at": "2026-12-13T22:40:37.686Z",
-  "last_intake": {"started":"2026-12-29T09:44:18.000Z","received":3,"eligible":0,"applied":0,"completed_at":"2026-12-29T09:44:19.000Z"},
+  "last_intake": {"started":"2026-12-29T09:59:15.000Z","received":2,"eligible":0,"applied":0,"completed_at":"2026-12-29T09:59:15.000Z"},
   "handoff": {
-   "at": "2026-12-29T09:44:18.000Z",
+   "at": "2026-12-29T09:59:15.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M4-WILD-REALMS",
@@ -8150,6 +8174,6 @@
    }
   }
  },
- "updated_at": "2026-12-29T09:44:18.000Z",
+ "updated_at": "2026-12-29T09:59:15.000Z",
  "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
