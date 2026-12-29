@@ -85,7 +85,7 @@ static func capture_skin(blueprint: Dictionary) -> Dictionary:
 	var scale: float = Blueprint.get_body_scale(blueprint)
 	var shape: Vector3 = Blueprint.get_body_shape(blueprint) * scale
 	var length: float = shape.z * Spine.get_body_length_scale(blueprint)
-	return {"palette": palette, "pattern": pattern, "coat_variant": blueprint.get("_wild_variant", 0), "belly_color": belly_color, "paint_intensity": paint_intensity,
+	return {"palette": palette, "pattern": pattern, "wild_trim": SkinStyle.color(blueprint, "horn_color", Color.WHITE), "coat_variant": blueprint.get("_wild_variant", 0), "belly_color": belly_color, "paint_intensity": paint_intensity,
 		"shape": shape, "length": length, "scale": scale, "segments": Spine.get_segments(blueprint).duplicate(true)}
 
 
@@ -254,6 +254,8 @@ static func skin_data(input: Dictionary) -> Dictionary:
 			elif radial_y > 0.78: color = color.lightened(0.065)
 			var variation: float = Voxels.shade(cell) * 0.52
 			cells[cell] = color.lightened(variation) if variation > 0.0 else color.darkened(-variation)
+	if coat_variant >= WildForm.Kind.STAG:
+		WildForm.Land.relief(input, sections, cells, surface_cells, step)
 	return Voxels.surface_data(cells, step, true, surface_cells)
 
 

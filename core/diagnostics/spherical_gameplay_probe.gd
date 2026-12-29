@@ -303,25 +303,32 @@ func _animal_chain(tribe: Node) -> void:
 	query.collision_mask = 4 | 8 # Existing animals, villagers and player; not ground.
 	query.margin = 0.1
 	var placed: bool = false
-	for distance in [0.9, 1.3, 1.7, 2.1, 2.5, 2.9]:
-		query.transform = Transform3D(Space.frame(self, carrier_position, direction), carrier_position + direction * distance + up)
-		var occupants: Array[Dictionary] = tribe.actors[carrier].get_world_3d().direct_space_state.intersect_shape(query, 32)
-		var occupied_by: Array[Dictionary] = []
-		for hit: Dictionary in occupants:
-			var collider: Node3D = hit.get("collider") as Node3D
-			if not is_instance_valid(collider): continue
-			occupied_by.append({"path": str(collider.get_path()),
-				"position": collider.global_position, "layer": collider.get("collision_layer")})
-		print("SPHERE_CARRIER_OBSTACLE_CANDIDATE ", {"distance": distance,
-			"carrier_position": carrier_position, "anchor": tribe.anchor(),
-			"up": up, "direction": direction, "transform": query.transform,
-			"occupants": occupied_by})
-		if not occupants.is_empty(): continue
-		tree.current_scene.add_child(blocker)
-		blocker.global_transform = query.transform
-		placed = true
-		print("SPHERE_CARRIER_OBSTACLE ", {"distance": distance, "overlapping_actors": occupants.size()})
-		break
+	# All witnessed overlaps were on one side of the actual route. Try a
+	# bounded sideways offset only if the centered placements all collide.
+	# The original 3 m wall still spans the center line by at least 0.6 m.
+	var wall_basis: Basis = Space.frame(self, carrier_position, direction)
+	for lateral: float in [0.0, 0.6, -0.6, 0.9, -0.9]:
+		for distance in [0.9, 1.3, 1.7, 2.1, 2.5, 2.9]:
+			query.transform = Transform3D(wall_basis,
+				carrier_position + direction * distance + wall_basis.x * lateral + up)
+			var occupants: Array[Dictionary] = tribe.actors[carrier].get_world_3d().direct_space_state.intersect_shape(query, 32)
+			var occupied_by: Array[Dictionary] = []
+			for hit: Dictionary in occupants:
+				var collider: Node3D = hit.get("collider") as Node3D
+				if not is_instance_valid(collider): continue
+				occupied_by.append({"path": str(collider.get_path()),
+					"position": collider.global_position, "layer": collider.get("collision_layer")})
+			print("SPHERE_CARRIER_OBSTACLE_CANDIDATE ", {"distance": distance, "lateral": lateral,
+				"carrier_position": carrier_position, "anchor": tribe.anchor(),
+				"up": up, "direction": direction, "transform": query.transform,
+				"occupants": occupied_by})
+			if not occupants.is_empty(): continue
+			tree.current_scene.add_child(blocker)
+			blocker.global_transform = query.transform
+			placed = true
+			print("SPHERE_CARRIER_OBSTACLE ", {"distance": distance, "lateral": lateral, "overlapping_actors": occupants.size()})
+			break
+		if placed: break
 	if not placed:
 		blocker.free()
 		_expect(false, "No collision-free obstruction for the actual loaded carrier.")

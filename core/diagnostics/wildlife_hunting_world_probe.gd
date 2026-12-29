@@ -24,16 +24,7 @@ func _run() -> void:
 	# Exclude player combat while observing the animal's physical meal.
 	scene.player.is_dead = true
 	for actor: Node in tree.get_nodes_in_group(&"wildlife"): actor.set_physics_process(false)
-	var records: Dictionary = {}
-	# Use the production generator in nearby cells, retaining actual IDs/bodies.
-	for distance in range(0, 1025, 128):
-		var center: Dictionary = scene.adapter.offset(scene.player.location(), scene.adapter.frame_at(scene.player.location()).x * distance)
-		var cells: Dictionary = Model.Cells.nearby(population.descriptor, center)
-		for cell: Dictionary in cells.values():
-			population._generate(cell)
-			for record: Dictionary in population.storage.region(cell.id).objects.values():
-				if record.get("catalog_species_id", "").is_empty() and not record.get("encounter", {}).get("dead", false) and not records.has(record.role): records[record.role] = record
-		if records.has("scavenger") and records.has("grazer"): break
+	var records := _generated_hunt_roles(scene, population)
 	_expect(records.has("scavenger") and records.has("grazer"), "Generated region set lacks scavenger/prey roles")
 	if not records.has("scavenger") or not records.has("grazer"): await _finish(); return
 	var eater: CharacterBody3D = await _stage(scene, records.scavenger, 4.0)
@@ -100,6 +91,38 @@ func _run() -> void:
 	_expect(code == 0 and "".join(output).contains('"passed":true'), "Spherical fresh process failed: " + str(output))
 	observations.restart_exit = code
 	await _finish()
+
+func _generated_hunt_roles(scene: Node3D, population: Node) -> Dictionary:
+	# Production now intentionally leaves open cells between groups. A single
+	# line can miss entire inhabited blocks or the uncommon scavenger role.
+	# Survey concentric square rings without revisiting streamed cell IDs.
+	var origin: Dictionary = scene.player.location()
+	var frame: Basis = scene.adapter.frame_at(origin)
+	var seen := {}
+	var records := {}
+	var roles := {}
+	for ring in range(17):
+		for z in range(-ring, ring + 1):
+			for x in range(-ring, ring + 1):
+				if maxi(absi(x), absi(z)) != ring: continue
+				var offset := (frame.x * x + frame.z * z) * 128.0
+				var center: Dictionary = scene.adapter.offset(origin, offset)
+				var cells: Dictionary = Model.Cells.nearby(population.descriptor, center)
+				for cell: Dictionary in cells.values():
+					if seen.has(cell.id): continue
+					seen[cell.id] = true
+					population._generate(cell)
+					for record: Dictionary in population.storage.region(cell.id).objects.values():
+						if not record.get("catalog_species_id", "").is_empty() or record.get("encounter", {}).get("dead", false): continue
+						var role: String = record.role
+						roles[role] = int(roles.get(role, 0)) + 1
+						if not records.has(role): records[role] = record
+					if records.has("scavenger") and records.has("grazer"):
+						observations.role_search = {"unique_cells": seen.size(), "roles": roles, "ring": ring}
+						return records
+	observations.role_search = {"unique_cells": seen.size(), "roles": roles, "ring": 16}
+	return records
+
 
 # This fixture pauses the population scheduler while it isolates two actors.
 # Pump its worker handoff here as well. Retry only deferred geometry, never

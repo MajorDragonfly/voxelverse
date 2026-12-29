@@ -6,14 +6,24 @@ const Planner = preload("res://world/fauna/domestication/domestic_surface_planne
 const Encoding = preload("res://world/fauna/domestication/domestication_contract.gd")
 const MAX_MEMBERS: int = 4
 
-# Leave one site in each 2 x 2 block for a solitary resident. The choice
-# only depends on the planet and the canonical cell, never exploration order.
-static func nest_site(cell: Dictionary, world_seed: int) -> bool:
+# One home range per 2 x 2 land cells, with real gaps even on dry plains.
+# Offset and social structure use independent bytes. The old solitary corner
+# remains solitary if selected. Water never rerolls into an adjacent range.
+enum Site { OPEN, SOLITARY, FAMILY }
+
+static func site(cell: Dictionary, world_seed: int) -> Site:
 	var x := int(cell.x)
 	var y := int(cell.y)
 	var block := "%d:%d:%d:%d:%d" % [world_seed, cell.face, cell.level, x >> 1, y >> 1]
-	var clearing := int(block.sha256_text().left(2).hex_to_int()) % 4
-	return (x & 1) + 2 * (y & 1) != clearing
+	var draw := block.sha256_text()
+	var corner := (x & 1) + 2 * (y & 1)
+	if corner != (draw.substr(2, 2).hex_to_int() & 3): return Site.OPEN
+	if corner == (draw.left(2).hex_to_int() & 3): return Site.SOLITARY
+	return Site.FAMILY
+
+
+static func nest_site(cell: Dictionary, world_seed: int) -> bool:
+	return site(cell, world_seed) == Site.FAMILY
 
 
 # The low bits already decide the diet. Pick a lifestyle with independent
