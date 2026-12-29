@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 935,
+  "revision": 936,
   "paused": false,
-  "intake_since_utc": "2026-12-28T23:58:24.000Z",
+  "intake_since_utc": "2026-12-29T00:11:46.000Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -38,9 +38,9 @@
       "basis_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
       "head_sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
       "pr": 382,
-      "checkpoint": "M4 · #382 wartet auf die vier Pflichtprüfungen. M5 · #388 hinter #387. M6 · Neuer Zuzugsplan mit vier bis sechs Schlafplätzen auf eigenem Branch, drei Tests bestanden. M6 · Weiter zum fünften und sechsten Bewohner auf der Kugel mit freien Eingängen, Einteilung nach Zuzug und Kaltstarts. Vier und sechs Betten in beiden Sprachen und Schriftgrößen prüfen. Dorf- und Siedlungstests auf dem kombinierten Stand, Windows-Export und Gameplay-Prüfung.",
+      "checkpoint": "M4 · #382 in CI. Sieben kombinierte Windows-Prüfungen für #383 bestanden. M6 · Sechs Einwohner und deren Versorgung in OpenGL und Direct3D 12 mit Kaltstarts erreicht. Berufsplanung auf demselben Branch mit vier bestandenen Prüfungen. M4 · Ladefehler der Nestbewohner aus #387 reproduzieren und beheben. M6 · Faserbeet und weitere Arbeitsstätte aufbauen, zwei Berufe mit vollständigen Lieferungen im selben Dorf erreichen. HUD, Fortschritt, Speichern und Neustart prüfen, danach integriertes Paket.",
       "blocker": null,
-      "updated_at": "2026-12-28T23:58:24.000Z",
+      "updated_at": "2026-12-29T00:11:46.000Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -5393,13 +5393,6 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917"
         },
         {
-          "id": 52407745915,
-          "name": "Godot validation",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
-        },
-        {
           "id": 52407745963,
           "name": "Environment render validation",
           "status": "queued",
@@ -5407,9 +5400,16 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"
         },
         {
+          "id": 52407745915,
+          "name": "Godot validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
+        },
+        {
           "id": 52407745981,
           "name": "Desktop export validation",
-          "status": "in_progress",
+          "status": "queued",
           "conclusion": null,
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
         }
@@ -5509,7 +5509,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "M6 · Weiter zum fünften und sechsten Bewohner auf der Kugel mit freien Eingängen, Einteilung nach Zuzug und Kaltstarts. Vier und sechs Betten in beiden Sprachen und Schriftgrößen prüfen. Dorf- und Siedlungstests auf dem kombinierten Stand, Windows-Export und Gameplay-Prüfung.",
+      "next_playable_step": "M4 · Ladefehler der Nestbewohner aus #387 reproduzieren und beheben. M6 · Faserbeet und weitere Arbeitsstätte aufbauen, zwei Berufe mit vollständigen Lieferungen im selben Dorf erreichen. HUD, Fortschritt, Speichern und Neustart prüfen, danach integriertes Paket.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -6724,7 +6724,7 @@
         "checks": 52,
         "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
       },
-      "checks_observed_at": "2026-12-28T23:58:24.000Z",
+      "checks_observed_at": "2026-12-29T00:11:46.000Z",
       "regional_atlas": {
         "id": "M8-ORTE-01",
         "status": "done",
@@ -9872,13 +9872,6 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917"
         },
         {
-          "id": 52407745915,
-          "name": "Godot validation",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
-        },
-        {
           "id": 52407745963,
           "name": "Environment render validation",
           "status": "queued",
@@ -9886,9 +9879,16 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"
         },
         {
+          "id": 52407745915,
+          "name": "Godot validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"
+        },
+        {
           "id": 52407745981,
           "name": "Desktop export validation",
-          "status": "in_progress",
+          "status": "queued",
           "conclusion": null,
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"
         }
@@ -12153,11 +12153,11 @@
         "head_sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
         "official_gates": [
           {"id":52407745917,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745917"},
-          {"id":52407745915,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"},
           {"id":52407745963,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745963"},
-          {"id":52407745981,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"}
+          {"id":52407745915,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745915"},
+          {"id":52407745981,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981"}
         ],
-        "observed_at": "2026-12-28T23:58:24.000Z",
+        "observed_at": "2026-12-29T00:11:46.000Z",
         "delivery": {
           "windows": "Voxelverse-2026-12-27-Wildreiche-Win64.zip",
           "bytes": 47245422,
@@ -12474,6 +12474,37 @@
             {"id":52131835378,"name":"Desktop export validation","conclusion":"success"},
             {"id":52131835380,"name":"Godot validation","conclusion":"success"}
           ]
+        },
+        "preview_on_wild": {
+          "basis": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
+          "head": "4c1cea295f698ad41268f83fd647e95d9a1b4ad7",
+          "local": "c0efa3ba84283a0738dd9f7113f13300cde8a227",
+          "tree": "05e8ecee257a61d582bd99176594d3ebb91cf5d3",
+          "tests": [
+            "surface_population_budget_test",
+            "wildlife_colony_test",
+            "species_appearance_test",
+            "living_creatures_world_test",
+            "wildlife_hunting_world_test",
+            "herd_route_save_test",
+            "home_group_water_world_test"
+          ],
+          "checks": [
+            {"name":"source_contracts","passed":true,"seconds":0.641,"log_sha256":"ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832","source_status":"unchanged"},
+            {"name":"import","passed":true,"seconds":23.625,"log_sha256":"ce3d4731b0016b82242ad3f8e37d723c772fe0f93003aee8c5746969ad8e1879","source_status":"import_preparation"},
+            {"name":"art_sources","passed":true,"seconds":7.359,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
+            {"name":"surface_population_budget_test","passed":true,"seconds":7.188,"log_sha256":"04285490b0ed2800d6417ea433aea5ed8af2abc839e1eca007550e6a80b3dc4e","source_status":"unchanged"},
+            {"name":"wildlife_colony_test","passed":true,"seconds":12.031,"log_sha256":"63f43043559356234388e482825cb445060d18d885e4d1263954b2afd7444a0c","source_status":"unchanged"},
+            {"name":"species_appearance_test","passed":true,"seconds":12,"log_sha256":"7f9e7a2523ab8aecad64ca8db95a547594765d9b60ed070311fe9ca90e9d1e73","source_status":"unchanged"},
+            {"name":"living_creatures_world_test","passed":true,"seconds":38.656,"log_sha256":"65034e2a8f12dc50a54a771f49a1e9339ca02eb958f1873d4c092ebb597c5e53","source_status":"unchanged"},
+            {"name":"wildlife_hunting_world_test","passed":true,"seconds":50.187,"log_sha256":"9a0cac221069a552cc085202d38566420afd19ae071b9e2f276f1519bc6e711e","source_status":"unchanged"},
+            {"name":"herd_route_save_test","passed":true,"seconds":11.438,"log_sha256":"ed34e66f8000320ce516abb88151268d57f1852e3824847b86d5ca0c53b2bcde","source_status":"unchanged"},
+            {"name":"home_group_water_world_test","passed":true,"seconds":43.531,"log_sha256":"6db94364da7c28ec923f2fe0deae2578d5a634cd75a754d86df27b31a2c55f6e","source_status":"unchanged"},
+            {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
+          ],
+          "source_sha256": "c09f1e5ea3d6b29a343ca7a52c4390db86fc1351cebaa538797bddbe652df8ed",
+          "passed": true,
+          "observed_at": "2026-12-29T00:11:46.000Z"
         }
       },
       "windows_m4_20261228": {
@@ -13090,7 +13121,7 @@
         "basis_sha": "8fc6617d1acfcfefe58d78d30275eb0aaca925d3",
         "head_sha": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
         "tree_sha": "0de8e0f4f87fa19b66c60ecb8aec2fa4d30b224d",
-        "observed_at": "2026-12-28T23:58:24.000Z",
+        "observed_at": "2026-12-29T00:11:46.000Z",
         "status": "waiting_ci",
         "integrated": false,
         "test_case": "Ein wartender Freund beantwortete C vier Sekunden lang ohne sich zu nähern (4,82 m). Jetzt kehrt er auf 2,83 m zurück und führt nach der Antwort zum selben Fund. Keine zweite Entdeckung. Gefahr, Nahrung und Revier beachten.",
@@ -13357,10 +13388,16 @@
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/387",
         "official_gates": [
           {"id":52406104383,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104383"},
-          {"id":52406104563,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563"},
           {"id":52406104406,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104406"},
-          {"id":52406104535,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104535"}
-        ]
+          {"id":52406104535,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104535"},
+          {"id":52406104563,"name":"Godot validation","status":"completed","conclusion":"failure","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563"}
+        ],
+        "ci_reload": {
+          "head": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
+          "job": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563/job/162107400235",
+          "observed_at": "2026-12-29T00:11:46.000Z",
+          "diagnosis": "Linux living_creatures_world_test lud am ersten Nest nach Rückkehr zwei statt drei physische Tiere. Erste Windows-Messung mit anderer Kampagnen-ID lud alle drei. Prüfen, ob ein verdeckter Fernbewohner bei belegtem Standplatz unbegrenzt auf Kollision wartet. Gleiche Anforderungen beibehalten."
+        }
       },
       "camp_supply": {
         "packet": "M5-FIRST-SUPPLIES",
@@ -13379,7 +13416,7 @@
           "world/tribe/resource_area_runtime.gd",
           "world/tribe/tribe_controller.gd"
         ],
-        "observed_at": "2026-12-28T23:58:24.000Z",
+        "observed_at": "2026-12-29T00:11:46.000Z",
         "preview": {
           "sha": "09be5fb6efc419b4c2532bd6dbdc94eec2692b25",
           "tree": "f724e013c07ad4b30da444421ec0b55b03d8b716",
@@ -13654,10 +13691,10 @@
         "pr": 388,
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/388",
         "official_gates": [
-          {"id":52411667770,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667770"},
-          {"id":52411667706,"name":"Project dashboard","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667706"},
           {"id":52411667718,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667718"},
-          {"id":52411667802,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667802"}
+          {"id":52411667802,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667802"},
+          {"id":52411667706,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667706"},
+          {"id":52411667770,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52411667770"}
         ]
       },
       "growing_village": {
@@ -13665,60 +13702,172 @@
         "branch": "agent/m6-growing-village-20261229",
         "basis_sha": "b3b725865484f23a35e8b92c795ff869fadc59e5",
         "base_branch": "agent/m5-first-supplies-20261229",
-        "head_sha": "43fdbb2ba8c389cb213c61e9fe40f97d1348f4ce",
-        "tree_sha": "3f24678013c9567060598b189fafcc160e6a5758",
+        "head_sha": "0c34828412a2bf25b527de75b54921a019a380e4",
+        "tree_sha": "87baf095dc51ef2506e26e7252c4f29efac1a72b",
         "paths": [
           "tests/tribal_building_preview_world_test.gd",
           "ui/tribe/tribe_panel.gd",
           "world/tribe/tribe_controller.gd",
-          "world/tribe/village_housing.gd"
+          "world/tribe/village_housing.gd",
+          "core/progression/tribal_economy_progress.gd",
+          "localization/catalog.json",
+          "localization/de.po",
+          "localization/en.po",
+          "tests/tribal_economy_progress_test.gd",
+          "tests/tribe_localization_test.gd",
+          "ui/epoch_research.gd"
         ],
-        "observed_at": "2026-12-28T23:58:24.000Z",
+        "observed_at": "2026-12-29T00:11:46.000Z",
         "status": "prepared",
         "goal": "Den Bauplan nach dem vierten Schlafplatz weiter nutzen. Zuzug, Sperren, Ankunft und Aufträge über Kaltstarts prüfen. Gemeinsames Limit für mehrere Siedlungen beachten.",
         "baseline": "Auf #388 aus dem versorgten Dorf mit 38 Nahrung, 12 Wasser und vier Holz zwei Hütten gebaut. Nach Neustart vierter eigener Bewohner, danach kein geführter Weg zur nächsten Hütte und kein Zuzugshinweis im Bauplan.",
         "local": {
-          "commit": "0659a1a78c86d13de3e365760a8eb81b1290c861",
-          "tree": "3f24678013c9567060598b189fafcc160e6a5758",
+          "local": "162b1b8196305ca88776a093679666e301b683cf",
+          "tree": "87baf095dc51ef2506e26e7252c4f29efac1a72b",
           "tests": [
+            "tribal_economy_progress_test",
             "tribal_building_preview_world_test",
             "tribe_localization_test",
-            "settlement_save_test"
+            "epoch_research_test"
           ],
           "checks": [
-            {"name":"source_contracts","passed":true,"seconds":0.437,"log_sha256":"ebdbd2a930a625194d5bf5a0eef9d09aac6ce3fe942e3b7880a916efe89d4867","source_status":"unchanged"},
-            {"name":"import","passed":true,"seconds":18.422,"log_sha256":"e571b7cc9e864c543596d6ccc9d247dddf2ddccbda5dbff4e8f973ff5bfd000f","source_status":"import_preparation"},
-            {"name":"art_sources","passed":true,"seconds":5.421,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
-            {"name":"tribal_building_preview_world_test","passed":true,"seconds":24.5,"log_sha256":"995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7","source_status":"unchanged"},
-            {"name":"tribe_localization_test","passed":true,"seconds":39.766,"log_sha256":"1d818645682936bae209f185ef2bbca957b68c44257fc1c84b51267525da3162","source_status":"unchanged"},
-            {"name":"settlement_save_test","passed":true,"seconds":9.968,"log_sha256":"eb043c25eb126ade3bdb57ac197bddeb9fddf0486dae2c7c538e408e08a77f77","source_status":"unchanged"},
+            {"name":"source_contracts","passed":true,"seconds":0.531,"log_sha256":"212453d8463b51a07a3219db5532cdbb2dbe175b7c73aab5a1fe24ea98f0dc11","source_status":"unchanged"},
+            {"name":"import","passed":true,"seconds":20.468,"log_sha256":"c8fb41af60ac3c88120069b33b4f8583644f708af6e3d202fb378d0bb9a99a4a","source_status":"import_preparation"},
+            {"name":"art_sources","passed":true,"seconds":6.093,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
+            {"name":"tribal_economy_progress_test","passed":true,"seconds":4.125,"log_sha256":"c37f90761ad873308dda990d74e80c9373242784f985923c63ac11e78c19be11","source_status":"unchanged"},
+            {"name":"tribal_building_preview_world_test","passed":true,"seconds":23.531,"log_sha256":"995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7","source_status":"unchanged"},
+            {"name":"tribe_localization_test","passed":true,"seconds":36.984,"log_sha256":"80dd55218d26de737c5939bc5e036f9297ed4659224b90d8193a1db79841922d","source_status":"unchanged"},
+            {"name":"epoch_research_test","passed":true,"seconds":11.437,"log_sha256":"677c8cbde237d19c954e88cef93f8bea9f9d826a77d0e6466f496fdc4842fd30","source_status":"unchanged"},
             {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
           ],
-          "source_sha256": "55162091453ab41755b93c94bf8f98e75c7f89329b8d0f2f7e942f2f718bb950",
+          "source_sha256": "6b587870d52914a14c63e118d39981c9b6d87a3afe19bed9f21e6a5d198247ad",
+          "passed": true,
           "godot": "4.6.3.stable.official.7d41c59c4"
         },
-        "plan": "Gezielt. 246 von 354 Testzuordnungen. Erster Test tribal_building_preview_world_test. Drei direkte Prüfungen bestanden.",
-        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_building_preview_world_test tribe_localization_test settlement_save_test",
+        "plan": "Vollständige Integration erforderlich. Vier gezielte Prüfungen auf dem Berufsstand bestanden.",
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_economy_progress_test tribal_building_preview_world_test tribe_localization_test epoch_research_test",
         "preview": {
-          "sha": "ee16f2ed65cba3ef54f164770b12604069d1bfb9",
-          "tree": "3ac3313562c7abac5faf1131cf61159f67618baa",
-          "parent": "09be5fb6efc419b4c2532bd6dbdc94eec2692b25",
-          "source": "0659a1a78c86d13de3e365760a8eb81b1290c861",
-          "planned_tests": [
-            "tribal_building_preview_world_test",
-            "tribal_age_growth_contract_test",
-            "tribal_age_housing_recovery_test",
-            "tribal_age_growth_test",
-            "settlement_collection_test",
-            "settlement_save_test",
-            "settlement_runtime_test",
-            "village_work_observation_test",
-            "tribal_age_supply_test",
-            "tribe_localization_test"
-          ]
+          "sha": "922c7d4724ee563e1b4ba04532d2e8b2de29a3b2",
+          "tree": "afd7add3baf5d12ee97d8fd706190d64f62476c8",
+          "parent": "ee16f2ed65cba3ef54f164770b12604069d1bfb9",
+          "source": "162b1b8196305ca88776a093679666e301b683cf"
         },
         "trial": "OpenGL RTX 4070 Ti im Dorf aus dem vorherigen Durchlauf. Vierten Bewohner zweimal mit Enter erst ausgewählt und dann zur Versorgung eingeteilt. Zwei Gründer sammeln Material und errichten die dritte Hütte. Nach 14,5 Spielsekunden Zuzug pausiert und gespeichert. Kaltstart mit identischen vier Bewohnern, sechs Betten und laufendem Zuzug bestätigt.",
-        "open": "M6 · Weiter zum fünften und sechsten Bewohner auf der Kugel mit freien Eingängen, Einteilung nach Zuzug und Kaltstarts. Vier und sechs Betten in beiden Sprachen und Schriftgrößen prüfen. Dorf- und Siedlungstests auf dem kombinierten Stand, Windows-Export und Gameplay-Prüfung."
+        "open": "M6 · Faserbeet und weitere Arbeitsstätte aufbauen, zwei Berufe mit vollständigen Lieferungen im selben Dorf erreichen. HUD, Fortschritt, Speichern und Neustart prüfen, danach integriertes Paket.",
+        "housing": {
+          "head_sha": "43fdbb2ba8c389cb213c61e9fe40f97d1348f4ce",
+          "tree_sha": "3f24678013c9567060598b189fafcc160e6a5758",
+          "local": {
+            "commit": "0659a1a78c86d13de3e365760a8eb81b1290c861",
+            "tree": "3f24678013c9567060598b189fafcc160e6a5758",
+            "tests": [
+              "tribal_building_preview_world_test",
+              "tribe_localization_test",
+              "settlement_save_test"
+            ],
+            "checks": [
+              {"name":"source_contracts","passed":true,"seconds":0.437,"log_sha256":"ebdbd2a930a625194d5bf5a0eef9d09aac6ce3fe942e3b7880a916efe89d4867","source_status":"unchanged"},
+              {"name":"import","passed":true,"seconds":18.422,"log_sha256":"e571b7cc9e864c543596d6ccc9d247dddf2ddccbda5dbff4e8f973ff5bfd000f","source_status":"import_preparation"},
+              {"name":"art_sources","passed":true,"seconds":5.421,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
+              {"name":"tribal_building_preview_world_test","passed":true,"seconds":24.5,"log_sha256":"995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7","source_status":"unchanged"},
+              {"name":"tribe_localization_test","passed":true,"seconds":39.766,"log_sha256":"1d818645682936bae209f185ef2bbca957b68c44257fc1c84b51267525da3162","source_status":"unchanged"},
+              {"name":"settlement_save_test","passed":true,"seconds":9.968,"log_sha256":"eb043c25eb126ade3bdb57ac197bddeb9fddf0486dae2c7c538e408e08a77f77","source_status":"unchanged"},
+              {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
+            ],
+            "source_sha256": "55162091453ab41755b93c94bf8f98e75c7f89329b8d0f2f7e942f2f718bb950",
+            "godot": "4.6.3.stable.official.7d41c59c4"
+          },
+          "preview": {
+            "sha": "ee16f2ed65cba3ef54f164770b12604069d1bfb9",
+            "tree": "3ac3313562c7abac5faf1131cf61159f67618baa",
+            "parent": "09be5fb6efc419b4c2532bd6dbdc94eec2692b25",
+            "source": "0659a1a78c86d13de3e365760a8eb81b1290c861",
+            "planned_tests": [
+              "tribal_building_preview_world_test",
+              "tribal_age_growth_contract_test",
+              "tribal_age_housing_recovery_test",
+              "tribal_age_growth_test",
+              "settlement_collection_test",
+              "settlement_save_test",
+              "settlement_runtime_test",
+              "village_work_observation_test",
+              "tribal_age_supply_test",
+              "tribe_localization_test"
+            ],
+            "local": "ee16f2ed65cba3ef54f164770b12604069d1bfb9",
+            "tests": [
+              "tribal_building_preview_world_test",
+              "tribal_age_growth_contract_test",
+              "tribal_age_housing_recovery_test",
+              "tribal_age_growth_test",
+              "settlement_collection_test",
+              "settlement_save_test",
+              "settlement_runtime_test",
+              "village_work_observation_test",
+              "tribal_age_supply_test",
+              "tribe_localization_test"
+            ],
+            "checks": [
+              {"name":"source_contracts","passed":true,"seconds":0.688,"log_sha256":"ebdbd2a930a625194d5bf5a0eef9d09aac6ce3fe942e3b7880a916efe89d4867","source_status":"unchanged"},
+              {"name":"import","passed":true,"seconds":22.406,"log_sha256":"63e38aec5746c3ef1416d4c9dd5b110c5fa8368a4f68be86620007f020834f16","source_status":"import_preparation"},
+              {"name":"art_sources","passed":true,"seconds":7.562,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
+              {"name":"tribal_building_preview_world_test","passed":true,"seconds":29.813,"log_sha256":"995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7","source_status":"unchanged"},
+              {"name":"tribal_age_growth_contract_test","passed":true,"seconds":5.766,"log_sha256":"1538fb191a9551fff3fedfc0747db662630b6f750aaeecc101d568848b91ef00","source_status":"unchanged"},
+              {"name":"tribal_age_housing_recovery_test","passed":true,"seconds":17.954,"log_sha256":"4b06308aef80271d514f052eb1c0dea436cd1466715651aad8679f6ecf825ea3","source_status":"unchanged"},
+              {"name":"tribal_age_growth_test","passed":true,"seconds":200.375,"log_sha256":"17fd731400280056386a6bbec71de60e26282e28061fd636e73447f1e08b0059","source_status":"unchanged"},
+              {"name":"settlement_collection_test","passed":true,"seconds":10.922,"log_sha256":"f52070b8e399a265f8370ba2b4b4ff24bdf690a0b2cb125fe5af6cc0e4e4e2c7","source_status":"unchanged"},
+              {"name":"settlement_save_test","passed":true,"seconds":13.563,"log_sha256":"eb043c25eb126ade3bdb57ac197bddeb9fddf0486dae2c7c538e408e08a77f77","source_status":"unchanged"},
+              {"name":"settlement_runtime_test","passed":true,"seconds":138.375,"log_sha256":"741102e7d299d690bdc01953d2090c327870900012cef85e062d7c4c0eedd985","source_status":"unchanged"},
+              {"name":"village_work_observation_test","passed":true,"seconds":6.094,"log_sha256":"af3b1b16afdd2bd3b23c86e635a1df4cbd96c5744b4cf02187ed124f160b3f78","source_status":"unchanged"},
+              {"name":"tribal_age_supply_test","passed":true,"seconds":44.937,"log_sha256":"f5a0e8e8f555ec1adb36c0b15a351680030dcb5da1386043f9ea557cb3a3e892","source_status":"unchanged"},
+              {"name":"tribe_localization_test","passed":true,"seconds":37.734,"log_sha256":"1d818645682936bae209f185ef2bbca957b68c44257fc1c84b51267525da3162","source_status":"unchanged"},
+              {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
+            ],
+            "source_sha256": "326a6d168a1441ffa4d17718e943d3120326bc1d24ddd8663191c7821a12fc44",
+            "passed": true,
+            "windows": {
+              "commit": "ee16f2ed65cba3ef54f164770b12604069d1bfb9",
+              "tree": "3ac3313562c7abac5faf1131cf61159f67618baa",
+              "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+              "pack": "b954a86a672df195e766ee276e386d2e54cbf927ebf4a348045ce4618b74829f",
+              "checks": [
+                {"name":"export","passed":true,"seconds":22.86,"exit_code":0,"marker":"","log_sha256":"ee28640b8a9b802e404ba1538b00544fff694ab59f1dafb12ef90f8fd121abd1","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+                {"name":"menu","passed":true,"seconds":5.53,"exit_code":0,"marker":"-main_menu.scn","log_sha256":"7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4","engine":"Voxelverse.exe"},
+                {"name":"input","passed":true,"seconds":19.16,"exit_code":0,"marker":"MENU_INPUT_PASSED","log_sha256":"209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba","engine":"Voxelverse.exe"},
+                {"name":"creature","passed":true,"seconds":22.58,"exit_code":0,"marker":"SPHERICAL_CREATURE_PASSED","log_sha256":"f23768bd6b6d4b608f3f910b4d58a3f0517010d7fba310ea36701f3fe2ae7aab","engine":"Voxelverse.exe"},
+                {"name":"water","passed":true,"seconds":46.64,"exit_code":0,"marker":"\"test\":\"home_group_water_world\"","log_sha256":"49cb08fb4a17cd6d14dd41d94ab880272c0dcbb0cf5422898934c82a0802747f","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+                {"name":"nest","passed":true,"seconds":19.98,"exit_code":0,"marker":"\"passed\":true","log_sha256":"4f8dd22818ed4db9f1cd9dfa183a4dadbe6305f1e9de7e19cf70569b2d1cd101","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+                {"name":"frontend","passed":true,"seconds":56.19,"exit_code":0,"marker":"FRONTEND_PASSED","log_sha256":"1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc","engine":"Voxelverse.exe"},
+                {"name":"planet","passed":true,"seconds":8.19,"exit_code":0,"marker":"PLANET_LAB_READY","log_sha256":"be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326","engine":"Voxelverse.exe"},
+                {"name":"tribe","passed":true,"seconds":27.49,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+                {"name":"tribe_restart","passed":true,"seconds":13.44,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12","engine":"Godot_v4.6.3-stable_win64_console.exe"}
+              ]
+            },
+            "log_sha256": {
+              "hut_first.gd": "8c4078b058199744ecc98db220964a829f0f0d81f3c00b554a0a5f51b4d762a2",
+              "hut_more.gd": "59706a388cf9285ca8f278f28478c6cf8a649665d0aa7c6732a57dc323f79dfe",
+              "hut_views.gd": "97c4eef65f4ba48c453bcfcf94faa6cd2f037478d8993337fc8860834558318d",
+              "job_scene.gd": "e1b6e27502a605d8a7a92b32daded8c508f438906f4ea1d00fe0178c6c09982e",
+              "cabin-a/camp.log": "2428f5bd5ceb23f6b901858916ee0a42803a4c1ece8a85ca52ca07ebb2eea161",
+              "cabin-a/back.log": "99c92aae89f34bbcf49d9dfd37cbe7e41c994ba9eb618f4560b88186c2f0a5a2",
+              "cabin-b/camp.log": "4ffeef9f0f13017ab785ce0c9c67215f840d992a693a92e382a92e92c020e758",
+              "cabin-b/back.log": "75eeac604434157c2c6a09a0660b14e8b04e56e5a09f085a4313718a3f2bec19",
+              "cabin-b/all.log": "c1a0623453ec31aa8a4041915a9782b730a1d626b6862a47d861c5288c711b86",
+              "hearth-ui-gl/inspect.log": "68b504f5566510a2bb8ab36f9bc7a9d4ee298f7b3e47b839105ec4449bc42a4e",
+              "hearth-ui-pack/inspect.log": "6e83c8c2cd2ee1e237a6e60eac7fd1bb35d5b6a968c508e799e53d07b0ccd684",
+              "village-pack-grown/camp.log": "a4b5e35c5ea6e6e8a1011cbdabd6ca6a45eed4ae410cb5b5c944354f7456540c",
+              "village-pack-grown/back.log": "2a213b76092a25efba93e2e245f4891e0bfd9adbb7a9e16bb81a1b04f862f833",
+              "village-pack-grown/all.log": "feb3b669bed8477469030592eaec33d8c182e9c383aaaf1de1d98e3824b68bee",
+              "job-before/inspect.log": "bcffedbd25b4fefe8febc251035ed2947e726b381f2be5061a37a6fd25319a2c"
+            }
+          },
+          "trial": "OpenGL RTX 4070 Ti im Dorf aus dem vorherigen Durchlauf. Vierten Bewohner zweimal mit Enter erst ausgewählt und dann zur Versorgung eingeteilt. Zwei Gründer sammeln Material und errichten die dritte Hütte. Nach 14,5 Spielsekunden Zuzug pausiert und gespeichert. Kaltstart mit identischen vier Bewohnern, sechs Betten und laufendem Zuzug bestätigt.",
+          "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_building_preview_world_test tribe_localization_test settlement_save_test",
+          "plan": "Gezielt. 246 von 354 Testzuordnungen. Erster Test tribal_building_preview_world_test. Drei direkte Prüfungen bestanden.",
+          "observed_at": "2026-12-29T00:11:46.000Z",
+          "proof": "Vierter Bewohner nach den zwei ersten Hütten. Im OpenGL-Projekt und mit Direct3D 12 im Windows-Paket auf der RTX 4070 Ti weitergespielt. Zwei Gründer bauen die dritte Hütte, der vierte Bewohner hilft bei der Versorgung. Start mit vier Bewohnern. Zuzug pausiert, gespeichert, Kaltstart mit laufendem Fortschritt, fünfter und sechster Bewohner im Abstand von 90 Spielsekunden. Jeweils per Enter erst ausgewählt und dann zur Versorgung eingeteilt. Nach erneutem Kaltstart dieselben sechs IDs und Aufträge. Lager mit 25 Nahrung und 24 Wasser. Je 19 Ansichten für Tastatur, Maus, Pause, Auswahl, Schließen und Öffnen, DE und EN bei 1280 × 720, Schrift 100 und 150 Prozent sowie 1920 × 1080 mit 150 Prozent. Je zehn weitere Ansichten der zwei Neuzugänge und Neustarts."
+        },
+        "jobs": "Im gewachsenen Dorf zeigte die Berufsauswahl keine Lieferungen und bei Pause aktive Aufträge. Nach Laden erschien der Gartenbestand als 8.0. Das Buch zeigte bei zwei Berufen derselben Person 2/2. Nun getrennte Belege für Beruf und Beteiligte, erforderlichen Arbeitsplatz aus der Auswahl vorbereiten, Befehle in Pause sperren, Ernte ganzzahlig anzeigen."
       }
     }
   ],
@@ -13773,20 +13922,20 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": null,
-    "last_handoff_at": "2026-12-28T23:58:24.000Z",
-    "updated_at": "2026-12-28T23:58:24.000Z",
+    "last_handoff_at": "2026-12-29T00:11:46.000Z",
+    "updated_at": "2026-12-29T00:11:46.000Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
     "last_intake": {
-      "started": "2026-12-28T23:58:24.000Z",
-      "received": 3,
+      "started": "2026-12-29T00:11:46.000Z",
+      "received": 2,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-28T23:58:26.000Z"
+      "completed_at": "2026-12-29T00:11:48.000Z"
     },
     "handoff": {
-      "at": "2026-12-28T23:58:24.000Z",
+      "at": "2026-12-29T00:11:46.000Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-WILD-REALMS",
@@ -13948,12 +14097,12 @@
       },
       "growing_village": {
         "branch": "agent/m6-growing-village-20261229",
-        "head_sha": "43fdbb2ba8c389cb213c61e9fe40f97d1348f4ce",
-        "tree_sha": "3f24678013c9567060598b189fafcc160e6a5758",
-        "next": "M6 · Weiter zum fünften und sechsten Bewohner auf der Kugel mit freien Eingängen, Einteilung nach Zuzug und Kaltstarts. Vier und sechs Betten in beiden Sprachen und Schriftgrößen prüfen. Dorf- und Siedlungstests auf dem kombinierten Stand, Windows-Export und Gameplay-Prüfung."
+        "head_sha": "0c34828412a2bf25b527de75b54921a019a380e4",
+        "tree_sha": "87baf095dc51ef2506e26e7252c4f29efac1a72b",
+        "next": "M4 · Ladefehler der Nestbewohner aus #387 reproduzieren und beheben. M6 · Faserbeet und weitere Arbeitsstätte aufbauen, zwei Berufe mit vollständigen Lieferungen im selben Dorf erreichen. HUD, Fortschritt, Speichern und Neustart prüfen, danach integriertes Paket."
       }
     }
   },
-  "updated_at": "2026-12-28T23:58:24.000Z",
+  "updated_at": "2026-12-29T00:11:46.000Z",
   "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
