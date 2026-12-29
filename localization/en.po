@@ -9934,7 +9934,7 @@ msgid "MEDIEVAL_HOUSING_EDITOR"
 msgstr "Design buildings"
 
 msgid "MEDIEVAL_STORAGE_OWNED"
-msgstr "Storage ledger active · {deliveries} deliveries and {withdrawals} withdrawals recorded."
+msgstr "Storage ledger active · Deliveries {deliveries} · Withdrawals {withdrawals}"
 
 msgid "MEDIEVAL_STORAGE_AVAILABLE"
 msgstr "Storage technology available · housing and sustained supply are confirmed."
@@ -9989,6 +9989,30 @@ msgstr "smelts ore"
 
 msgid "TRIBE_PROJECT_SMELTER"
 msgstr "Smelter"
+
+msgid "M8_FURNACE_STOCK"
+msgstr "Smelter  ·  Ore {ore}/{required}  ·  Metal {metal}"
+
+msgid "M8_FURNACE_ACTIVE"
+msgstr "{name}  ·  {ore} ore reserved for {metal} metal  ·  {percent}%"
+
+msgid "M8_SMELTING"
+msgstr "Smelting in progress"
+
+msgid "M8_FURNACE_RESUME"
+msgstr "Select {name} and resume smelting"
+
+msgid "M8_SMELT_ONE"
+msgstr "Select one resident to smelt ore"
+
+msgid "M8_SMELT_SPACE"
+msgstr "Make room for metal in storage"
+
+msgid "M8_ORE_IN_PROGRESS"
+msgstr "Mining ore"
+
+msgid "M8_MINE_REQUIRED"
+msgstr "Build a mine first."
 
 msgid "M8_SMELT_HINT"
 msgstr "Requires a smelter, exactly one resident, 12 ore, and room for 6 metal."

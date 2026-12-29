@@ -3,6 +3,7 @@ extends "res://tests/field_plow_test.gd"
 const Technology = preload("res://world/tribe/medieval_technology.gd")
 const Ledger = preload("res://world/tribe/medieval_storage_ledger.gd")
 const Industry = preload("res://world/tribe/modern_industry.gd")
+const SmelterPlan = preload("res://ui/tribe/smelter_plan.gd")
 const Areas = preload("res://world/tribe/resource_area_model.gd")
 const LocalSources = preload("res://world/tribe/local_resource_source_model.gd")
 const SMELTING_CHECKPOINT: String = "user://modern-industry-smelting.json"
@@ -68,16 +69,33 @@ func _run() -> void:
 	for kind: String in {"wood": 18, "stone": 13}:
 		_harvest(village, worker, kind, maxi(0, int({"wood": 18, "stone": 13}[kind]) - int(village.stock[kind])))
 	_expect(Technology.acquire(village, 2).ok, "Housing prerequisite could not be acquired")
+	_expect(SmelterPlan.next_step(village, 2).is_empty(), "Plan bypassed this village's ledger")
 	_expect(Technology.acquire_storage(village, 2, true).ok, "Storage prerequisite could not be acquired")
+	_expect(SmelterPlan.next_step(village, 1).is_empty(), "Tribal village offered industry")
+	var shortage := village.duplicate(true)
+	shortage.stock.stone = 1
+	shortage.members[1].cargo = "stone"
+	shortage.members[1].stage = "return"
+	var plan := SmelterPlan.next_step(shortage, 2)
+	_expect(plan.target == "mine" and plan.order == "stone" and plan.missing == 3, "Mine price counted a stone that had not arrived")
+	shortage.project = {"kind": "garden"}
+	_expect(SmelterPlan.next_step(shortage, 2).is_empty(), "Plan replaced an active project")
 	# Build the mine and the smelter through the common paid construction path.
 	for build: String in ["mine", "smelter"]:
+		var before_plan := village.duplicate(true)
+		_expect(SmelterPlan.next_step(village, 2).order == build and village == before_plan, "Construction suggestion was out of order or spent the price")
 		for kind: String in Tribe.Economy.COSTS[build]: village.stock[kind] -= int(Tribe.Economy.COSTS[build][kind])
 		village.project = Tribe.Economy.station_project(village, build, Home.offset_place(village.anchor, Vector3(7 if build == "mine" else -7, 0, 0)))
 		worker.order = build
 		_arrived_build(village, worker)
 	_expect(village.economy.stations.has("mine") and village.economy.stations.has("smelter"), "Ordinary construction did not create both M8 workplaces")
+	_expect(SmelterPlan.next_step(village, 2).order == "ore" and SmelterPlan.next_step(village, 2).missing == 12, "No first batch instruction")
 	village.economy.produced.ore = 12
 	village.stock.ore = 12
+	_expect(SmelterPlan.next_step(village, 2).order == "smelt", "Did not offer a paid batch")
+	var imported := village.duplicate(true)
+	imported.economy.stations.erase("mine")
+	_expect(SmelterPlan.next_step(imported, 3).order == "smelt", "Imported ore required a redundant mine")
 	var gathering: String = Areas.create(village, Home.offset_place(village.anchor, Vector3(1, 0, 0)), 2.0, "wood")
 	_expect(not gathering.is_empty() and Areas.assign(village, gathering, [worker]), "Gathering fixture could not assign the future smelter worker")
 	host.selected = [str(worker.id)]
@@ -94,6 +112,8 @@ func _run() -> void:
 	Ledger.observe(village, before_stock)
 	_expect(village.stock.ore == 0 and village.stock.metal == 0 and village.economy.technology.storage.withdrawals.ore == 12, "Batch start did not reserve exactly 12 ore once")
 	var reserved: Dictionary = village.economy.industry.batch.duplicate(true)
+	var ongoing := SmelterPlan.next_step(village, 2)
+	_expect(ongoing.target == "batch" and ongoing.batch == reserved.id and ongoing.worker == worker.id, "Plan ignored a paid batch")
 	_expect(not host.call("_commit_order", "wait") and village.economy.industry.batch == reserved, "Ordinary reassignment interrupted the reserved smelting batch")
 	worker.order = "wait"
 	worker.erase("workplace_id")
@@ -125,6 +145,7 @@ func _cold_restart() -> void:
 	Work.step(village, worker, Industry.WORK_SECONDS / 2.0, 1.0, effects)
 	Ledger.observe(village, before_stock)
 	_expect(village.stock.ore == 0 and village.stock.metal == 6 and village.economy.industry.batch.is_empty() and village.economy.industry.completed_batches == 1, "Restart did not finish exactly one 12-to-6 batch")
+	_expect(SmelterPlan.next_step(village, 2).target == "wind_generator", "First metal did not lead to power after restart")
 	_expect(village.economy.technology.storage.withdrawals.ore == 12 and village.economy.technology.storage.deliveries.metal == 6, "Storage ledger omitted the smelting boundaries")
 	Work.step(village, worker, Industry.WORK_SECONDS, 1.0, effects)
 	_expect(village.stock.metal == 6 and village.economy.industry.completed_batches == 1, "Completed batch produced metal twice")

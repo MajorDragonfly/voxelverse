@@ -9934,7 +9934,7 @@ msgid "MEDIEVAL_HOUSING_EDITOR"
 msgstr "Gebäude entwerfen"
 
 msgid "MEDIEVAL_STORAGE_OWNED"
-msgstr "Lagerbuch aktiv · {deliveries} Lieferungen und {withdrawals} Entnahmen verbucht."
+msgstr "Lagerbuch aktiv · Lieferungen {deliveries} · Entnahmen {withdrawals}"
 
 msgid "MEDIEVAL_STORAGE_AVAILABLE"
 msgstr "Lagertechnik verfügbar · Wohnbau und dauerhafte Versorgung sind belegt."
@@ -9989,6 +9989,30 @@ msgstr "schmilzt Erz"
 
 msgid "TRIBE_PROJECT_SMELTER"
 msgstr "Schmelzhütte"
+
+msgid "M8_FURNACE_STOCK"
+msgstr "Schmelzhütte  ·  Erz {ore}/{required}  ·  Metall {metal}"
+
+msgid "M8_FURNACE_ACTIVE"
+msgstr "{name}  ·  {ore} Erz für {metal} Metall reserviert  ·  {percent} %"
+
+msgid "M8_SMELTING"
+msgstr "Schmelzauftrag läuft"
+
+msgid "M8_FURNACE_RESUME"
+msgstr "{name} auswählen und Auftrag fortsetzen"
+
+msgid "M8_SMELT_ONE"
+msgstr "Für die Schmelze eine Person auswählen"
+
+msgid "M8_SMELT_SPACE"
+msgstr "Im Lager Platz für das Metall schaffen"
+
+msgid "M8_ORE_IN_PROGRESS"
+msgstr "Erzförderung läuft"
+
+msgid "M8_MINE_REQUIRED"
+msgstr "Baue zuerst eine Mine."
 
 msgid "M8_SMELT_HINT"
 msgstr "Benötigt eine Schmelzhütte, genau einen Bewohner, 12 Erz und Platz für 6 Metall."

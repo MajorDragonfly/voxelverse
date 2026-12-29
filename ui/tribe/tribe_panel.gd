@@ -149,6 +149,7 @@ var _housing_pressed := {}
 var _housing_technology_acquire: Button
 var _storage_technology_status: Label
 var _storage_technology_acquire: Button
+var _smelter_plan: VBoxContainer
 var _font_scale: float = -1.0
 
 func _ready() -> void:
@@ -363,6 +364,11 @@ func _build() -> void:
 	_storage_technology_acquire.pressed.connect(controller.acquire_medieval_storage)
 	Symbols.apply(_storage_technology_acquire, "storage", 18)
 	_build_page.add_child(_storage_technology_acquire)
+	_smelter_plan = preload("res://ui/tribe/smelter_plan.gd").new()
+	_smelter_plan.name = "SmelterPlan"
+	_smelter_plan.controller = controller
+	_smelter_plan.present_order = _show_plan_step
+	_build_page.add_child(_smelter_plan)
 	_work_page = VBoxContainer.new()
 	_work_page.name = "Arbeitsgebiete & Berufe"
 	_tabs.add_child(_work_page)
@@ -1053,7 +1059,7 @@ func _show_plan_step(button: Button, data: Dictionary, step: Dictionary) -> Stri
 	if step.missing > 0:
 		var title: String = "MEDTECH_HOUSING" if step.target == Economy.MedievalTechnology.HOUSING else Presentation.PROJECTS[step.target]
 		button.text = Text.format_text("CAMP_GATHER", {"order": button.text, "amount": step.missing, "target": Text.text(title)})
-		if order in ["wood", "stone", "fiber"]:
+		if order in ["wood", "stone", "fiber", "ore"]:
 			var incoming := Housing.camp_incoming(data, order)
 			if incoming >= step.missing:
 				var stored := int(data.stock[order])
@@ -1225,6 +1231,7 @@ func refresh() -> void:
 	_storage_technology_acquire.text = Text.text("MEDIEVAL_STORAGE_ACQUIRE")
 	_storage_technology_acquire.visible = developed and not storage_technology.unlocked
 	_storage_technology_acquire.disabled = get_tree().paused or not storage_technology.available
+	_smelter_plan.refresh(data)
 	_resource_area.refresh(data)
 	_goal.visible = _tabs.get_current_tab_control() == _orders_page and not _guidance_row.visible
 	_supply.visible = true
@@ -1337,13 +1344,16 @@ func refresh() -> void:
 	else:
 		_buttons["mine"].tooltip_text = Text.text("TRIBE_STATION_HINT")
 		_buttons["ore"].tooltip_text = Text.text("TRIBE_TRANSPORT_HINT")
+		if not data.economy.stations.has("mine"):
+			_buttons["ore"].disabled = true
+			_buttons["ore"].tooltip_text = Text.text("M8_MINE_REQUIRED")
 		_buttons["smelter"].tooltip_text = Text.text("TRIBE_STATION_HINT")
 		_buttons["smelt"].tooltip_text = Text.text("M8_SMELT_HINT")
 		_refresh_energy(data)
 		match get_node("/root/GameState").industrial_focus():
 			Focus.MINING: _buttons["ore"].tooltip_text += "\n" + Text.text("EPOCH_HELP_MINING")
 			Focus.POWER: _buttons["smelt"].tooltip_text += "\n" + Text.text("EPOCH_HELP_POWER")
-		_buttons["smelt"].disabled = _buttons["smelt"].disabled or data.economy.stations.get("smelter", {}).is_empty() or not data.economy.industry.batch.is_empty() or int(data.stock.ore) < 12 or int(data.stock.metal) > 42 or controller.selected.size() != 1
+		_buttons["smelt"].disabled = _buttons["smelt"].disabled or controller.selected.size() != 1 or Economy.Industry.active(data) or not Economy.Industry.start_problem(data, controller.selected[0]).is_empty()
 	if _tabs.get_current_tab_control() == _work_page: _refresh_trade(data)
 	_workplaces.refresh(data)
 	_buttons["milk"].visible = not data["economy"]["receipts"].is_empty()

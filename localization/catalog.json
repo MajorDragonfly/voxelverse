@@ -16559,8 +16559,8 @@
     },
     {
       "key": "MEDIEVAL_STORAGE_OWNED",
-      "de": "Lagerbuch aktiv · {deliveries} Lieferungen und {withdrawals} Entnahmen verbucht.",
-      "en": "Storage ledger active · {deliveries} deliveries and {withdrawals} withdrawals recorded."
+      "de": "Lagerbuch aktiv · Lieferungen {deliveries} · Entnahmen {withdrawals}",
+      "en": "Storage ledger active · Deliveries {deliveries} · Withdrawals {withdrawals}"
     },
     {
       "key": "MEDIEVAL_STORAGE_AVAILABLE",
@@ -16651,6 +16651,46 @@
       "key": "TRIBE_PROJECT_SMELTER",
       "de": "Schmelzhütte",
       "en": "Smelter"
+    },
+    {
+      "key": "M8_FURNACE_STOCK",
+      "de": "Schmelzhütte  ·  Erz {ore}/{required}  ·  Metall {metal}",
+      "en": "Smelter  ·  Ore {ore}/{required}  ·  Metal {metal}"
+    },
+    {
+      "key": "M8_FURNACE_ACTIVE",
+      "de": "{name}  ·  {ore} Erz für {metal} Metall reserviert  ·  {percent} %",
+      "en": "{name}  ·  {ore} ore reserved for {metal} metal  ·  {percent}%"
+    },
+    {
+      "key": "M8_SMELTING",
+      "de": "Schmelzauftrag läuft",
+      "en": "Smelting in progress"
+    },
+    {
+      "key": "M8_FURNACE_RESUME",
+      "de": "{name} auswählen und Auftrag fortsetzen",
+      "en": "Select {name} and resume smelting"
+    },
+    {
+      "key": "M8_SMELT_ONE",
+      "de": "Für die Schmelze eine Person auswählen",
+      "en": "Select one resident to smelt ore"
+    },
+    {
+      "key": "M8_SMELT_SPACE",
+      "de": "Im Lager Platz für das Metall schaffen",
+      "en": "Make room for metal in storage"
+    },
+    {
+      "key": "M8_ORE_IN_PROGRESS",
+      "de": "Erzförderung läuft",
+      "en": "Mining ore"
+    },
+    {
+      "key": "M8_MINE_REQUIRED",
+      "de": "Baue zuerst eine Mine.",
+      "en": "Build a mine first."
     },
     {
       "key": "M8_SMELT_HINT",
