@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "epoch": 122,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": null,
-  "updated_at": "2026-12-29T10:40:54.000Z",
-  "expires_at": null,
-  "base_tree_sha": "7e89effb984906124d9cd0b08d45b8100dc4b7fe"
+  "epoch": 123,
+  "owner": "codex-win-m4-202612291238-caravan",
+  "task_id": "USER-0007",
+  "acquired_at": "2026-12-29T12:37:55.000Z",
+  "updated_at": "2026-12-29T12:37:55.000Z",
+  "expires_at": "2026-12-29T14:07:55.000Z",
+  "base_tree_sha": "15192da91beebb4616af57fd0f36443bf31592fb"
 }
