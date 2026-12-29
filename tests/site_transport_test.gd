@@ -37,6 +37,7 @@ func _run() -> void:
 		_seed(endpoint, "stone", 3)
 		_expect(Freight.Economy.MedievalTechnology.acquire(endpoint, 2).ok, "Freight endpoint could not acquire Housing")
 		_expect(Freight.Economy.MedievalTechnology.acquire_storage(endpoint, 2, true).ok, "Freight endpoint could not acquire Storage")
+	_building_loads(body.duplicate(true))
 	_gateway_progress(body)
 	_depot_access(body.duplicate(true))
 	var pristine: Dictionary = body.duplicate(true)
@@ -257,6 +258,57 @@ func _setup(body: Dictionary, campaign: Dictionary) -> void:
 	origin.members[1].position = origin.anchor.duplicate(true)
 	origin.members[1].destination = origin.anchor.duplicate(true)
 	for id: String in Settlements.ids(body): _certify(Settlements.view(body, id), campaign)
+
+func _building_loads(body: Dictionary) -> void:
+	var a := Settlements.village(body, Settlements.origin_id(body))
+	var b := _other_site(body, a.id)
+	_seed(a, "food", a.members.size() + 2)
+	_seed(a, "wood", 14)
+	_seed(a, "stone", 11)
+	_seed(b, "water", 2)
+	_expect(Freight.load_offer(body, a.id, b.id, 2) == {"kind": "food", "amount": 2}, "Food must precede materials.")
+	_seed(b, "food", 1)
+	_expect(Freight.load_offer(body, a.id, b.id, 2).is_empty(), "Taught industry without an example.")
+	for kind: String in ["mine", "smelter"]:
+		var project := Freight.Economy.station_project(a, kind, Home.offset_place(a.anchor, Vector3(6, 0, -4)))
+		Freight.Economy.complete_station(a, project)
+	_expect(Freight.load_offer(body, a.id, b.id, 1).is_empty(), "Industrial load before medieval age.")
+	_expect(Freight.load_offer(body, a.id, a.id, 2).is_empty(), "Same-site materials.")
+	var before := Atomic.stringify(body)
+	var plan := Freight.load_offer(body, a.id, b.id, 2)
+	_expect(plan.get("wood") == 12 and plan.get("stone") == 10 and plan.get("kind") == "wood" and plan.get("amount") == 4, "Expected two station prices and one bounded load.")
+	_expect(Atomic.stringify(body) == before, "A suggestion must never reserve or move anything.")
+	_expect(_reserve(body, "wood", 4).ok, "Could not start the first timber load.")
+	_expect(Freight.load_offer(body, a.id, b.id, 2).is_empty(), "Suggested a second active order.")
+	_finish_far(body)
+	_expect(Freight.load_offer(body, a.id, b.id, 2).get("wood") == 8, "Did not count delivered wood.")
+	_seed(b, "wood", 7)
+	b.members[0].cargo = "wood"
+	plan = Freight.load_offer(body, a.id, b.id, 2)
+	_expect(plan.get("kind") == "stone" and plan.get("wood") == 0, "Sent duplicate wood already being carried.")
+	b.members[0].cargo = ""
+	_expect(Freight.load_offer(body, a.id, b.id, 2).get("amount") == 1, "Overfilled a partial timber load.")
+	a.stock.wood = 0
+	_seed(b, "stone", 8)
+	plan = Freight.load_offer(body, a.id, b.id, 2)
+	_expect(plan.get("kind") == "stone" and plan.get("amount") == 2, "Missing wood hid the last two stones.")
+	a.stock.stone = 1
+	_expect(Freight.load_offer(body, a.id, b.id, 2).get("amount") == 1, "Offered stock not on hand.")
+	a.stock.stone = 0
+	_expect(Freight.load_offer(body, a.id, b.id, 2).get("amount") == 0, "Empty source should only give a gathering hint.")
+	_seed(b, "wood", 1)
+	_seed(b, "stone", 2)
+	_expect(Freight.load_offer(body, a.id, b.id, 2).is_empty(), "Kept ordering beyond the combined cost.")
+	b.stock.wood = 0
+	b.stock.stone = 0
+	b.project = Freight.Economy.station_project(b, "mine", Home.offset_place(b.anchor, Vector3(5, 0, 3)))
+	_expect(Freight.load_offer(body, a.id, b.id, 2).is_empty(), "Ignored the active build.")
+	Freight.Economy.complete_station(b, b.project)
+	b.project = {}
+	plan = Freight.load_offer(body, a.id, b.id, 3)
+	_expect(plan.get("projects") == ["smelter"] and plan.get("wood") == 6 and plan.get("stone") == 6, "Counted the mine twice.")
+	b.economy.stations["smelter"] = a.economy.stations.smelter.duplicate(true)
+	_expect(Freight.load_offer(body, a.id, b.id, 3).is_empty(), "Rebuilding a completed chain.")
 
 func _starter_loads(body: Dictionary) -> void:
 	var a := Settlements.village(body, Settlements.origin_id(body))

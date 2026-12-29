@@ -8318,6 +8318,21 @@
       "en": "{site} needs {kind} · Plan a load of {count}"
     },
     {
+      "key": "SITE_FREIGHT_BUILD_NEED",
+      "de": "{projects} · Noch {wood} Holz und {stone} Stein",
+      "en": "{projects} · Still needs {wood} wood and {stone} stone"
+    },
+    {
+      "key": "SITE_FREIGHT_BUILD_LOAD",
+      "de": "{site} · {count} {kind} auswählen",
+      "en": "Select {count} {kind} for {site}"
+    },
+    {
+      "key": "SITE_FREIGHT_BUILD_GATHER",
+      "de": "Zuerst hier {kind} einlagern",
+      "en": "Store {kind} here first"
+    },
+    {
       "key": "SITE_FREIGHT_RELIEF",
       "de": "{name} von der Versorgung abziehen und zum Lager rufen",
       "en": "Take {name} off supply duty and call them to the store"
