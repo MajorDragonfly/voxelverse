@@ -1,7 +1,6 @@
 extends "res://core/diagnostics/spherical_campaign_probe.gd"
 const Collection = preload("res://world/tribe/settlement_collection.gd")
 const Space = preload("res://world/surface/gameplay_space.gd")
-const Navigation = preload("res://world/tribe/village_navigation.gd")
 const FILE: String = "user://second-site-evidence.json"
 
 func _run() -> void:
@@ -30,15 +29,42 @@ func _run() -> void:
 	if "--slow-settlement-work" in OS.get_cmdline_user_args(): Engine.max_fps = 2
 	var residents: Array = tribe.village().members.map(func(m: Dictionary) -> String: return m.id)
 	var origin: String = tribe.village().id
-	# Evaluate a bounded set of real loaded ground points, using the exact live
-	# clearance/route checks. The resident walks the winning path under physics.
-	tree.paused = true
-	var candidate: Vector3 = await _candidate(tribe)
-	tree.paused = false
-	if not candidate.is_finite(): _expect(false, "No valid second site in loaded terrain."); await _done(); return
-	print("SECOND_SITE candidate ", candidate, " distance ", candidate.distance_to(tribe.anchor()))
+	# Use the same tab, eligibility rules and normal movement transaction as a
+	# player. A stale suggestion must neither select nor move another worker.
+	var page: Node = tribe.panel._settlement_page
+	tribe.panel._tabs.current_tab = tribe.panel._tabs.get_tab_idx_from_control(page)
+	await tree.process_frame
+	tribe.select_all()
+	page.refresh()
+	_expect(page._scout.is_visible_in_tree() and page._offer.get("action") == "select", "No founder suggestion for group.")
+	var suggested: String = page._offer.get("id", "")
+	page._scout.pressed.emit()
+	_expect(tribe.selected == [suggested] and suggested != state.campaign.data.player_object_id, "Founder suggestion chose a group or the player.")
 	tribe.select_member(residents[2])
-	_expect(tribe.issue_order("move", candidate), "Founder movement was rejected.")
+	page.refresh()
+	_expect(page._offer == {"id": residents[2], "action": "send"} and page._found.disabled, "Idle resident must walk before founding.")
+	page._scout.grab_focus()
+	page.refresh()
+	_expect(page._scout.has_focus(), "Outpost refresh stole keyboard focus.")
+	page._scout.pressed.emit()
+	_expect(page._searching and not tree.paused, "Search froze the world or failed to start.")
+	page._scout.pressed.emit()
+	await _until(func() -> bool: return not page._searching, 5000)
+	_expect(tribe.member_record(residents[2]).order == "wait", "Cancelled search sent an order.")
+	page._scout.pressed.emit()
+	tribe.select_member(residents[1])
+	await _until(func() -> bool: return not page._searching, 5000)
+	_expect(tribe.selected == [residents[1]] and tribe.member_record(residents[2]).order == "wait" and tribe.member_record(residents[1]).order == "wait", "Selection change redirected a delayed search.")
+	tribe.select_member(residents[2])
+	page.refresh()
+	page._scout.pressed.emit()
+	await _until(func() -> bool: return not page._searching, 120000)
+	var walking: Dictionary = tribe.member_record(residents[2])
+	if walking.order != "move": _expect(false, "Founder movement was rejected: " + page._details.text); await _done(); return
+	var candidate := Space.resolve(tribe, walking.destination)
+	print("SECOND_SITE candidate ", candidate, " distance ", candidate.distance_to(tribe.anchor()))
+	_expect(page._found.disabled and page._offer.get("action") == "follow", "Must wait for the real arrival.")
+	page._scout.pressed.emit()
 	await _until_work(func() -> bool: return tribe.member_record(residents[2]).order == "wait", 20.0, "founder walk")
 	if not tribe.settlements.founding_reason().is_empty(): _expect(false, "Founder failed to arrive: " + tribe.settlements.founding_reason()); await _done(); return
 	var location: Dictionary = tribe.member_record(residents[2]).position.duplicate(true)
@@ -118,29 +144,8 @@ func _run() -> void:
 	print(str(output))
 	await _done()
 
-func _candidate(tribe: Node) -> Vector3:
-	return await candidate_for(tribe)
-
 static func candidate_for(tribe: Node) -> Vector3:
-	var tried: int = 0
-	var candidates: Array = []
-	for id: int in tribe.navigation.graph.get_point_ids():
-		var point: Vector3 = tribe.navigation.graph.get_point_position(id)
-		var distance: float = point.distance_to(tribe.anchor())
-		if distance >= 15.5 and distance <= 17.5 and not tribe.navigation.route(tribe.anchor(), point).is_empty(): candidates.append(point)
-	# Spread attempts across the existing graph instead of neighboring cells.
-	for index in range(0, candidates.size(), maxi(1, candidates.size() / 20)):
-		var point: Vector3 = candidates[index]
-		var nav := Navigation.new()
-		nav.begin(tribe.home, point)
-		while nav.pending:
-			nav.advance()
-			if nav.pending: await tribe.get_tree().physics_frame
-		var sites: Dictionary = nav.sites()
-		if not sites.is_empty() and tribe.settlements._clear_sites(tribe.body(), Space.encode(tribe, point), sites): return point
-		tried += 1
-		if tried >= 20: break
-	return Vector3.INF
+	return await tribe.settlements.find_outpost()
 
 func _restart_sites() -> void:
 	var expected: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(FILE))

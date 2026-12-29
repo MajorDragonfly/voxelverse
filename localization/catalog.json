@@ -4898,6 +4898,51 @@
       "en": "The founder must finish their job and wait without cargo."
     },
     {
+      "key": "OUTPOST_CHOOSE",
+      "de": "{name} als Gründer wählen",
+      "en": "Choose {name} as founder"
+    },
+    {
+      "key": "OUTPOST_SEND",
+      "de": "Bauplatz suchen und {name} losschicken",
+      "en": "Find a site and send {name}"
+    },
+    {
+      "key": "OUTPOST_ALTERNATE",
+      "de": "{name} zu einem anderen Platz schicken",
+      "en": "Send {name} to another site"
+    },
+    {
+      "key": "OUTPOST_DISTANCE",
+      "de": "{name} ist {meters} m vom Dorfplatz entfernt. Suche einen Bauplatz oder wähle per Rechtsklick ein Ziel in 14–18 m Entfernung.",
+      "en": "{name} is {meters} m from the village center. Find a site or right-click a spot 14–18 m from the center."
+    },
+    {
+      "key": "OUTPOST_LOOKING",
+      "de": "Suche einen sicheren Weg für {name} und Platz für Hütten und Vorräte.",
+      "en": "Looking for a safe route for {name} and room for huts and supplies."
+    },
+    {
+      "key": "OUTPOST_CANCEL",
+      "de": "Suche abbrechen",
+      "en": "Cancel search"
+    },
+    {
+      "key": "OUTPOST_FOLLOW",
+      "de": "Kamera auf {name} richten",
+      "en": "Center camera on {name}"
+    },
+    {
+      "key": "OUTPOST_WALKING",
+      "de": "{name} ist unterwegs. Noch {meters} m Luftlinie bis zum Bauplatz.",
+      "en": "{name} is on the way. The site is {meters} m away in a straight line."
+    },
+    {
+      "key": "OUTPOST_UNAVAILABLE",
+      "de": "Kein freier Platz gefunden. Versuche es erneut oder wähle per Rechtsklick ein Ziel 14–18 m vom Dorfplatz entfernt.",
+      "en": "No free site found. Try again or right-click a spot 14–18 m from the village center."
+    },
+    {
       "key": "SETTLEMENT_WALK_FIRST",
       "de": "Schicke den Gründer per Rechtsklick 14–18 m vom Dorfplatz weg. Gründe nach seiner Ankunft hier ein Außenlager.",
       "en": "Right-click to send the founder 14–18 m from the village center. Found the outpost here after they arrive."

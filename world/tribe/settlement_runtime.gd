@@ -15,6 +15,57 @@ var _timer: float = 0.0
 func _ready() -> void:
 	controller.panel.add_settlements(self)
 
+## An offer only names a resident. Choosing one is separate from sending
+## them, and sending them never commits a settlement or takes a busy worker.
+func founder_offer() -> Dictionary:
+	if busy or not controller.is_active() or controller.gathering_pending or controller.village().has("saddle_trip"): return {}
+	var body: Dictionary = controller.body()
+	if body.get("surface_mode") != Collection.Home.Cube.MODE or Collection.ids(body).size() >= Collection.MAX_SETTLEMENTS: return {}
+	var player: String = controller._state.campaign.data.player_object_id
+	var available: Dictionary = {}
+	for member: Dictionary in controller.village().members:
+		if member.id == player or not controller.actors.has(member.id): continue
+		var chosen: bool = controller.selected.size() == 1 and controller.selected[0] == member.id
+		if chosen and member.order == "move" and member.cargo == "":
+			var distance := Collection.Home.distance(member.destination, controller.village().anchor)
+			if distance >= Collection.MIN_SITE_DISTANCE and distance <= Collection.MAX_SITE_DISTANCE:
+				return {"id": member.id, "action": "follow"}
+		if not Collection.free_to_found(body, controller.village(), member): continue
+		if chosen: return {"id": member.id, "action": "send"}
+		if available.is_empty(): available = {"id": member.id, "action": "select"}
+	return available
+
+## Test up to twenty separated points of the current walkable ring. Leave
+## room for the arrival tolerance inside a normal 18 m movement order.
+## Work on a private graph in physics slices while the village keeps running.
+func find_outpost(keep_searching: Callable = Callable(), avoid: Vector3 = Vector3.INF) -> Vector3:
+	if not controller.navigation.is_ready(): return Vector3.INF
+	var graph: AStar3D = controller.navigation.graph
+	var center: Vector3 = controller.anchor()
+	var body_id: String = controller.body().id
+	var candidates: Array[Vector3] = []
+	for id: int in graph.get_point_ids():
+		var point := graph.get_point_position(id)
+		var distance := point.distance_to(center)
+		if distance < 15.5 or distance > 17.5: continue
+		if avoid.is_finite() and point.distance_to(avoid) < 3.0: continue
+		candidates.append(point)
+	var count: int = mini(20, candidates.size())
+	for index in count:
+		var point: Vector3 = candidates[index * candidates.size() / count]
+		if controller.navigation.route(center, point).is_empty(): continue
+		var nav := Navigation.new()
+		nav.begin(controller.home, point)
+		if not await _navigation(nav, body_id, keep_searching):
+			# Empty terrain discards one candidate. A cancelled survey instead
+			# invalidates the entire request, including all remaining sites.
+			if nav.completed_generation != nav.generation: return Vector3.INF
+			continue
+		if graph != controller.navigation.graph or not center.is_equal_approx(controller.anchor()): return Vector3.INF
+		var sites := nav.sites()
+		if not sites.is_empty() and _clear_sites(controller.body(), Space.encode(self, point), sites): return point
+	return Vector3.INF
+
 func founding_reason() -> String:
 	if controller.is_active() and controller.village().has("saddle_trip"): return Text.text("RIDE_BUSY")
 	if busy or not controller.is_active(): return Text.text("SETTLEMENT_NOT_READY")
@@ -137,13 +188,14 @@ func _restore(body: Dictionary, before: Dictionary, progression: Dictionary) -> 
 	body.merge(before)
 	get_node("/root/ProgressionService").import_state(progression)
 
-func _navigation(nav: RefCounted, body_id: String) -> bool:
+func _navigation(nav: RefCounted, body_id: String, keep_searching: Callable = Callable()) -> bool:
 	# A fresh 20 m graph needs thousands of collision samples. At 2 FPS the
 	# return graph can exceed 120 s even while every slice makes progress.
 	# Retain the 2 ms / 128-cell slice and a bounded transaction watchdog.
 	var deadline: int = Time.get_ticks_msec() + 240000
 	while nav.pending:
-		if Time.get_ticks_msec() > deadline or controller._state.active_body_id != body_id:
+		var cancelled: bool = not keep_searching.is_null() and (not keep_searching.is_valid() or not keep_searching.call())
+		if Time.get_ticks_msec() > deadline or controller._state.active_body_id != body_id or cancelled:
 			nav.cancel()
 			return false
 		nav.advance()

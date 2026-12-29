@@ -13,6 +13,11 @@ var _help: Label
 var _places: OptionButton
 var _details: Label
 var _found: Button
+var _scout: Button
+var _offer: Dictionary = {}
+var _searching: bool = false
+var _cancelled: bool = false
+var _no_site: bool = false
 var _visit: Button
 var _ids: Array = []
 var _timer: float = 0.0
@@ -43,8 +48,15 @@ func _ready() -> void:
 		if _places.selected >= 0: await runtime.select(_ids[_places.selected])
 		refresh())
 	_content.add_child(_visit)
+	_scout = Style.button("")
+	_scout.name = "ScoutOutpost"
+	_scout.icon = Icons.icon("map", 20)
+	_scout.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_scout.pressed.connect(_scout_pressed)
+	_content.add_child(_scout)
 	_found = Style.button(Text.text("SETTLEMENT_FOUND"))
 	_found.name = "FoundSettlement"
+	_found.icon = Icons.icon("outpost", 20)
 	_found.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_found.pressed.connect(func() -> void:
 		await runtime.found()
@@ -96,8 +108,11 @@ func refresh() -> void:
 	var note := ""
 	if _found.visible:
 		note = runtime.founding_reason()
-		_found.disabled = not note.is_empty()
+		_found.disabled = _searching or not note.is_empty()
 		if note.is_empty(): note = Text.text("SETTLEMENT_ARRIVED")
+		note = _guidance(note)
+	else:
+		_scout.visible = false
 	_details.text = (Text.text("SETTLEMENT_DETAIL") % [Text.text("SETTLEMENT_NEAR") if active else Text.text("SETTLEMENT_FAR"), data.members.size(), data.stock.wood, data.stock.stone, data.stock.food, data.stock.water, note]).strip_edges()
 	_visit.visible = not active
 	_visit.disabled = runtime.busy or active or not runtime.controller.is_active()
@@ -108,6 +123,65 @@ func refresh() -> void:
 		_smelt.disabled = runtime.busy or running or smelt_order.disabled or not runtime.controller.is_active()
 		_smelt.tooltip_text = smelt_order.tooltip_text
 		_smelt.text = Text.text("REGION_SMELTING") if running else Text.format_text("SETTLEMENT_SMELT", {"ore": Industry.INPUT_ORE, "metal": Industry.OUTPUT_METAL})
+
+func _guidance(note: String) -> String:
+	var offer: Dictionary = runtime.founder_offer()
+	if offer != _offer: _no_site = false
+	_offer = offer
+	# Hiding a focused button even for one refresh drops focus and can swallow
+	# the mouse release of a click that began in the previous physics step.
+	_scout.visible = not offer.is_empty()
+	if offer.is_empty(): return note
+	var member: Dictionary = runtime.controller.member_record(offer.id)
+	var values := {"name": member.name}
+	var ready: bool = runtime.controller.navigation.is_ready()
+	_scout.disabled = _cancelled or (offer.action == "send" and not ready and not _searching)
+	if _searching:
+		_scout.text = Text.text("OUTPOST_CANCEL")
+		return Text.format_text("OUTPOST_LOOKING", values)
+	if offer.action == "select":
+		_scout.text = Text.format_text("OUTPOST_CHOOSE", values)
+		return note
+	if offer.action == "follow":
+		_scout.text = Text.format_text("OUTPOST_FOLLOW", values)
+		values.meters = Text.number(Collection.Home.distance(member.position, member.destination), 1)
+		return Text.format_text("OUTPOST_WALKING", values)
+	_scout.text = Text.format_text("OUTPOST_SEND" if _found.disabled else "OUTPOST_ALTERNATE", values)
+	if _no_site: return Text.text("OUTPOST_UNAVAILABLE")
+	if not ready: return Text.text("SETTLEMENT_ROUTES_PENDING")
+	if not _found.disabled: return note
+	values.meters = Text.number(Collection.Home.distance(member.position, runtime.controller.village().anchor), 1)
+	return Text.format_text("OUTPOST_DISTANCE", values)
+
+func _still_searching(request: Dictionary) -> bool:
+	return not _cancelled and is_visible_in_tree() and runtime.founder_offer() == request
+
+func _scout_pressed() -> void:
+	if _searching:
+		_cancelled = true
+		return
+	var request := _offer
+	# Don't substitute a different resident or action between drawing and input.
+	if request.is_empty() or _scout.disabled or not _still_searching(request): return
+	var tribe: Node = runtime.controller
+	match request.action:
+		"select": tribe.select_member(request.id)
+		"follow": tribe.camera_rig.focus_selection()
+		"send":
+			_searching = true
+			_no_site = false
+			refresh()
+			var start: Vector3 = tribe.actors[request.id].global_position
+			var target: Vector3 = await runtime.find_outpost(_still_searching.bind(request), start)
+			_searching = false
+			if _still_searching(request):
+				if not target.is_finite():
+					_no_site = true
+				elif tribe.issue_order("move", target):
+					tribe.camera_rig.move_focus(target - tribe._focus)
+					tribe.camera_rig.update_camera()
+			_cancelled = false
+	refresh()
 
 func inspect(id: String, resource: String) -> Control:
 	refresh()

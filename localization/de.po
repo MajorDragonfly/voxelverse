@@ -2937,6 +2937,33 @@ msgstr "Deine Kreatur bleibt im Heimatdorf; wähle einen Gefährten."
 msgid "SETTLEMENT_FOUNDER_BUSY"
 msgstr "Der Gründer muss seinen Auftrag abschließen und ohne Fracht warten."
 
+msgid "OUTPOST_CHOOSE"
+msgstr "{name} als Gründer wählen"
+
+msgid "OUTPOST_SEND"
+msgstr "Bauplatz suchen und {name} losschicken"
+
+msgid "OUTPOST_ALTERNATE"
+msgstr "{name} zu einem anderen Platz schicken"
+
+msgid "OUTPOST_DISTANCE"
+msgstr "{name} ist {meters} m vom Dorfplatz entfernt. Suche einen Bauplatz oder wähle per Rechtsklick ein Ziel in 14–18 m Entfernung."
+
+msgid "OUTPOST_LOOKING"
+msgstr "Suche einen sicheren Weg für {name} und Platz für Hütten und Vorräte."
+
+msgid "OUTPOST_CANCEL"
+msgstr "Suche abbrechen"
+
+msgid "OUTPOST_FOLLOW"
+msgstr "Kamera auf {name} richten"
+
+msgid "OUTPOST_WALKING"
+msgstr "{name} ist unterwegs. Noch {meters} m Luftlinie bis zum Bauplatz."
+
+msgid "OUTPOST_UNAVAILABLE"
+msgstr "Kein freier Platz gefunden. Versuche es erneut oder wähle per Rechtsklick ein Ziel 14–18 m vom Dorfplatz entfernt."
+
 msgid "SETTLEMENT_WALK_FIRST"
 msgstr "Schicke den Gründer per Rechtsklick 14–18 m vom Dorfplatz weg. Gründe nach seiner Ankunft hier ein Außenlager."
 
