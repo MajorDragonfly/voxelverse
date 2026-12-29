@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 967,
+ "revision": 968,
  "paused": false,
- "intake_since_utc": "2026-12-29T15:41:10.000Z",
+ "intake_since_utc": "2026-12-29T15:46:48.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "4d029c998e106f261440774624271c3a7b31826b",
    "head_sha": "d3ea848c5d87f98ce003dd06fb7734a7092bdf00",
    "pr": 394,
-   "checkpoint": "M4–7 · #384 in main. #385 auf d3ea848 ohne Konflikt vorgeprüft. Windkraft mit 36 s und Werkzeuge mit drei verschiedenen Besitzern nach Neustart bestätigt. Baustoffplanung 21a109a. Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #398 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
+   "checkpoint": "M4–7 · #384 in main. #399 Werkbank mit drei Werkzeugen in zwei Grafikläufen bestätigt. Erster Baustofftransport 21a109a erreicht den Zielort, wartet auf Einlagerung. Nachholzeit korrigieren. Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #399 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
    "blocker": null,
-   "updated_at": "2026-12-29T15:41:10.000Z",
+   "updated_at": "2026-12-29T15:46:48.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -678,7 +678,7 @@
      "updated_at": "2026-12-23T15:46:15.545Z"
     }
    ],
-   "next_step": "Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #398 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
+   "next_step": "Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #399 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
    "stage_test_case": "Träger mit Holz behält Ziel und Ladung. Freier Betreuer erreicht das Tier. Nach Neustart genau einmal abliefern.",
    "stage_testcase": "Träger mit Holz behält Ziel und Ladung. Freier Betreuer erreicht das Tier. Nach Neustart genau einmal abliefern.",
    "common_integration": {
@@ -1978,7 +1978,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "Abschluss der Exportprüfung der Werkbank, danach PR auf #398. Im Verbund prüfen und die ersten Fahrten mit Lumi auf der regulären Karte bestätigen. Windows-Paket prüfen. PR nach der Werkbank.",
+   "next_playable_step": "Im selben Branch getrennt vom ersten Prüfstand das Nachholen innerhalb der geltenden Zeit- und Schrittgrenzen korrigieren. Ankunft im angehaltenen Transport prüfen, danach 30 Waren und Windows-Paket.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2312,7 +2312,7 @@
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
     "archive": "history/USER-0007/completed-evidence-r962.json#/entries/regional_market"
    },
-   "checks_observed_at": "2026-12-29T15:41:10.000Z",
+   "checks_observed_at": "2026-12-29T15:46:48.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -3532,7 +3532,7 @@
     "evidence": "history/USER-0007/m8-versorgung-20261215/result.json",
     "archive": "history/USER-0007/completed-evidence-r962.json#/entries/m8_supply"
    },
-   "worker_handoff": "Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #398 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
+   "worker_handoff": "Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #399 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
    "hud_studio": {
     "id": "HUD-STUDIO-20261215",
     "status": "done",
@@ -4852,7 +4852,7 @@
     "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
     "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
    },
-   "next": "Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #398 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
+   "next": "Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #399 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
    "scan_sweep_candidate": {
     "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
     "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -7202,7 +7202,7 @@
     "stage": "M6-ANIMAL-DELIVERY",
     "stage_goal": "Zum Tier und Füttern bei Fracht sperren. Liefern und Pausieren ohne Verlust von Weg oder Ladung. Welttest mit tatsächlicher Lieferung und freiem Betreuer.",
     "test_case": "Träger mit Holz behält Ziel und Ladung. Freier Betreuer erreicht das Tier. Nach Neustart genau einmal abliefern.",
-    "observed_at": "2026-12-29T15:41:10.000Z",
+    "observed_at": "2026-12-29T15:46:48.000Z",
     "official_gates": [
      {"id":52542355622,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355622"},
      {"id":52542355583,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"},
@@ -7660,7 +7660,7 @@
     },
     "stage": "M7-FIRST-SMELTER",
     "stage_goal": "Vom Wohnbau zur ersten eigenen Schmelze mit bewusstem Baubefehl, Lagerprüfung und sichtbarer Erzausbeute. Den Weg zur Windkraft und den Werkzeugen anschließen.",
-    "observed_at": "2026-12-29T15:41:10.000Z",
+    "observed_at": "2026-12-29T15:46:48.000Z",
     "test_case": "Heimat mit zwei versorgten Orten und Lagerbuch. Lumi sammelt Material, setzt beide Arbeitsstätten, liefert zwölf Erz, schmilzt einmal, unterbricht, lädt und prüft sechs Metall. Holz, Stein und Metall zum Windgenerator weiterführen.",
     "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests modern_industry_smelting_test modern_industry_ore_test modern_energy_test tribe_localization_test",
     "preview": {
@@ -7728,8 +7728,8 @@
     "branch": "agent/m7-metal-workshop-20261229",
     "basis_sha": "7a106ffb578d6cde28dbc7b9d2384753477ad990",
     "base_branch": "agent/m7-first-smelter-20261229",
-    "status": "local_checks",
-    "next": "Werkzeuge im Verbund sowie in einer fortgesetzten Kampagne prüfen. Windows-Prüfungen, danach PR auf #398.",
+    "status": "waiting_ci",
+    "next": "Nach #398 mit main abgleichen, Grundlagen und Pflichtprüfungen erneut überprüfen.",
     "goal": "Werkzeugserie aus dem regulären Schmelzablauf erreichbar machen. Die Wahl der Person, die Ausgabe der Werkzeuge und der Einsatz der Materialien bleiben einzelne bestätigte Aufträge.",
     "head_sha": "e6d6cc32ebf673ca159f7d6ab4c124e0ac24b636",
     "tree_sha": "6a461f37e2d090665d0d93a99f57061b8f93d4f8",
@@ -7755,7 +7755,7 @@
     },
     "stage": "M7-METAL-WORKSHOP",
     "stage_goal": "Werkzeugserie aus dem regulären Schmelzablauf erreichbar machen. Die Wahl der Person, die Ausgabe der Werkzeuge und der Einsatz der Materialien bleiben einzelne bestätigte Aufträge.",
-    "observed_at": "2026-12-29T15:41:10.000Z",
+    "observed_at": "2026-12-29T15:46:48.000Z",
     "test_case": "Aus der zweiten Schmelze sechs Metall verwenden, beim Klick die Auswahl wechseln, freies Mitglied zum Lager rufen, Serie anfertigen, pausieren und nach Neustart auf drei verschiedene Personen verteilen.",
     "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests modern_industry_metal_tool_test r33_06_equipment_ui_test equipment_workbench_world_test tribe_localization_test",
     "preview": {
@@ -7764,7 +7764,7 @@
      "parent": "04afaa181fd81ff45bcef834eb94f35a0e555ff0",
      "source": "7fba9b2d8483e966ac7930d36d3de5682c11e35b",
      "tests": ["modern_industry_metal_tool_test","modern_energy_test","epoch_research_test","tribal_building_preview_world_test","equipment_workbench_world_test","tribal_neighbors_world_test","site_transport_runtime_test","ui_design_preview_test"],
-     "status": "export_checks",
+     "status": "local_verified",
      "result": {
       "local": "cba5c3c5fb5a5cb9ecbfd0685f2a538333dc1215",
       "tree": "3dccedb36ede6221647ca46418f7bcfaa3f32887",
@@ -7787,17 +7787,44 @@
       "passed": true,
       "godot": "4.6.3.stable.official.7d41c59c4"
      },
-     "graphics": "OpenGL mit zwei Orten und sechs Bewohnern. Beim Klick die Auswahl getauscht, Eingabetaste zum Start. Bei 2,9167 s pausiert und den Prozess beendet. Fortsetzen ohne weiteren Abzug. Drei einzelne Werkzeuge ausgegeben, nach Neustart drei verschiedene Besitzer und vier Metall im Lager. Test des Windows-Pakets in Arbeit."
+     "graphics": "OpenGL mit zwei Orten und sechs Bewohnern. Beim Klick die Auswahl getauscht, Eingabetaste zum Start. Bei 2,9167 s pausiert und den Prozess beendet. Fortsetzen ohne weiteren Abzug. Drei einzelne Werkzeuge ausgegeben, nach Neustart drei verschiedene Besitzer und vier Metall im Lager. Ebenfalls im Windows-Export mit Direct3D 12 gespeichert, in drei neuen Prozessen fortgesetzt, einzeln verteilt und die drei Besitzer nach Neustart geprüft. Acht Kapitel mit 112 Originalbildern in sechs Breiten offline geprüft.",
+     "win64": {
+      "commit": "cba5c3c5fb5a5cb9ecbfd0685f2a538333dc1215",
+      "tree": "3dccedb36ede6221647ca46418f7bcfaa3f32887",
+      "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+      "pack": "84e2713bd75a629c8654e7a2f5861d3a7106d0b5e4e122790b0f2705d7ae8a55",
+      "checks": [
+       {"name":"export","passed":true,"seconds":23.38,"exit_code":0,"marker":"","log_sha256":"645e36977d0f6543e14461b4fd878eed7546eb7f1ac39ae3fccaadc7394cf0a8","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"menu","passed":true,"seconds":5.47,"exit_code":0,"marker":"-main_menu.scn","log_sha256":"7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4","engine":"Voxelverse.exe"},
+       {"name":"input","passed":true,"seconds":16.83,"exit_code":0,"marker":"MENU_INPUT_PASSED","log_sha256":"209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba","engine":"Voxelverse.exe"},
+       {"name":"creature","passed":true,"seconds":20.95,"exit_code":0,"marker":"SPHERICAL_CREATURE_PASSED","log_sha256":"b7109d25f6fa0751bebad12cd34ad3cff7e075145b3c7c41cadf4685b211f1dd","engine":"Voxelverse.exe"},
+       {"name":"supply","passed":true,"seconds":42.16,"exit_code":0,"marker":"\"test\":\"tribal_age_supply\"","log_sha256":"13656b11f5cd8e0890c72b818b12026c8272e63d65fb8aa22fa3309235a2926b","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"water","passed":true,"seconds":47.09,"exit_code":0,"marker":"\"test\":\"home_group_water_world\"","log_sha256":"633a47b8032da205970045f9e33bfa4a2267ae909abd106d474e25c7be7d00b0","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"nest","passed":true,"seconds":25.2,"exit_code":0,"marker":"\"passed\":true","log_sha256":"8f6ab31fa29dd72e35c748bcad2efd422b2c0bf247b9fbeb4e0eaf188d8ee858","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"frontend","passed":true,"seconds":52.69,"exit_code":0,"marker":"FRONTEND_PASSED","log_sha256":"1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc","engine":"Voxelverse.exe"},
+       {"name":"planet","passed":true,"seconds":7.86,"exit_code":0,"marker":"PLANET_LAB_READY","log_sha256":"be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326","engine":"Voxelverse.exe"},
+       {"name":"tribe","passed":true,"seconds":28.88,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"tribe_restart","passed":true,"seconds":14.25,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12","engine":"Godot_v4.6.3-stable_win64_console.exe"}
+      ]
+     }
     },
-    "finding": "Am Baustopp wartende Träger und Tierführer dürfen keinen zweiten Werkbankauftrag erhalten. Die Bedienung zeigt den geplanten Empfänger und kündigt eine Ablösung des bisherigen Werkzeugs vor der Ausgabe an."
+    "finding": "Am Baustopp wartende Träger und Tierführer dürfen keinen zweiten Werkbankauftrag erhalten. Die Bedienung zeigt den geplanten Empfänger und kündigt eine Ablösung des bisherigen Werkzeugs vor der Ausgabe an.",
+    "pr": 399,
+    "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/399",
+    "official_gates": [
+     {"id":52555322814,"name":"Project dashboard","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52555322814"},
+     {"id":52555322834,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52555322834"},
+     {"id":52555323061,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52555323061"},
+     {"id":52555322910,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52555322910"}
+    ]
    },
    "building_supplies": {
     "packet": "M7-OUTPOST-BUILDING-SUPPLIES",
     "branch": "agent/m7-outpost-building-supplies-20261229",
     "base_branch": "agent/m7-metal-workshop-20261229",
     "basis_sha": "e6d6cc32ebf673ca159f7d6ab4c124e0ac24b636",
-    "status": "local_checks",
-    "next": "Im Verbund prüfen und die ersten Fahrten mit Lumi auf der regulären Karte bestätigen. Windows-Paket prüfen. PR nach der Werkbank.",
+    "status": "local_work",
+    "next": "Im selben Branch getrennt vom ersten Prüfstand das Nachholen innerhalb der geltenden Zeit- und Schrittgrenzen korrigieren. Ankunft im angehaltenen Transport prüfen, danach 30 Waren und Windows-Paket.",
     "paths": ["localization/catalog.json","localization/de.po","localization/en.po","tests/site_transport_test.gd","ui/tribe/site_transport_panel.gd","world/tribe/transport/site_transport_state.gd"],
     "goal": "Nach dem Wohnbau im zweiten Dorf das dort fehlende Baumaterial in normalen, einzeln bestätigten Fahrten von maximal vier Waren bereitstellen. Versorgung bleibt zuerst. Keine zweite Transportverwaltung.",
     "finding": "Im gespielten Dorf hat Koru einen Brunnen und Wohnbau. Lager mit 39 Nahrung und zwölf Wasser, kein Holz oder Stein. Mit zwölf Holz und zehn Stein reichen die noch fehlenden 22 gelieferten Waren bis zum Handelsziel für eine weitere Mine und Schmelzhütte.",
@@ -7815,7 +7842,7 @@
     },
     "stage": "M7-OUTPOST-BUILDING-SUPPLIES",
     "stage_goal": "Nach dem Wohnbau im zweiten Dorf das dort fehlende Baumaterial in normalen, einzeln bestätigten Fahrten von maximal vier Waren bereitstellen. Versorgung bleibt zuerst. Keine zweite Transportverwaltung.",
-    "observed_at": "2026-12-29T15:41:10.000Z",
+    "observed_at": "2026-12-29T15:46:48.000Z",
     "test_case": "Heimat mit Windkraft und drei Ausrüstungen. Unter Orte einzelne Fuhren aus Holz und Stein ins zweite Dorf senden. Lieferung im Transit speichern, nach Neustart fortsetzen. Ziel erst bei 30 Einheiten erfüllen.",
     "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests site_transport_test site_transport_runtime_test tribe_localization_test",
     "preview": {
@@ -7824,9 +7851,18 @@
      "parent": "cba5c3c5fb5a5cb9ecbfd0685f2a538333dc1215",
      "source": "de7a61107534b4194155d6cb2d76f71a42a58114",
      "tests": ["site_transport_test","site_transport_runtime_test","regional_transport_test","epoch_research_test","tribal_neighbors_world_test","modern_industry_metal_tool_test","medieval_housing_technology_test","ui_design_preview_test"],
-     "status": "local_checks"
+     "status": "local_checks",
+     "graphics": "undefined Bauen für Koru, Vorschlag vier Holz. Beim Versand und nach Neustart acht von 30 Waren. Nach 85 s nicht gebucht. Lumi war am Ziel, die Simulation des Außenlagers hing bei 3× zurück. Separater Lauf am Ziel auf Abschnitt 29/29, Zielzeit 4523,60 bei Ablieferung 4727,17. Je Bild bisher nur ein Schritt von maximal 0,25 s pro Ort."
     },
-    "graphics": "OpenGL nach vier Schmelzen. Erst die Wartenden mit Vorräten versorgt, dann sechs Metall zu drei Werkzeugen verarbeitet. 16 Metall bleiben im Lager. Industrie und Windziel nach Neustart erfüllt. Dorfbewohner 6 sammelt Stein."
+    "graphics": "OpenGL nach vier Schmelzen. Erst die Wartenden mit Vorräten versorgt, dann sechs Metall zu drei Werkzeugen verarbeitet. 16 Metall bleiben im Lager. Industrie und Windziel nach Neustart erfüllt. Dorfbewohner 6 sammelt Stein.",
+    "catch_up": {
+     "basis_sha": "21a109afababdd3fc68f2dc06983c28bdb786c0e",
+     "tree_before": "e194b5e4f7427a46eefa69f983d9d59e2640d243",
+     "paths": ["core/campaign/far_scheduler.gd","tests/far_simulation_test.gd","tests/site_transport_test.gd"],
+     "status": "local_work",
+     "tests": ["far_simulation_test","site_transport_test","campaign_scaling_test","site_transport_runtime_test"],
+     "expected": "Die Zielsimulation muss bis zur Ankunft aufholen. Niemals Zeit überspringen, zweimal einlagern oder während der Pause nachholen."
+    }
    }
   }
  ],
@@ -7875,18 +7911,18 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2026-12-29T15:41:10.000Z",
-  "updated_at": "2026-12-29T15:41:10.000Z",
+  "last_handoff_at": "2026-12-29T15:46:48.000Z",
+  "updated_at": "2026-12-29T15:46:48.000Z",
   "last_projection_revision": 538,
   "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
   "last_projection_at": "2026-12-13T22:40:37.686Z",
-  "last_intake": {"started":"2026-12-29T15:41:10.000Z","received":1,"eligible":0,"applied":0,"completed_at":"2026-12-29T15:41:10.000Z"},
+  "last_intake": {"started":"2026-12-29T15:46:48.000Z","received":2,"eligible":0,"applied":0,"completed_at":"2026-12-29T15:46:48.000Z"},
   "handoff": {
-   "at": "2026-12-29T15:41:10.000Z",
+   "at": "2026-12-29T15:46:48.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M6-ANIMAL-DELIVERY",
-   "next_step": "Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #398 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
+   "next_step": "Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #399 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
    "main": "4d029c998e106f261440774624271c3a7b31826b",
    "branch": "agent/m6-keep-deliveries-20261229",
    "head_sha": "d3ea848c5d87f98ce003dd06fb7734a7092bdf00",
@@ -8187,23 +8223,24 @@
     "branch": "agent/m7-metal-workshop-20261229",
     "basis_sha": "7a106ffb578d6cde28dbc7b9d2384753477ad990",
     "base_branch": "agent/m7-first-smelter-20261229",
-    "status": "local_checks",
-    "next": "Werkzeuge im Verbund sowie in einer fortgesetzten Kampagne prüfen. Windows-Prüfungen, danach PR auf #398.",
+    "status": "waiting_ci",
+    "next": "Nach #398 mit main abgleichen, Grundlagen und Pflichtprüfungen erneut überprüfen.",
     "head_sha": "e6d6cc32ebf673ca159f7d6ab4c124e0ac24b636",
-    "tree_sha": "6a461f37e2d090665d0d93a99f57061b8f93d4f8"
+    "tree_sha": "6a461f37e2d090665d0d93a99f57061b8f93d4f8",
+    "pr": 399
    },
    "building_supplies": {
     "packet": "M7-OUTPOST-BUILDING-SUPPLIES",
     "branch": "agent/m7-outpost-building-supplies-20261229",
     "base_branch": "agent/m7-metal-workshop-20261229",
     "basis_sha": "e6d6cc32ebf673ca159f7d6ab4c124e0ac24b636",
-    "status": "local_checks",
-    "next": "Im Verbund prüfen und die ersten Fahrten mit Lumi auf der regulären Karte bestätigen. Windows-Paket prüfen. PR nach der Werkbank.",
+    "status": "local_work",
+    "next": "Im selben Branch getrennt vom ersten Prüfstand das Nachholen innerhalb der geltenden Zeit- und Schrittgrenzen korrigieren. Ankunft im angehaltenen Transport prüfen, danach 30 Waren und Windows-Paket.",
     "head_sha": "21a109afababdd3fc68f2dc06983c28bdb786c0e",
     "tree_sha": "e194b5e4f7427a46eefa69f983d9d59e2640d243"
    }
   }
  },
- "updated_at": "2026-12-29T15:41:10.000Z",
+ "updated_at": "2026-12-29T15:46:48.000Z",
  "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
