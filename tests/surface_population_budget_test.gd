@@ -519,6 +519,7 @@ func _blocked_saved_animal() -> void:
 		"species_seed": 15838, "individual_seed": 13, "role": "grazer", "blueprint": population.Encoding.encode(design),
 		"location": [0.0, 1000.0, 0.0], "home": [0.0, 1000.0, 0.0]}
 	var original: String = JSON.stringify(record)
+	_expect(population.wild_origin(record).is_empty(), "A Cartesian home acquired a spherical lineage")
 	await physics_frame
 	await process_frame
 	var candidates: Array[Dictionary] = [record]

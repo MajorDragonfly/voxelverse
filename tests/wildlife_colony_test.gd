@@ -12,6 +12,21 @@ var terrain: TerrainFixture
 var colony_key: String
 var solitary_key: String
 
+func _terrain() -> void:
+	terrain = TerrainFixture.new()
+	terrain.surface = Factory.create(host.descriptor)
+	var start: Dictionary = state.get_current_body_record().surface_context.spawn
+	terrain.origin = Cube.cartesian(start, host.descriptor.radius)
+	root.add_child(terrain)
+	host.adapter = Adapter.new(terrain)
+
+func _phenotype(record: Dictionary) -> String:
+	var display: Dictionary = host.Wildlife.visual_design(host.Encoding.decode(record.blueprint),
+		host.wild_rank(record),host.wild_origin(record))
+	var model := preload("res://creatures/wildlife/species_appearance.gd").model(display)
+	return JSON.stringify([model._wild_variant,model._lineage,model._mantle,model.appearance,model.body.spine])
+
+
 func _run() -> void:
 	state = root.get_node("GameState")
 	saves = root.get_node("SaveGameService")
@@ -22,21 +37,20 @@ func _run() -> void:
 	if "--colony-restart" in OS.get_cmdline_user_args():
 		_expect(saves.load_now(), "Fresh process failed to load colonies")
 		_bind()
+		_terrain()
 		colony_key = FileAccess.get_file_as_string("user://colony-key.txt")
 		solitary_key = FileAccess.get_file_as_string("user://solitary-key.txt")
 		_check_colony()
 		_check_solitary()
+		host.adapter.close()
+		terrain.free()
 		await _finish()
 		return
 	state.start_world_with_seed(15838, Cube.MODE)
 	saves._pending_player_state = {"surface_address": state.get_current_body_record().surface_context.spawn.duplicate(true), "surface_forward": [0.0, 0.0, 1.0], "surface_velocity": [0.0, 0.0, 0.0], "surface_pitch": -0.18, "health": 100.0, "hunger": 100.0, "thirst": 100.0}
 	_bind()
-	terrain = TerrainFixture.new()
-	terrain.surface = Factory.create(host.descriptor)
+	_terrain()
 	var start: Dictionary = state.get_current_body_record().surface_context.spawn
-	terrain.origin = Cube.cartesian(start, host.descriptor.radius)
-	root.add_child(terrain)
-	host.adapter = Adapter.new(terrain)
 	_check_density()
 	var nearby: Dictionary = Model.Cells.nearby(host.descriptor, start)
 	host.storage.pin(nearby.keys())
@@ -86,6 +100,8 @@ func _run() -> void:
 		var moved: Dictionary = host.storage.record(ids[1])
 		# Exercise the exact record borrowed by a live resident. It must
 		# remain with this animal across region migration and a cold restart.
+		var phenotype := _phenotype(moved)
+		_expect(host.wild_origin(moved) == host.wild_origin(first), "Family does not share a birthplace")
 		var memory := Memory.new()
 		memory.remember(first.id, "groom")
 		memory.remember(first.id, "vigil")
@@ -112,6 +128,9 @@ func _run() -> void:
 		file.close()
 		file = FileAccess.open("user://solitary-key.txt", FileAccess.WRITE)
 		file.store_string(solitary_key)
+		file.close()
+		file = FileAccess.open("user://colony-phenotype.txt",FileAccess.WRITE)
+		file.store_string(phenotype)
 		file.close()
 		_expect(saves.save_now(), "Colony snapshot failed: " + saves.last_error)
 		_check_colony()
@@ -150,6 +169,8 @@ func _check_colony() -> void:
 	if not region.has("colony"): return
 	var memory := Memory.new()
 	var member: String = region.colony.members[1]
+	var phenotype := FileAccess.get_file_as_string("user://colony-phenotype.txt")
+	_expect(_phenotype(host.storage.record(member)) == phenotype, "Migration or reload changed the wild body")
 	memory.restore(host.needs(member, "foraging", 30.0), member)
 	_expect(memory.visits(region.colony.members[0]) == 2 and memory.last == "vigil", "Region move or restart lost individual playmates")
 	_expect(not host.storage.record(region.colony.members[2]).get("foraging", {}).has("playmates"), "Unrelated resident inherited memory")
