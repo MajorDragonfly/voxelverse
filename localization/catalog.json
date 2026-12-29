@@ -16653,6 +16653,61 @@
       "en": "Smelter"
     },
     {
+      "key": "M8_TOOLS_STATUS",
+      "de": "Metallwerkzeuge  ·  {used}/{goal} ausgerüstet  ·  {free} im Lager",
+      "en": "Metal tools  ·  {used}/{goal} equipped  ·  {free} in storage"
+    },
+    {
+      "key": "M8_TOOLS_STOCK",
+      "de": "Für die nächste Serie fehlen noch {missing} Metall",
+      "en": "Next set needs {missing} more metal"
+    },
+    {
+      "key": "M8_TOOLS_BUSY",
+      "de": "Warte auf eine freie Person ohne Fracht",
+      "en": "Wait for a free resident without cargo"
+    },
+    {
+      "key": "M8_TOOLS_JOB",
+      "de": "{name} fertigt {item}  ·  {percent} %  ·  Auftrag zeigen",
+      "en": "{name} is crafting {item}  ·  {percent}%  ·  View job"
+    },
+    {
+      "key": "M8_TOOLS_JOB_PAUSED",
+      "de": "{name}  ·  {item} bei {percent} % angehalten  ·  Auftrag zeigen",
+      "en": "{name}  ·  {item} paused at {percent}%  ·  View job"
+    },
+    {
+      "key": "M8_TOOLS_SELECT",
+      "de": "{name} für die Werkbank auswählen",
+      "en": "Select {name} for the workbench"
+    },
+    {
+      "key": "M8_TOOLS_CALL",
+      "de": "{name} zur Werkbank rufen",
+      "en": "Call {name} to the workbench"
+    },
+    {
+      "key": "M8_TOOLS_CHANGE",
+      "de": "{name} {order}  ·  Arbeit beenden und zum Lager rufen",
+      "en": "{name} {order}  ·  End task and call to storage"
+    },
+    {
+      "key": "M8_TOOLS_CRAFT",
+      "de": "{name}  ·  Für {cost} Metall {count} Werkzeuge herstellen",
+      "en": "{name}  ·  Craft {count} tools for {cost} metal"
+    },
+    {
+      "key": "M8_TOOLS_EQUIP",
+      "de": "{name} mit Metallwerkzeug Nr. {number} ausrüsten",
+      "en": "Equip {name} with metal tool #{number}"
+    },
+    {
+      "key": "M8_TOOLS_REPLACE",
+      "de": "{name}  ·  {old} zurücklegen und Metallwerkzeug Nr. {number} nehmen",
+      "en": "{name}  ·  Return {old} and take metal tool #{number}"
+    },
+    {
       "key": "M8_FURNACE_STOCK",
       "de": "Schmelzhütte  ·  Erz {ore}/{required}  ·  Metall {metal}",
       "en": "Smelter  ·  Ore {ore}/{required}  ·  Metal {metal}"

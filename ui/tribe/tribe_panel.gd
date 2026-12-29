@@ -150,6 +150,7 @@ var _housing_technology_acquire: Button
 var _storage_technology_status: Label
 var _storage_technology_acquire: Button
 var _smelter_plan: VBoxContainer
+var _metal_workshop: VBoxContainer
 var _font_scale: float = -1.0
 
 func _ready() -> void:
@@ -369,6 +370,11 @@ func _build() -> void:
 	_smelter_plan.controller = controller
 	_smelter_plan.present_order = _show_plan_step
 	_build_page.add_child(_smelter_plan)
+	_metal_workshop = preload("res://ui/tribe/metal_workshop.gd").new()
+	_metal_workshop.name = "MetalWorkshop"
+	_metal_workshop.controller = controller
+	_metal_workshop.show_job.connect(func() -> void: _scroll_to_detail(_resident_detail.craft_control))
+	_build_page.add_child(_metal_workshop)
 	_work_page = VBoxContainer.new()
 	_work_page.name = "Arbeitsgebiete & Berufe"
 	_tabs.add_child(_work_page)
@@ -1232,6 +1238,7 @@ func refresh() -> void:
 	_storage_technology_acquire.visible = developed and not storage_technology.unlocked
 	_storage_technology_acquire.disabled = get_tree().paused or not storage_technology.available
 	_smelter_plan.refresh(data)
+	if _tabs.get_current_tab_control() == _build_page: _metal_workshop.refresh(data)
 	_resource_area.refresh(data)
 	_goal.visible = _tabs.get_current_tab_control() == _orders_page and not _guidance_row.visible
 	_supply.visible = true

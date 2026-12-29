@@ -9990,6 +9990,39 @@ msgstr "schmilzt Erz"
 msgid "TRIBE_PROJECT_SMELTER"
 msgstr "Schmelzhütte"
 
+msgid "M8_TOOLS_STATUS"
+msgstr "Metallwerkzeuge  ·  {used}/{goal} ausgerüstet  ·  {free} im Lager"
+
+msgid "M8_TOOLS_STOCK"
+msgstr "Für die nächste Serie fehlen noch {missing} Metall"
+
+msgid "M8_TOOLS_BUSY"
+msgstr "Warte auf eine freie Person ohne Fracht"
+
+msgid "M8_TOOLS_JOB"
+msgstr "{name} fertigt {item}  ·  {percent} %  ·  Auftrag zeigen"
+
+msgid "M8_TOOLS_JOB_PAUSED"
+msgstr "{name}  ·  {item} bei {percent} % angehalten  ·  Auftrag zeigen"
+
+msgid "M8_TOOLS_SELECT"
+msgstr "{name} für die Werkbank auswählen"
+
+msgid "M8_TOOLS_CALL"
+msgstr "{name} zur Werkbank rufen"
+
+msgid "M8_TOOLS_CHANGE"
+msgstr "{name} {order}  ·  Arbeit beenden und zum Lager rufen"
+
+msgid "M8_TOOLS_CRAFT"
+msgstr "{name}  ·  Für {cost} Metall {count} Werkzeuge herstellen"
+
+msgid "M8_TOOLS_EQUIP"
+msgstr "{name} mit Metallwerkzeug Nr. {number} ausrüsten"
+
+msgid "M8_TOOLS_REPLACE"
+msgstr "{name}  ·  {old} zurücklegen und Metallwerkzeug Nr. {number} nehmen"
+
 msgid "M8_FURNACE_STOCK"
 msgstr "Schmelzhütte  ·  Erz {ore}/{required}  ·  Metall {metal}"
 
