@@ -15874,8 +15874,38 @@
     },
     {
       "key": "NEIGHBOR_TRADE_IDLE",
-      "de": "bereit",
-      "en": "ready"
+      "de": "noch keine Reise",
+      "en": "no trips yet"
+    },
+    {
+      "key": "NEIGHBOR_TRADER_SELECT",
+      "de": "Für Handel wählen · {name}",
+      "en": "Select trader · {name}"
+    },
+    {
+      "key": "NEIGHBOR_TRADER_NEEDED",
+      "de": "Lass einen freien Bewohner am Lager warten.",
+      "en": "Have an idle resident wait at the stockpile."
+    },
+    {
+      "key": "NEIGHBOR_TRADER_ROAD",
+      "de": "Unterwegs · {name}",
+      "en": "On the road · {name}"
+    },
+    {
+      "key": "NEIGHBOR_TRADER_STOPPED",
+      "de": "Angehalten · {name}",
+      "en": "Stopped · {name}"
+    },
+    {
+      "key": "NEIGHBOR_TRADER_RESUME",
+      "de": "Wähle den Händler und klicke auf »Fortsetzen«, um die Reise fortzuführen.",
+      "en": "Select the trader and press Resume to continue the trip."
+    },
+    {
+      "key": "NEIGHBOR_TRADER_FOLLOW",
+      "de": "Wähle den Bewohner, der die Ware trägt. Der Tausch zählt erst bei der Heimkehr.",
+      "en": "Select the resident carrying the goods. The trip counts when they get home."
     },
     {
       "key": "NEIGHBOR_TRADE_OUTBOUND",

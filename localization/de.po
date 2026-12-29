@@ -9523,7 +9523,25 @@ msgid "NEIGHBOR_TRADE_DETAIL"
 msgstr "Tausch: {status}. Nachbarlager: {food} Nahrung, {wood} Holz. Abgeschlossene Warenwechsel: {exchanges}."
 
 msgid "NEIGHBOR_TRADE_IDLE"
-msgstr "bereit"
+msgstr "noch keine Reise"
+
+msgid "NEIGHBOR_TRADER_SELECT"
+msgstr "Für Handel wählen · {name}"
+
+msgid "NEIGHBOR_TRADER_NEEDED"
+msgstr "Lass einen freien Bewohner am Lager warten."
+
+msgid "NEIGHBOR_TRADER_ROAD"
+msgstr "Unterwegs · {name}"
+
+msgid "NEIGHBOR_TRADER_STOPPED"
+msgstr "Angehalten · {name}"
+
+msgid "NEIGHBOR_TRADER_RESUME"
+msgstr "Wähle den Händler und klicke auf »Fortsetzen«, um die Reise fortzuführen."
+
+msgid "NEIGHBOR_TRADER_FOLLOW"
+msgstr "Wähle den Bewohner, der die Ware trägt. Der Tausch zählt erst bei der Heimkehr."
 
 msgid "NEIGHBOR_TRADE_OUTBOUND"
 msgstr "Holz unterwegs"

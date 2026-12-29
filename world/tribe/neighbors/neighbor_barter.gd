@@ -76,6 +76,28 @@ static func carrier_problem(data: Dictionary, village: Dictionary, id: String) -
 	if Home.distance(member.position, village.anchor) > 2.9: return "neighbor.trade_at_home"
 	return ""
 
+## Read-only. Prefer someone in the player's group, then use village order.
+## During a trip the only useful selection is the actual owner of the cargo.
+static func courier_id(data: Dictionary, village: Dictionary, selected: Array, reserved: String = "") -> String:
+	if data.get("village_id") != village.get("id"): return ""
+	if data.get("aid", {}).get("status") != "completed" or data.get("relation") != "friendly": return ""
+	if active(data): return str(data.barter.carrier)
+	for id: String in selected:
+		if id != reserved and carrier_problem(data, village, id).is_empty(): return id
+	for member: Dictionary in village.get("members", []):
+		if member.id == reserved or member.id in selected: continue
+		if carrier_problem(data, village, member.id).is_empty(): return member.id
+	return ""
+
+static func stock_problem(data: Dictionary, village: Dictionary, buy_wood: bool) -> String:
+	var offer := "food" if buy_wood else "wood"
+	var purchase := "wood" if buy_wood else "food"
+	if int(village.stock.get(offer, 0)) < 1 or int(data.stock.get(purchase, 0)) < 1:
+		return "neighbor.wood_no_stock" if buy_wood else "neighbor.trade_no_stock"
+	if Economy.reserve(village, purchase) + Economy.pending(village, purchase) >= 48:
+		return "neighbor.wood_no_capacity" if buy_wood else "neighbor.trade_no_capacity"
+	return ""
+
 static func begin(data: Dictionary, village: Dictionary, selected: Array, buy_wood: bool = false) -> Dictionary:
 	if data.get("aid", {}).get("status") != "completed" or data.get("relation") != "friendly": return result(false, "neighbor.trade_requires_friend")
 	if active(data): return result(false, "neighbor.trade_busy")
@@ -85,12 +107,9 @@ static func begin(data: Dictionary, village: Dictionary, selected: Array, buy_wo
 	var member := resident(village, str(selected[0]))
 	if data.has("barter") and not validate(data, village).is_empty(): return result(false, "neighbor.trade_invalid")
 	if buy_wood and not signed(data): return result(false, "neighbor.market_required")
+	problem = stock_problem(data, village, buy_wood)
+	if not problem.is_empty(): return result(false, problem)
 	var offer := "food" if buy_wood else "wood"
-	var purchase := "wood" if buy_wood else "food"
-	if int(village.stock.get(offer, 0)) < 1 or int(data.stock.get(purchase, 0)) < 1:
-		return result(false, "neighbor.wood_no_stock" if buy_wood else "neighbor.trade_no_stock")
-	if Economy.reserve(village, purchase) + Economy.pending(village, purchase) >= 48:
-		return result(false, "neighbor.wood_no_capacity" if buy_wood else "neighbor.trade_no_capacity")
 	var trade: Dictionary = data.get("barter", create())
 	var ledger: Dictionary = trade.market if buy_wood else trade
 	if int(ledger[offer + "_sent"]) >= LIMIT: return result(false, "neighbor.trade_invalid")

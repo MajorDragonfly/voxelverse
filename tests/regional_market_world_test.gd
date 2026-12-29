@@ -67,6 +67,12 @@ func _prepare_market() -> void:
 		return
 	var courier: String = village.members[1].id
 	tribe.select_member(courier)
+	tribe.select_member(village.members[0].id, true)
+	tribe.panel.refresh()
+	var wood_before: int = village.stock.wood
+	_expect(page.courier_button.visible and not page.courier_button.disabled and not page.trade_button.visible, "No trader choice for a group")
+	await _click(page.courier_button)
+	_expect(tribe.selected == [courier] and village.stock.wood == wood_before and not tribe.neighbors.data().has("barter"), "Choosing a trader charged stock or selected the wrong resident")
 	print("MARKET_WORLD shelter ready ",tribe.neighbors.data().stock)
 	for trip in range(1, 4):
 		tribe.panel.refresh()
@@ -88,6 +94,15 @@ func _prepare_market() -> void:
 	if not failures.is_empty(): return
 	tribe.panel.refresh()
 	_expect(page.market_button.visible and not page.wood_button.visible, "Signed actions appeared before confirming")
+	page.market_button.grab_focus()
+	var offer: Dictionary = tribe.neighbors.data().barter.duplicate(true)
+	for language: String in ["en", "de"]:
+		root.get_node("LocaleManager")._apply(language)
+		tribe.panel.refresh()
+		await _frames(3)
+		_expect(page.market_button.has_focus() and not page.market_button.disabled and
+			("Sign market pact" if language == "en" else "Marktpakt schließen") in page.market_button.text and
+			tribe.neighbors.data().barter == offer, "Refresh or locale change lost the focused pact or changed its terms")
 
 func _first_market() -> void:
 	await _prepare_market()

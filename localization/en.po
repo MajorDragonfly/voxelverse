@@ -9523,7 +9523,25 @@ msgid "NEIGHBOR_TRADE_DETAIL"
 msgstr "Barter: {status}. Neighbor stock: {food} food, {wood} wood. Completed exchanges: {exchanges}."
 
 msgid "NEIGHBOR_TRADE_IDLE"
-msgstr "ready"
+msgstr "no trips yet"
+
+msgid "NEIGHBOR_TRADER_SELECT"
+msgstr "Select trader · {name}"
+
+msgid "NEIGHBOR_TRADER_NEEDED"
+msgstr "Have an idle resident wait at the stockpile."
+
+msgid "NEIGHBOR_TRADER_ROAD"
+msgstr "On the road · {name}"
+
+msgid "NEIGHBOR_TRADER_STOPPED"
+msgstr "Stopped · {name}"
+
+msgid "NEIGHBOR_TRADER_RESUME"
+msgstr "Select the trader and press Resume to continue the trip."
+
+msgid "NEIGHBOR_TRADER_FOLLOW"
+msgstr "Select the resident carrying the goods. The trip counts when they get home."
 
 msgid "NEIGHBOR_TRADE_OUTBOUND"
 msgstr "wood in transit"

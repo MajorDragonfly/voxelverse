@@ -21,6 +21,7 @@ class Controller extends Node:
 	func village() -> Dictionary: return record.tribe
 	func is_active() -> bool: return true
 	func refresh() -> void: pass
+	func select_member(id: String) -> void: selected = [id]
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -192,6 +193,7 @@ func _run() -> void:
 				if resolution == Vector2i(800, 600) and zoom == 1.5 and "--capture" in OS.get_cmdline_user_args() and DisplayServer.get_name() != "headless":
 					await RenderingServer.frame_post_draw
 					root.get_texture().get_image().save_png("user://neighbor-%s-800x600-150-actions.png" % language)
+	await _trader_controls(controller, page, scroll, locale)
 	paused = false
 	frame.queue_free()
 	background.queue_free()
@@ -199,3 +201,75 @@ func _run() -> void:
 	await _frames()
 	print("NEIGHBOR_LOCALIZATION_TEST: ", checks, " checks; failures=", failures)
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _trader_controls(controller: Controller, page: Node, scroll: ScrollContainer, locale: Node) -> void:
+	var village := controller.village()
+	var data: Dictionary = controller.record.tribal_neighbor
+	data.aid.status = "completed"
+	data.aid.shipments.clear()
+	data.relation = "friendly"
+	data.stock.food = 6
+	village.stock.wood = 4
+	for resident: Dictionary in village.members:
+		resident.position = village.anchor.duplicate()
+		resident.order = "wait"
+		resident.paused_order = ""
+		resident.cargo = ""
+	var first: Dictionary = village.members[0]
+	var second: Dictionary = village.members[1]
+	controller.selected = [second.id]
+	second.order = "wood"
+	controller.record.site_transport = {"job": {"status": "reserved", "carrier_id": first.id}}
+	page.refresh()
+	_expect(page._courier_id == village.members[2].id, "Offered the regional freight carrier for a barter trip")
+	controller.record.erase("site_transport")
+	page.refresh()
+	await _frames()
+	page.courier_button.grab_focus()
+	var before := JSON.stringify(controller.record)
+	for language: String in ["de", "en"]:
+		locale._apply(language)
+		page.refresh()
+		await _frames()
+		scroll.ensure_control_visible(page.courier_button)
+		await _frames()
+		_expect(page.courier_button.visible and page.courier_button.has_focus() and not page.trade_button.visible and
+			("Für Handel wählen" if language == "de" else "Select trader") in page.courier_button.text and first.name in page.courier_button.text,
+			"Missing candidate, literal name or keyboard focus")
+		_expect(scroll.get_global_rect().grow(1).encloses(page.courier_button.get_global_rect()), "Unreachable trader choice at 150%")
+	paused = true
+	page.refresh()
+	page.courier_button.pressed.emit()
+	_expect(page.courier_button.disabled and controller.selected == [second.id] and JSON.stringify(controller.record) == before, "Pause changed trader or campaign")
+	paused = false
+	page.refresh()
+	first.order = "stone"
+	page.courier_button.pressed.emit()
+	_expect(controller.selected == [second.id] and first.order == "stone", "Stale click stole a job or silently picked another trader")
+	first.order = "wait"
+	page.refresh()
+	page.courier_button.grab_focus()
+	page.courier_button.pressed.emit()
+	await _frames()
+	page.refresh()
+	_expect(controller.selected == [first.id] and page.trade_button.visible and not page.trade_button.disabled and page.trade_button.has_focus() and
+		JSON.stringify(controller.record) == before, "Selection should only focus the next step")
+	village.stock.wood = 0
+	page.refresh()
+	_expect(page.trade_button.disabled and "wood" in page.trade_button.text, "Offer hides missing stock")
+	village.stock.wood = 4
+	village.stock.food = 48
+	page.refresh()
+	_expect(page.trade_button.disabled and "capacity" in page.trade_button.text, "Offer hides missing space")
+	for worker: Dictionary in village.members: worker.order = "wood"
+	page.refresh()
+	_expect(page.courier_button.disabled and "stockpile" in page.courier_button.text and not page.trade_button.visible, "Busy village appears ready to trade")
+	data.barter = Neighbor.Barter.create()
+	data.barter.leg = "outbound"
+	data.barter.carrier = second.id
+	second.order = "wait"
+	second.cargo = "wood"
+	page.refresh()
+	_expect("Stopped" in page.courier_button.text and second.name in page.courier_button.text and page.return_trade_button.visible, "Lost stopped shipment")
+	page.courier_button.pressed.emit()
+	_expect(controller.selected == [second.id] and second.cargo == "wood" and second.order == "wait", "Selecting a stopped trader changed cargo or issued an order")
