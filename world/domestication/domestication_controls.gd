@@ -103,6 +103,9 @@ func refresh() -> void:
 		note = Text.format_text("RIDE_STATE",{"name":selected.name,"phase":Text.text(phase),"meters":ceili(meters)})
 	elif owned and reason != "": note = Text.text(reason)
 	elif owned and (note.is_empty() or note == Text.text("RIDE_AIM")): note = Text.text("RIDE_READY")
+	elif not owned:
+		var approach: Dictionary = runtime.approach_hint(selected_id())
+		if not approach.is_empty(): note = Text.text(approach.key) + " · %.1f m" % approach.meters
 	detail.text = prefix + "\n" + note
 	for key: String in buttons:
 		var button: Button = buttons[key]
