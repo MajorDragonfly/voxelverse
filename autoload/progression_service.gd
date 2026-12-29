@@ -545,6 +545,13 @@ func record_far_work(before: Dictionary, actor_id: String, body: Dictionary, del
 	if not actor_id.is_empty() or not result.rewards.is_empty(): _publish_tribal_result(result)
 
 
+## The camp card follows the managed settlement. The Development Book
+## still evaluates the home village and the campaign's shared milestones.
+func get_active_settlement_supply() -> Dictionary:
+	var Settlements = preload("res://world/tribe/settlement_collection.gd")
+	var body: Dictionary = get_node("/root/GameState").get_current_body_record()
+	return _tribal.economy_progress(Settlements.village(body)).supply
+
 func get_tribal_economy_progress() -> Dictionary:
 	var state := get_node("/root/GameState")
 	var Settlements = preload("res://world/tribe/settlement_collection.gd")

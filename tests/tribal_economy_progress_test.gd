@@ -84,6 +84,17 @@ func _run() -> void:
 	model.observe_supply(village, body, campaign, 1, 0.1)
 	_expect(model.economy_progress(village)["supply"]["met"] and model.export_state()["awards"].has("sustained_supply"), "Actual meals, drinks and sustained reserves did not count")
 	var paid: Dictionary = model.export_state()["awards"]
+	var home := village.duplicate(true)
+	var before_move: Dictionary = model.export_state()
+	home.members.pop_back()
+	var current: Dictionary = model.economy_progress(home).supply
+	_expect(current.met and current.fed == 2 and current.drunk == 2 and current.count == 2, "Founder still counted in the home village")
+	var replacement: Dictionary = village.members[2].duplicate(true)
+	replacement.id = "new_resident"
+	home.members.append(replacement)
+	current = model.economy_progress(home).supply
+	_expect(not current.met and current.fed == 2 and current.drunk == 2 and current.count == 3, "The new resident inherited a founder's receipts")
+	_expect(model.export_state() == before_move, "Inspecting the current residents erased earned progress")
 	village["stock"]["water"] = 0
 	model.observe_supply(village, body, campaign, 1, 1.0)
 	_expect(_evidence()["healthy_seconds"] == 0.0 and _evidence()["fed"].is_empty() and _evidence()["drunk"].is_empty(), "Shortage did not reset the current supply window")

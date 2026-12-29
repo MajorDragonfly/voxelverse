@@ -874,8 +874,10 @@ func _growth_hint(data: Dictionary) -> String:
 	return Text.format_text("TRIBE_GROWTH_READY", {"seconds": ceili(Housing.GROW_SECONDS - float(data.housing.clock))})
 
 func _refresh_camp_plan(data: Dictionary) -> void:
-	_camp_plan.visible = int(get_node("/root/GameState").current_phase) == 1 and data.project.is_empty()
+	_camp_plan.visible = controller.camp_plan_available(data)
 	if not _camp_plan.visible or _tabs.get_current_tab_control() != _build_page: return
+	var outpost: bool = data.id != controller.Settlements.origin_id(controller.body())
+	var progression := get_node("/root/ProgressionService")
 	var beds := Housing.beds(data)
 	var early := beds < Housing.CAMP_BEDS
 	var goal := Housing.CAMP_BEDS if early else Housing.MAX_RESIDENTS
@@ -884,9 +886,17 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 	if _camp_village != data.id or _camp_bed_goal != goal:
 		_camp_village = data.id
 		_camp_bed_goal = goal
-		_show_supplies = not early
-	_camp_growth.visible = not early
-	if _camp_growth.visible: _camp_growth.text = _growth_hint(data)
+		_show_supplies = outpost or not early
+		if outpost: _camp_supply = "well" if int(data.garden) > 0 else "garden"
+	_camp_growth.visible = outpost or not early
+	if outpost:
+		var supplied: bool = progression.has_tribal_milestone("sustained_supply", data.id)
+		_camp_growth.text = Text.text("SETTLEMENT_OUTPOST") + "  ·  " + Text.text("EPOCH_NODE_SUPPLY") + (" ✓" if supplied else " …")
+		if int(get_node("/root/GameState").current_phase) >= 2:
+			var housed: bool = Economy.MedievalTechnology.unlocked(data)
+			_camp_growth.text += "  ·  " + Text.text("MEDTECH_HOUSING") + (" ✓" if housed else " …")
+	elif _camp_growth.visible:
+		_camp_growth.text = _growth_hint(data)
 	_camp_switch.visible = beds < Housing.MAX_RESIDENTS
 	var building := _camp_switch.visible and not _show_supplies
 	if _camp_switch.visible:
@@ -908,7 +918,7 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		_camp_breaks.hide()
 		_camp_beds.text = Text.format_text("CAMP_BEDS", {"count": beds, "goal": goal})
 	else:
-		var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
+		var supply: Dictionary = progression.get_active_settlement_supply()
 		_refresh_camp_breaks(data, supply)
 		if _camp_provision.visible:
 			_camp_beds.text = Text.format_text("CAMP_SUPPLY", {"time": floori(supply.seconds), "fed": supply.fed, "drunk": supply.drunk, "count": supply.count})

@@ -79,6 +79,7 @@ func _campaign() -> void:
 	if not await _send("water", 2): return
 	if not await _change(2): return
 	if not await _ready_village(): return
+	_expect(not host.camp_plan_available(host.village()), "Home village reopened the tribal guide after the epoch change")
 	if not await _receive("water", 2): return
 	if not await _return_carrier(): return
 	body = host.body()
@@ -367,6 +368,9 @@ func _finish_ore_route() -> void:
 	if not await _receive("ore", 4): return
 	var village: Dictionary = host.village()
 	_expect(not host.actors.has(previous_carrier) and village.stock.ore == 12 and Freight.Ledger.amount(village, "imports", "ore") == 12, "Duplicated carrier or incomplete furnace stock")
+	host.panel.open_construction()
+	_expect(host.panel._camp_plan.is_visible_in_tree() and host.panel._camp_village == destination, "Modern outpost lost its local build guide")
+	_expect(progression.get_active_settlement_supply().count == village.members.size(), "Modern outpost shows the home residents")
 	var initial: int = village.stock.metal
 	carrier = village.members[0].id
 	host.select_member(carrier)

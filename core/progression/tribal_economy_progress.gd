@@ -76,8 +76,13 @@ static func progress(record: Dictionary, village: Dictionary) -> Dictionary:
 			ready_jobs += 1
 			workers.merge(job["workers"])
 	var seconds: float = float(record.get("healthy_seconds", 0.0))
-	var fed: int = record.get("fed", {}).size()
-	var drunk: int = record.get("drunk", {}).size()
+	# Founders keep their history at home. Only current residents count
+	# toward this settlement's live supply window.
+	var fed := 0
+	var drunk := 0
+	for resident: Dictionary in village.get("members", []):
+		if record.get("fed", {}).has(resident.id): fed += 1
+		if record.get("drunk", {}).has(resident.id): drunk += 1
 	var count: int = village.get("members", []).size()
 	var food: int = _food(village) if supported(village) else 0
 	var water: int = int(village.get("stock", {}).get("water", 0))

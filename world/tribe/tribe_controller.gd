@@ -765,14 +765,20 @@ func _set_gather_pending() -> void:
 	status = "Wird gespeichert …"
 	panel.refresh()
 
+func camp_plan_available(data: Dictionary) -> bool:
+	var phase := int(_state.current_phase)
+	if phase not in [1, 2, 3] or not data.project.is_empty(): return false
+	if data.id != Settlements.selected_id(body()): return false
+	return phase == 1 or data.id != Settlements.origin_id(body())
+
 ## A group break is tied to the residents shown on the camp card, never to
 ## the current building selection. A delivery or a meal can change that list
 ## between button-down and release, so check the live receipts again.
 func request_camp_break(kind: String, expected: Array) -> bool:
 	if not is_active() or gathering_pending or kind not in ["drink", "feed"] or expected.is_empty(): return false
 	var data := village()
-	if int(_state.current_phase) != 1 or not data.project.is_empty() or data.id != Settlements.origin_id(body()): return false
-	var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
+	if not camp_plan_available(data): return false
+	var supply: Dictionary = get_node("/root/ProgressionService").get_active_settlement_supply()
 	if expected != supply.care.get(kind, []): return false
 	for id: String in expected:
 		if not actors.has(id) or SiteTransport.bound(body(), id) or Model.Ride.owns(data, id) or LocalPath.bound(data, id): return false
