@@ -7,6 +7,7 @@ const Play = preload("res://creatures/ai/wildlife_play_session.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 const Shore = preload("res://creatures/ai/shore_water_search.gd")
 const SHORE_SPACE := 1.15
+const SHORE_CLEAR := 1.5
 const ACTIVITY_KEYS := {"defending": "LIVING_DEFENDING", "assisting": "LIVING_ASSISTING",
 	"meal": "HOME_EATING", "decline": "HOME_SATED", "nest_drink": "LEAF_SIP",
 	"fill": "LEAF_FILL", "seeking_water": "LIVING_SEEKING_WATER", "drink": "LIVING_DRINKING",
@@ -51,6 +52,7 @@ var _water_trip_key := ""
 var _water_sip := 0.0
 var _leave_bank := false
 var _by_water := false
+var _making_room := false
 
 func play_key() -> String:
 	return member_id
@@ -215,6 +217,7 @@ func _interrupt_meal() -> void:
 func on_nest_order(order: String) -> void:
 	_leave_bank = false
 	_by_water = false
+	_making_room = false
 	_water_trip_key = ""
 	_seek_seconds = 0.0
 	# May run in the paused panel. Motion and voice start on a live tick.
@@ -310,6 +313,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		return normal
 	if is_instance_valid(_enemy) and member.order == "follow":
 		_by_water = false
+		_making_room = false
 		_stop_play("danger")
 		_food_source = null
 		var distance: float = global_position.distance_to(_enemy.global_position)
@@ -388,6 +392,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 			if _crowded_at_water(): return _make_room("near_player")
 			return _choice(global_position, false, "near_player")
 		_by_water = false
+	_making_room = false
 	if member.get("water_load", false):
 		_stop_play("water")
 		_food_source = null
@@ -441,7 +446,13 @@ func _choice(target: Vector3, move: bool, activity: String, stop: float = 1.1) -
 		"speed": 1.5 if activity.begins_with("play_") else move_speed}
 
 func _crowded_at_water() -> bool:
-	return global_position.distance_squared_to(controller.player.global_position) <= SHORE_SPACE * SHORE_SPACE
+	# Finish a sidestep before lifting the leaf again. Stopping at the exact
+	# trigger distance leaves no room for one more step as the player settles.
+	# Use ground-plane separation so a height difference cannot hide overlap.
+	var offset: Vector3 = (global_position - controller.player.global_position).slide(up_direction)
+	var clearance := SHORE_CLEAR if _making_room else SHORE_SPACE
+	_making_room = offset.length_squared() <= clearance * clearance
+	return _making_room
 
 func _make_room(activity: String) -> Dictionary:
 	var away: Vector3 = (global_position - controller.player.global_position).slide(up_direction)
