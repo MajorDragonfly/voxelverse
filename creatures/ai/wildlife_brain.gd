@@ -50,6 +50,7 @@ var _has_support := false
 var _sensed_neighbors: Array[Node3D] = []
 var _sensed_carcasses: Array[Node3D] = []
 var _visible_nestmates: Array[Node3D] = []
+var _food_visitor: Node3D
 
 func _ready() -> void:
 	super._ready()
@@ -299,7 +300,21 @@ func _begin_return() -> void:
 	_target = null
 	_chase_time = 0.0
 
+## A resident can show food during an approach. This is a steering cue only.
+## Feeding, trust and ownership still require a separate, saved offer.
+func notice_food_from(handler: Node3D) -> void:
+	if _food_visitor == handler: return
+	_food_visitor = handler
+	_steer_remaining = 0.0
+
 func _desired_heading() -> Vector3:
+	if is_instance_valid(_food_visitor) and _intent in ["rest", "wander", "herd"] \
+			and _memory <= 0.0 and _threat_timer <= 0.0 and _cooldown <= 0.0 and not _returning \
+			and (_flat_distance(_food_visitor.global_position, _anchor) <= territory_radius \
+				or _flat_distance(global_position, _anchor) < territory_radius - 1.5):
+		# At the territory edge, a resident inside can coax the animal back in.
+		var toward := (_food_visitor.global_position - global_position).slide(up_direction)
+		return toward.normalized() if toward.length() > 2.6 else Vector3.ZERO
 	if _intent in ["rest", "alert", "social", "watch"]:
 		return Vector3.ZERO
 	if _intent == "wander":

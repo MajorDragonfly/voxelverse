@@ -130,6 +130,25 @@ func _run() -> void:
 	await _frames(10)
 	var handler: String = tribe.village()["members"][0]["id"]
 	tribe.select_member(handler)
+	var animal_id: String = identity["object_id"]
+	var food_before: int = tribe.village().stock.food
+	var origin: Vector3 = animal.global_position
+	var tabs: TabContainer = tribe.panel._tabs
+	var previous_tab: int = tabs.current_tab
+	tabs.current_tab = tabs.get_tab_idx_from_control(d2.controls)
+	d2.controls.refresh()
+	d2.controls.targets.select(d2.controls._ids.find(animal_id))
+	d2.controls.buttons.approach.pressed.emit()
+	d2.controls.refresh()
+	_expect(d2.showing_food_to(animal_id) and d2.controls.detail.text.ends_with(" m"), "Approach did not display distance to the chosen wild animal")
+	_expect(animal.global_position == origin and d2.controller.record(animal_id).is_empty() and tribe.village().stock.food == food_before,
+		"Showing food moved, reserved or fed the animal before the first offer")
+	_expect(tribe.issue_order("wait"), "Could not interrupt the handler's approach")
+	for frame in range(60):
+		await _frames(1)
+		if not d2.showing_food_to(animal_id): break
+	_expect(not d2.showing_food_to(animal_id) and animal._food_visitor == null, "Interrupted approach still attracted the animal")
+	tabs.current_tab = previous_tab
 	# Controlled initial condition: the real spawned animal stays still during
 	# village/food preparation and the handler's approach. Release its real AI
 	# before feeding; no body, position, stock or route is synthesized.
