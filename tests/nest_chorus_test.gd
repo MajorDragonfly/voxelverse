@@ -3,6 +3,7 @@ extends "res://tests/home_group_test.gd"
 ## and an independent process reading the same campaign. No display is needed.
 const PATH = "user://nest_chorus_test.json"
 const Songbook = preload("res://core/progression/nest_songbook.gd")
+const Text = preload("res://core/localization/ui_text.gd")
 var service: Node
 var behavior: Node
 var choir: RefCounted
@@ -15,6 +16,10 @@ func _run() -> void:
 	saves.autosave_enabled = false
 	saves._loaded_once = true
 	saves.save_path = PATH
+	if "--next-song-restart" in OS.get_cmdline_user_args():
+		await _resume_partial_book()
+		_finish()
+		return
 	if "--homecoming-restart" in OS.get_cmdline_user_args():
 		_expect(saves.load_now(), "Restart rejected the unmastered chorus")
 		var loaded := preload("res://creatures/behavior/nest_chorus.gd").new()
@@ -57,6 +62,7 @@ func _run() -> void:
 	_finish()
 
 func _meet(index: int) -> void:
+	root.get_node("LocaleManager")._apply("en" if index == 1 else "de")
 	var animal: CharacterBody3D = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
 	var seed: int = [64,11,45][index]
 	animal.configure(2771337 + seed,seed,Vector2i.ZERO,"forager")
@@ -66,11 +72,15 @@ func _meet(index: int) -> void:
 	if index > 0: animal.set_physics_process(false)
 	player._gameplay_camera.look_at(animal.global_position + Vector3.UP*0.56)
 	await _frames(3)
+	behavior._call_left = 0.0
 	if index == 0:
 		behavior._invitation_left = 0.0
 		_expect(behavior._can_invite(), "First call remained undiscoverable")
-		var before := player.global_position.distance_to(animal.global_position)
-		_expect(behavior.call_animal(), "Ordinary forager did not answer the 12 m call")
+	var before := player.global_position.distance_to(animal.global_position)
+	messages.clear()
+	_expect(behavior.call_animal(), "Ordinary forager did not answer the call")
+	_expect(messages.has(Text.text("AW_LISTEN")), "Call feedback in the wrong language")
+	if index == 0:
 		messages.clear()
 		behavior.sing_to(behavior.find_target())
 		_expect(not messages.is_empty() and messages.back().contains("3 m") and not behavior.echo_game.playing(), "Out-of-reach V did not explain how to sing")
@@ -88,9 +98,12 @@ func _meet(index: int) -> void:
 	social.set_process(false)
 	for step in 3:
 		_expect(behavior.find_target() == animal, "Could not target animal after approaching")
+		messages.clear()
 		behavior.sing_to(behavior.find_target())
 		if _echo().is_empty(): break
 		_expect(social.social_status().step == step+1, "Trust did not advance")
+		var line := Text.text("CHORUS_FRIEND") if step == 2 else Text.format_text("ENCOUNTER_PROMPT_TRUST", {"amount": roundi(social.entry().trust)})
+		_expect(not messages.is_empty() and messages.back().contains(line), "Wrong trust or friendship feedback: " + str(messages))
 		social._process(3.0)
 	_expect(social.entry().relation == "ally" and service.nest_songs.size() == index, "Wild challenge unlocked a duet")
 	if index == 0:
@@ -99,8 +112,11 @@ func _meet(index: int) -> void:
 		_echo()
 		saves.save_path = PATH
 		_expect(service.nest_songs.is_empty(), "Failed save fabricated a song")
+	messages.clear()
 	behavior.sing_to(animal)
 	var learned := _echo()
+	var title := Text.text("CHORUS_" + Songbook.SONGS[index])
+	_expect(messages.has(Text.format_text("CHORUS_LEARNED", {"song":title})), "Missing localized homecoming instruction")
 	_expect(service.nest_songs.size() == index+1 and service.nest_songs.back().tune == learned, "Duet did not keep this friend's notes")
 	behavior.sing_to(animal)
 	_echo()
@@ -140,9 +156,19 @@ func _homecoming() -> void:
 	var before: String = choir.hint()
 	_expect(not before.is_empty(), "Homecoming guidance expired before the first performance")
 	_expect(saves.save_now(), "Could not save an unmastered nest song")
+	_check_restart("--homecoming-restart")
+
+func _check_restart(mode: String) -> void:
+	var args := OS.get_cmdline_user_args()
+	var launch := PackedStringArray(["--headless"])
+	if "--restart-pack" in args:
+		launch.append_array(["--main-pack", args[args.find("--restart-pack") + 1]])
+	else:
+		launch.append_array(["--path", ProjectSettings.globalize_path("res://")])
+	launch.append_array(["--script", get_script().resource_path, "--", mode])
 	var output: Array = []
-	var code := OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--homecoming-restart"], output, true)
-	_expect(code == 0 and not str(output).contains("ERROR"), "Fresh process lost the homecoming objective " + str(output).right(550))
+	var code := OS.execute(OS.get_executable_path(), launch, output, true)
+	_expect(code == 0 and not str(output).contains("ERROR"), "Fresh process failed " + mode + " " + str(output).right(900))
 
 func _listen() -> void:
 	for tick in choir.tune.length()+1: choir.advance(1.05)
@@ -150,6 +176,29 @@ func _listen() -> void:
 
 func _reply() -> void:
 	for note in choir.tune: choir.reply(note == "1")
+
+func _resume_partial_book() -> void:
+	_expect(saves.load_now(), "Restart rejected a partially performed songbook")
+	root.get_node("LocaleManager")._apply("en")
+	await process_frame
+	_build_fixture()
+	await _frames(26)
+	player.set_process(true)
+	player.set_physics_process(true)
+	behavior = player.get_node("BehaviorController")
+	choir = behavior.chorus
+	var prior: Array = service.nest_songs.duplicate(true)
+	_expect(choir.active_song.is_empty() and choir.seconds == 0.0, "Restart restored a temporary effect")
+	_expect(behavior.start_chorus(), "Restart could not start a chorus at the home nest")
+	if choir.playing():
+		_expect(choir.slot == 1 and not choir.prompt().mastered and choir.prompt().song == Text.text("CHORUS_CALL"),
+			"Restart offered a mastered song instead of the next first performance: " + str(choir.prompt()))
+		choir.next_song()
+		choir.next_song()
+		_expect(choir.slot == 0 and choir.prompt().mastered, "Manual selection could not return to a mastered song")
+		choir.finish()
+	_expect(service.nest_songs == prior, "Choosing a song changed the saved book")
+	await _cleanup()
 
 func _perform() -> void:
 	_expect(not behavior.start_chorus(), "Song worked away from home")
@@ -184,12 +233,18 @@ func _perform() -> void:
 		if source != player: voices[source.member_id] = high)
 	var reach: float = behavior.call_distance()
 	for i in 3:
+		root.get_node("LocaleManager")._apply("en" if i == 1 else "de")
 		_expect(behavior.start_chorus(), "Song could not be replayed")
 		if not choir.playing(): return
-		if i > 0: choir.next_song()
+		_expect(choir.slot == i, "Did not offer the next unperformed song")
+		if choir.slot != i: return
 		_listen()
+		messages.clear()
 		_reply()
+		var title := Text.text("CHORUS_" + Songbook.SONGS[i])
+		_expect(messages.has(Text.format_text("CHORUS_PLAYED", {"song":title})), "Missing localized performance feedback")
 		_expect(service.nest_songs[i].mastered and choir.active_song == Songbook.SONGS[i] and choir.seconds == 120.0, "Wrong effect or duration")
+		if i == 0: _check_restart("--next-song-restart")
 		behavior.stamina = behavior.MAX_STAMINA
 		behavior.sprint_factor(1.0, true)
 		_expect(is_equal_approx(behavior.stamina,87.4 if i == 0 else 79.0), "Wind effect stacked or missing")
@@ -210,9 +265,7 @@ func _restart() -> void:
 	_listen()
 	_reply()
 	_expect(not choir.active_song.is_empty() and prior == service.nest_songs, "Replay changed durable progress")
-	var output: Array = []
-	var code := OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--chorus-restart"], output, true)
-	_expect(code == 0 and not str(output).contains("ERROR"), "Fresh process lost songs " + str(output).right(550))
+	_check_restart("--chorus-restart")
 	_expect(saves.load_now() and service.nest_songs == prior and not choir.playing() and choir.active_song.is_empty(), "Reload changed a song or kept a buff")
 	var old: Dictionary = service.export_state()
 	old.erase("nest_songbook")

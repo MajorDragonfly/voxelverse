@@ -64,11 +64,14 @@ func friend_hint(animal: Node3D) -> String:
 		return Text.format_text("CHORUS_KNOWN", {"song":_title(index)})
 	return Text.text("CHORUS_DUET") if service.nest_songs.size() < Book.SONGS.size() else ""
 
+func _first_unplayed_slot() -> int:
+	for index in service.nest_songs.size():
+		if not service.nest_songs[index].mastered:
+			return index
+	return -1
+
 func needs_first_performance() -> bool:
-	for song: Dictionary in service.nest_songs:
-		if not bool(song.get("mastered", false)):
-			return true
-	return false
+	return _first_unplayed_slot() >= 0
 
 
 func _group() -> Node:
@@ -98,6 +101,11 @@ func begin() -> bool:
 		return false
 	_home = _group()
 	slot = clampi(slot, 0, service.nest_songs.size()-1)
+	# Keep a newly learned duet selected. After a performance or reload, prefer
+	# an unfinished song over a replay. C still cycles through the whole book.
+	if service.nest_songs[slot].mastered:
+		var pending := _first_unplayed_slot()
+		if pending >= 0: slot = pending
 	tune = service.nest_songs[slot].tune
 	for member: Dictionary in _home.group_state().members:
 		var actor: Node3D = _home.actors.get(member.id)

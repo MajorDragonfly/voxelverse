@@ -6,6 +6,8 @@ const Text = preload("res://core/localization/ui_text.gd")
 const Play = preload("res://creatures/ai/wildlife_play_session.gd")
 const Steering = preload("res://creatures/ai/wildlife_steering.gd")
 const Shore = preload("res://creatures/ai/shore_water_search.gd")
+const SHORE_SPACE := 1.15
+const SHORE_CLEAR := 1.5
 const ACTIVITY_KEYS := {"defending": "LIVING_DEFENDING", "assisting": "LIVING_ASSISTING",
 	"meal": "HOME_EATING", "decline": "HOME_SATED", "nest_drink": "LEAF_SIP",
 	"fill": "LEAF_FILL", "seeking_water": "LIVING_SEEKING_WATER", "drink": "LIVING_DRINKING",
@@ -50,6 +52,7 @@ var _water_trip_key := ""
 var _water_sip := 0.0
 var _leave_bank := false
 var _by_water := false
+var _making_room := false
 
 func play_key() -> String:
 	return member_id
@@ -89,7 +92,7 @@ func setup(owner_node: Node, member: Dictionary, blueprint: Dictionary, index: i
 		# remembered sample. Preserve those saved places while the player still
 		# waits there; a loaded return journey has already left this radius.
 		_by_water = finished_at_shore and global_position.distance_to(bank) <= Shore.REACH * 2.0 + 0.5 \
-			and controller.player.global_position.distance_to(bank) <= 1.0
+			and controller.player.global_position.distance_to(bank) <= Shore.REACH
 	social_memory.restore(member, member_id)
 	_animator = get_node("AdaptiveLocomotionAnimator")
 	_preview = _visual.get_node("BlueprintCreatureVisual")
@@ -214,6 +217,7 @@ func _interrupt_meal() -> void:
 func on_nest_order(order: String) -> void:
 	_leave_bank = false
 	_by_water = false
+	_making_room = false
 	_water_trip_key = ""
 	_seek_seconds = 0.0
 	# May run in the paused panel. Motion and voice start on a live tick.
@@ -289,6 +293,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 	if is_instance_valid(_enemy) and (_enemy.is_dead or _enemy.is_queued_for_deletion()): _enemy = null
 	_quiet = 0.0 if is_instance_valid(_enemy) else _quiet + delta
 	if is_instance_valid(_enemy): _interrupt_meal()
+	elif _water_sip > 0.0 and _crowded_at_water(): _interrupt_meal()
 	var meal := _animator.meal_action()
 	if not meal.is_empty():
 		var at_nest: bool = meal == "drink" and member.get("water_trip", {}).is_empty()
@@ -308,6 +313,7 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 		return normal
 	if is_instance_valid(_enemy) and member.order == "follow":
 		_by_water = false
+		_making_room = false
 		_stop_play("danger")
 		_food_source = null
 		var distance: float = global_position.distance_to(_enemy.global_position)
@@ -348,14 +354,17 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 			_seek_seconds = 0.0
 			controller.cancel_water_trip(member_id)
 			return normal
+		# A player can step into our place during a scoop. Keep the reservation,
+		# but step clear on loaded dry ground before starting the gesture again.
+		if _crowded_at_water(): return _make_room("seeking_water")
 		# Walk to our own place on wide banks before starting the gesture.
 		# If local avoidance obstructs the final approach, use only a position
 		# that independently passes the dry-floor, reach and visibility tests.
 		var at_bank := global_position.distance_to(_water_source.bank) < 0.95
 		# The bounded fallback helps around a small local obstacle, but must not
 		# let both companions finish at the player's feet or at the same point.
-		# Their authored shore targets remain the preferred, unconditional path.
-		var fallback_clear := _seek_seconds > 3.0 and _fallback_shore_clear()
+		var occupied: bool = controller.player.global_position.distance_to(_water_source.bank) < SHORE_SPACE
+		var fallback_clear := (occupied or _seek_seconds > 3.0) and _fallback_shore_clear()
 		if (at_bank or fallback_clear) and Shore.can_drink(self, provider, _water_source):
 			var action := "fill" if water.get("fetch", false) and State.hydration(member) >= State.DRINK_THRESHOLD else "drink"
 			if _animator.meal_action().is_empty():
@@ -370,15 +379,31 @@ func _activity(delta: float, member: Dictionary, target: Vector3) -> Dictionary:
 					_water_sip = 1.0
 			return _choice(global_position, false, action)
 		_water_sip = 0.0
+		# A sidestep can leave the water just out of reach. Walking straight
+		# back to an occupied bank would undo the clearance we just made.
+		# Follow the shore around the player first, then allow the usual
+		# approach on a narrow bank. Every step still needs safe ground.
+		if occupied and _seek_seconds < 3.0 and global_position.distance_to(_water_source.water) > Shore.REACH:
+			var offset: Vector3 = (global_position - controller.player.global_position).slide(up_direction)
+			if offset.length() <= SHORE_CLEAR + 0.15:
+				var tangent := up_direction.cross(offset).normalized()
+				var toward_water: Vector3 = _water_source.water - global_position
+				if tangent.dot(toward_water) < 0.0: tangent = -tangent
+				return _choice(global_position + tangent * 1.3, true, "seeking_water", 0.2)
 		return _choice(_water_source.bank, true, "seeking_water", 0.45)
 	_water_sip = 0.0
 	_water_trip_key = ""
 	_water_source = {}
 	_seek_seconds = 0.0
 	if _by_water and member.order == "follow":
-		if controller.player.velocity.slide(up_direction).length() < 0.36 and global_position.distance_to(controller.player.global_position) < 4.5:
+		var spring: Dictionary = controller.group_state().get("spring", {})
+		var player: CharacterBody3D = controller.player
+		var at_shore := not spring.is_empty() and player.global_position.distance_to(Space.resolve(self, spring.bank)) <= Shore.REACH
+		if at_shore and global_position.distance_to(player.global_position) < 4.5:
+			if _crowded_at_water(): return _make_room("near_player")
 			return _choice(global_position, false, "near_player")
 		_by_water = false
+	_making_room = false
 	if member.get("water_load", false):
 		_stop_play("water")
 		_food_source = null
@@ -431,9 +456,22 @@ func _choice(target: Vector3, move: bool, activity: String, stop: float = 1.1) -
 	return {"target": target, "move": move, "idle": activity, "moving": activity, "stop_distance": stop,
 		"speed": 1.5 if activity.begins_with("play_") else move_speed}
 
+func _crowded_at_water() -> bool:
+	# Finish a sidestep before lifting the leaf again. Stopping at the exact
+	# trigger distance leaves no room for one more step as the player settles.
+	# Use ground-plane separation so a height difference cannot hide overlap.
+	var offset: Vector3 = (global_position - controller.player.global_position).slide(up_direction)
+	var clearance := SHORE_CLEAR if _making_room else SHORE_SPACE
+	_making_room = offset.length_squared() <= clearance * clearance
+	return _making_room
+
+func _make_room(activity: String) -> Dictionary:
+	var away: Vector3 = (global_position - controller.player.global_position).slide(up_direction)
+	if away.length_squared() < 0.001: away = global_basis.x * _turn_sign
+	# The normal companion steering still checks the floor, slope and obstacles.
+	return _choice(global_position + away.normalized() * 1.3, true, activity, 0.2)
+
 func _fallback_shore_clear() -> bool:
-	if global_position.distance_to(controller.player.global_position) <= 1.15:
-		return false
 	for other: Node in controller.actors.values():
 		if other == self or not is_instance_valid(other) or other.is_queued_for_deletion():
 			continue
