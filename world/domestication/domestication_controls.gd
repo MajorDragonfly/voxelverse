@@ -92,6 +92,7 @@ func refresh() -> void:
 	var owned: bool = record.get("status") == "tamed"
 	var handler: String = trip.resident_id if active else runtime.chosen_handler()
 	var selected: Dictionary = runtime.tribe.member_record(handler)
+	var loaded: bool = not active and not owned and not _ids.is_empty() and runtime.carrying_goods()
 	var prefix := Text.format_text("RIDE_HANDLER",{"name":selected.get("name",Text.text("RIDE_PICK"))})
 	if not record.is_empty() and not active:
 		prefix += "   ·   " + Text.format_text("RIDE_TRUST",{"amount":roundi(record.trust)}) + "   ·   " + Text.text(ORDERS[record.order])
@@ -103,6 +104,7 @@ func refresh() -> void:
 		note = Text.format_text("RIDE_STATE",{"name":selected.name,"phase":Text.text(phase),"meters":ceili(meters)})
 	elif owned and reason != "": note = Text.text(reason)
 	elif owned and (note.is_empty() or note == Text.text("RIDE_AIM")): note = Text.text("RIDE_READY")
+	elif loaded: note = Text.text("NEIGHBOR_CARRIERS_BUSY")
 	elif not owned:
 		var approach: Dictionary = runtime.approach_hint(selected_id())
 		if not approach.is_empty(): note = Text.text(approach.key) + " · %.1f m" % approach.meters
@@ -111,6 +113,9 @@ func refresh() -> void:
 		var button: Button = buttons[key]
 		button.text = Text.text(button.get_meta("key"))
 		button.disabled = not runtime.is_active() or _ids.is_empty()
+		if key in ["approach", "offer"]:
+			button.disabled = button.disabled or loaded
+			button.tooltip_text = note if loaded else ""
 		if active:
 			button.visible = key in ["stop_ride","camera"]
 			if key == "camera" and riding.following: button.text = Text.text("RIDE_FREE")
