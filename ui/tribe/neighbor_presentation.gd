@@ -53,7 +53,8 @@ static func result_text(outcome: Dictionary) -> String:
 static func detail_text(facts: Dictionary) -> String:
 	if not facts.get("known", false):
 		return Text.text("NEIGHBOR_EMPTY")
-	var detail: String = Text.format_text("NEIGHBOR_DETAIL", {
+	var delivering: bool = facts.status in ["offered", "active"]
+	var detail: String = Text.format_text("NEIGHBOR_AID_PROGRESS" if delivering else "NEIGHBOR_DETAIL", {
 		"name": facts.name, "residents": facts.residents,
 		"status": Text.text(STATUS_KEYS.get(facts.status, "NEIGHBOR_UNKNOWN_RESULT")),
 		"food": int(facts.received.food), "food_required": int(facts.required.food),
@@ -66,3 +67,24 @@ static func detail_text(facts: Dictionary) -> String:
 			status_key = {"outbound": "NEIGHBOR_WOOD_OUTBOUND", "inbound": "NEIGHBOR_WOOD_INBOUND", "return_food": "NEIGHBOR_WOOD_RETURN", "completed": "NEIGHBOR_WOOD_COMPLETED", "cancelled": "NEIGHBOR_WOOD_CANCELLED"}.get(trade.leg, "NEIGHBOR_TRADE_INVALID")
 		detail += "\n" + Text.format_text("NEIGHBOR_TRADE_DETAIL", {"food": trade.food, "wood": trade.wood, "exchanges": trade.exchanges, "status": Text.text(status_key)})
 	return detail
+
+static func carrier_group(delivery: Dictionary) -> String:
+	if not delivery.stopped.is_empty(): return "stopped"
+	if not delivery.blocked.is_empty(): return "blocked"
+	return "carriers"
+
+static func carrier_action(delivery: Dictionary) -> String:
+	var group := carrier_group(delivery)
+	var key: String = {"carriers": "NEIGHBOR_AID_SELECT", "stopped": "NEIGHBOR_AID_SELECT_STOP",
+		"blocked": "NEIGHBOR_AID_SELECT_BLOCK"}[group]
+	return Text.format_text(key, {"count": delivery[group].size()})
+
+static func delivery_hint(delivery: Dictionary) -> String:
+	if not delivery.stopped.is_empty(): return Text.text("NEIGHBOR_AID_STOP")
+	if not delivery.blocked.is_empty(): return Text.text("NEIGHBOR_AID_BLOCK")
+	if delivery.returning > 0:
+		return Text.format_text("NEIGHBOR_AID_BACK", delivery)
+	if delivery.missing.food > 0 or delivery.missing.wood > 0:
+		return Text.format_text("NEIGHBOR_AID_STOCK", {"food": delivery.missing.food,
+			"wood": delivery.missing.wood, "reserve": delivery.reserve})
+	return Text.format_text("NEIGHBOR_AID_TEAM" if delivery.carriers.is_empty() else "NEIGHBOR_AID_ROUTE", delivery)

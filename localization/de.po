@@ -1069,6 +1069,39 @@ msgstr "Mindestens zwei freie Bewohner liefern aus dem eigenen Lager. Sechs Nahr
 msgid "NEIGHBOR_EMPTY"
 msgstr "Nachbarstämme gehören deiner Spezies an und haben eigene Bewohner und Vorräte. Suche einen erreichbaren Kontakt in der geladenen Dorfumgebung."
 
+msgid "NEIGHBOR_AID_PROGRESS"
+msgstr "{name} · {residents} Bewohner · {status}\nGeliefert   Nahrung {food} / {food_required} · Holz {wood} / {wood_required}"
+
+msgid "NEIGHBOR_AID_CARGO"
+msgstr "Bei den Trägern   Nahrung {food} · Holz {wood}"
+
+msgid "NEIGHBOR_AID_SELECT"
+msgstr "Träger wählen ({count})"
+
+msgid "NEIGHBOR_AID_SELECT_STOP"
+msgstr "Gestoppte wählen ({count})"
+
+msgid "NEIGHBOR_AID_SELECT_BLOCK"
+msgstr "Blockierte wählen ({count})"
+
+msgid "NEIGHBOR_AID_STOP"
+msgstr "Gestoppte Träger wählen und unter „Aufträge“ fortsetzen."
+
+msgid "NEIGHBOR_AID_BLOCK"
+msgstr "Weg versperrt. Prüfe den Weg zwischen den Lagern."
+
+msgid "NEIGHBOR_AID_BACK"
+msgstr "Auf dem Rückweg ins eigene Lager · Fracht {returning}"
+
+msgid "NEIGHBOR_AID_STOCK"
+msgstr "Noch sammeln   Nahrung {food} · Holz {wood}   |   Reserve {reserve} Nahrung"
+
+msgid "NEIGHBOR_AID_TEAM"
+msgstr "Wähle mindestens zwei freie Bewohner. {reserve} Nahrung bleiben im Dorf."
+
+msgid "NEIGHBOR_AID_ROUTE"
+msgstr "Lieferung läuft. {reserve} Nahrung bleiben im Dorf."
+
 msgid "NEIGHBOR_DETAIL"
 msgstr "{name} · Deine Spezies, eigene Fraktion · {residents} Bewohner\n{status}\nNahrung {food} / {food_required} · Holz {wood} / {wood_required}\nMitwirkende {contributors} · Unterkunft {shelter} %"
 

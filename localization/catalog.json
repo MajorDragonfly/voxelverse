@@ -1785,6 +1785,61 @@
       "en": "Neighboring tribes belong to your species and have their own residents and supplies. Find a reachable camp near your village."
     },
     {
+      "key": "NEIGHBOR_AID_PROGRESS",
+      "de": "{name} · {residents} Bewohner · {status}\nGeliefert   Nahrung {food} / {food_required} · Holz {wood} / {wood_required}",
+      "en": "{name} · {residents} residents · {status}\nDelivered   Food {food} / {food_required} · Wood {wood} / {wood_required}"
+    },
+    {
+      "key": "NEIGHBOR_AID_CARGO",
+      "de": "Bei den Trägern   Nahrung {food} · Holz {wood}",
+      "en": "Carried   Food {food} · Wood {wood}"
+    },
+    {
+      "key": "NEIGHBOR_AID_SELECT",
+      "de": "Träger wählen ({count})",
+      "en": "Select carriers ({count})"
+    },
+    {
+      "key": "NEIGHBOR_AID_SELECT_STOP",
+      "de": "Gestoppte wählen ({count})",
+      "en": "Select stopped ({count})"
+    },
+    {
+      "key": "NEIGHBOR_AID_SELECT_BLOCK",
+      "de": "Blockierte wählen ({count})",
+      "en": "Select blocked ({count})"
+    },
+    {
+      "key": "NEIGHBOR_AID_STOP",
+      "de": "Gestoppte Träger wählen und unter „Aufträge“ fortsetzen.",
+      "en": "Select stopped carriers and resume them under Orders."
+    },
+    {
+      "key": "NEIGHBOR_AID_BLOCK",
+      "de": "Weg versperrt. Prüfe den Weg zwischen den Lagern.",
+      "en": "Route blocked. Check the path between the two stores."
+    },
+    {
+      "key": "NEIGHBOR_AID_BACK",
+      "de": "Auf dem Rückweg ins eigene Lager · Fracht {returning}",
+      "en": "Cargo returning to your stores · {returning}"
+    },
+    {
+      "key": "NEIGHBOR_AID_STOCK",
+      "de": "Noch sammeln   Nahrung {food} · Holz {wood}   |   Reserve {reserve} Nahrung",
+      "en": "Still to gather   Food {food} · Wood {wood}   |   Food reserve {reserve}"
+    },
+    {
+      "key": "NEIGHBOR_AID_TEAM",
+      "de": "Wähle mindestens zwei freie Bewohner. {reserve} Nahrung bleiben im Dorf.",
+      "en": "Select at least two free residents. Your village keeps {reserve} food."
+    },
+    {
+      "key": "NEIGHBOR_AID_ROUTE",
+      "de": "Lieferung läuft. {reserve} Nahrung bleiben im Dorf.",
+      "en": "Delivery in progress. Your village keeps {reserve} food."
+    },
+    {
       "key": "NEIGHBOR_DETAIL",
       "de": "{name} · Deine Spezies, eigene Fraktion · {residents} Bewohner\n{status}\nNahrung {food} / {food_required} · Holz {wood} / {wood_required}\nMitwirkende {contributors} · Unterkunft {shelter} %",
       "en": "{name} · Your species, separate faction · {residents} residents\n{status}\nFood {food} / {food_required} · Wood {wood} / {wood_required}\nContributors {contributors} · Shelter {shelter} %"
