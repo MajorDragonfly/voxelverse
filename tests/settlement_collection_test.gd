@@ -19,6 +19,7 @@ func _run() -> void:
 		_restart()
 		await _finish()
 		return
+	_helper_founds_outpost()
 	var fixture: Dictionary = _legacy()
 	var source: Dictionary = fixture.body
 	var campaign: Dictionary = fixture.campaign
@@ -115,6 +116,70 @@ func _run() -> void:
 	print(str(output))
 	# No physical route or region-paging claim is made by this model fixture.
 	await _finish()
+
+func _helper_founds_outpost() -> void:
+	const Neighbor = preload("res://world/tribe/neighbors/neighbor_state.gd")
+	var fixture := _legacy()
+	var body: Dictionary = fixture.body
+	var campaign: Dictionary = fixture.campaign
+	var village: Dictionary = body.tribe
+	var founder: Dictionary = village.members[1]
+	var id: String = founder.id
+	var point: Dictionary = Home.offset_place(village.anchor, Vector3(-11, 0, 0))
+	var neighbor := Neighbor.create(campaign, village, point, [Home.offset_place(point, Vector3(-1, 0, 1)), Home.offset_place(point, Vector3(1, 0, 1))])
+	body.tribal_neighbor = neighbor
+	village.deposits.food.remaining -= 12
+	village.deposits.wood.remaining -= 4
+	village.delivered += 16
+	village.stock.food = 12
+	village.stock.wood = 4
+	_expect(Neighbor.begin_result(neighbor, village, [village.members[0].id, id]).ok, "Could not start actual aid")
+	for member: Dictionary in village.members.slice(0, 2):
+		for unit in 5:
+			member.position = village.anchor.duplicate()
+			Neighbor.work(neighbor, village, member)
+			member.position = point.duplicate()
+			Neighbor.work(neighbor, village, member)
+		member.position = village.anchor.duplicate()
+		Neighbor.work(neighbor, village, member)
+	_expect(not Settlements.free_to_found(body, village, founder), "Unfinished agreement released its helper")
+	Neighbor.build(neighbor, neighbor.members[0].id, 24.0)
+	Neighbor.build(neighbor, neighbor.members[1].id, 0.1)
+	_expect(Neighbor.progress(neighbor).met and Neighbor.validate(neighbor, village, campaign).is_empty(), "Invalid completed aid")
+	_expect(Settlements.free_to_found(body, village, founder), "Past delivery treated as a live job")
+	var other: Dictionary = body.duplicate(true)
+	other.tribal_neighbor.aid.shipments[id] = {"leg": "collect", "resource": ""}
+	_expect(not Settlements.free_to_found(other, other.tribe, other.tribe.members[1]), "Unloaded collection leg lost its carrier")
+	other = body.duplicate(true)
+	other.tribal_neighbor.barter = {"carrier": id}
+	_expect(not Settlements.free_to_found(other, other.tribe, other.tribe.members[1]), "Trader was free to leave")
+	other = body.duplicate(true)
+	other.domesticated_animals.registry.animals["pet"] = {"handler_id": id}
+	_expect(not Settlements.free_to_found(other, other.tribe, other.tribe.members[1]), "Handler was free to leave")
+	var site: Dictionary = Home.offset_place(village.anchor, Vector3(16, 0, 0))
+	founder.position = site.duplicate()
+	founder.destination = site.duplicate()
+	_certify(body, campaign)
+	var snapshot: Dictionary = body.duplicate(true)
+	var split := Settlements.found(body, campaign, id, site, _sites(site))
+	_expect(split.ok and body == snapshot, "Real aid helper could not found without mutating the source: " + split.code + " " + str(split.get("detail", "")))
+	if not split.ok: return
+	campaign.bodies[body.id] = split.body
+	var origin := Settlements.village(split.body, village.id)
+	var outpost := Settlements.village(split.body, split.settlement_id)
+	_expect(Neighbor.resident(origin, id).is_empty() and outpost.members.size() == 1 and outpost.members[0].id == id, "Missing or duplicate founder")
+	_expect(split.body.tribal_neighbor == neighbor and Neighbor.validate(neighbor, origin, campaign).is_empty(), "Founding changed or invalidated completed aid")
+	var restored: Dictionary = JSON.parse_string(JSON.stringify(campaign))
+	_expect(Neighbor.validate(neighbor, origin, restored).is_empty(), "Reload lost the founder's contribution")
+	var forged := neighbor.duplicate(true)
+	forged.aid.carriers.erase(id)
+	forged.aid.carriers["wild-animal"] = 5
+	_expect(not Neighbor.validate(forged, origin, campaign).is_empty(), "Unknown contributor passed validation")
+	forged = neighbor.duplicate(true)
+	forged.aid.shipments[id] = {"leg": "collect", "resource": ""}
+	_expect(not Neighbor.validate(forged, origin, campaign).is_empty(), "Outpost resident could still carry home shipments")
+	restored.bodies[body.id].settlements.entries[split.settlement_id].village.members[0].faction_id = "foreign"
+	_expect(not Neighbor.validate(neighbor, origin, restored).is_empty(), "Foreign helper accepted")
 
 func _legacy() -> Dictionary:
 	var model := Campaign.new()
