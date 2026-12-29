@@ -31,6 +31,7 @@ func _run() -> void:
 	var data: Dictionary = tribe.village()
 	tribe.select_all()
 	var panel: Node = tribe.panel
+	_check_stale_break(tribe, data, panel)
 	panel.open_construction()
 	for frame in 5: await process_frame
 	_expect(panel._camp_plan.is_visible_in_tree() and not panel._housing_technology_status.visible and not panel._storage_technology_status.visible, "Early camp shows later technologies or lacks its guide")
@@ -241,6 +242,30 @@ func _run() -> void:
 			root.get_texture().get_image().save_png(directory.path_join("placement-sphere-free.png"))
 	if failures.is_empty(): print("TRIBAL_PREVIEW_WORLD_PASSED")
 	await _finish()
+
+func _check_stale_break(host: Node, data: Dictionary, panel: Node) -> void:
+	var members: Array = data.members
+	var stock: Dictionary = data.stock
+	data.members = members.duplicate(true)
+	data.stock = stock.duplicate()
+	data.stock.water = 1
+	for member: Dictionary in data.members: member.hydration = 90.0
+	var thirsty: Dictionary = data.members[1]
+	thirsty.hydration = 15.0
+	panel._collapsed = false
+	panel._tabs.current_tab = panel._tabs.get_tab_idx_from_control(panel._orders_page)
+	panel.refresh()
+	var button: Button = panel._waiting_buttons.drink
+	_expect(button.is_visible_in_tree() and not button.disabled and button.get_meta("residents") == [thirsty.id], "Missing break for the waiting resident")
+	button.button_down.emit()
+	thirsty.hydration = 90.0
+	data.members[2].hydration = 15.0
+	var original := data.duplicate(true)
+	button.pressed.emit()
+	_expect(data == original and button.get_meta("residents") == [data.members[2].id], "Stale button sent a different resident")
+	data.members = members
+	data.stock = stock
+	panel.refresh()
 
 func _click_camp(button: Button) -> void:
 	var center := button.get_global_rect().get_center()

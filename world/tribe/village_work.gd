@@ -70,6 +70,27 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 			before.husbandry[key] = data.husbandry[key].duplicate()
 	return before
 
+## An idle resident keeps the wait order until the player explicitly
+## requests a break. Do not promise portions already claimed by a trip.
+static func waiting_breaks(data: Dictionary, unavailable: Array) -> Dictionary:
+	var meals := int(data.stock.food) + int(data.stock.get("milk", 0)) + int(data.stock.get("eggs", 0))
+	var drinks := int(data.stock.water)
+	var hungry := []
+	var thirsty := []
+	for member: Dictionary in data.members:
+		if member.order == "feed" or member.stage == "meal": meals -= 1
+		if member.order == "drink" or member.stage == "drink": drinks -= 1
+		if member.id in unavailable or member.order != "wait" or member.stage != "outbound" or member.cargo != "": continue
+		if member.get("paused_order", "") != "" or member.get("care_pen_id", "") != "" or member.get("construction_id", "") != "": continue
+		if member.hunger < Economy.CARE_THRESHOLD: hungry.append(member)
+		if member.hydration < Economy.CARE_THRESHOLD: thirsty.append(member)
+	hungry.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.hunger < b.hunger)
+	thirsty.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.hydration < b.hydration)
+	var groups := {"feed": [], "drink": []}
+	for member: Dictionary in hungry.slice(0, maxi(0, meals)): groups.feed.append(member.id)
+	for member: Dictionary in thirsty.slice(0, maxi(0, drinks)): groups.drink.append(member.id)
+	return groups
+
 ## Use a normal needs detour on working residents. It leaves the gathering
 ## assignment, workplace and pending work in place until the resident returns.
 ## Idle participants use the existing one-off order and go back to waiting.

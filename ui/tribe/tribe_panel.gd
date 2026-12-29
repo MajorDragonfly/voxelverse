@@ -124,6 +124,9 @@ var _camp_beds: Label
 var _camp_growth: Label
 var _camp_breaks: HBoxContainer
 var _camp_break_buttons := {}
+var _waiting_breaks: HBoxContainer
+var _waiting_buttons := {}
+var _waiting_pressed := {}
 var _break_pressed := {}
 var _camp_switch: Button
 var _camp_village := ""
@@ -374,6 +377,20 @@ func _build() -> void:
 	orders.add_theme_constant_override("h_separation", 6)
 	orders.add_theme_constant_override("v_separation", 6)
 	_orders_page.add_child(orders)
+	_waiting_breaks = HBoxContainer.new()
+	_waiting_breaks.hide()
+	_orders_page.add_child(_waiting_breaks)
+	for kind: String in ["drink", "feed"]:
+		var button := Style.button("")
+		button.name = "WaitingBreak_" + kind
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		Symbols.apply(button, ORDER_SYMBOLS[kind], 18)
+		button.button_down.connect(func() -> void: _waiting_pressed[kind] = button.get_meta("residents", []).duplicate())
+		button.pressed.connect(_request_waiting_break.bind(kind))
+		_waiting_breaks.add_child(button)
+		_waiting_buttons[kind] = button
 	var builds := HFlowContainer.new()
 	_build_page.add_child(builds)
 	var care := HFlowContainer.new()
@@ -591,7 +608,7 @@ func _layout() -> void:
 	var fixed_height: float = _hud.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y
 	var available_height: float = maxf(0.0, viewport_size.y - 36.0 - fixed_height)
 	var scroll_budget := viewport_size.y * 0.36
-	if _tabs.get_current_tab_control() == _orders_page and font_scale <= 1.0 and hud_width >= 650.0:
+	if _tabs.get_current_tab_control() == _orders_page and not _waiting_breaks.visible and font_scale <= 1.0 and hud_width >= 650.0:
 		scroll_budget = _tabs.get_tab_bar().get_combined_minimum_size().y + _buttons.wood.get_combined_minimum_size().y + 3.0
 	# Scroll offsets are integer pixels. A fractional viewport height can leave
 	# the last button clipped at enlarged canvas scales after ensure_control_visible.
@@ -725,6 +742,32 @@ func _select_waiting() -> void:
 	if shown != _waiting_id or not _camp_need.is_visible_in_tree() or _camp_need.disabled: return
 	controller.select_member(shown)
 	_camp_provision.grab_focus()
+
+func _request_waiting_break(kind: String) -> void:
+	var button: Button = _waiting_buttons[kind]
+	var shown: Array = _waiting_pressed.get(kind, [])
+	_waiting_pressed.erase(kind)
+	if shown.is_empty() or not button.is_visible_in_tree() or button.disabled: return
+	controller.request_waiting_break(kind, shown)
+	_refresh_waiting_breaks(controller.village())
+
+func _refresh_waiting_breaks(data: Dictionary) -> void:
+	if _tabs.get_current_tab_control() != _orders_page: return
+	var groups: Dictionary = controller.waiting_breaks()
+	_waiting_breaks.visible = not groups.feed.is_empty() or not groups.drink.is_empty()
+	for kind: String in _waiting_buttons:
+		var button: Button = _waiting_buttons[kind]
+		var ids: Array = groups[kind]
+		button.set_meta("residents", ids)
+		button.visible = not ids.is_empty()
+		if not button.visible: continue
+		var names: PackedStringArray = []
+		for member: Dictionary in data.members:
+			if member.id in ids:
+				names.append(Presentation.resident_title(member, controller.actors.get(member.id) == controller.player))
+		button.disabled = controller.gathering_pending or get_tree().paused
+		button.text = Text.format_text("CAMP_IDLE_FEED" if kind == "feed" else "CAMP_IDLE_DRINK", {"count": ids.size()})
+		button.tooltip_text = ", ".join(names) + "\n" + Text.text("CAMP_IDLE_HINT")
 
 func _request_camp_break(kind: String) -> void:
 	var button: Button = _camp_break_buttons[kind]
@@ -1159,6 +1202,7 @@ func refresh() -> void:
 	_compact_title.tooltip_text = ""
 	if is_instance_valid(_path_controls): _path_controls.refresh(data)
 	if is_instance_valid(_plow_controls): _plow_controls.refresh()
+	_refresh_waiting_breaks(data)
 	_refresh_camp_plan(data)
 	var developed := int(get_node("/root/GameState").current_phase) >= 2
 	_housing_technology_status.visible = developed

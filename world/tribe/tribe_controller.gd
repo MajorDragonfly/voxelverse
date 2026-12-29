@@ -780,10 +780,34 @@ func request_camp_break(kind: String, expected: Array) -> bool:
 	if not camp_plan_available(data): return false
 	var supply: Dictionary = get_node("/root/ProgressionService").get_active_settlement_supply()
 	if expected != supply.care.get(kind, []): return false
+	return _commit_break(data, kind, expected)
+
+func waiting_breaks() -> Dictionary:
+	var data := village()
+	var unavailable := []
+	var neighbor: Dictionary = body().get("tribal_neighbor", {})
+	for member: Dictionary in data.members:
+		if member.order != "wait": continue
+		if not _can_take_break(data, member.id) or neighbor.get("barter", {}).get("carrier") == member.id:
+			unavailable.append(member.id)
+	for animal: Dictionary in body().get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
+		var id: String = animal.get("pending", {}).get("actor_id", "")
+		if not id.is_empty(): unavailable.append(id)
+	return Work.waiting_breaks(data, unavailable)
+
+func request_waiting_break(kind: String, expected: Array) -> bool:
+	if not is_active() or gathering_pending or kind not in ["drink", "feed"] or expected.is_empty(): return false
+	if expected != waiting_breaks()[kind]: return false
+	return _commit_break(village(), kind, expected)
+
+func _can_take_break(data: Dictionary, id: String) -> bool:
+	if not actors.has(id) or SiteTransport.bound(body(), id) or Model.Ride.owns(data, id) or LocalPath.bound(data, id): return false
+	if Model.Field.PlowBinding.bound(data, id) or Model.Equipment.bound(data, id): return false
+	return not body().get("tribal_neighbor", {}).get("aid", {}).get("shipments", {}).has(id)
+
+func _commit_break(data: Dictionary, kind: String, expected: Array) -> bool:
 	for id: String in expected:
-		if not actors.has(id) or SiteTransport.bound(body(), id) or Model.Ride.owns(data, id) or LocalPath.bound(data, id): return false
-		if Model.Field.PlowBinding.bound(data, id) or Model.Equipment.bound(data, id): return false
-		if body().get("tribal_neighbor", {}).get("aid", {}).get("shipments", {}).has(id): return false
+		if not _can_take_break(data, id): return false
 	var started := Time.get_ticks_usec()
 	last_order_metrics = {"order": kind, "ok": false, "committed": false}
 	var before := data.duplicate(true)

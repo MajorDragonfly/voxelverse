@@ -3728,6 +3728,21 @@
       "en": "{name} is hungry"
     },
     {
+      "key": "CAMP_IDLE_FEED",
+      "de": "Hunger · {count} zum Essen schicken",
+      "en": "Hungry · Send {count} to eat"
+    },
+    {
+      "key": "CAMP_IDLE_DRINK",
+      "de": "Durst · {count} zum Trinken schicken",
+      "en": "Thirsty · Send {count} to drink"
+    },
+    {
+      "key": "CAMP_IDLE_HINT",
+      "de": "Diese Wartenden gehen zum Lager und nehmen je eine Portion. Danach warten sie dort.",
+      "en": "These idle residents go to the store, take one portion each and wait there."
+    },
+    {
       "key": "CAMP_MEAL_BREAK",
       "de": "Zum Essen schicken · {count}",
       "en": "Send for a meal · {count}"
