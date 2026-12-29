@@ -4278,6 +4278,56 @@
       "en": "Assign the trade. Deliveries count once the workplace has produced fresh supplies."
     },
     {
+      "key": "TRADE_NEXT",
+      "de": "Beruf gemeistert. Wähle einen anderen Beruf und weise ihn einem zweiten Bewohner zu.",
+      "en": "Trade complete. Choose another trade and assign it to a second resident."
+    },
+    {
+      "key": "TRADE_SITE",
+      "de": "Arbeitsplatz vorbereiten · {site}",
+      "en": "Prepare a workplace · {site}"
+    },
+    {
+      "key": "TRADE_RESUME",
+      "de": "Anderer Auftrag oder Pause. Wähle den Bewohner und dann „Beruf fortsetzen“.",
+      "en": "Different order or paused. Select the resident, then choose “Resume profession”."
+    },
+    {
+      "key": "TRADE_ROUTE",
+      "de": "Weg blockiert. Prüfe den Zugang zum Arbeitsplatz und zum Lager.",
+      "en": "Route blocked. Check the paths to the workplace and storage."
+    },
+    {
+      "key": "TRADE_STOCK",
+      "de": "Lagerziel erreicht. Nach Verbrauch geht die Arbeit automatisch weiter.",
+      "en": "Stock target reached. Work resumes as supplies are used."
+    },
+    {
+      "key": "TRADE_CLEAR",
+      "de": "Noch {count} × {resource} abholen, damit am Arbeitsplatz Nachschub entstehen kann.",
+      "en": "Collect {count} more units of {resource} to make room for fresh supplies."
+    },
+    {
+      "key": "TRADE_YIELD",
+      "de": "Erster Nachschub in {seconds} Spielsekunden. Ab dann zählen neu abgeholte Lieferungen.",
+      "en": "First refill in {seconds} game seconds. Deliveries picked up from then on count."
+    },
+    {
+      "key": "TRADE_WORKING",
+      "de": "Beruf aktiv. Jede neue Lieferung zählt bei der Ankunft im Lager.",
+      "en": "Trade active. Each new delivery counts when it reaches storage."
+    },
+    {
+      "key": "TRADE_RETURN",
+      "de": "Fracht unterwegs. Lieferungen aus erneuerbaren Quellen zählen bei der Ankunft im Lager.",
+      "en": "Cargo in transit. Deliveries from renewable sources count when they reach storage."
+    },
+    {
+      "key": "TRADE_WAIT",
+      "de": "Warte auf Nachschub aus Garten oder Brunnen.",
+      "en": "Waiting for fresh supplies from the garden or well."
+    },
+    {
       "key": "TRADE_DONE",
       "de": "Zwei Bewohner haben zusammen zwei Berufe gemeistert.",
       "en": "Your residents have completed two trades together."

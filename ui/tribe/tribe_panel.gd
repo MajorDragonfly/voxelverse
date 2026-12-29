@@ -773,10 +773,54 @@ func _refresh_trade(data: Dictionary) -> void:
 	var step := Housing.camp_order(data, site, Model.order_costs(data)) if not site.is_empty() else {}
 	_trade_step.visible = not step.is_empty()
 	_trade_order = _show_plan_step(_trade_step, data, step) if _trade_step.visible else ""
-	var help := "TRADE_RENEWABLE"
-	if progress.met: help = "TRADE_DONE"
-	elif int(progress.completed) >= 2: help = "TRADE_SECOND_WORKER"
-	_trade_hint.text = summary + "\n" + Text.text(help)
+	_trade_hint.text = summary + "\n" + _trade_advice(data, job, progress)
+
+func _trade_advice(data: Dictionary, job: String, progress: Dictionary) -> String:
+	if progress.met: return Text.text("TRADE_DONE")
+	if int(progress.completed) >= 2: return Text.text("TRADE_SECOND_WORKER")
+	if int(progress.deliveries[job]) >= 3: return Text.text("TRADE_NEXT")
+	var site := _trade_site(data, job)
+	if not site.is_empty() and not data.economy.stations.has(site):
+		return Text.format_text("TRADE_SITE", {"site": Presentation.order_title(site)})
+	var assigned := false
+	var worker: Dictionary = {}
+	for member: Dictionary in data.members:
+		if member.profession != job: continue
+		assigned = true
+		if member.get("resource_area_id", "") != "" or member.get("resource_source_id", "") != "": continue
+		if member.order != Economy.JOB_ORDER[job] and not (member.order in EconomyProgress.JOBS[job] and member.get("workplace_id", "") != ""): continue
+		worker = member
+		if not member.blocked: break
+	if worker.is_empty(): return Text.text("TRADE_RESUME" if assigned else "TRADE_RENEWABLE")
+	if worker.blocked: return Text.text("TRADE_ROUTE")
+	# gather_kind can set a provider's next leg. A hint must never dispatch it.
+	var resource := Economy.gather_kind(data, worker.duplicate())
+	if resource.is_empty():
+		for kind: String in EconomyProgress.JOBS[job]:
+			if not Economy.at_target(data, worker, kind): return Text.text("TRADE_WAIT")
+	if resource.is_empty() or Economy.at_target(data, worker, resource):
+		return Text.text("TRADE_RETURN" if worker.cargo != "" else "TRADE_STOCK")
+	if resource == "food":
+		if int(data.grown) == 0:
+			var left := Economy.first_harvest_left(data)
+			if left > 0: return Text.format_text("CAMP_FIRST_HARVEST", {"count": left})
+			return Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili((Model.GROW_SECONDS - float(data.growth)) / Model.Field.growth_rate(data))})
+	elif int(data.economy.produced[resource]) == 0:
+		return _first_workplace_yield(data, resource)
+	return Text.text("TRADE_WORKING")
+
+func _first_workplace_yield(data: Dictionary, resource: String) -> String:
+	# A second site has its own clock but both contribute to the same receipt.
+	var remaining := int(data.deposits[resource].remaining)
+	var clock := float(data.economy.clocks[resource]) if remaining < Economy.CAPACITY else -1.0
+	var second := str(Economy.STATIONS.find_key(resource)) + ":2"
+	var extra: Dictionary = data.economy.stations.get(second, {})
+	if not extra.is_empty() and int(extra.remaining) < Economy.CAPACITY:
+		clock = maxf(clock, float(extra.clock))
+	if clock < 0:
+		return Text.format_text("TRADE_CLEAR", {"count": remaining - Economy.CAPACITY + 1, "resource": Presentation.resource_title(resource)})
+	var seconds := ceili(float(Economy.INTERVALS[resource]) - clock)
+	return Text.format_text("TRADE_YIELD", {"seconds": seconds})
 
 func _growth_hint(data: Dictionary) -> String:
 	var reason: String = controller.growth_blocker(data)

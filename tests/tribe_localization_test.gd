@@ -99,6 +99,7 @@ func _run() -> void:
 		_expect(panel._jobs.get_item_text(2) == ("Woodworker" if language == "en" else "Holzarbeiter"), "Profession not translated")
 		_expect(panel._job_assign.disabled and panel._job_resume.disabled and panel._trade_step.disabled, "Paused work page offered a command")
 		_expect(panel._jobs.get_item_text(2) in panel._trade_hint.text and "0/3" in panel._trade_hint.text, "No translated delivery target for the selected trade")
+		_trade_hints(panel, records.duplicate(true), language)
 		_expect(panel._stock.text.begins_with("Village storage" if language == "en" else "Lager am Dorfplatz"), "Storage heading not translated")
 		_expect(panel._stock.tooltip_text.begins_with("TRIBE" if language == "en" else "STAMM"), "Storage detail not translated")
 		_expect(panel._stock_labels.wood.text.begins_with("wood " if language == "en" else "Holz "), "Resource strip not translated")
@@ -160,6 +161,42 @@ func _run() -> void:
 	_expect(tribe.village().members.all(func(m: Dictionary) -> bool: return m.profession == "forester" and m.order == "wood"), "Translated profession action changed the wrong job ID")
 	await _cleanup()
 	_finish()
+
+func _trade_hints(panel: CanvasLayer, data: Dictionary, language: String) -> void:
+	var progress := {"completed": 0, "met": false, "deliveries": {"forester": 0, "provider": 0}}
+	var member: Dictionary = data.members[0]
+	member.cargo = ""
+	member.profession = "forester"
+	member.order = "wood"
+	member.blocked = false
+	data.economy.stations.forester = {"id": "test"}
+	data.deposits.wood.remaining = 10
+	var advice: String = panel._trade_advice(data, "forester", progress)
+	_expect(("3 more units of wood" if language == "en" else "3 × Holz") in advice, "Original stock hid the first refill requirement")
+	data.economy.stations["forester:2"] = {"id": "extra", "remaining": 0, "clock": 8.5}
+	_expect("4 " in panel._trade_advice(data, "forester", progress), "Ignored first refill from a second site")
+	data.economy.stations.erase("forester:2")
+	data.deposits.wood.remaining = 7
+	data.economy.clocks.wood = 5.2
+	advice = panel._trade_advice(data, "forester", progress)
+	_expect(("7 game seconds" if language == "en" else "7 Spielsekunden") in advice, "Incorrect renewal time")
+	data.economy.produced.wood = 1
+	_expect(panel._trade_advice(data, "forester", progress) == Presentation.Text.text("TRADE_WORKING"), "Already assigned worker asked to assign again")
+	data.stock.wood = 16
+	_expect(panel._trade_advice(data, "forester", progress) == Presentation.Text.text("TRADE_STOCK"), "Missed storage target")
+	member.order = "wait"
+	_expect(panel._trade_advice(data, "forester", progress) == Presentation.Text.text("TRADE_RESUME"), "Paused worker shown as producing")
+	progress.deliveries.forester = 3
+	_expect(panel._trade_advice(data, "forester", progress) == Presentation.Text.text("TRADE_NEXT"), "Missing second trade step")
+	member.profession = "provider"
+	member.order = "provision"
+	member.task = ""
+	data.garden = 1
+	data.economy.stations.well = {"id": "well"}
+	data.deposits.water.remaining = 1
+	var before := data.duplicate(true)
+	panel._trade_advice(data, "provider", progress)
+	_expect(data == before, "Reading the trade status selected a provider task")
 
 func _founding_dialog() -> void:
 	var panel: CanvasLayer = tribe.panel
