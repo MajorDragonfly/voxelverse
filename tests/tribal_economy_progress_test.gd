@@ -74,6 +74,7 @@ func _run() -> void:
 	model.observe_supply(village, body, campaign, 1, 180.0)
 	_expect(not model.economy_progress(village)["supply"]["met"], "Timer or stock alone fulfilled supply")
 	_check_breaks()
+	_check_waiting_breaks()
 	var clock: Dictionary = model.export_state()
 	for delta: float in [0.0, -1.0, NAN, INF]:
 		model.observe_supply(village, body, campaign, 1, delta)
@@ -126,6 +127,38 @@ func _run() -> void:
 	_expect(model.export_state()["schema"] == Tribal.SCHEMA and _evidence().is_empty() and model.export_state()["awards"] == legacy["awards"], "Migration lost points or invented economic work")
 	print(JSON.stringify({"test": "tribal_economy_progress", "passed": failures.is_empty(), "failures": failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_waiting_breaks() -> void:
+	var Work = preload("res://world/tribe/village_work.gd")
+	var local := village.duplicate(true)
+	var a: Dictionary = local.members[0]
+	var b: Dictionary = local.members[1]
+	var c: Dictionary = local.members[2]
+	for member: Dictionary in local.members:
+		member.merge({"order": "wait", "cargo": "", "stage": "outbound", "paused_order": "", "hunger": 40.0, "hydration": 40.0}, true)
+	a.hunger = 3.0
+	b.hydration = 2.0
+	c.order = "wood"
+	local.stock.merge({"water": 1, "food": 0, "milk": 0, "eggs": 1}, true)
+	var original := local.duplicate(true)
+	_expect(Work.waiting_breaks(local, []) == {"feed": [a.id], "drink": [b.id]} and local == original, "Idle care spent supplies or missed the most urgent needs")
+	_expect(Work.waiting_breaks(local, [a.id]) == {"feed": [b.id], "drink": [b.id]}, "Unavailable courier included")
+	b.paused_order = "wood"
+	a.cargo = "wood"
+	_expect(Work.waiting_breaks(local, []) == {"feed": [], "drink": []}, "Paused assignment or cargo was redirected")
+	b.paused_order = ""
+	a.cargo = ""
+	a.order = "drink"
+	c.stage = "meal"
+	_expect(Work.waiting_breaks(local, []) == {"feed": [], "drink": []}, "Promised a portion already in use")
+	a.position = local.anchor.duplicate()
+	Work.step(local, a, 0.1, 1.0, [])
+	_expect(a.order == "wait" and local.stock.water == 0 and a.hydration > 40.0, "The drink did not finish in one debited portion")
+	c.stage = "outbound"
+	Work.begin_care(local, "feed", [b.id])
+	b.position = local.anchor.duplicate()
+	Work.step(local, b, 0.1, 1.0, [])
+	_expect(b.order == "wait" and local.stock.eggs == 0 and b.hunger > 40.0 and c.order == "wood", "The waiting meal changed a worker or skipped the egg")
 
 func _check_breaks() -> void:
 	var Work = preload("res://world/tribe/village_work.gd")

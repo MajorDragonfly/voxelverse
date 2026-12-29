@@ -2235,6 +2235,15 @@ msgstr "{name} is waiting for a task"
 msgid "CAMP_NEED_FOOD"
 msgstr "{name} is hungry"
 
+msgid "CAMP_IDLE_FEED"
+msgstr "Hungry · Send {count} to eat"
+
+msgid "CAMP_IDLE_DRINK"
+msgstr "Thirsty · Send {count} to drink"
+
+msgid "CAMP_IDLE_HINT"
+msgstr "These idle residents go to the store, take one portion each and wait there."
+
 msgid "CAMP_MEAL_BREAK"
 msgstr "Send for a meal · {count}"
 
