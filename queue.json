@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 940,
+ "revision": 941,
  "paused": false,
- "intake_since_utc": "2026-12-29T09:20:32.000Z",
+ "intake_since_utc": "2026-12-29T09:32:03.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
    "head_sha": "56003dcebfa8e53b2201968b9d0c48b9bd4af40d",
    "pr": 382,
-   "checkpoint": "M4 · #382 mit Nahrung zeigen, Sichtprüfung und Abstand zum Tier. Sechs gezielte Prüfungen auf dem Branch und fünf am gemeinsamen Dorf bestanden, darunter zwei Pflugläufe. CI läuft. M6 · Win64 für den gemeinsamen Stand prüfen. Blockierte Essenspause beim Lauf aus dem Dorf untersuchen und vor M6-PR absichern. Anschließend den Weg zur Nachbarhilfe im gewachsenen Dorf testen.",
+   "checkpoint": "M4 · #382 Dashboard und Bilder bestanden, Godot und Export laufen. M6 · #389 mit echtem Dorfwachstum, Berufen und Mahlzeit beim Laufen. Je vier lokale Prüfungen auf dem Branch und am gemeinsamen Spielstand bestanden. M6 · Win64 mit Essenspause prüfen. Danach Futterbedarf und Hinweise zur Zähmung auf Basis von #389 separat verbessern. Arupoda gewinnt 19,44 je Portion, Orbisaur 25. Bei Pause wurde fälschlich ein laufender Ritt gemeldet. Nachbarhilfe im gewachsenen Dorf folgt.",
    "blocker": null,
-   "updated_at": "2026-12-29T09:20:32.000Z",
+   "updated_at": "2026-12-29T09:32:03.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -918,7 +918,7 @@
      "updated_at": "2026-12-23T15:46:15.545Z"
     }
    ],
-   "next_step": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #388 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
+   "next_step": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #389 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
    "stage_test_case": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
    "stage_testcase": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
    "common_integration": {
@@ -2150,8 +2150,8 @@
    "current_official_runs": [
     {"id":52488152499,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152499"},
     {"id":52488152466,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152466"},
-    {"id":52488152476,"name":"Environment render validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152476"},
-    {"id":52488152496,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"}
+    {"id":52488152496,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"},
+    {"id":52488152476,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152476"}
    ],
    "ci_failure_history": [
     {
@@ -2218,7 +2218,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "M6 · Win64 für den gemeinsamen Stand prüfen. Blockierte Essenspause beim Lauf aus dem Dorf untersuchen und vor M6-PR absichern. Anschließend den Weg zur Nachbarhilfe im gewachsenen Dorf testen.",
+   "next_playable_step": "M6 · Win64 mit Essenspause prüfen. Danach Futterbedarf und Hinweise zur Zähmung auf Basis von #389 separat verbessern. Arupoda gewinnt 19,44 je Portion, Orbisaur 25. Bei Pause wurde fälschlich ein laufender Ritt gemeldet. Nachbarhilfe im gewachsenen Dorf folgt.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2798,7 +2798,7 @@
     "checks": 52,
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
    },
-   "checks_observed_at": "2026-12-29T09:20:32.000Z",
+   "checks_observed_at": "2026-12-29T09:32:03.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -4120,7 +4120,7 @@
      {"name":"Project dashboard gate","id":152565699427,"app":15368,"head_sha":"33dec6675e4e976ce5a99e1bc365c15a766ecabd","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/49551206667/job/152565699427"}
     ]
    },
-   "worker_handoff": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #388 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
+   "worker_handoff": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #389 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
    "hud_studio": {
     "id": "HUD-STUDIO-20261215",
     "status": "done",
@@ -5242,8 +5242,8 @@
    "checks": [
     {"id":52488152499,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152499"},
     {"id":52488152466,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152466"},
-    {"id":52488152476,"name":"Environment render validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152476"},
-    {"id":52488152496,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"}
+    {"id":52488152496,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"},
+    {"id":52488152476,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152476"}
    ],
    "observed_at": "2026-12-28T23:25:01.000Z",
    "review_threads": 0,
@@ -6633,9 +6633,9 @@
     "goal": "Stärker unterscheidbare Tiere, weniger Begegnungen, seltene Alphas und sehr seltene furchteinflößende oder majestätische Bestien.",
     "acceptance": "Eigenständige Formen mit Anregungen aus beiden Stilreferenzen. Vergleich der Silhouetten und Häufigkeiten, Spiel- und Speicherproben und Win64-Testversion.",
     "status": "waiting_ci",
-    "updated_at": "2026-12-29T09:20:32.000Z",
+    "updated_at": "2026-12-29T09:32:03.000Z",
     "checkpoint": "Acht Windows-Tests für den neuen Merge-Tree bestanden, darunter Wanderherde mit Neustart, Kolonien, Formen, Jagd, Wasser und Artgenossen. CI gegen aktuelles main abwarten.",
-    "next_step": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #388 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
+    "next_step": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #389 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
     "local": "574bb3f9a27d0112e2ee067f95fba0584292897e",
     "head": "56003dcebfa8e53b2201968b9d0c48b9bd4af40d",
     "tree": "f1bca30db30f73f5e5ea9bebc50ceb91fa4c9f14",
@@ -6695,10 +6695,10 @@
     "official_gates": [
      {"id":52488152499,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152499"},
      {"id":52488152466,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152466"},
-     {"id":52488152476,"name":"Environment render validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152476"},
-     {"id":52488152496,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"}
+     {"id":52488152496,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152496"},
+     {"id":52488152476,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52488152476"}
     ],
-    "observed_at": "2026-12-29T09:20:32.000Z",
+    "observed_at": "2026-12-29T09:32:03.000Z",
     "delivery": {
      "windows": "Voxelverse-2026-12-27-Wildreiche-Win64.zip",
      "bytes": 47245422,
@@ -6771,7 +6771,7 @@
      "local_checks": {"engine":"4.6.3.stable.official.7d41c59c4","wildlife":11,"campaign":6,"pack":14,"image_pairs":60,"plan":354,"clean_tree":true,"note":"Reguläres Beenden erfolgreich. Beim zusätzlichen erzwungenen Abbruch bleibt die Menümusik in der alten und der neuen Version offen. Galeriedaten und Bedienlogik geprüft, keine Browser-Sichtprüfung."}
     },
     "basis_sha": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
-    "followup": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #388 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
+    "followup": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #389 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
     "windows_20261229": {
      "sha": "e8f5365c0b735c6f55b5f3391a9aeb85a4d4e797",
      "tree_sha": "780a989d5c55e3ea0f11aa149e7e0852c10c5e66",
@@ -7547,8 +7547,8 @@
     "branch": "agent/m6-growing-village-20261229",
     "basis_sha": "b3b725865484f23a35e8b92c795ff869fadc59e5",
     "base_branch": "agent/m5-first-supplies-20261229",
-    "head_sha": "b33a180633493a866dc952f3f0b50557bf2e8c89",
-    "tree_sha": "5d8aba7c8d46e78625f27239ee3c9703e402f02e",
+    "head_sha": "783c32b1781a6bc757b04f24c76f265aedf372c9",
+    "tree_sha": "68898029bbe2ded29252ba9fb5e9e9dcd01b24e7",
     "paths": [
      "tests/tribal_building_preview_world_test.gd",
      "ui/tribe/tribe_panel.gd",
@@ -7561,23 +7561,24 @@
      "tests/tribal_economy_progress_test.gd",
      "tests/tribe_localization_test.gd",
      "ui/epoch_research.gd",
-     "tests/int30_village_resume_probe.gd"
+     "tests/int30_village_resume_probe.gd",
+     "tests/tribal_age_supply_test.gd"
     ],
-    "observed_at": "2026-12-29T00:32:54.000Z",
-    "status": "prepared",
+    "observed_at": "2026-12-29T09:32:03.000Z",
+    "status": "waiting_ci",
     "goal": "Den Bauplan nach dem vierten Schlafplatz weiter nutzen. Zuzug, Sperren, Ankunft und Aufträge über Kaltstarts prüfen. Gemeinsames Limit für mehrere Siedlungen beachten.",
     "baseline": "Auf #388 aus dem versorgten Dorf mit 38 Nahrung, 12 Wasser und vier Holz zwei Hütten gebaut. Nach Neustart vierter eigener Bewohner, danach kein geführter Weg zur nächsten Hütte und kein Zuzugshinweis im Bauplan.",
     "local": {
-     "local": "5147cb58f967886acaaffab9b37995d536e3ccbd",
-     "tree": "5d8aba7c8d46e78625f27239ee3c9703e402f02e",
-     "tests": ["flint_tool_test","r32_21_resource_area_test","r33_05_local_sources_test"],
-     "checks": [{"name":"source_contracts","passed":true,"seconds":0.578,"log_sha256":"5daa3537e216fdce61a408fa5fb040189c1d3e5557547661ba940801c1da88a1","source_status":"unchanged"},{"name":"import","passed":true,"seconds":23.828,"log_sha256":"d2cf1908a494987c61a4ad88f638a257ac53caea48dc56e82dca890a0e9b6f71","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":8.046,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"flint_tool_test","passed":true,"seconds":11.312,"log_sha256":"8972f176edb8d728870ffc3342e4c79bb5db4f193169c6fec4dc8fcc5fd304e7","source_status":"unchanged"},{"name":"r32_21_resource_area_test","passed":true,"seconds":12.203,"log_sha256":"e6bc18e27e2a716762677e07b2bd948143a2c13546fb9826f66c4de1ec6b45fb","source_status":"unchanged"},{"name":"r33_05_local_sources_test","passed":true,"seconds":11.188,"log_sha256":"f68ef9d28c59989d3973de9ca1bf4d7ab644923b22e688be1af76c76481bec1c","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
-     "source_sha256": "80668aa1a2cd3b19120e989f85febe7b73412025008d5ad397d9c42744277db1",
+     "local": "44b2addf9bd10732e57f9fcc384f60acfefecbed",
+     "tree": "68898029bbe2ded29252ba9fb5e9e9dcd01b24e7",
+     "tests": ["village_navigation_budget_test","tribal_age_supply_test","village_work_observation_test","village_work_snapshot_test"],
+     "checks": [{"name":"source_contracts","passed":true,"seconds":0.359,"log_sha256":"5daa3537e216fdce61a408fa5fb040189c1d3e5557547661ba940801c1da88a1","source_status":"unchanged"},{"name":"import","passed":true,"seconds":17.344,"log_sha256":"b44e7ee583b47e74e5e4f59f3d0ede349a46aea56020c8e6efdbd072edab7933","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":5.156,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"village_navigation_budget_test","passed":true,"seconds":4.016,"log_sha256":"7e769de212aa7a16d205de1b9996b99e446798bf39fbdf5ff40f9d7c76c66548","source_status":"unchanged"},{"name":"tribal_age_supply_test","passed":true,"seconds":40.14,"log_sha256":"f5a0e8e8f555ec1adb36c0b15a351680030dcb5da1386043f9ea557cb3a3e892","source_status":"unchanged"},{"name":"village_work_observation_test","passed":true,"seconds":4.297,"log_sha256":"af3b1b16afdd2bd3b23c86e635a1df4cbd96c5744b4cf02187ed124f160b3f78","source_status":"unchanged"},{"name":"village_work_snapshot_test","passed":true,"seconds":7.25,"log_sha256":"d7d0c1eb86e281ddcf9d74917e9568a109f8954a2052e03a96c824f8a3ed9bf1","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+     "source_sha256": "946e446e4faf3bffc5ef03b49a732ad40e90454c8f8a8e9e3917dbad4d2ef758",
      "passed": true,
      "godot": "4.6.3.stable.official.7d41c59c4"
     },
-    "plan": "M6 · Win64 für den gemeinsamen Stand prüfen. Blockierte Essenspause beim Lauf aus dem Dorf untersuchen und vor M6-PR absichern. Anschließend den Weg zur Nachbarhilfe im gewachsenen Dorf testen.",
-    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests flint_tool_test r32_21_resource_area_test r33_05_local_sources_test",
+    "plan": "M6 · Win64 mit Essenspause prüfen. Danach Futterbedarf und Hinweise zur Zähmung auf Basis von #389 separat verbessern. Arupoda gewinnt 19,44 je Portion, Orbisaur 25. Bei Pause wurde fälschlich ein laufender Ritt gemeldet. Nachbarhilfe im gewachsenen Dorf folgt.",
+    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests village_navigation_budget_test tribal_age_supply_test village_work_observation_test village_work_snapshot_test",
     "preview": {
      "sha": "3bfec5bc70d9f3f5f49c13dccdd333007cd9cf06",
      "tree": "ce6552fa88482ce53caaf8be1d475d1cbc449f55",
@@ -7617,7 +7618,7 @@
      "roles": {"logs":[{"series":"trade-guide-gl","sha256":["e58f74ed970e12bbb09150f37ff21838a6846e4075874f309674510281fdb97b","dd9331c4253528629d8b4897998ae8620155c6c8d064b1b2ecf797c43ef39dfe","41c825b555ac63b41f2221f7ce31f57498c88512a843e927e87c3731145da51f"],"photos":22},{"series":"trades-pack","sha256":["aa73114e8b42891de653a0a874f61a0238e242dc7a573ed732026c7f39632f98","083a5b068fc45e22325657ab4e17976033b107c4b9bd12b4611300175042e829","014a0d5db29ceaf279109ccd3621fe647f7a5bc58ee89aab9b070e2a1898a746"],"photos":22}],"checks":"Getrennte Profile mit demselben gewachsenen Dorf. Über die Spieloberfläche Faserbeet und Forstplatz bauen, Berufe an Bewohner 6 und 5 vergeben. Mit Holz speichern. Nach Neustart erst zwei Abholungen bis Platz, dann 12 Spielsekunden bis neuem Holz. Je 3/3 durch zwei Bewohner. Zweiter Neustart ohne doppelte Belohnung. DE und EN im Spiel unter OpenGL und mit exportierter PCK unter Direct3D 12 auf RTX 4070 Ti."}
     },
     "trial": "OpenGL RTX 4070 Ti im Dorf aus dem vorherigen Durchlauf. Vierten Bewohner zweimal mit Enter erst ausgewählt und dann zur Versorgung eingeteilt. Zwei Gründer sammeln Material und errichten die dritte Hütte. Nach 14,5 Spielsekunden Zuzug pausiert und gespeichert. Kaltstart mit identischen vier Bewohnern, sechs Betten und laufendem Zuzug bestätigt.",
-    "open": "M6 · Win64 für den gemeinsamen Stand prüfen. Blockierte Essenspause beim Lauf aus dem Dorf untersuchen und vor M6-PR absichern. Anschließend den Weg zur Nachbarhilfe im gewachsenen Dorf testen.",
+    "open": "M6 · Win64 mit Essenspause prüfen. Danach Futterbedarf und Hinweise zur Zähmung auf Basis von #389 separat verbessern. Arupoda gewinnt 19,44 je Portion, Orbisaur 25. Bei Pause wurde fälschlich ein laufender Ritt gemeldet. Nachbarhilfe im gewachsenen Dorf folgt.",
     "housing": {
      "head_sha": "43fdbb2ba8c389cb213c61e9fe40f97d1348f4ce",
      "tree_sha": "3f24678013c9567060598b189fafcc160e6a5758",
@@ -7763,7 +7764,52 @@
       "godot": "4.6.3.stable.official.7d41c59c4"
      },
      "scope": "M6 und aktuelle Fassungen #382 bis #388. Gegenüber dem geprüften Berufswechsel nur die vier Dateien der Zugtierkorrektur ergänzt. Alle fünf integrierten Prüfungen bestanden, darunter der unveränderte Pflugtest.",
-     "witness": {"renderer":"OpenGL","scenario":"Sechs Einwohner. Wildes Orbisaur beim Dorf, 14,7 m bis zum ausgewählten Bewohner. Anzeige bei Pause DE/EN 1280×720 und 1920×1080 geprüft. Lager und Vertrauen unverändert. Nach dem Fortsetzen zunächst kein Füttern möglich.","log_sha256":"a13cd36f4492f7fc2306486c3242a17f1cda38712ef93bf7e03c2fb44fb5ef63","followup":"Neuer Lauf auf gleicher Kopie. Bewohner unterbricht ‚Zum Tier‘ zum Essen. Blockierter Zugang am Lager, zwei Einladungen verstrichen. Nach drittem regulären Auftrag erschien ‚Füttern‘, Abstand 1,8 m. Ursache an der Lagerposition separat prüfen.","trace_sha256":"56b5605721c1fb99873ebb9a929661bfb92a34f447ed87b5ea540a6f28ab9464"}
+     "witness": {"renderer":"OpenGL","scenario":"Sechs Einwohner. Wildes Orbisaur beim Dorf, 14,7 m bis zum ausgewählten Bewohner. Anzeige bei Pause DE/EN 1280×720 und 1920×1080 geprüft. Lager und Vertrauen unverändert. Nach dem Fortsetzen zunächst kein Füttern möglich.","log_sha256":"a13cd36f4492f7fc2306486c3242a17f1cda38712ef93bf7e03c2fb44fb5ef63","followup":"Neuer Lauf auf gleicher Kopie. Bewohner unterbricht ‚Zum Tier‘ zum Essen. Blockierter Zugang am Lager, zwei Einladungen verstrichen. Nach drittem regulären Auftrag erschien ‚Füttern‘, Abstand 1,8 m. Ursache an der Lagerposition separat prüfen.","trace_sha256":"56b5605721c1fb99873ebb9a929661bfb92a34f447ed87b5ea540a6f28ab9464"},
+     "win64": {
+      "commit": "c83102455bab713f2f98c8d7ef180873c7cb2b1c",
+      "tree": "a8875f43016bda5abb4225455c24706d9d57312e",
+      "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+      "pack": "5f1df52ea777c2f53ff977bf7af65b7a9c64de8f8fe6df7889cee50f6d0fcfbb",
+      "checks": [
+       {"name":"export","passed":true,"seconds":15.45,"exit_code":0,"marker":"","log_sha256":"ee28640b8a9b802e404ba1538b00544fff694ab59f1dafb12ef90f8fd121abd1","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"menu","passed":true,"seconds":4.47,"exit_code":0,"marker":"-main_menu.scn","log_sha256":"7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4","engine":"Voxelverse.exe"},
+       {"name":"input","passed":true,"seconds":12.08,"exit_code":0,"marker":"MENU_INPUT_PASSED","log_sha256":"209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba","engine":"Voxelverse.exe"},
+       {"name":"creature","passed":true,"seconds":19.61,"exit_code":0,"marker":"SPHERICAL_CREATURE_PASSED","log_sha256":"155e5bba9fcdcb426c8097169f5bf40e534e73a5704bf3fced4986c12c091c17","engine":"Voxelverse.exe"},
+       {"name":"water","passed":true,"seconds":39.91,"exit_code":0,"marker":"\"test\":\"home_group_water_world\"","log_sha256":"6403384b098c73480d9bed8412afd9fb5ab1eda955ddf740a1e4b1f27e177f05","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"nest","passed":true,"seconds":17.99,"exit_code":0,"marker":"\"passed\":true","log_sha256":"2a9765e1c488f3636a7c5d144db1829cbfad23b87426ce49553489a5466b7188","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"frontend","passed":true,"seconds":39.36,"exit_code":0,"marker":"FRONTEND_PASSED","log_sha256":"1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc","engine":"Voxelverse.exe"},
+       {"name":"planet","passed":true,"seconds":6.75,"exit_code":0,"marker":"PLANET_LAB_READY","log_sha256":"be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326","engine":"Voxelverse.exe"},
+       {"name":"tribe","passed":true,"seconds":22.89,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"tribe_restart","passed":true,"seconds":9.22,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12","engine":"Godot_v4.6.3-stable_win64_console.exe"}
+      ]
+     },
+     "meal": {
+      "head": "b33a180633493a866dc952f3f0b50557bf2e8c89",
+      "tree": "5d8aba7c8d46e78625f27239ee3c9703e402f02e",
+      "result": {"local":"5147cb58f967886acaaffab9b37995d536e3ccbd","tree":"5d8aba7c8d46e78625f27239ee3c9703e402f02e","tests":["flint_tool_test","r32_21_resource_area_test","r33_05_local_sources_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.578,"log_sha256":"5daa3537e216fdce61a408fa5fb040189c1d3e5557547661ba940801c1da88a1","source_status":"unchanged"},{"name":"import","passed":true,"seconds":23.828,"log_sha256":"d2cf1908a494987c61a4ad88f638a257ac53caea48dc56e82dca890a0e9b6f71","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":8.046,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"flint_tool_test","passed":true,"seconds":11.312,"log_sha256":"8972f176edb8d728870ffc3342e4c79bb5db4f193169c6fec4dc8fcc5fd304e7","source_status":"unchanged"},{"name":"r32_21_resource_area_test","passed":true,"seconds":12.203,"log_sha256":"e6bc18e27e2a716762677e07b2bd948143a2c13546fb9826f66c4de1ec6b45fb","source_status":"unchanged"},{"name":"r33_05_local_sources_test","passed":true,"seconds":11.188,"log_sha256":"f68ef9d28c59989d3973de9ca1bf4d7ab644923b22e688be1af76c76481bec1c","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"80668aa1a2cd3b19120e989f85febe7b73412025008d5ad397d9c42744277db1","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+      "before": "Kugeldorf mit Lücke am Lager. Bewohner 1,54 m vom Mittelpunkt, letzter erreichbarer Wegpunkt 1,52 m versetzt. Bei 0,45 m Zielradius Auftrag mit Essenspause gesperrt. Wiederholt im D3D12-Paket und im neuen Versorgungstest mit ausgelassenem Mittelknoten vor der Korrektur.",
+      "d3d12_log": "c3ce31f937145903b59e12a84ebabb8051714761754dff8d6c07949e069784cf",
+      "regression": "05aebfce834ffa32b01868de3dac3a65fc5edd613b1cca21954ce8bb6deece47"
+     }
+    },
+    "pr": 389,
+    "merge_test_sha": "758c61b7b7027b5e5d7292504383c1a26f8cffa0",
+    "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/389",
+    "official_gates": [
+     {"id":52491780456,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780456"},
+     {"id":52491780479,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780479"},
+     {"id":52491780455,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780455"},
+     {"id":52491780466,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52491780466"}
+    ],
+    "rest_preview": {
+     "sha": "4c0eb4c051bb90ce8804c2c04c3105822e6ecbc5",
+     "tree": "f68d49dbb1c668672862013d36e14943e275ec0e",
+     "parent": "c83102455bab713f2f98c8d7ef180873c7cb2b1c",
+     "source": "44b2addf9bd10732e57f9fcc384f60acfefecbed",
+     "result": {"local":"4c0eb4c051bb90ce8804c2c04c3105822e6ecbc5","tree":"f68d49dbb1c668672862013d36e14943e275ec0e","tests":["tribal_age_supply_test","tribal_age_growth_test","tribal_neighbors_contract_test","domestication_world_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.375,"log_sha256":"5daa3537e216fdce61a408fa5fb040189c1d3e5557547661ba940801c1da88a1","source_status":"unchanged"},{"name":"import","passed":true,"seconds":17.141,"log_sha256":"989abfa2ebf107547da6bcab1fa7fe8efd51e877180d12ccef956f860ec69cca","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":5.078,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"tribal_age_supply_test","passed":true,"seconds":41.047,"log_sha256":"f5a0e8e8f555ec1adb36c0b15a351680030dcb5da1386043f9ea557cb3a3e892","source_status":"unchanged"},{"name":"tribal_age_growth_test","passed":true,"seconds":182.578,"log_sha256":"ddf7afac6cf5e13219df44dea57dbea23882afb3e52139bad79a1c2f4a50a833","source_status":"unchanged"},{"name":"tribal_neighbors_contract_test","passed":true,"seconds":3.454,"log_sha256":"72939b644aee3b1616099f4cc3c196d034631e606b78d19b02e332fc34bab739","source_status":"unchanged"},{"name":"domestication_world_test","passed":true,"seconds":46.047,"log_sha256":"224d775c5407e45f9a44662a2e40542010dbbf97fcdb86fb1c73c64e84eb2deb","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"4b64d0118a70bf5097a9f203b7d0b87cffca54e0a82dd5afcbfc917e16f2f5e9","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "upstream": "56003dcebfa8e53b2201968b9d0c48b9bd4af40d",
+     "after": "Im gleichen Dorf Essenspause am erreichbaren Wegpunkt beendet. Direkt zum Tier, beim ersten Anlauf fütterbar in 1,73 m Abstand. Zweite Kopie per Tastatur, 24 Nahrung minus eine Mahlzeit und vier Fütterungen, Vertrauen 25/50/75/100, Folgen. Kaltstart mit 19 Nahrung und genau einem Tier, 100 % und Folgen. Zehn DE/EN-Ansichten unter OpenGL auf RTX 4070 Ti.",
+     "logs": ["9bc150d8299946360b071d47dfef5450bd58698f30f05a4569d3bbf5a949cb8f","d624bef67b3eb48b55f4a74f35c5d64221f179b6e6f8d6c9dbbba8202240baf9","655e79889fe22128691cd103b4b6dc88758fbbdc38ae6965e085027863605f61"]
     }
    }
   }
@@ -7813,18 +7859,18 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2026-12-29T09:20:32.000Z",
-  "updated_at": "2026-12-29T09:20:32.000Z",
+  "last_handoff_at": "2026-12-29T09:32:03.000Z",
+  "updated_at": "2026-12-29T09:32:03.000Z",
   "last_projection_revision": 538,
   "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
   "last_projection_at": "2026-12-13T22:40:37.686Z",
-  "last_intake": {"started":"2026-12-29T09:20:32.000Z","received":2,"eligible":0,"applied":0,"completed_at":"2026-12-29T09:20:33.000Z"},
+  "last_intake": {"started":"2026-12-29T09:32:03.000Z","received":3,"eligible":0,"applied":0,"completed_at":"2026-12-29T09:32:03.000Z"},
   "handoff": {
-   "at": "2026-12-29T09:20:32.000Z",
+   "at": "2026-12-29T09:32:03.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M4-WILD-REALMS",
-   "next_step": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #388 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
+   "next_step": "Die vier Pflichtprüfungen für #382 auf 56003dc gegen main ec51875 und die Reviews prüfen. Anschließend #383 bis #389 einzeln auf die jeweils integrierte Fassung bringen. #385 und #388 scheiterten am Herdentest, #387 am Pflugtest. Beide Korrekturen laufen auf #382.",
    "main": "ec518751189173e4d83dcc768af7c4cdf64e3b00",
    "branch": "agent/m4-wild-realms-20261227",
    "head_sha": "56003dcebfa8e53b2201968b9d0c48b9bd4af40d",
@@ -7977,10 +8023,11 @@
    },
    "growing_village": {
     "branch": "agent/m6-growing-village-20261229",
-    "head_sha": "b33a180633493a866dc952f3f0b50557bf2e8c89",
-    "tree_sha": "5d8aba7c8d46e78625f27239ee3c9703e402f02e",
-    "next": "M6 · Win64 für den gemeinsamen Stand prüfen. Blockierte Essenspause beim Lauf aus dem Dorf untersuchen und vor M6-PR absichern. Anschließend den Weg zur Nachbarhilfe im gewachsenen Dorf testen.",
-    "upstream": "56003dcebfa8e53b2201968b9d0c48b9bd4af40d"
+    "head_sha": "783c32b1781a6bc757b04f24c76f265aedf372c9",
+    "tree_sha": "68898029bbe2ded29252ba9fb5e9e9dcd01b24e7",
+    "next": "M6 · Win64 mit Essenspause prüfen. Danach Futterbedarf und Hinweise zur Zähmung auf Basis von #389 separat verbessern. Arupoda gewinnt 19,44 je Portion, Orbisaur 25. Bei Pause wurde fälschlich ein laufender Ritt gemeldet. Nachbarhilfe im gewachsenen Dorf folgt.",
+    "upstream": "56003dcebfa8e53b2201968b9d0c48b9bd4af40d",
+    "pr": 389
    },
    "guide_recall": {
     "branch": "agent/m4-guide-recall-20261228",
@@ -7997,6 +8044,6 @@
    }
   }
  },
- "updated_at": "2026-12-29T09:20:32.000Z",
+ "updated_at": "2026-12-29T09:32:03.000Z",
  "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
