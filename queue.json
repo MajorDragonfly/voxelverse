@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 968,
+ "revision": 969,
  "paused": false,
- "intake_since_utc": "2026-12-29T15:46:48.000Z",
+ "intake_since_utc": "2026-12-29T15:53:55.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "4d029c998e106f261440774624271c3a7b31826b",
    "head_sha": "d3ea848c5d87f98ce003dd06fb7734a7092bdf00",
    "pr": 394,
-   "checkpoint": "M4–7 · #384 in main. #399 Werkbank mit drei Werkzeugen in zwei Grafikläufen bestätigt. Erster Baustofftransport 21a109a erreicht den Zielort, wartet auf Einlagerung. Nachholzeit korrigieren. Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #399 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
+   "checkpoint": "M4–7 · #384 in main. #399 Werkbank in beiden Grafikmodi bestätigt. Nachholzeit dbb05cc mit vier lokalen Prüfungen. Die volle Versorgungsprüfung verhindert das Nachholen im Langzeitspielstand. Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #399 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
    "blocker": null,
-   "updated_at": "2026-12-29T15:46:48.000Z",
+   "updated_at": "2026-12-29T15:53:55.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1978,7 +1978,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "Im selben Branch getrennt vom ersten Prüfstand das Nachholen innerhalb der geltenden Zeit- und Schrittgrenzen korrigieren. Ankunft im angehaltenen Transport prüfen, danach 30 Waren und Windows-Paket.",
+   "next_playable_step": "Mit Prüfung der unveränderten Versorgung und genau dem gespeicherten Holztransport fortsetzen. Ziel ist eine verbuchte Ankunft mit dann zwölf von 30 Waren.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2312,7 +2312,7 @@
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
     "archive": "history/USER-0007/completed-evidence-r962.json#/entries/regional_market"
    },
-   "checks_observed_at": "2026-12-29T15:46:48.000Z",
+   "checks_observed_at": "2026-12-29T15:53:55.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -7202,7 +7202,7 @@
     "stage": "M6-ANIMAL-DELIVERY",
     "stage_goal": "Zum Tier und Füttern bei Fracht sperren. Liefern und Pausieren ohne Verlust von Weg oder Ladung. Welttest mit tatsächlicher Lieferung und freiem Betreuer.",
     "test_case": "Träger mit Holz behält Ziel und Ladung. Freier Betreuer erreicht das Tier. Nach Neustart genau einmal abliefern.",
-    "observed_at": "2026-12-29T15:46:48.000Z",
+    "observed_at": "2026-12-29T15:53:55.000Z",
     "official_gates": [
      {"id":52542355622,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355622"},
      {"id":52542355583,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"},
@@ -7755,7 +7755,7 @@
     },
     "stage": "M7-METAL-WORKSHOP",
     "stage_goal": "Werkzeugserie aus dem regulären Schmelzablauf erreichbar machen. Die Wahl der Person, die Ausgabe der Werkzeuge und der Einsatz der Materialien bleiben einzelne bestätigte Aufträge.",
-    "observed_at": "2026-12-29T15:46:48.000Z",
+    "observed_at": "2026-12-29T15:53:55.000Z",
     "test_case": "Aus der zweiten Schmelze sechs Metall verwenden, beim Klick die Auswahl wechseln, freies Mitglied zum Lager rufen, Serie anfertigen, pausieren und nach Neustart auf drei verschiedene Personen verteilen.",
     "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests modern_industry_metal_tool_test r33_06_equipment_ui_test equipment_workbench_world_test tribe_localization_test",
     "preview": {
@@ -7824,44 +7824,101 @@
     "base_branch": "agent/m7-metal-workshop-20261229",
     "basis_sha": "e6d6cc32ebf673ca159f7d6ab4c124e0ac24b636",
     "status": "local_work",
-    "next": "Im selben Branch getrennt vom ersten Prüfstand das Nachholen innerhalb der geltenden Zeit- und Schrittgrenzen korrigieren. Ankunft im angehaltenen Transport prüfen, danach 30 Waren und Windows-Paket.",
-    "paths": ["localization/catalog.json","localization/de.po","localization/en.po","tests/site_transport_test.gd","ui/tribe/site_transport_panel.gd","world/tribe/transport/site_transport_state.gd"],
+    "next": "Mit Prüfung der unveränderten Versorgung und genau dem gespeicherten Holztransport fortsetzen. Ziel ist eine verbuchte Ankunft mit dann zwölf von 30 Waren.",
+    "paths": [
+     "core/campaign/far_scheduler.gd",
+     "localization/catalog.json",
+     "localization/de.po",
+     "localization/en.po",
+     "tests/far_simulation_test.gd",
+     "tests/site_transport_test.gd",
+     "ui/tribe/site_transport_panel.gd",
+     "world/tribe/transport/site_transport_state.gd"
+    ],
     "goal": "Nach dem Wohnbau im zweiten Dorf das dort fehlende Baumaterial in normalen, einzeln bestätigten Fahrten von maximal vier Waren bereitstellen. Versorgung bleibt zuerst. Keine zweite Transportverwaltung.",
     "finding": "Im gespielten Dorf hat Koru einen Brunnen und Wohnbau. Lager mit 39 Nahrung und zwölf Wasser, kein Holz oder Stein. Mit zwölf Holz und zehn Stein reichen die noch fehlenden 22 gelieferten Waren bis zum Handelsziel für eine weitere Mine und Schmelzhütte.",
-    "head_sha": "21a109afababdd3fc68f2dc06983c28bdb786c0e",
-    "tree_sha": "e194b5e4f7427a46eefa69f983d9d59e2640d243",
-    "local_commit": "de7a61107534b4194155d6cb2d76f71a42a58114",
+    "head_sha": "dbb05ccf072f82796e2387cd594c815c4deea359",
+    "tree_sha": "387e03b5f5e768b62c7d7e87cfb9fb1e1608af1e",
+    "local_commit": "2d8df1d2bea1927a77a18f5e18ae742178f31098",
     "local": {
-     "local": "de7a61107534b4194155d6cb2d76f71a42a58114",
-     "tree": "e194b5e4f7427a46eefa69f983d9d59e2640d243",
-     "tests": ["site_transport_test","site_transport_runtime_test","tribe_localization_test"],
-     "checks": [{"name":"source_contracts","passed":true,"seconds":0.547,"log_sha256":"ada19d429626afdaa434fde812231e78166970c2236726f503c155cd5ffd50e9","source_status":"unchanged"},{"name":"import","passed":true,"seconds":23.407,"log_sha256":"bc37a123573d7ad9ce9fe489a8f4dd04d944f25951e2e58e2e2c350073559f04","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":8.047,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"site_transport_test","passed":true,"seconds":12.157,"log_sha256":"ec1e3a5880a9ffb2a86c68d8506e7a221647fb373ff0666ddefebfe73bbdebf1","source_status":"unchanged"},{"name":"site_transport_runtime_test","passed":true,"seconds":171.141,"log_sha256":"f579017409c3af5fb7f8bff1b089c30f4b3687d8fbfe64e3bd9c4222e29bbde9","source_status":"unchanged"},{"name":"tribe_localization_test","passed":true,"seconds":40.75,"log_sha256":"e1f8680a17b2015f5ccc3d9ad5eb71c87ae20018cca27566dd4a300121c18d57","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
-     "source_sha256": "9d1d1a6f8436228e766b792c92ffb81052e993100cc5f7d3e3820b439838ef90",
+     "local": "2d8df1d2bea1927a77a18f5e18ae742178f31098",
+     "tree": "387e03b5f5e768b62c7d7e87cfb9fb1e1608af1e",
+     "tests": ["far_simulation_test","site_transport_test","campaign_scaling_test","site_transport_runtime_test"],
+     "checks": [{"name":"source_contracts","passed":true,"seconds":0.484,"log_sha256":"ada19d429626afdaa434fde812231e78166970c2236726f503c155cd5ffd50e9","source_status":"unchanged"},{"name":"far_simulation_test","passed":true,"seconds":10.594,"log_sha256":"53b07bd8b1a27ebab18296e9c9c5ca69f1fad261b517f215f024c9609f03f855","source_status":"unchanged"},{"name":"site_transport_test","passed":true,"seconds":14.719,"log_sha256":"46be8301de39dd97e45789d61031974b8d216acf6964f2924b11e9d9f0e06ffe","source_status":"unchanged"},{"name":"campaign_scaling_test","passed":true,"seconds":12.437,"log_sha256":"75cd091e3b8b01ab34879f15f79bff59314ac029f86ce5cc365548315c8605d2","source_status":"unchanged"},{"name":"site_transport_runtime_test","passed":true,"seconds":146.547,"log_sha256":"adc4d79c920f06b60a99d66d297cd5584a5bb23f28cd8fb946269f3e40f041e3","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+     "source_sha256": "044ee4fc30595de5f1df0b84b6ae6fc3525009fa3667e52c2381ad666ece7e94",
      "passed": true,
      "godot": "4.6.3.stable.official.7d41c59c4"
     },
     "stage": "M7-OUTPOST-BUILDING-SUPPLIES",
     "stage_goal": "Nach dem Wohnbau im zweiten Dorf das dort fehlende Baumaterial in normalen, einzeln bestätigten Fahrten von maximal vier Waren bereitstellen. Versorgung bleibt zuerst. Keine zweite Transportverwaltung.",
-    "observed_at": "2026-12-29T15:46:48.000Z",
+    "observed_at": "2026-12-29T15:53:55.000Z",
     "test_case": "Heimat mit Windkraft und drei Ausrüstungen. Unter Orte einzelne Fuhren aus Holz und Stein ins zweite Dorf senden. Lieferung im Transit speichern, nach Neustart fortsetzen. Ziel erst bei 30 Einheiten erfüllen.",
-    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests site_transport_test site_transport_runtime_test tribe_localization_test",
+    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests far_simulation_test site_transport_test campaign_scaling_test site_transport_runtime_test",
     "preview": {
-     "sha": "34e20eadb4c415daa286ff45c8b54c8ae3c2f076",
-     "tree": "92ecaf9aa549d529b7d9fbe786934d3cdcac34bf",
+     "sha": "a52e886e3480f5e8ba89d1b33e55aedace46b2b7",
+     "tree": "e4755ce7d72f4ad19943b388c683413b7b54b2cf",
      "parent": "cba5c3c5fb5a5cb9ecbfd0685f2a538333dc1215",
-     "source": "de7a61107534b4194155d6cb2d76f71a42a58114",
-     "tests": ["site_transport_test","site_transport_runtime_test","regional_transport_test","epoch_research_test","tribal_neighbors_world_test","modern_industry_metal_tool_test","medieval_housing_technology_test","ui_design_preview_test"],
-     "status": "local_checks",
-     "graphics": "undefined Bauen für Koru, Vorschlag vier Holz. Beim Versand und nach Neustart acht von 30 Waren. Nach 85 s nicht gebucht. Lumi war am Ziel, die Simulation des Außenlagers hing bei 3× zurück. Separater Lauf am Ziel auf Abschnitt 29/29, Zielzeit 4523,60 bei Ablieferung 4727,17. Je Bild bisher nur ein Schritt von maximal 0,25 s pro Ort."
+     "source": "2d8df1d2bea1927a77a18f5e18ae742178f31098",
+     "status": "preflight",
+     "finding": "Drei lokale Zusammenführungen ergeben denselben Baum. Vollständige Verbundprüfung erst mit Korrektur der Versorgungskosten."
     },
     "graphics": "OpenGL nach vier Schmelzen. Erst die Wartenden mit Vorräten versorgt, dann sechs Metall zu drei Werkzeugen verarbeitet. 16 Metall bleiben im Lager. Industrie und Windziel nach Neustart erfüllt. Dorfbewohner 6 sammelt Stein.",
     "catch_up": {
      "basis_sha": "21a109afababdd3fc68f2dc06983c28bdb786c0e",
      "tree_before": "e194b5e4f7427a46eefa69f983d9d59e2640d243",
      "paths": ["core/campaign/far_scheduler.gd","tests/far_simulation_test.gd","tests/site_transport_test.gd"],
-     "status": "local_work",
+     "status": "followup",
      "tests": ["far_simulation_test","site_transport_test","campaign_scaling_test","site_transport_runtime_test"],
-     "expected": "Die Zielsimulation muss bis zur Ankunft aufholen. Niemals Zeit überspringen, zweimal einlagern oder während der Pause nachholen."
+     "expected": "Die Zielsimulation muss bis zur Ankunft aufholen. Niemals Zeit überspringen, zweimal einlagern oder während der Pause nachholen.",
+     "head_sha": "dbb05ccf072f82796e2387cd594c815c4deea359",
+     "tree_sha": "387e03b5f5e768b62c7d7e87cfb9fb1e1608af1e",
+     "result": {"local":"2d8df1d2bea1927a77a18f5e18ae742178f31098","tree":"387e03b5f5e768b62c7d7e87cfb9fb1e1608af1e","tests":["far_simulation_test","site_transport_test","campaign_scaling_test","site_transport_runtime_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.484,"log_sha256":"ada19d429626afdaa434fde812231e78166970c2236726f503c155cd5ffd50e9","source_status":"unchanged"},{"name":"far_simulation_test","passed":true,"seconds":10.594,"log_sha256":"53b07bd8b1a27ebab18296e9c9c5ca69f1fad261b517f215f024c9609f03f855","source_status":"unchanged"},{"name":"site_transport_test","passed":true,"seconds":14.719,"log_sha256":"46be8301de39dd97e45789d61031974b8d216acf6964f2924b11e9d9f0e06ffe","source_status":"unchanged"},{"name":"campaign_scaling_test","passed":true,"seconds":12.437,"log_sha256":"75cd091e3b8b01ab34879f15f79bff59314ac029f86ce5cc365548315c8605d2","source_status":"unchanged"},{"name":"site_transport_runtime_test","passed":true,"seconds":146.547,"log_sha256":"adc4d79c920f06b60a99d66d297cd5584a5bb23f28cd8fb946269f3e40f041e3","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"044ee4fc30595de5f1df0b84b6ae6fc3525009fa3667e52c2381ad666ece7e94","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "finding": "Vorher scheitert der neue Zeittest in sechs Punkten. Mit der Änderung vier Prüfungen bestanden, maximal 32 Aufgaben, kooperative 2 ms und 0,25 s je Schritt. Der Spielstand mit bereits erreichter Versorgung wartet trotzdem. 55 Messungen, Median 3843 µs je Versorgungsbeobachtung und 6 µs für den Gesundheitscheck. Nur ein Schritt pro Bild, weil die volle Dorfvalidierung selbst bei unverändertem Nachweis das Zeitfenster überschreitet."
+    },
+    "before_clock": {
+     "head_sha": "21a109afababdd3fc68f2dc06983c28bdb786c0e",
+     "tree_sha": "e194b5e4f7427a46eefa69f983d9d59e2640d243",
+     "paths": ["localization/catalog.json","localization/de.po","localization/en.po","tests/site_transport_test.gd","ui/tribe/site_transport_panel.gd","world/tribe/transport/site_transport_state.gd"],
+     "preview": {
+      "sha": "34e20eadb4c415daa286ff45c8b54c8ae3c2f076",
+      "tree": "92ecaf9aa549d529b7d9fbe786934d3cdcac34bf",
+      "parent": "cba5c3c5fb5a5cb9ecbfd0685f2a538333dc1215",
+      "source": "de7a61107534b4194155d6cb2d76f71a42a58114",
+      "tests": ["site_transport_test","site_transport_runtime_test","regional_transport_test","epoch_research_test","tribal_neighbors_world_test","modern_industry_metal_tool_test","medieval_housing_technology_test","ui_design_preview_test"],
+      "status": "reproduced_issue",
+      "graphics": "undefined Bauen für Koru, Vorschlag vier Holz. Beim Versand und nach Neustart acht von 30 Waren. Nach 85 s nicht gebucht. Lumi war am Ziel, die Simulation des Außenlagers hing bei 3× zurück. Separater Lauf am Ziel auf Abschnitt 29/29, Zielzeit 4523,60 bei Ablieferung 4727,17. Je Bild bisher nur ein Schritt von maximal 0,25 s pro Ort.",
+      "result": {
+       "local": "34e20eadb4c415daa286ff45c8b54c8ae3c2f076",
+       "tree": "92ecaf9aa549d529b7d9fbe786934d3cdcac34bf",
+       "tests": ["site_transport_test","site_transport_runtime_test","regional_transport_test","epoch_research_test","tribal_neighbors_world_test","modern_industry_metal_tool_test","medieval_housing_technology_test","ui_design_preview_test"],
+       "checks": [
+        {"name":"source_contracts","passed":true,"seconds":0.531,"log_sha256":"ada19d429626afdaa434fde812231e78166970c2236726f503c155cd5ffd50e9","source_status":"unchanged"},
+        {"name":"import","passed":true,"seconds":23.891,"log_sha256":"8d66603440cc2733cb8992b99670385acce72c24c9409d2a2adced9bf2a327d6","source_status":"import_preparation"},
+        {"name":"art_sources","passed":true,"seconds":9.203,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
+        {"name":"site_transport_test","passed":true,"seconds":13.625,"log_sha256":"ec1e3a5880a9ffb2a86c68d8506e7a221647fb373ff0666ddefebfe73bbdebf1","source_status":"unchanged"},
+        {"name":"site_transport_runtime_test","passed":true,"seconds":166.703,"log_sha256":"674e982b2b44d502e086aa331741ef7931f3af014f8bfc4984401eebb6f4ef6c","source_status":"unchanged"},
+        {"name":"regional_transport_test","passed":true,"seconds":15.078,"log_sha256":"7174e3d0bc3460d865e1816c39e4281f88727cffeaf12de7e8f2efe6bdc2e83d","source_status":"unchanged"},
+        {"name":"epoch_research_test","passed":true,"seconds":14.657,"log_sha256":"677c8cbde237d19c954e88cef93f8bea9f9d826a77d0e6466f496fdc4842fd30","source_status":"unchanged"},
+        {"name":"tribal_neighbors_world_test","passed":true,"seconds":51.234,"log_sha256":"28d4c4f9fae6015b5f5d5c81d71b6c6e2433f71f71a299022f15aece2a87a23c","source_status":"unchanged"},
+        {"name":"modern_industry_metal_tool_test","passed":true,"seconds":9.5,"log_sha256":"344ccd2406b17d60b33e4e4c1c2ac50c77a07772946bc88287a1c94c7997a1c6","source_status":"unchanged"},
+        {"name":"medieval_housing_technology_test","passed":true,"seconds":10.891,"log_sha256":"9e59598ef97a3f00aeeac348ad192b475a6d8b23eb252a02f7e495b5a6f55d58","source_status":"unchanged"},
+        {"name":"ui_design_preview_test","passed":true,"seconds":4.031,"log_sha256":"139e64293386f8a3033b81a4f145f5ab494d71f185a8759201768327aaf3def0","source_status":"unchanged"},
+        {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
+       ],
+       "source_sha256": "0c11b254a7437ed75280de1cdc9bc2177054ab7c06dd32af37eef94ba397cee1",
+       "passed": true,
+       "godot": "4.6.3.stable.official.7d41c59c4"
+      }
+     },
+     "local": {"local":"de7a61107534b4194155d6cb2d76f71a42a58114","tree":"e194b5e4f7427a46eefa69f983d9d59e2640d243","tests":["site_transport_test","site_transport_runtime_test","tribe_localization_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.547,"log_sha256":"ada19d429626afdaa434fde812231e78166970c2236726f503c155cd5ffd50e9","source_status":"unchanged"},{"name":"import","passed":true,"seconds":23.407,"log_sha256":"bc37a123573d7ad9ce9fe489a8f4dd04d944f25951e2e58e2e2c350073559f04","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":8.047,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"site_transport_test","passed":true,"seconds":12.157,"log_sha256":"ec1e3a5880a9ffb2a86c68d8506e7a221647fb373ff0666ddefebfe73bbdebf1","source_status":"unchanged"},{"name":"site_transport_runtime_test","passed":true,"seconds":171.141,"log_sha256":"f579017409c3af5fb7f8bff1b089c30f4b3687d8fbfe64e3bd9c4222e29bbde9","source_status":"unchanged"},{"name":"tribe_localization_test","passed":true,"seconds":40.75,"log_sha256":"e1f8680a17b2015f5ccc3d9ad5eb71c87ae20018cca27566dd4a300121c18d57","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"9d1d1a6f8436228e766b792c92ffb81052e993100cc5f7d3e3820b439838ef90","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests site_transport_test site_transport_runtime_test tribe_localization_test"
+    },
+    "live_supply": {
+     "basis_sha": "dbb05ccf072f82796e2387cd594c815c4deea359",
+     "status": "local_work",
+     "paths": ["autoload/progression_service.gd","core/progression/tribal_economy_progress.gd","core/progression/tribal_progression.gd","tests/tribal_economy_progress_test.gd"],
+     "tests": ["tribal_economy_progress_test","site_transport_test","far_simulation_test","campaign_scaling_test","tribal_age_supply_test"],
+     "expected": "Bereits bestätigte unveränderte Versorgungsfenster ohne neuen Schreibzugriff erkennen. Belohnung, Mangel, Wiederaufbau und erste Zertifizierung weiterhin vollständig prüfen. Angekommene Lieferung erst nach Erreichen des Ankunftszeitpunkts einlagern."
     }
    }
   }
@@ -7911,14 +7968,14 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2026-12-29T15:46:48.000Z",
-  "updated_at": "2026-12-29T15:46:48.000Z",
+  "last_handoff_at": "2026-12-29T15:53:55.000Z",
+  "updated_at": "2026-12-29T15:53:55.000Z",
   "last_projection_revision": 538,
   "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
   "last_projection_at": "2026-12-13T22:40:37.686Z",
-  "last_intake": {"started":"2026-12-29T15:46:48.000Z","received":2,"eligible":0,"applied":0,"completed_at":"2026-12-29T15:46:48.000Z"},
+  "last_intake": {"started":"2026-12-29T15:53:55.000Z","received":1,"eligible":0,"applied":0,"completed_at":"2026-12-29T15:53:56.000Z"},
   "handoff": {
-   "at": "2026-12-29T15:46:48.000Z",
+   "at": "2026-12-29T15:53:55.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M6-ANIMAL-DELIVERY",
@@ -8235,12 +8292,12 @@
     "base_branch": "agent/m7-metal-workshop-20261229",
     "basis_sha": "e6d6cc32ebf673ca159f7d6ab4c124e0ac24b636",
     "status": "local_work",
-    "next": "Im selben Branch getrennt vom ersten Prüfstand das Nachholen innerhalb der geltenden Zeit- und Schrittgrenzen korrigieren. Ankunft im angehaltenen Transport prüfen, danach 30 Waren und Windows-Paket.",
-    "head_sha": "21a109afababdd3fc68f2dc06983c28bdb786c0e",
-    "tree_sha": "e194b5e4f7427a46eefa69f983d9d59e2640d243"
+    "next": "Mit Prüfung der unveränderten Versorgung und genau dem gespeicherten Holztransport fortsetzen. Ziel ist eine verbuchte Ankunft mit dann zwölf von 30 Waren.",
+    "head_sha": "dbb05ccf072f82796e2387cd594c815c4deea359",
+    "tree_sha": "387e03b5f5e768b62c7d7e87cfb9fb1e1608af1e"
    }
   }
  },
- "updated_at": "2026-12-29T15:46:48.000Z",
+ "updated_at": "2026-12-29T15:53:55.000Z",
  "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
