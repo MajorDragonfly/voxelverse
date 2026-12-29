@@ -49,6 +49,15 @@ static func observe_work(record: Dictionary, before: Dictionary, after: Dictiona
 		record["drunk"][actor] = true
 	return original != record
 
+## Only for the active simulation's own village. A paid supply window
+## cannot change while it stays full and healthy, or empty and unhealthy.
+## Even a single unmet need must still reset the live window.
+static func supply_unchanged(record: Dictionary, village: Dictionary) -> bool:
+	if record.is_empty(): return false
+	var seconds := float(record.healthy_seconds)
+	if seconds == SUPPLY_SECONDS: return _healthy(village)
+	return seconds == 0.0 and record.fed.is_empty() and record.drunk.is_empty() and not _healthy(village)
+
 static func tick(record: Dictionary, village: Dictionary, delta: float) -> bool:
 	if not is_finite(delta) or delta <= 0.0:
 		return false

@@ -206,6 +206,17 @@ func observe(before: Dictionary, after: Dictionary, actor_id: String, body: Dict
 		rewards.append({"ok": true, "phase": 1, "track": "social", "amount": MILESTONES[goal]["points"], "outcome": goal, "available": wallet()["available"]["social"]})
 	return {"changed": true, "rewards": rewards}
 
+## Only the running near and far simulations use this read-only check.
+## Every change, including a second settlement's first receipt, goes
+## through the ordinary validated observation below.
+func observe_live_supply(village: Dictionary, body: Dictionary, campaign: Dictionary, phase: int, delta: float) -> Dictionary:
+	var id: String = village.id
+	if has_milestone("sustained_supply", id) and matches_campaign(campaign):
+		var record: Dictionary = data.villages.get(id, {}).get("economy", {})
+		if EconomyProgress.supply_unchanged(record, village):
+			return {"changed": false, "rewards": []}
+	return observe_supply(village, body, campaign, phase, delta)
+
 ## Called once per active simulation step, after the village has updated.
 func observe_supply(village: Dictionary, body: Dictionary, campaign: Dictionary, phase: int, delta: float) -> Dictionary:
 	var result: Dictionary = {"changed": false, "rewards": []}

@@ -85,6 +85,16 @@ func _run() -> void:
 	model.observe_supply(village, body, campaign, 1, 0.1)
 	_expect(model.economy_progress(village)["supply"]["met"] and model.export_state()["awards"].has("sustained_supply"), "Actual meals, drinks and sustained reserves did not count")
 	var paid: Dictionary = model.export_state()["awards"]
+	var full: Dictionary = model.export_state()
+	_expect(Evidence.supply_unchanged(_evidence(), village), "Full and healthy window was not recognized.")
+	var unchanged: Dictionary = model.observe_live_supply(village, body, campaign, 1, 0.25)
+	_expect(not unchanged.changed and unchanged.rewards.is_empty() and model.export_state() == full, "A full healthy window paid twice or changed.")
+	var hungry := village.duplicate(true)
+	hungry.members[0].hunger = 19.0
+	_expect(not Evidence.supply_unchanged(_evidence(), hungry), "The first hungry resident must invalidate a healthy window.")
+	hungry.members[0].hunger = 20.0
+	hungry.members[1].hydration = 19.0
+	_expect(not Evidence.supply_unchanged(_evidence(), hungry), "The first thirsty resident must invalidate a healthy window.")
 	var home := village.duplicate(true)
 	var before_move: Dictionary = model.export_state()
 	home.members.pop_back()
@@ -97,11 +107,18 @@ func _run() -> void:
 	_expect(not current.met and current.fed == 2 and current.drunk == 2 and current.count == 3, "The new resident inherited a founder's receipts")
 	_expect(model.export_state() == before_move, "Inspecting the current residents erased earned progress")
 	village["stock"]["water"] = 0
-	model.observe_supply(village, body, campaign, 1, 1.0)
+	_expect(not Evidence.supply_unchanged(_evidence(), village), "Water loss did not invalidate a full window.")
+	model.observe_live_supply(village, body, campaign, 1, 1.0)
 	_expect(_evidence()["healthy_seconds"] == 0.0 and _evidence()["fed"].is_empty() and _evidence()["drunk"].is_empty(), "Shortage did not reset the current supply window")
 	_expect(model.export_state()["awards"] == paid, "Shortage revoked historical earned points")
+	_expect(Evidence.supply_unchanged(_evidence(), village), "Repeated empty window was not recognized.")
+	var empty: Dictionary = model.export_state()
+	_expect(not model.observe_live_supply(village, body, campaign, 1, 0.25).changed and model.export_state() == empty, "Empty window was processed twice.")
 	village["stock"]["water"] = 6
-	model.observe_supply(village, body, campaign, 1, 180.0)
+	_expect(not Evidence.supply_unchanged(_evidence(), village), "Restoring supply did not restart observation.")
+	model.observe_live_supply(village, body, campaign, 1, 0.25)
+	_expect(_evidence().healthy_seconds == 0.25, "Recovery skipped the first valid quarter second.")
+	model.observe_live_supply(village, body, campaign, 1, 179.75)
 	_expect(not model.economy_progress(village)["supply"]["met"], "Previous-window consumption counted after a shortage")
 	var description: Dictionary = Epoch.describe(campaign, "15838", 1, 2, {"supply": {"met": true, "text": ""}, "professions": {"met": true, "text": ""}})
 	_expect(not description["available"] and not description["implemented"], "All economy goals bypassed the missing medieval runtime")
@@ -230,7 +247,7 @@ func _phase_two_supply_receipts() -> void:
 	second_body["_settlement_id"] = second.id
 	late.observe_supply(second, second_body, campaign, 2, 0.1)
 	_supply_everyone(late, second, second_body)
-	var second_result: Dictionary = late.observe_supply(second, second_body, campaign, 2, 180.0)
+	var second_result: Dictionary = late.observe_live_supply(second, second_body, campaign, 2, 180.0)
 	_expect(second_result.rewards.is_empty() and late.has_milestone("sustained_supply", second.id) and late.wallet().earned.social == 3, "Second supplied settlement lacked its own prerequisite or repaid campaign points: %s" % str(late.export_state()))
 	_expect(Tribal.validate(late.export_state()).is_empty(), "Multiple settlement supply receipts produced an invalid save")
 	if not late.export_state().awards.has("sustained_supply"):

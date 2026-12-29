@@ -527,7 +527,7 @@ func record_tribal_tick(delta: float, producer: Node) -> void:
 	if producer != controller or controller == null or not controller.is_active() or is_behavior_transaction_active() or frame == _last_tribal_tick:
 		return
 	_last_tribal_tick = frame
-	var result: Dictionary = _tribal.observe_supply(controller.village(), controller.village_body(), state.campaign.data, int(state.current_phase), delta)
+	var result: Dictionary = _tribal.observe_live_supply(controller.village(), controller.village_body(), state.campaign.data, int(state.current_phase), delta)
 	# Regular snapshots already include the live clock. Rescheduling each frame
 	# would keep postponing the autosave forever while the village is healthy.
 	if not result["rewards"].is_empty():
@@ -539,7 +539,7 @@ func record_far_work(before: Dictionary, actor_id: String, body: Dictionary, del
 	if actor_id == body.get("tribal_neighbor", {}).get("id"):
 		_publish_tribal_result(_tribal.observe_neighbor(before, body.tribal_neighbor, body.tribe, state.campaign.data, int(state.current_phase)))
 		return
-	var result: Dictionary = _tribal.observe_supply(body.tribe, body, state.campaign.data, int(state.current_phase), delta) if actor_id.is_empty() else _tribal.observe(before, body.tribe, actor_id, body, state.campaign.data, int(state.current_phase))
+	var result: Dictionary = _tribal.observe_live_supply(body.tribe, body, state.campaign.data, int(state.current_phase), delta) if actor_id.is_empty() else _tribal.observe(before, body.tribe, actor_id, body, state.campaign.data, int(state.current_phase))
 	# Supply clocks are already saved by the normal checkpoint cadence.
 	# Rescheduling them every far slice would postpone autosave indefinitely.
 	if not actor_id.is_empty() or not result.rewards.is_empty(): _publish_tribal_result(result)
