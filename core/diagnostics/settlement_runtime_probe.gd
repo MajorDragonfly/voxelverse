@@ -144,6 +144,9 @@ func _run() -> void:
 	print(str(output))
 	await _done()
 
+func _candidate(tribe: Node) -> Vector3:
+	return await candidate_for(tribe)
+
 static func candidate_for(tribe: Node) -> Vector3:
 	return await tribe.settlements.find_outpost()
 
