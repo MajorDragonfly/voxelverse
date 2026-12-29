@@ -182,6 +182,7 @@ func _run() -> void:
 		Freight.member(delayed).position = j.route.nodes[int(j.leg) + 1].place.duplicate(true)
 		Freight.observe(delayed, Freight.member(delayed).position, 102, true, false)
 	_expect(Freight.job(delayed).status == "arrived" and Freight.village(delayed, Freight.job(delayed).destination.settlement_id).stock.wood == 0, "Arrival was consumed in past village time.")
+	_late_unload(delayed.duplicate(true))
 	_clocks(delayed, 102)
 	_expect(Freight.settle(delayed), "Caught-up destination did not accept arrived cargo.")
 	# Validate corruption before restore; no stock-only or orphan capacity saves.
@@ -258,6 +259,27 @@ func _setup(body: Dictionary, campaign: Dictionary) -> void:
 	origin.members[1].position = origin.anchor.duplicate(true)
 	origin.members[1].destination = origin.anchor.duplicate(true)
 	for id: String in Settlements.ids(body): _certify(Settlements.view(body, id), campaign)
+
+func _late_unload(body: Dictionary) -> void:
+	var job := Freight.job(body)
+	var source: Dictionary = body.settlements.entries[job.source.settlement_id].simulation
+	var target: Dictionary = body.settlements.entries[job.destination.settlement_id].simulation
+	source.owner = "near"
+	source.cursor = job.cursor
+	target.owner = "far"
+	var store := Freight.village(body, job.destination.settlement_id)
+	var scheduler := preload("res://core/campaign/far_scheduler.gd").new()
+	var campaign := {"bodies": {body.id: body}, "elapsed_seconds": float(job.cursor) - 0.01}
+	scheduler.rebuild(campaign)
+	for frame in 12:
+		scheduler.process(campaign, body.id, 1.0)
+		if target.cursor >= campaign.elapsed_seconds: break
+	_expect(target.cursor == campaign.elapsed_seconds and store.stock.wood == 0 and Freight.job(body).status == "arrived", "Cargo was released before the destination reached arrival time.")
+	campaign.elapsed_seconds = job.cursor
+	scheduler.process(campaign, body.id, 1.0)
+	_expect(store.stock.wood == job.amount and not Freight.active(body), "Arrival was not released at the first valid instant.")
+	scheduler.process(campaign, body.id, 1.0)
+	_expect(store.stock.wood == job.amount and Freight.Ledger.amount(store, "imports", "wood") == job.amount and Freight.Ledger.amount(store, "held", "wood") == 0, "Replayed or retained held goods after settlement.")
 
 func _building_loads(body: Dictionary) -> void:
 	var a := Settlements.village(body, Settlements.origin_id(body))

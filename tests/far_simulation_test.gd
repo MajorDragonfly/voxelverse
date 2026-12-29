@@ -42,6 +42,7 @@ func _run() -> void:
 	blocked.cargo = "stone"
 	blocked.blocked = true
 	a.tribe.deposits.stone.remaining -= 1
+	_catch_up(a)
 	var b: Dictionary = state.campaign.ensure_body(15838, 23757)
 	state.activate_body(b.id, 23757, 0, false)
 	var player := Node3D.new()
@@ -84,6 +85,42 @@ func _run() -> void:
 	_neighbor_work(state)
 	_milk_work(state)
 	await _finish()
+
+# Control only the scheduler deadline. The actual per-village simulation,
+# stock, route and work code runs in every slice.
+class CountedScheduler:
+	extends "res://core/campaign/far_scheduler.gd"
+	var allowance := 3
+	func _budget_spent(_started: int) -> bool:
+		return last_jobs >= allowance
+
+func _catch_up(example: Dictionary) -> void:
+	var a: Dictionary = example.duplicate(true)
+	var b: Dictionary = example.duplicate(true)
+	b.id += "_second"
+	b.village_simulation.body_id = b.id
+	var campaign := {"bodies": {a.id: a, b.id: b}, "elapsed_seconds": 1.0}
+	var scheduler := CountedScheduler.new()
+	scheduler.rebuild(campaign)
+	scheduler.process(campaign, "", 1.0)
+	_expect(scheduler.last_jobs == 3 and a.village_simulation.cursor == 0.5 and b.village_simulation.cursor == 0.25, "Spare time did not reach a second pass in fair order.")
+	scheduler.process(campaign, "", 1.0)
+	_expect(scheduler.last_jobs == 3 and a.village_simulation.cursor == 0.75 and b.village_simulation.cursor == 0.75, "The next frame skipped the interrupted village.")
+	scheduler.process(campaign, "", 1.0)
+	_expect(scheduler.last_jobs == 2 and a.village_simulation.cursor == 1.0 and b.village_simulation.cursor == 1.0, "A fresh clock must end the loop.")
+	var before: String = Atomic.stringify(campaign)
+	scheduler.process(campaign, "", 1.0)
+	_expect(scheduler.last_jobs == 0 and Atomic.stringify(campaign) == before, "Repeated the same time slice.")
+	b.village_simulation.owner = "near"
+	scheduler.rebuild(campaign)
+	campaign.elapsed_seconds = 224.0
+	scheduler.allowance = 100
+	scheduler.process(campaign, "", 1.0)
+	_expect(scheduler.last_jobs == scheduler.MAX_JOBS and a.village_simulation.cursor == 1.0 + scheduler.MAX_JOBS * Simulation.STEP, "One lagging store bypassed or wasted the hard step budget.")
+	_expect(b.village_simulation.cursor == 1.0, "Touched a nearby village during catch-up.")
+	campaign.elapsed_seconds = a.village_simulation.cursor + 0.31
+	scheduler.process(campaign, "", 1.0)
+	_expect(scheduler.last_jobs == 2 and a.village_simulation.cursor == campaign.elapsed_seconds, "The last fractional step was lost or exceeded the clock.")
 
 func _neighbor_work(state: Node) -> void:
 	var Neighbor = Simulation.Neighbor
