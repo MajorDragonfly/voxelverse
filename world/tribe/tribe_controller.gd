@@ -1050,10 +1050,11 @@ func _prepare_order(order: String, destination: Vector3, movement_limit: float, 
 		if order == "wait":
 			if member["order"] != "wait":
 				member["paused_order"] = member["order"]
-		elif order == "resume":
-			next = member["paused_order"] if member["paused_order"] != "" else Economy.JOB_ORDER[member["profession"]]
+		elif order == "resume" and member["paused_order"] != "":
+			next = member["paused_order"]
 			member["paused_order"] = ""
-		elif order == "profession":
+		elif order in ["resume", "profession"]:
+			_leave_gathering(data, member)
 			next = Economy.JOB_ORDER[member["profession"]]
 			member["paused_order"] = ""
 		else:
@@ -1393,6 +1394,12 @@ func _drink(member: Dictionary) -> bool:
 	_apply_work_effects(member, effects)
 	return changed
 
+func _leave_gathering(data: Dictionary, member: Dictionary) -> void:
+	# A direct source (e.g. flint) has no area. Release the next pickup,
+	# never the origin of cargo already being carried back to storage.
+	if member.get("resource_area_id", "") != "" or member.get("resource_source_id", "") != "":
+		Economy.Areas.release(data, member)
+
 func assign_profession(profession: String) -> bool:
 	for id: String in selected:
 		if Model.Ride.owns(village(), id):
@@ -1407,7 +1414,7 @@ func assign_profession(profession: String) -> bool:
 	var before: Dictionary = village().duplicate(true)
 	for identity: String in selected:
 		var member: Dictionary = member_record(identity)
-		if member.get("resource_area_id", "") != "": Economy.Areas.release(village(), member)
+		_leave_gathering(village(), member)
 		member["profession"] = profession
 		member["order"] = Economy.JOB_ORDER[profession]
 		member["paused_order"] = ""
