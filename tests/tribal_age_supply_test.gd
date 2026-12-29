@@ -139,6 +139,7 @@ func _run() -> void:
 		member["hunger"] = 10.0
 	await _frames(25)
 	_expect(tribe.village()["stock"] == stopped, "Stop did not stop automatic meals or cargo delivery.")
+	await _check_interrupted_walk()
 	# Boundary cases use a detached snapshot so they cannot affect the live loop.
 	var edge: Dictionary = tribe.village().duplicate(true)
 	edge["deposits"]["food"]["remaining"] = 7
@@ -159,6 +160,33 @@ func _run() -> void:
 	await _capture("10_supply_narrow")
 	await _cleanup()
 	_finish()
+
+func _check_interrupted_walk() -> void:
+	# The village centre can be inside the gap between usable ground samples.
+	# Leave the surrounding routes intact, including the actual storage slots.
+	var graph: AStar3D = tribe.navigation.graph
+	var center: Vector3 = tribe.anchor()
+	for id: int in graph.get_point_ids():
+		if graph.get_point_position(id).distance_to(center) < 0.9:
+			graph.remove_point(id)
+	var gap: float = tribe.navigation.snap(center).distance_to(center)
+	_expect(gap > tribe.MOVEMENT_ARRIVAL_RADIUS and gap < 1.8, "Missing off-grid store fixture.")
+	var walker: Dictionary = tribe.village().members[1]
+	var identity: String = walker.id
+	tribe.select_member(identity)
+	walker.hunger = 39.0
+	walker.hydration = 90.0
+	var stock: int = tribe.village().stock.food
+	var meals: int = tribe.village().meals
+	var destination := GameplaySpace.resolve(tribe, tribe.village().deposits.food.position)
+	_expect(walker.cargo == "" and tribe.issue_order("move", destination), "Could not start the interrupted walk.")
+	var saved: Dictionary = tribe.member_record(identity).duplicate(true)
+	await _until(func() -> bool: return tribe.village().meals > meals or tribe.member_record(identity).blocked, 300)
+	var rested: Dictionary = tribe.member_record(identity)
+	_expect(not rested.blocked and tribe.village().meals == meals + 1 and tribe.village().stock.food == stock - 1, "A walk stalled at the edge of storage or consumed the wrong ration.")
+	_expect(rested.destination == saved.destination and tribe.actors[identity].global_position.distance_to(center) <= 3.0, "Rest changed the move target or ate away from storage.")
+	await _until(func() -> bool: return tribe.member_record(identity).order == "wait", 450)
+	_expect(tribe.member_record(identity).order == "wait" and tribe.actors[identity].global_position.distance_to(destination) < 1.8, "The walker did not finish the original order.")
 
 func _finish() -> void:
 	print(JSON.stringify({"test": "tribal_age_supply", "passed": failures.is_empty(), "failures": failures}))

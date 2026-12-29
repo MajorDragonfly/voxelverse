@@ -1201,6 +1201,12 @@ func _physics_process(delta: float) -> void:
 		if not path_worker and order != "cultivate" and not Model.Construction.idle(village(), member) and (order != "wait" or Model.Equipment.bound(village(), str(member.id))) and (neighbor_target.is_finite() or member["cargo"] != "" or order != "move"):
 			var index: int = village()["members"].find(member)
 			target = _construction_workplace(target, index) if construction else _workplace(target, index)
+		# A move or a fixed work order has no formation slot. Its meal stop
+		# must end at a walkable storage sample, even if the exact centre is
+		# between nodes. Keep the saved destination for the trip after the break.
+		if member.stage in ["meal", "drink"] and target.is_equal_approx(anchor()):
+			var access: PackedVector3Array = navigation.route(target, target)
+			if not access.is_empty(): target = access[-1]
 		# Fixed section endpoints and actual storage trips do not use a formation.
 		var arrived: bool = _walk(actor, str(member["id"]), target, delta, minf(float(member["hunger"]), float(member["hydration"])), member, -1.0, 0.40 if path_worker else -1.0, false, neighbor_target.is_finite())
 		member["position"] = Space.encode(self, actor.global_position)
