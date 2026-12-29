@@ -128,6 +128,7 @@ func _run() -> void:
 	# target stays minimal because this contract test does not render a world.
 	ui_host.panel = PanelStub.new()
 	var acquire_button: Button = tribe_panel.get("_housing_technology_acquire")
+	_check_housing_materials(tribe_panel, ui_host, before)
 	acquire_button.disabled = false
 	acquire_button.pressed.emit()
 	_expect(successful_writer.calls == 1 and Technology.unlocked(ui_host.snapshot), "Regular Tribe housing button did not execute the controller transaction")
@@ -144,6 +145,29 @@ func _run() -> void:
 	_free_housing_host(ui_host)
 	if failures.is_empty(): print("MEDIEVAL_HOUSING_TECHNOLOGY_PASSED")
 	await _finish()
+
+func _check_housing_materials(panel: TribePanelHarness, host: HousingHost, original: Dictionary) -> void:
+	var local := original.duplicate(true)
+	var member: Dictionary = local.members[0]
+	host.selected.assign([member.id])
+	local.stock.wood = 5
+	local.stock.stone = 1
+	var available := Technology.status(local, 2)
+	var snapshot := local.duplicate(true)
+	panel._refresh_housing_material(local, available)
+	_expect(panel._housing_material.visible and not panel._housing_material.disabled and panel._housing_offer.order == "wood", "Missing wood suggestion")
+	_expect(local == snapshot and host.village() == original, "Showing a material charged stock or changed an order")
+	member.merge({"cargo": "wood", "order": "wood", "stage": "return", "blocked": false}, true)
+	panel._refresh_housing_material(local, available)
+	_expect(panel._housing_material.disabled, "A final incoming delivery was requested twice")
+	member.order = "wait"
+	panel._refresh_housing_material(local, available)
+	_expect(not panel._housing_material.disabled, "A held delivery covered a shortage")
+	local.stock.wood = 6
+	panel._refresh_housing_material(local, available)
+	_expect(panel._housing_offer.order == "stone" and "2" in panel._housing_material.text, "Wrong second housing material")
+	panel._refresh_housing_material(original, Technology.status(original, 2))
+	_expect(not panel._housing_material.visible and panel._housing_offer.is_empty() and not Technology.unlocked(original), "Collecting the price spent it automatically")
 
 func _free_housing_host(host: HousingHost) -> void:
 	# These collaborators are assigned directly because this contract exercises

@@ -140,6 +140,9 @@ var _camp_step: Button
 var _camp_provision: Button
 var _camp_order := ""
 var _housing_technology_status: Label
+var _housing_material: Button
+var _housing_offer := {}
+var _housing_pressed := {}
 var _housing_technology_acquire: Button
 var _storage_technology_status: Label
 var _storage_technology_acquire: Button
@@ -333,6 +336,14 @@ func _build() -> void:
 	_housing_technology_status.name = "MedievalHousingStatus"
 	_housing_technology_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_build_page.add_child(_housing_technology_status)
+	_housing_material = Style.button("")
+	_housing_material.name = "HousingMaterial"
+	_housing_material.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_housing_material.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_housing_material.hide()
+	_housing_material.button_down.connect(func() -> void: _housing_pressed = _housing_offer)
+	_housing_material.pressed.connect(_request_housing_material)
+	_build_page.add_child(_housing_material)
 	var housing_actions := HFlowContainer.new()
 	_build_page.add_child(housing_actions)
 	_housing_technology_acquire = Style.button("")
@@ -944,6 +955,26 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		button.disabled = get_tree().paused
 	_camp_order = _show_plan_step(_camp_step, data, step)
 
+func _refresh_housing_material(data: Dictionary, status: Dictionary) -> void:
+	_housing_offer = {}
+	var step := {}
+	if _housing_technology_acquire.visible and not status.available and data.project.is_empty():
+		step = Housing.next_material(data, Economy.MedievalTechnology.HOUSING, status.cost)
+	_housing_material.visible = not step.is_empty()
+	if step.is_empty(): return
+	var order := _show_plan_step(_housing_material, data, step)
+	_housing_offer = {"site": data.id, "order": order, "residents": controller.selected.duplicate()}
+
+func _request_housing_material() -> void:
+	var shown := _housing_pressed
+	_housing_pressed = {}
+	if shown.is_empty() or not _housing_material.is_visible_in_tree() or not controller.is_active(): return
+	var status: Dictionary = controller.medieval_housing_status()
+	if status.unlocked: return
+	_refresh_housing_material(controller.village(), status)
+	if shown == _housing_offer and not _housing_material.disabled:
+		controller.request_panel_order(shown.order)
+
 func _show_plan_step(button: Button, data: Dictionary, step: Dictionary) -> String:
 	button.disabled = step.is_empty() or controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 	var order: String = step.get("order", "")
@@ -977,7 +1008,8 @@ func _show_plan_step(button: Button, data: Dictionary, step: Dictionary) -> Stri
 	button.text = Presentation.order_title(order)
 	if order == "tool" and data.anchor is Array: button.text = Text.text("TRIBE_ORDER_TOOL_LEGACY")
 	if step.missing > 0:
-		button.text = Text.format_text("CAMP_GATHER", {"order": button.text, "amount": step.missing, "target": Text.text(Presentation.PROJECTS[step.target])})
+		var title: String = "MEDTECH_HOUSING" if step.target == Economy.MedievalTechnology.HOUSING else Presentation.PROJECTS[step.target]
+		button.text = Text.format_text("CAMP_GATHER", {"order": button.text, "amount": step.missing, "target": Text.text(title)})
 		if order in ["wood", "stone", "fiber"]:
 			var incoming := Housing.camp_incoming(data, order)
 			if incoming >= step.missing:
@@ -1138,6 +1170,7 @@ func refresh() -> void:
 	_housing_technology_acquire.text = Text.text("MEDIEVAL_HOUSING_ACQUIRE")
 	_housing_technology_acquire.visible = developed and not housing_technology.unlocked
 	_housing_technology_acquire.disabled = get_tree().paused or not housing_technology.available
+	_refresh_housing_material(data, housing_technology)
 	var storage_technology: Dictionary = controller.medieval_storage_status()
 	if storage_technology.unlocked:
 		_storage_technology_status.text = Text.format_text("MEDIEVAL_STORAGE_OWNED", storage_technology.ledger)
