@@ -161,6 +161,9 @@ func _restart_sites() -> void:
 	var tribe: Node = tree.current_scene.get_node("Nest/Tribe")
 	await _until(func() -> bool: return tribe.is_active(), 15000)
 	_expect(tribe.is_active() and tribe.actors.size() == 1 and tribe.actors.has(expected.residents[2]), "Fresh process bound the wrong settlement actors.")
+	var page: Node = tribe.panel._settlement_page
+	page.refresh()
+	_expect(page._ids == [expected.origin, expected.second] and page._places.selected == 1, "Reload swapped the settlement selector or showed the inactive site.")
 	_expect(await tribe.settlements.select(expected.origin), "Fresh process could not revisit the origin.")
 	_expect(tribe.actors.size() == 2 and tribe.actors.has(expected.residents[0]), "Revisited origin lost the player identity.")
 	# Nested future versions must protect a good backup from silent fallback.

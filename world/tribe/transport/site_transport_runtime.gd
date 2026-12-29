@@ -40,6 +40,27 @@ func loading_candidate() -> Dictionary:
 		nearest = distance
 	return best
 
+func relief_id(destination: String) -> String:
+	if reason(destination) != "SITE_FREIGHT_CARRIER" or controller.gathering_pending or not loading_candidate().is_empty(): return ""
+	if controller.village().has("saddle_trip") or not controller.placement.is_empty(): return ""
+	var id := Model.relief(controller.body(), controller.village().id, controller._state.campaign.data.player_object_id)
+	if id.is_empty() or not controller.actors.has(id): return ""
+	if controller.navigation.route(controller.actors[id].global_position, controller.anchor()).is_empty(): return ""
+	return id
+
+func call_relief(destination: String, id: String) -> bool:
+	# Revalidate the exact person and job before changing selection or orders.
+	if id.is_empty() or id != relief_id(destination): return false
+	var selected: Array = controller.selected.duplicate()
+	controller.select_member(id)
+	if controller.selected != [id]: return false
+	if controller.issue_order("move", controller.anchor()):
+		message = ""
+		return true
+	controller.selected.assign(selected)
+	controller.panel.refresh()
+	return false
+
 func call_carrier(destination: String) -> bool:
 	if reason(destination) != "SITE_FREIGHT_CARRIER": return false
 	var choice := loading_candidate()

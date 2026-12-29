@@ -95,10 +95,15 @@ func refresh() -> void:
 		if index >= 0 and index < tabs.get_tab_bar().tab_count: tabs.set_tab_title(index, Text.text("SETTLEMENT_TAB"))
 	var body: Dictionary = runtime.controller.body()
 	var ids: Array = Collection.ids(body)
+	# Saved dictionaries can reload in alphabetical key order. Keep the two
+	# places stable and open on the settlement whose residents we control.
+	var origin := Collection.origin_id(body)
+	if ids.size() > 1 and ids.back() == origin: ids.reverse()
 	if ids != _ids:
 		_ids = ids
 		_places.clear()
 		for id: String in _ids: _places.add_item(Text.text("SETTLEMENT_HOME") if id == Collection.origin_id(body) else Text.text("SETTLEMENT_OUTPOST"))
+		if not _ids.is_empty(): _places.select(_ids.find(Collection.selected_id(body)))
 	for index in range(_ids.size()): _places.set_item_text(index, Text.text("SETTLEMENT_HOME") if _ids[index] == Collection.origin_id(body) else Text.text("SETTLEMENT_OUTPOST"))
 	if _places.selected < 0 or _places.selected >= _ids.size(): return
 	var id: String = _ids[_places.selected]

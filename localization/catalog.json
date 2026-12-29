@@ -8293,6 +8293,16 @@
       "en": "Advanced lighting and fog effects are unavailable in your current graphics mode. Sky, clouds and distance haze remain active."
     },
     {
+      "key": "SITE_FREIGHT_SUPPLY",
+      "de": "{site} braucht {kind} · {count} einplanen",
+      "en": "{site} needs {kind} · Plan a load of {count}"
+    },
+    {
+      "key": "SITE_FREIGHT_RELIEF",
+      "de": "{name} von der Versorgung abziehen und zum Lager rufen",
+      "en": "Take {name} off supply duty and call them to the store"
+    },
+    {
       "key": "SITE_FREIGHT_TITLE",
       "de": "Warentransport → %s",
       "en": "Shipment → %s"

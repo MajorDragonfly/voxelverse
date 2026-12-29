@@ -27,6 +27,20 @@ static func job(body: Dictionary) -> Dictionary:
 static func active(body: Dictionary) -> bool:
 	return job(body).get("status", "") in ACTIVE
 
+## A starting load for an empty store. Leave one unit per resident at
+## home. This only suggests amounts, it never restricts a manual order.
+static func supply_offer(body: Dictionary, source: String, destination: String) -> Dictionary:
+	if source == destination or active(body): return {}
+	var a := village(body, source)
+	var b := village(body, destination)
+	if a.is_empty() or b.is_empty() or a.faction_id != b.faction_id: return {}
+	for kind: String in ["food", "water"]:
+		if int(b.stock[kind]) > 0 or Ledger.amount(b, "held", kind) > 0: continue
+		var spare: int = int(a.stock[kind]) - a.members.size()
+		var amount := mini(spare, mini(CAPACITY, free_space(b, kind)))
+		if amount > 0: return {"kind": kind, "amount": amount}
+	return {}
+
 ## A transport plan is derived from committed village state. The physical
 ## courier still carries one bounded load; saving and loading recomputes the
 ## remaining amount without introducing a second order owner.
@@ -66,6 +80,22 @@ static func member(body: Dictionary) -> Dictionary:
 	return {}
 
 static func idle_carrier(body: Dictionary, source: String, carrier: String, player: String) -> bool:
+	return _eligible(body, source, carrier, player, "wait")
+
+## A separate, explicit reassignment is possible when two people are on
+## provisions. An active worker never counts as an idle picker or carrier.
+static func relief(body: Dictionary, source: String, player: String) -> String:
+	var providers: int = 0
+	var available := ""
+	for person: Dictionary in village(body, source).get("members", []):
+		if person.order != "provision" or person.id == player: continue
+		providers += 1
+		if not available.is_empty() or person.stage in ["meal", "drink"]: continue
+		if person.get("workplace_id", "") != "" or person.get("resource_area_id", "") != "": continue
+		if _eligible(body, source, person.id, player, "provision"): available = person.id
+	return available if providers >= 2 else ""
+
+static func _eligible(body: Dictionary, source: String, carrier: String, player: String, order: String) -> bool:
 	if Economy.Path.bound(village(body, source), carrier) or active(body) or carrier == player or Economy.PlowBinding.bound(village(body, source), carrier) or Economy.EquipmentBinding.bound(village(body, source), carrier): return false
 	for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
 		if animal.get("handler_id") == carrier or animal.get("pending", {}).get("actor_id") == carrier: return false
@@ -77,7 +107,7 @@ static func idle_carrier(body: Dictionary, source: String, carrier: String, play
 	if trade.get("carrier") == carrier and trade.get("leg") in ["outbound", "inbound", "return_wood", "return_food"]: return false
 	for resident: Dictionary in village(body, source).get("members", []):
 		if resident.id == carrier:
-			return resident.order == "wait" and resident.paused_order == "" and resident.cargo == "" and resident.construction_id == "" and resident.care_pen_id == ""
+			return resident.order == order and resident.paused_order == "" and resident.cargo == "" and resident.construction_id == "" and resident.care_pen_id == ""
 	return false
 
 static func available(body: Dictionary, source: String, carrier: String, player: String, loading_point: Dictionary = {}) -> bool:

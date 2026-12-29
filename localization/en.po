@@ -4974,6 +4974,12 @@ msgstr "All default effects plus light shafts in volumetric fog, additional clou
 msgid "ATMOSPHERE_FALLBACK"
 msgstr "Advanced lighting and fog effects are unavailable in your current graphics mode. Sky, clouds and distance haze remain active."
 
+msgid "SITE_FREIGHT_SUPPLY"
+msgstr "{site} needs {kind} · Plan a load of {count}"
+
+msgid "SITE_FREIGHT_RELIEF"
+msgstr "Take {name} off supply duty and call them to the store"
+
 msgid "SITE_FREIGHT_TITLE"
 msgstr "Shipment → %s"
 

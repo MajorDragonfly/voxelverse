@@ -4974,6 +4974,12 @@ msgstr "Alle Effekte der Standardstufe sowie Lichtstrahlen im volumetrischen Neb
 msgid "ATMOSPHERE_FALLBACK"
 msgstr "Erweiterte Licht- und Nebeleffekte sind in deinem aktuellen Grafikmodus nicht verfügbar. Himmel, Wolken und Entfernungsdunst bleiben aktiv."
 
+msgid "SITE_FREIGHT_SUPPLY"
+msgstr "{site} braucht {kind} · {count} einplanen"
+
+msgid "SITE_FREIGHT_RELIEF"
+msgstr "{name} von der Versorgung abziehen und zum Lager rufen"
+
 msgid "SITE_FREIGHT_TITLE"
 msgstr "Warentransport → %s"
 
