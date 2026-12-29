@@ -29,6 +29,7 @@ var _goals: Dictionary = {}
 var feedback: Node
 var _journal: CanvasLayer
 var _feedback_request: int = 0
+var _invitation: Dictionary = {}
 
 func _ready() -> void:
 	tribe = get_parent()
@@ -59,6 +60,7 @@ func _process(delta: float) -> void:
 		_invalidate(null)
 	if not _ready_runtime and tribe.is_active(): _activate()
 	if not is_active(): return
+	if not _invitation.is_empty(): _update_invitation()
 	for id: String in controller.registry.get("animals", {}):
 		if not animal_is_near(id): continue
 		var a: Dictionary = controller.record(id)
@@ -94,6 +96,7 @@ func _activate() -> void:
 	controls.refresh()
 
 func _invalidate(_value: Variant) -> void:
+	_end_invitation()
 	_ready_runtime = false
 	if is_instance_valid(_journal) and _journal.is_inside_tree(): _journal.unbind_owned_animals()
 	_journal = null
@@ -182,42 +185,103 @@ func offer(id: String) -> Dictionary:
 		controller.registry["animals"][id] = record
 	var result: Dictionary = controller.begin_offer(id, "food", context(id, handler_id))
 	if fresh:
-		if result["ok"]: _spawn(id)
+		if result["ok"]:
+			if _invitation.get("animal") == target: _end_invitation()
+			_spawn(id)
 		else:
 			controller.registry = before_registry
 			sources.erase(id)
 	return _show(result, id)
 
+func _end_invitation() -> void:
+	var animal: Variant = _invitation.get("animal")
+	if is_instance_valid(animal): animal.notice_food_from(null)
+	_invitation.clear()
+
+func _update_invitation() -> void:
+	var now := simulation_time()
+	if now < _invitation.next: return
+	var animal: Variant = _invitation.animal
+	var handler := handler_actor(_invitation.resident)
+	var member: Dictionary = tribe.member_record(_invitation.resident)
+	if not is_instance_valid(animal) or animal.is_queued_for_deletion() or animal.is_dead \
+			or handler == null or member.is_empty() or now >= _invitation.until or int(_state.current_phase) != 1 \
+			or member.order not in ["move", "wait"] or member.paused_order != "" or member.cargo != "" \
+			or member.destination != _invitation.destination or int(tribe.village().stock.food) < 1:
+		_end_invitation()
+		return
+	_invitation.next = now + 0.2
+	var nearby := handler.global_position.distance_to(animal.global_position) <= float(animal.sight_range)
+	animal.notice_food_from(handler if nearby and Steering.clear_sight(animal, handler) else null)
+
+func showing_food_to(id: String) -> bool:
+	if _invitation.is_empty() or _invitation.resident != chosen_handler(): return false
+	var animal: Variant = _invitation.animal
+	return is_instance_valid(animal) and not animal.is_queued_for_deletion() and _invitation.id == id
+
+func approach_hint(id: String) -> Dictionary:
+	if not showing_food_to(id): return {}
+	var handler := handler_actor(chosen_handler())
+	if handler == null: return {}
+	var animal: Node3D = _invitation.animal
+	var distance := State.Home.distance(Space.encode(self, handler.global_position), Space.encode(self, animal.global_position))
+	var ready: bool = distance <= Controller.REACH and tribe.member_record(chosen_handler()).order == "wait" \
+		and animal._threat_timer <= 0.0 and Steering.clear_sight(handler, animal)
+	return {"key": "RIDE_OFFER" if ready else "RIDE_APPROACH", "meters": distance}
+
+func carrying_goods() -> bool:
+	return tribe.member_record(chosen_handler()).get("cargo", "") != ""
+
 func approach(id: String) -> bool:
 	if not is_active() or chosen_handler().is_empty():
 		_show({"ok": false, "code": "choose_one_handler"}, id)
 		return false
+	# A move would replace the delivery, then the invitation would immediately
+	# cancel because its handler is carrying goods. Keep the original route.
+	if carrying_goods():
+		_show({"ok": false, "code": "handler_busy"}, id)
+		return false
 	var actor: Node3D = actor_for(id)
-	if actor == null: return false
+	if actor == null or actor.is_dead:
+		_show({"ok": false, "code": "unknown_animal" if actor == null else "dead"}, id)
+		return false
 	var handler: Node3D = handler_actor(chosen_handler())
 	if handler == null:
 		_show({"ok": false, "code": "choose_one_handler"}, id)
 		return false
 	var best := Vector3.INF
-	# Walk into feeding reach, allowing the animal to keep wandering while the
-	# resident travels. Stopping at the outer edge repeatedly lets it escape.
-	# Keep reachable edge cells as a fallback for animals outside the work grid.
+	var can_show_food := false
+	if int(_state.current_phase) == 1 and actor.has_method("notice_food_from") and int(tribe.village().stock.food) > 0:
+		var policy := Policy.evaluate(actor.blueprint.get("species", {}).get("domestication", {}), "plant")
+		can_show_food = policy.eligible and policy.food_allowed and not frightened(id) \
+			and State.occupied(controller.registry, _state.campaign.data.player_faction_id) < Saved.CAPACITY
+	# Prefer a reachable point near the animal. For calm herbivores just past
+	# the edge, a visible resident can also meet them from inside the work grid.
 	var approach_radius: float = Controller.REACH - tribe.MOVEMENT_ARRIVAL_RADIUS - 0.25
+	var search_radius := minf(7.5, float(actor.sight_range)) if can_show_food else approach_radius
 	var candidates: Array[Dictionary] = []
 	for point_id: int in tribe.navigation.graph.get_point_ids():
 		var point: Vector3 = tribe.navigation.graph.get_point_position(point_id)
 		var distance: float = point.distance_to(actor.global_position)
-		if distance > approach_radius or point.distance_to(tribe.anchor()) > 20: continue
+		if distance > maxf(approach_radius, search_radius) or point.distance_to(tribe.anchor()) > 20: continue
 		candidates.append({"point": point, "score": maxf(0.0, distance - 1.6) * 1000.0 + point.distance_to(handler.global_position)})
 	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.score < b.score)
 	for candidate: Dictionary in candidates:
+		if actor.global_position.distance_to(candidate.point) > approach_radius and not Steering.clear_point(actor, candidate.point, handler): continue
 		if not tribe.navigation.route(handler.global_position, candidate.point).is_empty():
 			best = candidate.point
 			break
 	if not best.is_finite():
 		status = "Das Tier liegt außerhalb der erreichbaren Dorfumgebung."
 		return false
-	return tribe.issue_order("move", best, 20.0)
+	if not tribe.issue_order("move", best, 20.0): return false
+	_end_invitation()
+	if can_show_food:
+		var resident := chosen_handler()
+		_invitation = {"resident": resident, "animal": actor, "id": id, "until": simulation_time() + 10.0,
+			"next": 0.0, "destination": tribe.member_record(resident).destination.duplicate(true)}
+		_update_invitation()
+	return true
 
 func issue_command(id: String, order: String) -> Dictionary:
 	if Ride.owns(tribe.village(),id) or Ride.owns(tribe.village(),chosen_handler()): return _show({"ok":false,"code":"handler_busy"},id)
