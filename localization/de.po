@@ -4989,6 +4989,15 @@ msgstr "Erweiterte Licht- und Nebeleffekte sind in deinem aktuellen Grafikmodus 
 msgid "SITE_FREIGHT_SUPPLY"
 msgstr "{site} braucht {kind} · {count} einplanen"
 
+msgid "SITE_FREIGHT_BUILD_NEED"
+msgstr "{projects} · Noch {wood} Holz und {stone} Stein"
+
+msgid "SITE_FREIGHT_BUILD_LOAD"
+msgstr "{site} · {count} {kind} auswählen"
+
+msgid "SITE_FREIGHT_BUILD_GATHER"
+msgstr "Zuerst hier {kind} einlagern"
+
 msgid "SITE_FREIGHT_RELIEF"
 msgstr "{name} von der Versorgung abziehen und zum Lager rufen"
 

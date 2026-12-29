@@ -4989,6 +4989,15 @@ msgstr "Advanced lighting and fog effects are unavailable in your current graphi
 msgid "SITE_FREIGHT_SUPPLY"
 msgstr "{site} needs {kind} · Plan a load of {count}"
 
+msgid "SITE_FREIGHT_BUILD_NEED"
+msgstr "{projects} · Still needs {wood} wood and {stone} stone"
+
+msgid "SITE_FREIGHT_BUILD_LOAD"
+msgstr "Select {count} {kind} for {site}"
+
+msgid "SITE_FREIGHT_BUILD_GATHER"
+msgstr "Store {kind} here first"
+
 msgid "SITE_FREIGHT_RELIEF"
 msgstr "Take {name} off supply duty and call them to the store"
 

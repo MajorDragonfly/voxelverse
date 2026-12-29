@@ -16,6 +16,7 @@ var _plan: Label
 var _state: Label
 var _supply: Button
 var _offer: Dictionary = {}
+var _pressed_offer := []
 var _relief: Button
 var _provider := ""
 var _pressed_provider := ""
@@ -33,6 +34,7 @@ func _ready() -> void:
 	_supply = Style.button("")
 	_supply.name = "PlanFirstSupplies"
 	_supply.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_supply.button_down.connect(func() -> void: _pressed_offer = [_offer, runtime.controller.village().id, _destination])
 	_supply.pressed.connect(_prepare_supply)
 	add_child(_supply)
 	_balance = Style.label("", 13, Style.MUTED)
@@ -105,8 +107,10 @@ func _ready() -> void:
 
 func _prepare_supply() -> void:
 	var controller: Node = runtime.controller
-	if not controller.is_active() or _offer.is_empty() or not _supply.is_visible_in_tree(): return
-	if Model.supply_offer(controller.body(), controller.village().id, _destination) != _offer:
+	var shown := _pressed_offer
+	_pressed_offer = []
+	if not controller.is_active() or shown.is_empty() or not _supply.is_visible_in_tree() or _supply.disabled: return
+	if shown != [_offer, controller.village().id, _destination] or _offer != _next_load(controller.body(), controller.village().id):
 		refresh()
 		return
 	# Stage only the shown kind and amount. Carrier and dispatch stay explicit.
@@ -117,6 +121,29 @@ func _prepare_supply() -> void:
 	if _call.visible: _call.grab_focus()
 	elif _relief.visible: _relief.grab_focus()
 	else: _resource.grab_focus()
+
+func _next_load(body: Dictionary, source: String) -> Dictionary:
+	var suggestion := Model.load_offer(body, source, _destination, get_node("/root/GameState").current_phase)
+	if suggestion.is_empty() or suggestion.kind not in _kinds: return {}
+	return suggestion
+
+func _show_offer(target_key: String) -> void:
+	_supply.visible = not _offer.is_empty()
+	if not _supply.visible: return
+	_supply.disabled = not runtime.controller.is_active() or _offer.amount < 1 or get_tree().paused
+	_supply.icon = Icons.icon(_offer.kind, 20)
+	var values := {"site": Text.text(target_key),
+		"kind": Text.text("TRIBE_RESOURCE_" + str(_offer.kind).to_upper()), "count": _offer.amount}
+	if not _offer.has("projects"):
+		_supply.text = Text.format_text("SITE_FREIGHT_SUPPLY", values)
+		return
+	var names: PackedStringArray = []
+	for project: String in _offer.projects: names.append(Text.text("TRIBE_PROJECT_" + project.to_upper()))
+	values["projects"] = " + ".join(names)
+	values["wood"] = _offer.wood
+	values["stone"] = _offer.stone
+	_supply.text = Text.format_text("SITE_FREIGHT_BUILD_NEED", values) + "\n" + Text.format_text(
+		"SITE_FREIGHT_BUILD_LOAD" if _offer.amount > 0 else "SITE_FREIGHT_BUILD_GATHER", values)
 
 func _call_provider() -> void:
 	var id := _pressed_provider
@@ -197,13 +224,8 @@ func refresh() -> void:
 		_summoned = ""
 	var walking := not _summoned.is_empty() and not in_transit
 	var candidate: Dictionary = runtime.loading_candidate() if not walking and reason == "SITE_FREIGHT_CARRIER" and selectable > 0 else {}
-	_offer = Model.supply_offer(body, source, _destination)
-	_supply.visible = not _offer.is_empty()
-	if _supply.visible:
-		_supply.disabled = not runtime.controller.is_active()
-		_supply.icon = Icons.icon(_offer.kind, 20)
-		_supply.text = Text.format_text("SITE_FREIGHT_SUPPLY", {"site": Text.text(target_key),
-			"kind": Text.text("TRIBE_RESOURCE_" + str(_offer.kind).to_upper()), "count": _offer.amount})
+	_offer = _next_load(body, source)
+	_show_offer(target_key)
 	_provider = ""
 	if not walking and candidate.is_empty() and selectable > 0 and reason == "SITE_FREIGHT_CARRIER":
 		_provider = runtime.relief_id(_destination)

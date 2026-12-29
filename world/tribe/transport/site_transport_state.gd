@@ -41,6 +41,38 @@ static func supply_offer(body: Dictionary, source: String, destination: String) 
 		if amount > 0: return {"kind": kind, "amount": amount}
 	return {}
 
+## Keep empty stores first. Once both towns have housing, a village with
+## a working smelter can help build the same chain in the other one.
+## Only loose stock can leave. Count supplies on their way into the
+## receiving store once and never promise material tied to a project.
+static func load_offer(body: Dictionary, source: String, destination: String, phase: int) -> Dictionary:
+	var basic := supply_offer(body, source, destination)
+	if not basic.is_empty() or phase not in [2, 3] or source == destination or active(body): return basic
+	var a := village(body, source)
+	var b := village(body, destination)
+	if a.is_empty() or b.is_empty() or a.faction_id != b.faction_id or not b.project.is_empty(): return {}
+	if not Economy.MedievalTechnology.unlocked(a) or not Economy.MedievalTechnology.unlocked(b): return {}
+	if int(b.stock.food) < 1 or int(b.stock.water) < 1: return {}
+	if not a.economy.stations.has(Economy.Industry.BUILD_KIND): return {}
+	var projects: Array[String] = []
+	if a.economy.stations.has("mine") and not b.economy.stations.has("mine") and int(b.stock.ore) < Economy.Industry.INPUT_ORE:
+		projects.append("mine")
+	if not b.economy.stations.has(Economy.Industry.BUILD_KIND): projects.append(Economy.Industry.BUILD_KIND)
+	if projects.is_empty(): return {}
+	var offer := {"projects": projects, "wood": 0, "stone": 0, "kind": "", "amount": 0}
+	for kind: String in ["wood", "stone"]:
+		var price := 0
+		for project: String in projects: price += int(Economy.COSTS[project][kind])
+		var incoming := Economy.carried(b, kind) + Economy.pending(b, kind)
+		var missing := maxi(0, price - int(b.stock[kind]) - incoming)
+		offer[kind] = missing
+		if missing == 0 or offer.amount > 0: continue
+		var amount := mini(mini(CAPACITY, missing), mini(int(a.stock[kind]), free_space(b, kind)))
+		if amount > 0 or offer.kind == "":
+			offer.kind = kind
+			offer.amount = amount
+	return {} if offer.kind == "" else offer
+
 ## A transport plan is derived from committed village state. The physical
 ## courier still carries one bounded load; saving and loading recomputes the
 ## remaining amount without introducing a second order owner.
