@@ -15,6 +15,20 @@ func for_species(species_id: String, food_resource: String) -> Dictionary:
 		return {"eligible": false, "reason": "d1_unavailable"}
 	return evaluate(resolve_species.call(species_id), food_classes.get(food_resource, ""))
 
+## Pending offers are unpaid. Use the same additions as advance_offer so a
+## rounded trust percentage never costs the player an unexpected extra meal.
+static func remaining_food(policy: Dictionary, trust: float) -> int:
+	if not policy.get("eligible", false) or not policy.get("food_allowed", false): return -1
+	var gain: float = policy.get("trust_gain", 0.0)
+	if not is_finite(gain) or gain < 2.5 or not is_finite(trust) or trust < 0.0: return -1
+	var units: int = policy.get("food_units", 0)
+	if units <= 0: return -1
+	var needed := 0
+	while trust < 100.0:
+		trust += gain
+		needed += units
+	return needed
+
 static func evaluate(suitability: Variant, food_class: String) -> Dictionary:
 	var error: String = D1.validate(suitability)
 	if not error.is_empty():

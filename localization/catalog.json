@@ -19648,6 +19648,221 @@
       "en": "Trust {amount}%"
     },
     {
+      "key": "TAMING_COST",
+      "de": "Bis zur Zähmung · {amount} Nahrung   ·   Lager {stock}",
+      "en": "Food needed to tame · {amount}   ·   In storage {stock}"
+    },
+    {
+      "key": "TAMING_SHORT",
+      "de": "Zur Zähmung fehlen {missing} Nahrung   ·   Lager {stock} von {amount}",
+      "en": "Short by {missing} food   ·   In storage {stock} of {amount} needed"
+    },
+    {
+      "key": "TAMING_WRONG_FOOD",
+      "de": "Dieses Tier nimmt das gewählte Futter nicht an.",
+      "en": "This animal will not eat the selected food."
+    },
+    {
+      "key": "TAMING_OUT_OF_RANGE",
+      "de": "Geh mit dem Betreuer bis auf 4,5 m an das Tier heran.",
+      "en": "Move the handler to within 4.5 m of the animal."
+    },
+    {
+      "key": "TAMING_NO_LINE_OF_SIGHT",
+      "de": "Sorge für freie Sicht zwischen Betreuer und Tier.",
+      "en": "Keep a clear line of sight between handler and animal."
+    },
+    {
+      "key": "TAMING_FLEEING",
+      "de": "Das Tier flieht. Warte, bis es ruhig ist.",
+      "en": "The animal is fleeing. Wait for it to calm down."
+    },
+    {
+      "key": "TAMING_INSUFFICIENT_FOOD",
+      "de": "Bring zuerst Nahrung ins Lager.",
+      "en": "Bring food to storage first."
+    },
+    {
+      "key": "TAMING_SAVE_FAILED",
+      "de": "Speichern fehlgeschlagen. Die Aktion wurde zurückgenommen.",
+      "en": "Save failed. The action was rolled back."
+    },
+    {
+      "key": "TAMING_PAUSED",
+      "de": "Das Spiel ist pausiert. Setze es vor der nächsten Tieraktion fort.",
+      "en": "Resume the game to give another animal command."
+    },
+    {
+      "key": "TAMING_TRIBAL_AGE_REQUIRED",
+      "de": "Tierbefehle sind erst ab der Stammesphase verfügbar.",
+      "en": "Animal commands unlock in the tribal age."
+    },
+    {
+      "key": "TAMING_OWN_SPECIES",
+      "de": "Die eigene Art kann nicht als Tier gezähmt werden.",
+      "en": "You cannot tame a member of your own species."
+    },
+    {
+      "key": "TAMING_NOT_OWNER",
+      "de": "Du kannst nur deinen eigenen Tieren Aufträge geben.",
+      "en": "You can only give commands to your own animals."
+    },
+    {
+      "key": "TAMING_CLAIMED_BY_OTHER",
+      "de": "Ein anderer Stamm hat die Zähmung dieses Tiers begonnen.",
+      "en": "Another tribe has started taming this animal."
+    },
+    {
+      "key": "TAMING_NOT_CLAIMANT",
+      "de": "Dein Stamm zähmt dieses Tier gerade nicht.",
+      "en": "Your tribe is not taming this animal."
+    },
+    {
+      "key": "TAMING_ALREADY_TAMED",
+      "de": "Dieses Tier ist bereits gezähmt.",
+      "en": "This animal is already tame."
+    },
+    {
+      "key": "TAMING_ALREADY_OFFERING",
+      "de": "Der Betreuer füttert schon. Bleib beim Tier.",
+      "en": "The handler is already feeding this animal. Stay nearby."
+    },
+    {
+      "key": "TAMING_NO_OFFER",
+      "de": "Es läuft gerade keine Futtergabe.",
+      "en": "No feeding is in progress."
+    },
+    {
+      "key": "TAMING_CAPACITY_FULL",
+      "de": "Alle sechs Tierplätze sind belegt oder reserviert.",
+      "en": "All six animal slots are taken or reserved."
+    },
+    {
+      "key": "TAMING_DEAD",
+      "de": "Dieses Tier ist verstorben.",
+      "en": "This animal has died."
+    },
+    {
+      "key": "TAMING_UNKNOWN_ANIMAL",
+      "de": "Das Tier ist nicht mehr in der Nähe.",
+      "en": "This animal is no longer nearby."
+    },
+    {
+      "key": "TAMING_WRONG_WORLD",
+      "de": "Das Tier ist auf dieser Welt nicht verfügbar.",
+      "en": "This animal is unavailable on this world."
+    },
+    {
+      "key": "TAMING_HANDLER_CHANGED",
+      "de": "Der Betreuer hat gewechselt. Beginne die Futtergabe erneut.",
+      "en": "The handler changed. Start feeding again."
+    },
+    {
+      "key": "TAMING_INVALID_HANDLER",
+      "de": "Wähle einen lebenden Bewohner als Betreuer.",
+      "en": "Choose a living resident as handler."
+    },
+    {
+      "key": "TAMING_CHOOSE_ONE_HANDLER",
+      "de": "Wähle genau einen Bewohner als Betreuer.",
+      "en": "Select one resident to handle the animal."
+    },
+    {
+      "key": "TAMING_HANDLER_BUSY",
+      "de": "Lass den Betreuer die Arbeit beenden und ohne Ladung warten.",
+      "en": "Let the handler finish work and wait with empty hands."
+    },
+    {
+      "key": "TAMING_UNREACHABLE",
+      "de": "Das Tier ist außerhalb der erreichbaren Dorfumgebung.",
+      "en": "The animal is out of reach from the village."
+    },
+    {
+      "key": "TAMING_UNSUITABLE",
+      "de": "Dieses Tier lässt sich nicht zähmen.",
+      "en": "This animal cannot be tamed."
+    },
+    {
+      "key": "TAMING_DEFAULT",
+      "de": "Diese Tieraktion ist derzeit nicht möglich.",
+      "en": "This action is unavailable right now."
+    },
+    {
+      "key": "TAMING_OFFER_STARTED",
+      "de": "Futter angeboten. Bleib zwei Sekunden in Reichweite und in Sicht.",
+      "en": "Food offered. Stay close and in sight for two seconds."
+    },
+    {
+      "key": "TAMING_TRUST_GAINED",
+      "de": "Futter angenommen · Vertrauen {trust} / 100",
+      "en": "Food accepted · Trust {trust} / 100"
+    },
+    {
+      "key": "TAMING_TAMED",
+      "de": "Gezähmt · {name} gehört jetzt deinem Stamm.",
+      "en": "Tamed · {name} has joined your tribe."
+    },
+    {
+      "key": "TAMING_ORDER_FOLLOW",
+      "de": "Folgen gespeichert · Betreuer {name}",
+      "en": "Follow order saved · Handler {name}"
+    },
+    {
+      "key": "TAMING_ORDER_WAIT",
+      "de": "Warten gespeichert · Das Tier bleibt an diesem Ort.",
+      "en": "Wait order saved · The animal will stay here."
+    },
+    {
+      "key": "TAMING_ORDER_HOME",
+      "de": "Heimkehr gespeichert · Das Tier kehrt zum Dorf zurück.",
+      "en": "Return order saved · The animal will head back to the village."
+    },
+    {
+      "key": "TAMING_CLAIM_ABANDONED",
+      "de": "Zähmung aufgegeben. Das Tier behält das gefressene Futter.",
+      "en": "Taming abandoned. Food already eaten stays spent."
+    },
+    {
+      "key": "TAMING_HURT",
+      "de": "Das Tier wurde verletzt.",
+      "en": "The animal was hurt."
+    },
+    {
+      "key": "TAMING_LOST",
+      "de": "Das Tier ist verstorben. Es bleibt im Tierregister verzeichnet.",
+      "en": "The animal has died. Its record stays in your journal."
+    },
+    {
+      "key": "TAMING_DIED",
+      "de": "Das Tier ist verstorben. Die Zähmung ist beendet.",
+      "en": "The animal has died. Taming has ended."
+    },
+    {
+      "key": "TAMING_CANCELLED",
+      "de": "Füttern abgebrochen. Kein Futter verbraucht.",
+      "en": "Feeding cancelled. No food was used."
+    },
+    {
+      "key": "TAMING_INTERRUPTED",
+      "de": "Füttern unterbrochen · {reason} Dabei wurde kein Futter verbraucht.",
+      "en": "Feeding interrupted · {reason} No food was used."
+    },
+    {
+      "key": "TAMING_REJECTED",
+      "de": "Nicht ausgeführt · {reason}",
+      "en": "Action failed · {reason}"
+    },
+    {
+      "key": "TAMING_ANIMAL",
+      "de": "Das Tier",
+      "en": "The animal"
+    },
+    {
+      "key": "TAMING_RESIDENT",
+      "de": "dein ausgewählter Bewohner",
+      "en": "selected resident"
+    },
+    {
       "key": "FLIGHT_ENTRY",
       "de": "Testflug ins All",
       "en": "Space test flight"

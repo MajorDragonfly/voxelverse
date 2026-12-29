@@ -11787,6 +11787,135 @@ msgstr "Select a resident"
 msgid "RIDE_TRUST"
 msgstr "Trust {amount}%"
 
+msgid "TAMING_COST"
+msgstr "Food needed to tame · {amount}   ·   In storage {stock}"
+
+msgid "TAMING_SHORT"
+msgstr "Short by {missing} food   ·   In storage {stock} of {amount} needed"
+
+msgid "TAMING_WRONG_FOOD"
+msgstr "This animal will not eat the selected food."
+
+msgid "TAMING_OUT_OF_RANGE"
+msgstr "Move the handler to within 4.5 m of the animal."
+
+msgid "TAMING_NO_LINE_OF_SIGHT"
+msgstr "Keep a clear line of sight between handler and animal."
+
+msgid "TAMING_FLEEING"
+msgstr "The animal is fleeing. Wait for it to calm down."
+
+msgid "TAMING_INSUFFICIENT_FOOD"
+msgstr "Bring food to storage first."
+
+msgid "TAMING_SAVE_FAILED"
+msgstr "Save failed. The action was rolled back."
+
+msgid "TAMING_PAUSED"
+msgstr "Resume the game to give another animal command."
+
+msgid "TAMING_TRIBAL_AGE_REQUIRED"
+msgstr "Animal commands unlock in the tribal age."
+
+msgid "TAMING_OWN_SPECIES"
+msgstr "You cannot tame a member of your own species."
+
+msgid "TAMING_NOT_OWNER"
+msgstr "You can only give commands to your own animals."
+
+msgid "TAMING_CLAIMED_BY_OTHER"
+msgstr "Another tribe has started taming this animal."
+
+msgid "TAMING_NOT_CLAIMANT"
+msgstr "Your tribe is not taming this animal."
+
+msgid "TAMING_ALREADY_TAMED"
+msgstr "This animal is already tame."
+
+msgid "TAMING_ALREADY_OFFERING"
+msgstr "The handler is already feeding this animal. Stay nearby."
+
+msgid "TAMING_NO_OFFER"
+msgstr "No feeding is in progress."
+
+msgid "TAMING_CAPACITY_FULL"
+msgstr "All six animal slots are taken or reserved."
+
+msgid "TAMING_DEAD"
+msgstr "This animal has died."
+
+msgid "TAMING_UNKNOWN_ANIMAL"
+msgstr "This animal is no longer nearby."
+
+msgid "TAMING_WRONG_WORLD"
+msgstr "This animal is unavailable on this world."
+
+msgid "TAMING_HANDLER_CHANGED"
+msgstr "The handler changed. Start feeding again."
+
+msgid "TAMING_INVALID_HANDLER"
+msgstr "Choose a living resident as handler."
+
+msgid "TAMING_CHOOSE_ONE_HANDLER"
+msgstr "Select one resident to handle the animal."
+
+msgid "TAMING_HANDLER_BUSY"
+msgstr "Let the handler finish work and wait with empty hands."
+
+msgid "TAMING_UNREACHABLE"
+msgstr "The animal is out of reach from the village."
+
+msgid "TAMING_UNSUITABLE"
+msgstr "This animal cannot be tamed."
+
+msgid "TAMING_DEFAULT"
+msgstr "This action is unavailable right now."
+
+msgid "TAMING_OFFER_STARTED"
+msgstr "Food offered. Stay close and in sight for two seconds."
+
+msgid "TAMING_TRUST_GAINED"
+msgstr "Food accepted · Trust {trust} / 100"
+
+msgid "TAMING_TAMED"
+msgstr "Tamed · {name} has joined your tribe."
+
+msgid "TAMING_ORDER_FOLLOW"
+msgstr "Follow order saved · Handler {name}"
+
+msgid "TAMING_ORDER_WAIT"
+msgstr "Wait order saved · The animal will stay here."
+
+msgid "TAMING_ORDER_HOME"
+msgstr "Return order saved · The animal will head back to the village."
+
+msgid "TAMING_CLAIM_ABANDONED"
+msgstr "Taming abandoned. Food already eaten stays spent."
+
+msgid "TAMING_HURT"
+msgstr "The animal was hurt."
+
+msgid "TAMING_LOST"
+msgstr "The animal has died. Its record stays in your journal."
+
+msgid "TAMING_DIED"
+msgstr "The animal has died. Taming has ended."
+
+msgid "TAMING_CANCELLED"
+msgstr "Feeding cancelled. No food was used."
+
+msgid "TAMING_INTERRUPTED"
+msgstr "Feeding interrupted · {reason} No food was used."
+
+msgid "TAMING_REJECTED"
+msgstr "Action failed · {reason}"
+
+msgid "TAMING_ANIMAL"
+msgstr "The animal"
+
+msgid "TAMING_RESIDENT"
+msgstr "selected resident"
+
 msgid "FLIGHT_ENTRY"
 msgstr "Space test flight"
 

@@ -4,30 +4,45 @@ extends Node
 signal feedback_changed(text: String, severity: String)
 const Reader = preload("res://ui/discovery/owned_animal_reader.gd")
 const MAX_RECEIPTS := 256
-const REASONS := {
-	"wrong_food": "Dieses Tier nimmt das gewählte Futter nicht an.",
-	"out_of_range": "Geh mit dem Betreuer näher an das Tier.",
-	"no_line_of_sight": "Sorge für freie Sicht zwischen Betreuer und Tier.",
-	"fleeing": "Das Tier flieht. Warte, bis es ruhig ist.",
-	"insufficient_food": "Im gemeinsamen Vorrat fehlt das benötigte Futter.",
-	"save_failed": "Speichern fehlgeschlagen. Die Aktion wurde nicht übernommen.",
-	"paused": "Das Spiel ist pausiert. Setze es vor der nächsten Tieraktion fort.",
-	"tribal_age_required": "Zähmung und Tierbefehle sind erst ab der Stammesphase verfügbar.",
-	"own_species": "Die eigene Art kann nicht als Tier gezähmt werden.",
-	"not_owner": "Du kannst nur deinen eigenen Tieren Aufträge geben.",
-	"claimed_by_other": "Ein anderer Stamm hat die Zähmung dieses Tiers begonnen.",
-	"not_claimant": "Für dieses Tier läuft keine Zähmung deines Stamms.",
-	"already_tamed": "Dieses Tier ist bereits gezähmt.",
-	"already_offering": "Eine Futtergabe läuft bereits. Bleibe in Reichweite.",
-	"no_offer": "Es läuft gerade keine Futtergabe.",
-	"capacity_full": "Dein Stamm hat keinen freien Platz für ein weiteres Tier.",
-	"dead": "Dieses Tier ist verstorben.",
-	"unknown_animal": "Dieses Tier ist nicht mehr verfügbar.",
-	"wrong_world": "Dieses Tier ist in deiner aktuellen Welt nicht verfügbar.",
-	"handler_changed": "Der Betreuer hat gewechselt. Beginne die Futtergabe erneut.",
-	"invalid_handler": "Wähle einen lebenden Bewohner als Betreuer.",
-	"d1_unavailable": "Für diese Art ist derzeit keine Zähmung möglich.",
-	"unsuitable": "Diese Art eignet sich derzeit nicht zur Zähmung.",
+const Text = preload("res://core/localization/ui_text.gd")
+const MESSAGES := {
+	"wrong_food": "TAMING_WRONG_FOOD",
+	"out_of_range": "TAMING_OUT_OF_RANGE",
+	"no_line_of_sight": "TAMING_NO_LINE_OF_SIGHT",
+	"fleeing": "TAMING_FLEEING",
+	"insufficient_food": "TAMING_INSUFFICIENT_FOOD",
+	"save_failed": "TAMING_SAVE_FAILED",
+	"paused": "TAMING_PAUSED",
+	"tribal_age_required": "TAMING_TRIBAL_AGE_REQUIRED",
+	"own_species": "TAMING_OWN_SPECIES",
+	"not_owner": "TAMING_NOT_OWNER",
+	"claimed_by_other": "TAMING_CLAIMED_BY_OTHER",
+	"not_claimant": "TAMING_NOT_CLAIMANT",
+	"already_tamed": "TAMING_ALREADY_TAMED",
+	"already_offering": "TAMING_ALREADY_OFFERING",
+	"no_offer": "TAMING_NO_OFFER",
+	"capacity_full": "TAMING_CAPACITY_FULL",
+	"dead": "TAMING_DEAD",
+	"unknown_animal": "TAMING_UNKNOWN_ANIMAL",
+	"wrong_world": "TAMING_WRONG_WORLD",
+	"handler_changed": "TAMING_HANDLER_CHANGED",
+	"invalid_handler": "TAMING_INVALID_HANDLER",
+	"choose_one_handler": "TAMING_CHOOSE_ONE_HANDLER",
+	"handler_busy": "TAMING_HANDLER_BUSY",
+	"unreachable": "TAMING_UNREACHABLE",
+	"unsuitable": "TAMING_UNSUITABLE",
+	"offer_started": "TAMING_OFFER_STARTED",
+	"trust_gained": "TAMING_TRUST_GAINED",
+	"tamed": "TAMING_TAMED",
+	"order_follow": "TAMING_ORDER_FOLLOW",
+	"order_wait": "TAMING_ORDER_WAIT",
+	"order_home": "TAMING_ORDER_HOME",
+	"claim_abandoned": "TAMING_CLAIM_ABANDONED",
+	"hurt": "TAMING_HURT",
+	"lost": "TAMING_LOST",
+	"died": "TAMING_DIED",
+	"cancelled": "TAMING_CANCELLED",
+	"d1_unavailable": "TAMING_UNSUITABLE",
 }
 var message := ""
 var severity := "info"
@@ -88,7 +103,7 @@ func report_result(object_id: String, result: Dictionary, request_id: String) ->
 	if _receipts.size() >= MAX_RECEIPTS: _receipts.erase(_receipts.keys()[0])
 	_receipts[request_id] = true
 	var code: String = result["code"]
-	_publish("Nicht ausgeführt · " + REASONS.get(code, "Diese Tieraktion ist derzeit nicht möglich."), "error", &"feed", false)
+	_publish(Text.format_text("TAMING_REJECTED", {"reason": describe(object_id, code)}), "error", &"feed", false)
 	return true
 
 func _on_changed(object_id: String, code: String) -> void:
@@ -102,23 +117,39 @@ func _on_changed(object_id: String, code: String) -> void:
 		return
 	if _belongs(animal): _participants[object_id] = true
 	else: _participants.erase(object_id)
-	var name := _name("animal", object_id, "Das Tier")
+	var text := describe(object_id, code)
 	match code:
-		"offer_started": _publish("Futter angeboten · Bleibe in Reichweite und Sicht des Tiers.")
-		"trust_gained": _publish("Futter angenommen · Vertrauen: %s / 100." % Reader.number(animal["trust"]), "success", &"feed")
-		"tamed": _publish("Gezähmt · %s gehört jetzt deinem Stamm." % name, "success", &"tame")
-		"order_follow": _publish("Folgen gespeichert · Betreuer: " + _name("handler", animal["handler_id"], "dein ausgewählter Bewohner"), "success", &"follow")
-		"order_wait": _publish("Warten gespeichert · Ziel ist der angewiesene Warteplatz.", "success", &"wait")
-		"order_home": _publish("Heimkehr gespeichert · Ziel ist der Heimatplatz.", "success", &"home")
-		"claim_abandoned": _publish("Zähmung aufgegeben · Bereits verbrauchtes Futter wird nicht erstattet.")
-		"hurt": _publish("Das Tier wurde verletzt.")
-		"died": _publish("Das Tier ist verstorben. Es bleibt in deinem Tierregister verzeichnet." if not animal["owner_faction_id"].is_empty() else "Das Tier ist verstorben. Die Zähmung ist beendet.")
+		"trust_gained": _publish(text, "success", &"feed")
+		"tamed": _publish(text, "success", &"tame")
+		"order_follow": _publish(text, "success", &"follow")
+		"order_wait": _publish(text, "success", &"wait")
+		"order_home": _publish(text, "success", &"home")
+		"offer_started", "claim_abandoned", "hurt", "died": _publish(text)
 		_:
 			if code.begins_with("interrupted:"):
-				var reason := code.trim_prefix("interrupted:")
-				var detail: String = REASONS.get(reason, "Der Kontakt zum Tier wurde unterbrochen.")
-				_publish("Futtergabe abgebrochen. Für diese unfertige Gabe wurde kein Futter verbraucht." if reason == "cancelled" else "Futtergabe unterbrochen · %s Für diese unfertige Gabe wurde kein Futter verbraucht." % detail,
-					"info" if reason == "cancelled" else "error", &"" if reason == "cancelled" else &"feed", false)
+				var cancelled := code == "interrupted:cancelled"
+				_publish(text, "info" if cancelled else "error", &"" if cancelled else &"feed", false)
+
+## Rendering the last action again after a locale switch must never replay it.
+func describe(object_id: String, code: String) -> String:
+	if code == "interrupted:cancelled": return Text.text("TAMING_CANCELLED")
+	if code.begins_with("interrupted:"):
+		var reason: String = MESSAGES.get(code.trim_prefix("interrupted:"), "TAMING_DEFAULT")
+		return Text.format_text("TAMING_INTERRUPTED", {"reason": Text.text(reason)})
+	var key: String = MESSAGES.get(code, "TAMING_DEFAULT")
+	match code:
+		"tamed":
+			return Text.format_text(key, {"name": _name("animal", object_id, Text.text("TAMING_ANIMAL"))})
+		"trust_gained", "order_follow", "died":
+			var source := _controller()
+			var animal: Dictionary = source.call("record", object_id) if source != null else {}
+			if animal.is_empty(): return Text.text("TAMING_UNKNOWN_ANIMAL")
+			if code == "trust_gained":
+				return Text.format_text(key, {"trust": Reader.number(animal.trust)})
+			if code == "order_follow":
+				return Text.format_text(key, {"name": _name("handler", animal.handler_id, Text.text("TAMING_RESIDENT"))})
+			if not animal.owner_faction_id.is_empty(): return Text.text("TAMING_LOST")
+	return Text.text(key)
 
 func _publish(text: String, kind: String = "info", action: StringName = &"", accepted: bool = true) -> void:
 	message = text

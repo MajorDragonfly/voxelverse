@@ -10,6 +10,7 @@ var title_label: Label
 var runtime: Node
 var targets: OptionButton
 var detail: Label
+var rations: Label
 var buttons: Dictionary = {}
 var _ids: Array[String] = []
 var _names: Array[String] = []
@@ -54,6 +55,9 @@ func _ready() -> void:
 		buttons[entry[0]] = button
 	detail = Style.label("", 15, Style.MUTED)
 	add_child(detail)
+	rations = Style.label("", 15, Style.SOCIAL)
+	add_child(rations)
+	targets.item_selected.connect(func(_index: int): refresh())
 	hide()
 
 func _camera() -> void:
@@ -95,8 +99,11 @@ func refresh() -> void:
 	var prefix := Text.format_text("RIDE_HANDLER",{"name":selected.get("name",Text.text("RIDE_PICK"))})
 	if not record.is_empty() and not active:
 		prefix += "   ·   " + Text.format_text("RIDE_TRUST",{"amount":roundi(record.trust)}) + "   ·   " + Text.text(ORDERS[record.order])
-	var note: String = Text.text("RIDE_NONE") if _ids.is_empty() else runtime.status
-	var reason: String = riding.problem(handler,selected_id()) if owned and not active else ""
+	var note: String = Text.text("RIDE_NONE") if _ids.is_empty() else runtime.note_for(selected_id())
+	var reason: String = ""
+	if owned and not active:
+		reason = riding.problem(handler, selected_id()) if runtime.is_active() else "TAMING_PAUSED"
+	_update_rations(selected_id() if not owned and not active else "")
 	if active:
 		var meters := Space.resolve(runtime.tribe,selected.destination).distance_to(Space.resolve(runtime.tribe,selected.position))
 		var phase: String = "RIDE_BLOCK" if selected.blocked else PHASES[trip.phase]
@@ -119,3 +126,14 @@ func refresh() -> void:
 			if key in ["ride","close_ride"]:
 				button.disabled = button.disabled or reason != ""
 				button.tooltip_text = Text.text(reason if reason != "" else "RIDE_NEAR" if key == "close_ride" else "RIDE_READY")
+
+func _update_rations(id: String) -> void:
+	var needed: int = runtime.food_needed(id) if not id.is_empty() else -1
+	rations.visible = needed > 0
+	if not rations.visible:
+		rations.text = ""
+		return
+	var stock: int = runtime.tribe.village().stock.food
+	rations.text = Text.format_text("TAMING_SHORT" if stock < needed else "TAMING_COST",
+		{"amount": needed, "stock": stock, "missing": maxi(0, needed - stock)})
+	rations.add_theme_color_override("font_color", Style.Design.ACCENT if stock < needed else Style.SOCIAL)
