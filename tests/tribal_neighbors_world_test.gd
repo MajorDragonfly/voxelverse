@@ -89,14 +89,24 @@ func _run() -> void:
 		await _frames(10)
 		_expect(_neighbor() == frozen and tribe.village() == village_before_locale and tribe.selected == selected_before, "Language change altered live aid cargo, orders or selection")
 		_expect(paused and tribe.panel._tabs.current_tab == tab_before, "Language change lost live pause/tab")
+		var page: Node = tribe.panel._neighbors
+		_expect(page.carrier_button.disabled and page.carrier_button.visible and
+			("Select stopped" if language == "en" else "Gestoppte wählen") in page.carrier_button.text,
+			"Stopped carrier action lost language or pause")
+		_expect(("Carried" if language == "en" else "Bei den Trägern") in page.cargo_label.text,
+			"Missing localized shipment display")
 	_expect(_neighbor() == frozen, "Global pause advanced neighbors or aid")
 	await _cold_restart()
 	_expect(saves.load_now(), "Cannot resume paused carrier snapshot")
 	paused = false
 	await _until(func() -> bool: return tribe._active and not tribe.navigation.pending, 1200)
 	_expect(tribe.member_record(ids[0])["cargo"] == cargo and tribe.member_record(ids[0])["order"] == "wait", "Paused cargo moved or vanished on load")
+	# Find the stopped courier through the live panel, without reassigning the other one.
+	tribe.select_all()
+	await _click(tribe.panel._neighbors.carrier_button)
+	_expect(tribe.selected == [ids[0]] and tribe.member_record(ids[0]).cargo == cargo and tribe.member_record(ids[0]).order == "wait",
+		"Selecting the paused carrier changed a shipment or selected the wrong team")
 	# A different command returns carried aid; it is not new gathered material.
-	tribe.select_member(ids[0])
 	var gathered: int = tribe.village()["delivered"]
 	_expect(tribe.issue_order("wood"), "Cannot replace aid with a regular job")
 	await _until(func() -> bool: return int(_neighbor()["aid"]["returned"][cargo]) == 1, 700)
@@ -114,6 +124,7 @@ func _run() -> void:
 	tribe.issue_order("resume")
 	await _until(func() -> bool: return tribe.member_record(ids[0])["blocked"], 240)
 	_expect(tribe.member_record(ids[0])["blocked"] and tribe.member_record(ids[0])["cargo"] != "", "Obstructed aid was delivered or lost remotely")
+	_expect(ids[0] in Neighbor.delivery(_neighbor(), tribe.village()).blocked, "Blocked courier not discoverable")
 	obstacle.queue_free()
 	await _frames(5)
 	await _until(func() -> bool: return _neighbor()["aid"]["status"] == "building", 2200)

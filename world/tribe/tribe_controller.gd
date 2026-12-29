@@ -765,6 +765,31 @@ func _set_gather_pending() -> void:
 	status = "Wird gespeichert …"
 	panel.refresh()
 
+## A group break is tied to the residents shown on the camp card, never to
+## the current building selection. A delivery or a meal can change that list
+## between button-down and release, so check the live receipts again.
+func request_camp_break(kind: String, expected: Array) -> bool:
+	if not is_active() or gathering_pending or kind not in ["drink", "feed"] or expected.is_empty(): return false
+	var data := village()
+	if int(_state.current_phase) != 1 or not data.project.is_empty() or data.id != Settlements.origin_id(body()): return false
+	var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
+	if expected != supply.care.get(kind, []): return false
+	for id: String in expected:
+		if not actors.has(id) or SiteTransport.bound(body(), id) or Model.Ride.owns(data, id) or LocalPath.bound(data, id): return false
+		if Model.Field.PlowBinding.bound(data, id) or Model.Equipment.bound(data, id): return false
+		if body().get("tribal_neighbor", {}).get("aid", {}).get("shipments", {}).has(id): return false
+	var started := Time.get_ticks_usec()
+	last_order_metrics = {"order": kind, "ok": false, "committed": false}
+	var before := data.duplicate(true)
+	_transaction = true
+	Work.begin_care(data, kind, expected)
+	var ok := _finish_commit(_saves.save_now(), before, started)
+	# Follow the dispatched group. Receipts and route markers must use the
+	# same people, even if a different team was selected before the click.
+	if ok: selected.assign(expected)
+	_resolve_order(kind, ok)
+	return _finish_order_timing(started, ok)
+
 func issue_order(order: String, destination: Vector3 = Vector3.ZERO, movement_limit: float = 18.0) -> bool:
 	var started: int = Time.get_ticks_usec()
 	last_order_metrics = {"order": order, "ok": false, "committed": false}

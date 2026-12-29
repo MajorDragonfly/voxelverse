@@ -122,6 +122,9 @@ var _change_site: Button
 var _camp_plan: VBoxContainer
 var _camp_beds: Label
 var _camp_growth: Label
+var _camp_breaks: HBoxContainer
+var _camp_break_buttons := {}
+var _break_pressed := {}
 var _camp_switch: Button
 var _camp_village := ""
 var _camp_bed_goal := 0
@@ -638,6 +641,19 @@ func _build_camp_plan() -> void:
 	_camp_growth.name = "CampGrowth"
 	_camp_growth.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_camp_plan.add_child(_camp_growth)
+	_camp_breaks = HBoxContainer.new()
+	_camp_breaks.hide()
+	_camp_plan.add_child(_camp_breaks)
+	for kind: String in ["feed", "drink"]:
+		var pause_button := Style.button("")
+		pause_button.name = "CampBreak_" + kind
+		pause_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		pause_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		Symbols.apply(pause_button, ORDER_SYMBOLS[kind], 18)
+		pause_button.button_down.connect(func() -> void: _break_pressed[kind] = pause_button.get_meta("residents", []).duplicate())
+		pause_button.pressed.connect(_request_camp_break.bind(kind))
+		_camp_breaks.add_child(pause_button)
+		_camp_break_buttons[kind] = pause_button
 	var choices := HBoxContainer.new()
 	_camp_plan.add_child(choices)
 	var group := ButtonGroup.new()
@@ -698,6 +714,36 @@ func _select_waiting() -> void:
 	if shown != _waiting_id or not _camp_need.is_visible_in_tree() or _camp_need.disabled: return
 	controller.select_member(shown)
 	_camp_provision.grab_focus()
+
+func _request_camp_break(kind: String) -> void:
+	var button: Button = _camp_break_buttons[kind]
+	var shown: Array = _break_pressed.get(kind, [])
+	_break_pressed.erase(kind)
+	if shown.is_empty() or not button.is_visible_in_tree() or button.disabled: return
+	controller.request_camp_break(kind, shown)
+	_refresh_camp_plan(controller.village())
+
+func _refresh_camp_breaks(data: Dictionary, supply: Dictionary) -> void:
+	var groups: Dictionary = supply.care
+	_camp_breaks.visible = _camp_provision.visible and not groups.is_empty()
+	if not _camp_breaks.visible: return
+	for kind: String in _camp_break_buttons:
+		var button: Button = _camp_break_buttons[kind]
+		var taken := int(supply.fed if kind == "feed" else supply.drunk)
+		button.visible = taken < int(supply.count)
+		var ids: Array = groups[kind]
+		button.set_meta("residents", ids)
+		button.disabled = ids.is_empty() or controller.gathering_pending or get_tree().paused
+		var names: PackedStringArray = []
+		for member: Dictionary in data.members:
+			if member.id in ids:
+				names.append(Presentation.resident_title(member, controller.actors.get(member.id) == controller.player))
+		if ids.is_empty():
+			button.text = Text.text("CAMP_MEAL_WAIT" if kind == "feed" else "CAMP_DRINK_WAIT")
+			button.tooltip_text = Text.text("CAMP_BREAK_WAIT")
+		else:
+			button.text = Text.format_text("CAMP_MEAL_BREAK" if kind == "feed" else "CAMP_DRINK_BREAK", {"count": ids.size()})
+			button.tooltip_text = ", ".join(names) + "\n" + Text.text("CAMP_BREAK_HINT")
 
 func _refresh_waiting(data: Dictionary) -> void:
 	# A wait order never sends anyone away. Let the player choose whom to
@@ -859,9 +905,11 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 	var step := Housing.camp_order(data, choice, Model.order_costs(data))
 	var captions := {"tent": Text.text("CAMP_TENT"), "hut": Text.text("CAMP_HUT")}
 	if building:
+		_camp_breaks.hide()
 		_camp_beds.text = Text.format_text("CAMP_BEDS", {"count": beds, "goal": goal})
 	else:
 		var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
+		_refresh_camp_breaks(data, supply)
 		if _camp_provision.visible:
 			_camp_beds.text = Text.format_text("CAMP_SUPPLY", {"time": floori(supply.seconds), "fed": supply.fed, "drunk": supply.drunk, "count": supply.count})
 		else:

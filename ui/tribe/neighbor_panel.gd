@@ -9,6 +9,11 @@ const Presentation = preload("res://ui/tribe/neighbor_presentation.gd")
 const Model = preload("res://world/tribe/neighbors/neighbor_state.gd")
 var controller: Node
 var detail: Label
+var delivery_strip: VBoxContainer
+var load_steps: Dictionary = {}
+var cargo_label: Label
+var carrier_button: Button
+var delivery_hint: Label
 var contact_button: Button
 var aid_button: Button
 var focus_button: Button
@@ -31,6 +36,7 @@ func _ready() -> void:
 	detail = Style.label("", 18)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(detail)
+	_build_delivery()
 	_build_market()
 	var actions := HFlowContainer.new()
 	add_child(actions)
@@ -57,6 +63,67 @@ func _ready() -> void:
 	wood_button.pressed.connect(func() -> void: controller.neighbors.start_trade_result(true); controller.panel.refresh())
 	return_trade_button.pressed.connect(func() -> void: controller.neighbors.cancel_trade(); controller.panel.refresh())
 	call_deferred("refresh")
+
+func _build_delivery() -> void:
+	delivery_strip = VBoxContainer.new()
+	delivery_strip.visible = false
+	add_child(delivery_strip)
+	var goods := HBoxContainer.new()
+	goods.add_theme_constant_override("separation", 14)
+	delivery_strip.add_child(goods)
+	for kind: String in Model.COST:
+		var strip := HBoxContainer.new()
+		strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		strip.size_flags_stretch_ratio = float(Model.COST[kind])
+		goods.add_child(strip)
+		load_steps[kind] = []
+		for index in int(Model.COST[kind]):
+			var step := ColorRect.new()
+			step.custom_minimum_size.y = 5
+			step.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			step.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			strip.add_child(step)
+			load_steps[kind].append(step)
+	var row := HBoxContainer.new()
+	delivery_strip.add_child(row)
+	cargo_label = Style.label("", 16, Style.Design.ACCENT)
+	cargo_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(cargo_label)
+	carrier_button = Style.button("")
+	carrier_button.custom_minimum_size.x = 195
+	carrier_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	carrier_button.pressed.connect(_select_carriers)
+	row.add_child(carrier_button)
+	delivery_hint = Style.label("", 16, Style.MUTED)
+	delivery_strip.add_child(delivery_hint)
+
+func _select_carriers() -> void:
+	if not controller.is_active() or get_tree().paused: return
+	# Re-read the current trips. A carrier may have arrived after the last refresh.
+	var delivery := Model.delivery(controller.neighbors.data(), controller.village())
+	if delivery.is_empty(): return
+	var ids: Array = delivery[Presentation.carrier_group(delivery)]
+	for i in ids.size():
+		controller.select_member(ids[i], i > 0)
+
+func _refresh_delivery(data: Dictionary) -> void:
+	var delivery := Model.delivery(data, controller.village())
+	delivery_strip.visible = not delivery.is_empty()
+	if delivery.is_empty(): return
+	for kind: String in load_steps:
+		var received := int(data.aid.received[kind])
+		var loaded := int(delivery.cargo[kind])
+		for i in load_steps[kind].size():
+			var step: ColorRect = load_steps[kind][i]
+			step.color = Style.SOCIAL if i < received else (Style.Design.ACCENT if i < received + loaded else Style.Design.EDGE)
+	cargo_label.text = Text.format_text("NEIGHBOR_AID_CARGO", delivery.cargo)
+	carrier_button.visible = not delivery.carriers.is_empty()
+	carrier_button.disabled = not controller.is_active() or get_tree().paused
+	carrier_button.text = Presentation.carrier_action(delivery)
+	# Don't offer to assign the same team again while they are still on the job.
+	if controller.selected.any(func(id: String) -> bool: return id in delivery.carriers):
+		aid_button.disabled = true
+	delivery_hint.text = Presentation.delivery_hint(delivery)
 
 func _build_market() -> void:
 	market_card = PanelContainer.new()
@@ -168,5 +235,6 @@ func refresh() -> void:
 	aid_button.disabled = aid_button.disabled or controller.selected.size() < 2
 	trade_button.disabled = trade_button.disabled or controller.selected.size() != 1 or Model.Barter.active(data)
 	var facts := Model.progress(data)
+	_refresh_delivery(data)
 	_refresh_market(facts)
 	detail.text = Presentation.detail_text(facts)

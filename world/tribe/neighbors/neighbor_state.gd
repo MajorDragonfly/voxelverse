@@ -10,6 +10,8 @@ const Barter = preload("res://world/tribe/neighbors/neighbor_barter.gd")
 const SCHEMA: int = 4
 const LEGACY_SCHEMA: int = 2
 const COST: Dictionary = {"food": 6, "wood": 4}
+const FOOD_RESERVE := 6
+const CARRIER_LIMIT := 5
 const BUILD_SECONDS: float = 12.0
 const NAV_EXTENT: int = 18
 const SITE_RADIUS: float = 16.0
@@ -52,7 +54,11 @@ static func begin_result(data: Dictionary, village: Dictionary, selected: Array)
 		return result(false, "neighbor.aid_finished")
 	if selected.size() < 2:
 		return result(false, "neighbor.selection_required", {"count": 2})
+	var seen := {}
 	for id: String in selected:
+		if seen.has(id):
+			return result(false, "neighbor.selection_required", {"count": 2})
+		seen[id] = true
 		var member: Dictionary = resident(village, id)
 		if Path.bound(village, id) or PlowBinding.bound(village, id) or EquipmentBinding.bound(village, id) or member.is_empty() or not member["cargo"].is_empty() or data["aid"]["shipments"].has(id):
 			return result(false, "neighbor.carriers_busy")
@@ -125,7 +131,7 @@ static func work(data: Dictionary, village: Dictionary, member: Dictionary) -> b
 		return true
 	# Five units per person make a completed ten-unit delivery require real
 	# cooperation; another resident can take over if one carrier stays paused.
-	if int(aid["carriers"].get(member["id"], 0)) >= 5 or aid["status"] != "active":
+	if int(aid["carriers"].get(member["id"], 0)) >= CARRIER_LIMIT or aid["status"] != "active":
 		aid["shipments"].erase(member["id"])
 		member["order"] = "wait"
 		return true
@@ -133,7 +139,7 @@ static func work(data: Dictionary, village: Dictionary, member: Dictionary) -> b
 		if int(aid["received"][resource]) + in_transit(data, resource) >= int(COST[resource]):
 			continue
 		# Keep a food buffer for the home village. Empty reserves retain the job.
-		if int(village["stock"][resource]) <= (6 if resource == "food" else 0):
+		if int(village["stock"][resource]) <= (FOOD_RESERVE if resource == "food" else 0):
 			continue
 		village["stock"][resource] -= 1
 		aid["withdrawn"][resource] += 1
@@ -176,6 +182,43 @@ static func progress(data: Dictionary) -> Dictionary:
 		"market": market_progress(data), "council": Barter.Council.facts(data.get("barter", {})),
 		"trade": {"food": int(data.stock.food), "wood": int(data.stock.wood), "leg": str(data.get("barter", {}).get("leg", "idle")), "exchanges": int(data.get("barter", {}).get("food_home", 0)) + int(data.get("barter", {}).get("market", {}).get("wood_home", 0)),
 			"reverse": Barter.reverse(data.get("barter", {})), "active": Barter.active(data)}}
+
+## Snapshot for the home village. Avoid target(), which can cancel a collection
+## or turn cargo around. Even a stopped or returning load still belongs to a carrier.
+static func delivery(data: Dictionary, village: Dictionary) -> Dictionary:
+	if data.is_empty() or data.village_id != village.get("id") or data.aid.status not in ["offered", "active"]:
+		return {}
+	var aid: Dictionary = data.aid
+	var cargo := {"food": 0, "wood": 0}
+	var returning := {"food": 0, "wood": 0}
+	var carriers: Array[String] = []
+	var stopped: Array[String] = []
+	var blocked: Array[String] = []
+	for id: String in aid.shipments:
+		var shipment: Dictionary = aid.shipments[id]
+		var member := resident(village, id)
+		if member.is_empty(): continue
+		var resource: String = shipment.resource
+		if not resource.is_empty():
+			cargo[resource] += 1
+			if shipment.leg == "return":
+				returning[resource] += 1
+		carriers.append(id)
+		if member.order == "wait":
+			stopped.append(id)
+		elif member.get("blocked", false):
+			blocked.append(id)
+	# Subtract carried goods once. Returning goods will first replenish the home
+	# stock, so they cannot count as deliveries or bypass the protected reserve.
+	var missing := {}
+	for kind: String in COST:
+		var needed := int(COST[kind]) - int(aid.received[kind]) - int(cargo[kind]) + int(returning[kind])
+		var reserve := FOOD_RESERVE if kind == "food" else 0
+		var available := int(village.stock[kind]) + int(returning[kind])
+		missing[kind] = maxi(0, needed + reserve - available) if needed > 0 else 0
+	return {"cargo": cargo, "missing": missing, "reserve": FOOD_RESERVE,
+		"returning": returning.food + returning.wood, "carriers": carriers,
+		"stopped": stopped, "blocked": blocked}
 
 static func market_progress(data: Dictionary) -> Dictionary:
 	var trade: Dictionary = data.get("barter", {})
@@ -259,7 +302,7 @@ static func validate(data: Variant, village: Dictionary, campaign: Dictionary) -
 			carried[shipment["resource"]] += 1
 	var total: int = 0
 	for actor: Variant in aid["carriers"]:
-		if resident(village, str(actor)).is_empty() or not Rules.is_integer(aid["carriers"][actor], 1, 5):
+		if resident(village, str(actor)).is_empty() or not Rules.is_integer(aid["carriers"][actor], 1, CARRIER_LIMIT):
 			return "Ungültiger Mitwirkender."
 		total += int(aid["carriers"][actor])
 	if not data.get("stock") is Dictionary or not data.get("technology") is Dictionary or not _number(aid.get("build_seconds"), 0.0, BUILD_SECONDS):

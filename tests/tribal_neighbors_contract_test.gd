@@ -17,6 +17,10 @@ func _run() -> void:
 	var ids: Array = village["members"].map(func(m: Dictionary) -> String: return m["id"])
 	_expect(Neighbor.validate(neighbor, village, campaign).is_empty(), "Fresh neighbor contract is invalid")
 	_expect(not Neighbor.begin(neighbor, village, [ids[0]]).is_empty() and neighbor["aid"]["status"] == "offered", "Solo assignment started a community agreement")
+	_expect(Neighbor.begin_result(neighbor, village, [ids[0], ids[0]]).code == "neighbor.selection_required" and neighbor.aid.shipments.is_empty(), "A repeated id counted as a second helper")
+	var offered := Neighbor.delivery(neighbor, village)
+	_expect(offered.missing.food == 12 and offered.missing.wood == 4 and offered.carriers.is_empty(), "Initial demand forgot the home reserve")
+	_expect(Neighbor.delivery(neighbor, {"id": "another_village"}).is_empty(), "Another settlement can see or select these carriers")
 	_expect(Neighbor.begin(neighbor, village, [ids[0], ids[1]]).is_empty(), "Valid assignment failed")
 	var member: Dictionary = village["members"][0]
 	var pending: Dictionary = neighbor.duplicate(true)
@@ -32,13 +36,35 @@ func _run() -> void:
 	member["position"] = anchor.duplicate()
 	Neighbor.work(neighbor, village, member)
 	_expect(member["cargo"] == "food" and neighbor["stock"]["food"] == 0, "Pickup teleported into neighbor stock")
+	var snapshot := JSON.stringify([neighbor, village])
+	var load_info := Neighbor.delivery(neighbor, village)
+	_expect(load_info.cargo.food == 1 and load_info.cargo.wood == 0 and load_info.missing.food == 0 and load_info.carriers.size() == 2, "Loaded food was not separated from actual delivery")
+	load_info.cargo.food = 99
+	load_info.carriers.clear()
+	_expect(snapshot == JSON.stringify([neighbor, village]), "Reading the shipment mutated a command or exposed writable data")
+	var short := village.duplicate(true)
+	short.stock.food = 6
+	short.stock.wood = 3
+	var outstanding := Neighbor.delivery(neighbor, short)
+	_expect(outstanding.missing.food == 5 and outstanding.missing.wood == 1, "Shortfall ignored a load or double-counted the reserve")
+	short.stock.wood = 0
+	Neighbor.work(neighbor.duplicate(true), short, short.members[1])
+	_expect(short.stock.food == 6 and short.members[1].cargo.is_empty(), "Aid consumed the food reserve")
 	member["order"] = "wait"
 	var stopped: Dictionary = JSON.parse_string(JSON.stringify(neighbor))
+	var waiting := Neighbor.delivery(stopped, JSON.parse_string(JSON.stringify(village)))
+	_expect(waiting.stopped == [ids[0]] and waiting.cargo.food == 1 and waiting.returning == 0, "Reload lost the paused carrier or their cargo")
 	Neighbor.work(neighbor, village, member)
 	_expect(JSON.parse_string(JSON.stringify(neighbor)) == stopped, "Stopped carrier delivered")
 	member["order"] = "wood"
+	var pending_change := neighbor.duplicate(true)
+	Neighbor.delivery(neighbor, village)
+	_expect(neighbor == pending_change, "Reading the panel rerouted the cargo before simulation")
 	Neighbor.target(neighbor, village, member)
+	var returning := Neighbor.delivery(neighbor, village)
+	_expect(returning.returning == 1 and returning.cargo.food == 1 and returning.stopped.is_empty(), "A recalled load was shown as delivered")
 	Neighbor.work(neighbor, village, member)
+	_expect(Neighbor.delivery(neighbor, village).cargo.food == 0, "Returned food still shown in transit")
 	_expect(village["stock"]["food"] == 18 and village["delivered"] == 0 and neighbor["aid"]["returned"]["food"] == 1, "Cancelled aid duplicated stock or farming credit")
 	# Reassign only free people; preserve the still-running other courier.
 	_expect(Neighbor.begin(neighbor, village, [ids[0], ids[2]]).is_empty(), "Free replacement pair rejected")
@@ -55,6 +81,7 @@ func _run() -> void:
 			Neighbor.work(neighbor, village, member)
 			_expect(member["cargo"] == "" and neighbor["aid"]["carriers"][actor] == 5 and neighbor["aid"]["status"] == "active", "One carrier exceeded quota or completed aid alone")
 	_expect(neighbor["aid"]["status"] == "building" and not Neighbor.progress(neighbor)["met"], "Arrived goods skipped actual construction")
+	_expect(Neighbor.delivery(neighbor, village).is_empty(), "Construction still offered to dispatch or recall a carrier")
 	neighbor = JSON.parse_string(JSON.stringify(neighbor))
 	_expect(Neighbor.validate(neighbor, village, campaign).is_empty(), "JSON migration breaks a partially completed agreement")
 	var builders: Array = neighbor["members"].map(func(m: Dictionary) -> String: return m["id"])

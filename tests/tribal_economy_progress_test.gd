@@ -73,6 +73,7 @@ func _run() -> void:
 	# A timer and stored resources alone never establish actual resident consumption.
 	model.observe_supply(village, body, campaign, 1, 180.0)
 	_expect(not model.economy_progress(village)["supply"]["met"], "Timer or stock alone fulfilled supply")
+	_check_breaks()
 	var clock: Dictionary = model.export_state()
 	for delta: float in [0.0, -1.0, NAN, INF]:
 		model.observe_supply(village, body, campaign, 1, delta)
@@ -114,6 +115,50 @@ func _run() -> void:
 	_expect(model.export_state()["schema"] == Tribal.SCHEMA and _evidence().is_empty() and model.export_state()["awards"] == legacy["awards"], "Migration lost points or invented economic work")
 	print(JSON.stringify({"test": "tribal_economy_progress", "passed": failures.is_empty(), "failures": failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _check_breaks() -> void:
+	var Work = preload("res://world/tribe/village_work.gd")
+	var home := village.duplicate(true)
+	var record: Dictionary = _evidence().duplicate(true)
+	var worker: Dictionary = home.members[0]
+	var idle: Dictionary = home.members[1]
+	var busy: Dictionary = home.members[2]
+	for m: Dictionary in home.members:
+		m.stage = "outbound"
+		m.cargo = ""
+		m.paused_order = ""
+		m.hunger = 75.0
+		m.hydration = 80.0
+	worker.order = "wood"
+	worker.work = 1.1
+	idle.order = "wait"
+	busy.order = "water"
+	busy.cargo = "water"
+	busy.stage = "return"
+	record.fed[worker.id] = true
+	record.drunk[idle.id] = true
+	var view := Evidence.progress(record, home)
+	_expect(view.supply.care.drink == [worker.id] and view.supply.care.feed == [idle.id], "Help includes a receipt or a carrier")
+	view.supply.care.drink.clear()
+	_expect(Evidence.progress(record, home).supply.care.drink == [worker.id], "Reading the card consumed a drink")
+	var before := home.duplicate(true)
+	Work.begin_care(home, "drink", [worker.id])
+	Work.begin_care(home, "feed", [idle.id])
+	_expect(worker.stage == "drink" and worker.order == "wood" and idle.order == "feed" and busy == before.members[2], "Request replaced work or touched cargo")
+	_expect(home.stock == before.stock and not record.drunk.has(worker.id), "Credited a meal before arrival")
+	_expect(Evidence.progress(record, home).supply.care.drink.is_empty(), "A second order repeated the drink")
+	worker.position = home.anchor.duplicate()
+	idle.position = home.anchor.duplicate()
+	var effects := []
+	Work.step(home, worker, 0.1, 1.0, effects)
+	Work.step(home, idle, 0.1, 1.0, effects)
+	_expect(worker.order == "wood" and worker.stage == "outbound" and worker.work == before.members[0].work and idle.order == "wait", "A break discarded partial work or changed an idle role")
+	_expect(home.stock.water == before.stock.water - 1 and home.meals == before.meals + 1 and home.economy.drinks == before.economy.drinks + 1, "Wrong food or drink debit")
+	worker.hydration = 95.0
+	idle.paused_order = "wood"
+	_expect(Evidence.progress(record, home).supply.care == {"feed": [], "drink": []}, "Sent a full or paused worker")
+	record.healthy_seconds = 179.0
+	_expect(Evidence.progress(record, home).supply.care.is_empty(), "Suggested a final break before the supply window")
 
 func _phase_two_supply_receipts() -> void:
 	var late := Tribal.new()

@@ -30,6 +30,7 @@ const TARGETS: Dictionary = {"flint": 16, "food": 12, "water": 12, "wood": 16, "
 const CAPACITY: int = 8
 const GARDEN_CAPACITY: int = 8
 const CARE_THRESHOLD: float = 55.0
+const FULL_THRESHOLD: float = 95.0
 
 static func install(data: Dictionary) -> void:
 	data["economy"] = {"schema": SCHEMA, "eggs_received": 0, "eggs_meals": 0, "stations": {}, "clocks": {}, "produced": {}, "incoming": [], "receipts": {}, "drinks": 0, "milk_meals": 0, "milk_received": 0}

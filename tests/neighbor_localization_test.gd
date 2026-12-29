@@ -119,6 +119,9 @@ func _run() -> void:
 		_expect(tabs.get_tab_title(1) == ("Neighbors" if language == "en" else "Nachbarn"), "Tab title did not refresh")
 		_expect(("needs 6 food" if language == "en" else "braucht 6 Nahrung") in feedback.result.text, "Existing command feedback did not retranslate")
 		_expect(page.aid_button.disabled, "Paused command became enabled after language change")
+		_expect(page.delivery_strip.visible and not page.carrier_button.visible and
+			("Food reserve 6" if language == "en" else "Reserve 6 Nahrung") in page.delivery_hint.text,
+			"Missing reserve or spurious carrier before aid")
 	# Every state and runtime result has a real translation in both catalogs.
 	for language: String in ["de", "en"]:
 		locale._apply(language)
@@ -133,6 +136,7 @@ func _run() -> void:
 		controller.record.erase("tribal_neighbor")
 		page.refresh()
 		_expect(page.contact_button.visible and not page.aid_button.visible and not page.focus_button.visible, "Empty view actions are incorrect")
+		_expect(not page.delivery_strip.visible, "An old delivery still covers first contact")
 		_expect(("Neighboring tribes" if language == "en" else "Nachbarstämme") in page.detail.text, "Empty view is untranslated")
 		controller.record.tribal_neighbor = data
 	# Force vertical overflow to verify scroll retention, without replacing nodes.
@@ -150,6 +154,9 @@ func _run() -> void:
 	data.aid.status = "active"
 	data.aid.received.food = 3
 	data.aid.received.wood = 1
+	data.aid.shipments[controller.selected[0]] = {"leg": "deliver", "resource": "food"}
+	village.members[0].cargo = "food"
+	village.members[0].order = "wait"
 	paused = false
 	for resolution: Vector2i in [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(800, 600)]:
 		root.size = resolution
@@ -163,6 +170,14 @@ func _run() -> void:
 				await _frames(8)
 				var viewport_rect := Rect2(Vector2.ZERO, Vector2(resolution))
 				_expect(viewport_rect.encloses(frame.get_global_rect()), "Panel exceeds viewport: " + str(resolution) + "/" + str(zoom))
+				_expect(("Food 1" if language == "en" else "Nahrung 1") in page.cargo_label.text and
+					("Select stopped" if language == "en" else "Gestoppte wählen") in page.carrier_button.text,
+					"Waiting food or stopped courier action lost after resize")
+				_expect(page.load_steps.food[2].color != page.load_steps.food[3].color and page.load_steps.food[3].color != page.load_steps.food[4].color,
+					"Received, carried and missing goods look identical")
+				_expect(page.aid_button.disabled and not page.carrier_button.disabled and
+					("2 residents" if language == "en" else "2 Bewohner") in page.detail.text,
+					"An active courier could be sent twice or was mistaken for a contributor before delivery")
 				for button: Button in [page.aid_button, page.focus_button, page.home_button]:
 					_expect(button.get_global_rect().end.x <= frame.get_global_rect().end.x, "Action overflows panel horizontally")
 				if "--capture" in OS.get_cmdline_user_args() and DisplayServer.get_name() != "headless":
@@ -170,7 +185,7 @@ func _run() -> void:
 					await _frames()
 					await RenderingServer.frame_post_draw
 					root.get_texture().get_image().save_png("user://neighbor-%s-%dx%d-%d.png" % [language, resolution.x, resolution.y, roundi(zoom * 100)])
-				for button: Button in [page.aid_button, page.focus_button, page.home_button]:
+				for button: Button in [page.carrier_button, page.aid_button, page.focus_button, page.home_button]:
 					scroll.ensure_control_visible(button)
 					await _frames()
 					_expect(scroll.get_global_rect().grow(1).encloses(button.get_global_rect()), "Scrolled action remains unreachable")

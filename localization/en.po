@@ -1069,6 +1069,39 @@ msgstr "At least two available residents deliver supplies from your stores. Six 
 msgid "NEIGHBOR_EMPTY"
 msgstr "Neighboring tribes belong to your species and have their own residents and supplies. Find a reachable camp near your village."
 
+msgid "NEIGHBOR_AID_PROGRESS"
+msgstr "{name} · {residents} residents · {status}\nDelivered   Food {food} / {food_required} · Wood {wood} / {wood_required}"
+
+msgid "NEIGHBOR_AID_CARGO"
+msgstr "Carried   Food {food} · Wood {wood}"
+
+msgid "NEIGHBOR_AID_SELECT"
+msgstr "Select carriers ({count})"
+
+msgid "NEIGHBOR_AID_SELECT_STOP"
+msgstr "Select stopped ({count})"
+
+msgid "NEIGHBOR_AID_SELECT_BLOCK"
+msgstr "Select blocked ({count})"
+
+msgid "NEIGHBOR_AID_STOP"
+msgstr "Select stopped carriers and resume them under Orders."
+
+msgid "NEIGHBOR_AID_BLOCK"
+msgstr "Route blocked. Check the path between the two stores."
+
+msgid "NEIGHBOR_AID_BACK"
+msgstr "Cargo returning to your stores · {returning}"
+
+msgid "NEIGHBOR_AID_STOCK"
+msgstr "Still to gather   Food {food} · Wood {wood}   |   Food reserve {reserve}"
+
+msgid "NEIGHBOR_AID_TEAM"
+msgstr "Select at least two free residents. Your village keeps {reserve} food."
+
+msgid "NEIGHBOR_AID_ROUTE"
+msgstr "Delivery in progress. Your village keeps {reserve} food."
+
 msgid "NEIGHBOR_DETAIL"
 msgstr "{name} · Your species, separate faction · {residents} residents\n{status}\nFood {food} / {food_required} · Wood {wood} / {wood_required}\nContributors {contributors} · Shelter {shelter} %"
 
@@ -2201,6 +2234,24 @@ msgstr "{name} is waiting for a task"
 
 msgid "CAMP_NEED_FOOD"
 msgstr "{name} is hungry"
+
+msgid "CAMP_MEAL_BREAK"
+msgstr "Send for a meal · {count}"
+
+msgid "CAMP_DRINK_BREAK"
+msgstr "Send for water · {count}"
+
+msgid "CAMP_BREAK_HINT"
+msgstr "Selects the listed residents. They visit the store and then resume gathering."
+
+msgid "CAMP_MEAL_WAIT"
+msgstr "Meal pending"
+
+msgid "CAMP_DRINK_WAIT"
+msgstr "Drink pending"
+
+msgid "CAMP_BREAK_WAIT"
+msgstr "Wait for carriers to return or for the next break. Residents who have had enough need time."
 
 msgid "CAMP_NEED_WATER"
 msgstr "{name} is thirsty"
