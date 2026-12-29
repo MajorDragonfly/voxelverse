@@ -1,6 +1,7 @@
 extends "res://tests/modern_industry_smelting_test.gd"
-## M8 tool slice: one actual smelting batch pays one persistent metal tool.
+## M8 tools: one actual smelting batch pays for three persistent tools.
 const EquipmentRuntime = preload("res://world/tribe/resident_equipment_runtime.gd")
+const Workshop = preload("res://ui/tribe/metal_workshop.gd")
 const TribalProgression = preload("res://core/progression/tribal_progression.gd")
 const Civilization = preload("res://core/progression/civilization_contract.gd")
 const Text = preload("res://core/localization/ui_text.gd")
@@ -71,6 +72,29 @@ func _run() -> void:
 	host._state = StateStub.new()
 	host.domestication = DomesticationStub.new()
 	host.panel = PanelStub.new()
+	var start_plan := Workshop.next_action(village, Workshop.tools(village), host.selected, [])
+	_expect(start_plan.action == "craft" and start_plan.resident_id == worker.id, "No series at the warehouse")
+	var waiting := village.duplicate(true)
+	var far: Dictionary = Equipment.member(waiting, worker.id)
+	far.position = Home.offset_place(village.anchor, Vector3(6, 0, 0))
+	var summary := Workshop.tools(waiting)
+	_expect(Workshop.next_action(waiting, summary, host.selected, []).action == "call", "Started work away from the warehouse")
+	_expect(Workshop.next_action(waiting, summary, host.selected, [worker.id]).get("resident_id") != worker.id, "Suggested a bound carrier")
+	far.paused_order = "wood"
+	_expect(Workshop.next_action(waiting, summary, host.selected, []).get("resident_id") != worker.id, "Interrupted a paused order")
+	far.paused_order = ""
+	far.cargo = "stone"
+	_expect(Workshop.next_action(waiting, summary, host.selected, []).get("resident_id") != worker.id, "Interrupted a delivery")
+	far.cargo = ""
+	waiting.stock.metal = 5
+	_expect(Workshop.next_action(waiting, summary, host.selected, []).action == "stock", "Offered an unpaid series")
+	var before_trade := village.duplicate(true)
+	host.body_snapshot.tribal_neighbor = {"barter": {"carrier": worker.id, "leg": "return_wood"}}
+	var held := EquipmentRuntime.command(host, _equipment_request(village, worker, "craft", {"kind": "metal_tool"}))
+	_expect(not held.ok and held.code == "EQUIPMENT_BUSY" and village == before_trade, "Workbench stole the returning trade carrier")
+	host.body_snapshot.tribal_neighbor = {"aid": {"shipments": {worker.id: {}}}}
+	_expect(EquipmentRuntime.workshop_reserved(host, worker.id), "Outstanding aid was ignored")
+	host.body_snapshot.erase("tribal_neighbor")
 	host.fail_writes = true
 	var failed_before: String = Atomic.stringify(village, "")
 	var failed: Dictionary = EquipmentRuntime.command(host, _equipment_request(village, worker, "craft", {"kind": "metal_tool"}))
@@ -83,6 +107,8 @@ func _run() -> void:
 	var ledger_before: int = int(village.economy.technology.storage.withdrawals.metal)
 	var item_count_before: int = Equipment.items(village).size()
 	var started: Dictionary = EquipmentRuntime.command(host, _equipment_request(village, worker, "craft", {"kind": "metal_tool"}))
+	var busy := Workshop.next_action(village, Workshop.tools(village), [], [])
+	_expect(busy.action == "job" and busy.work_id == started.work_id, "Running series offered a second payment")
 	_expect(started.ok and village.stock.metal == 0 and Equipment.items(village).size() == item_count_before and int(village.economy.technology.storage.withdrawals.metal) == ledger_before + 6, "Regular bench start did not reserve six metal exactly once")
 	worker.position = village.anchor.duplicate(true)
 	Work.step(village, worker, Equipment.WORK_SECONDS / 2.0, 1.0, [])
@@ -112,6 +138,7 @@ func _cold_tool_restart() -> void:
 	var legacy_worker: Dictionary = Equipment.member(legacy, str(legacy.resident_equipment.job.resident_id))
 	Work.step(legacy, legacy_worker, Equipment.WORK_SECONDS / 2.0, 1.0, [])
 	_expect(Equipment.items(legacy).size() == item_count_before + 1 and Equipment.items(legacy).values().any(func(item: Dictionary) -> bool: return item.get("recipe_id") == "equipment.metal_tool") and Equipment.validate(legacy).is_empty(), "Released single-tool work receipt no longer resumes as one valid legacy tool")
+	_expect(Workshop.tools(legacy).free.is_empty(), "Legacy single counted as a new series unit")
 	Work.step(village, worker, Equipment.WORK_SECONDS / 2.0, 1.0, [])
 	_expect(Equipment.items(village).size() == item_count_before + 3 and Equipment.job(village).is_empty(), "Cold continuation did not create exactly three tools")
 	var item_ids: Array[String] = []
@@ -132,7 +159,13 @@ func _cold_tool_restart() -> void:
 		resident.resource_area_id = ""
 		resident.resource_source_id = ""
 		resident.workplace_id = ""
+		var summary := Workshop.tools(village)
+		_expect(summary.owners.size() == index and summary.free.size() == 3 - index, "Workshop did not separate free and assigned tools")
+		var suggestion := Workshop.next_action(village, summary, [resident.id], [])
+		_expect(suggestion.action == "equip" and suggestion.item_id == summary.free[0].id and suggestion.resident_id == resident.id, "Wrong unit or recipient")
 		_expect(Equipment.command(village, _equipment_request(village, resident, "equip", {"slot": "tool", "item_id": item_ids[index]})).ok and Equipment.owned(village, str(resident.id), "tool").kind == "metal_tool", "Series metal tool %d was not visibly equippable" % index)
+		_expect(Workshop.next_action(village, Workshop.tools(village), [resident.id], []).get("resident_id") != resident.id, "Offered a second series unit to the same person")
+	_expect(Workshop.next_action(village, Workshop.tools(village), [], []).is_empty(), "Workshop kept suggesting payments after three owners")
 	var baseline: Dictionary = village.duplicate(true)
 	Equipment.items(baseline)[Equipment.owned(baseline, str(worker.id), "tool").id].owner_id = ""
 	for data: Dictionary in [baseline, village]:

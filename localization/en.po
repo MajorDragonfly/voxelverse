@@ -9990,6 +9990,39 @@ msgstr "smelts ore"
 msgid "TRIBE_PROJECT_SMELTER"
 msgstr "Smelter"
 
+msgid "M8_TOOLS_STATUS"
+msgstr "Metal tools  ·  {used}/{goal} equipped  ·  {free} in storage"
+
+msgid "M8_TOOLS_STOCK"
+msgstr "Next set needs {missing} more metal"
+
+msgid "M8_TOOLS_BUSY"
+msgstr "Wait for a free resident without cargo"
+
+msgid "M8_TOOLS_JOB"
+msgstr "{name} is crafting {item}  ·  {percent}%  ·  View job"
+
+msgid "M8_TOOLS_JOB_PAUSED"
+msgstr "{name}  ·  {item} paused at {percent}%  ·  View job"
+
+msgid "M8_TOOLS_SELECT"
+msgstr "Select {name} for the workbench"
+
+msgid "M8_TOOLS_CALL"
+msgstr "Call {name} to the workbench"
+
+msgid "M8_TOOLS_CHANGE"
+msgstr "{name} {order}  ·  End task and call to storage"
+
+msgid "M8_TOOLS_CRAFT"
+msgstr "{name}  ·  Craft {count} tools for {cost} metal"
+
+msgid "M8_TOOLS_EQUIP"
+msgstr "Equip {name} with metal tool #{number}"
+
+msgid "M8_TOOLS_REPLACE"
+msgstr "{name}  ·  Return {old} and take metal tool #{number}"
+
 msgid "M8_FURNACE_STOCK"
 msgstr "Smelter  ·  Ore {ore}/{required}  ·  Metal {metal}"
 
