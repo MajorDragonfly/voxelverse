@@ -81,10 +81,28 @@ static func progress(record: Dictionary, village: Dictionary) -> Dictionary:
 	var count: int = village.get("members", []).size()
 	var food: int = _food(village) if supported(village) else 0
 	var water: int = int(village.get("stock", {}).get("water", 0))
-	return {"supply": {"met": supported(village) and _healthy(village) and seconds >= SUPPLY_SECONDS and fed == count and drunk == count and food >= 12 and water >= 6,
+	var maintained := seconds >= SUPPLY_SECONDS and _healthy(village)
+	var care := {}
+	if maintained and (fed < count or drunk < count):
+		care = _care_groups(record, village, food, water)
+	return {"supply": {"met": maintained and fed == count and drunk == count and food >= 12 and water >= 6, "care": care,
 		"seconds": seconds, "fed": fed, "drunk": drunk, "count": count, "food": food, "water": water, "text": "%d/180 Spielsekunden · gegessen %d/%d · getrunken %d/%d · Nahrung %d/12 · Wasser %d/6" % [mini(180, floori(seconds + 0.001)), fed, count, drunk, count, food, water]},
 		"professions": {"met": ready_jobs >= 2 and workers.size() >= 2, "completed": ready_jobs,
 			"workers": workers.size(), "deliveries": deliveries, "text": ", ".join(job_details)}}
+
+## New residents may still be missing from the current supply window even
+## when the clock is full. Offer only unpaid meals, never a second receipt.
+static func _care_groups(record: Dictionary, village: Dictionary, food: int, water: int) -> Dictionary:
+	var groups := {"feed": [], "drink": []}
+	for member: Dictionary in village.members:
+		if member.stage != "outbound" or not member.cargo.is_empty(): continue
+		if member.order not in ["wait", "provision", "supply", "food", "water", "wood", "stone", "fiber"]: continue
+		if member.order == "wait" and member.get("paused_order", "") != "": continue
+		if not record.get("fed", {}).has(member.id) and member.hunger < Economy.FULL_THRESHOLD and groups.feed.size() < food:
+			groups.feed.append(member.id)
+		if not record.get("drunk", {}).has(member.id) and member.hydration < Economy.FULL_THRESHOLD and groups.drink.size() < water:
+			groups.drink.append(member.id)
+	return groups
 
 static func _food(village: Dictionary) -> int:
 	return int(village["stock"].get("food", 0)) + int(village["stock"].get("milk", 0)) + int(village["stock"].get("eggs", 0))

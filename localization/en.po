@@ -2235,6 +2235,24 @@ msgstr "{name} is waiting for a task"
 msgid "CAMP_NEED_FOOD"
 msgstr "{name} is hungry"
 
+msgid "CAMP_MEAL_BREAK"
+msgstr "Send for a meal · {count}"
+
+msgid "CAMP_DRINK_BREAK"
+msgstr "Send for water · {count}"
+
+msgid "CAMP_BREAK_HINT"
+msgstr "Selects the listed residents. They visit the store and then resume gathering."
+
+msgid "CAMP_MEAL_WAIT"
+msgstr "Meal pending"
+
+msgid "CAMP_DRINK_WAIT"
+msgstr "Drink pending"
+
+msgid "CAMP_BREAK_WAIT"
+msgstr "Wait for carriers to return or for the next break. Residents who have had enough need time."
+
 msgid "CAMP_NEED_WATER"
 msgstr "{name} is thirsty"
 

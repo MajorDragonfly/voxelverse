@@ -3728,6 +3728,36 @@
       "en": "{name} is hungry"
     },
     {
+      "key": "CAMP_MEAL_BREAK",
+      "de": "Zum Essen schicken · {count}",
+      "en": "Send for a meal · {count}"
+    },
+    {
+      "key": "CAMP_DRINK_BREAK",
+      "de": "Zum Trinken schicken · {count}",
+      "en": "Send for water · {count}"
+    },
+    {
+      "key": "CAMP_BREAK_HINT",
+      "de": "Wählt die angezeigten Bewohner aus. Sie gehen zum Lager und setzen ihre Sammelarbeit danach fort.",
+      "en": "Selects the listed residents. They visit the store and then resume gathering."
+    },
+    {
+      "key": "CAMP_MEAL_WAIT",
+      "de": "Mahlzeit ausstehend",
+      "en": "Meal pending"
+    },
+    {
+      "key": "CAMP_DRINK_WAIT",
+      "de": "Trinkpause ausstehend",
+      "en": "Drink pending"
+    },
+    {
+      "key": "CAMP_BREAK_WAIT",
+      "de": "Warte auf die Rückkehr der Träger oder die nächste Pause. Wer noch satt oder gut versorgt ist, braucht Zeit.",
+      "en": "Wait for carriers to return or for the next break. Residents who have had enough need time."
+    },
+    {
       "key": "CAMP_NEED_WATER",
       "de": "{name} hat Durst",
       "en": "{name} is thirsty"

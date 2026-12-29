@@ -70,6 +70,18 @@ static func snapshot(data: Dictionary, member: Dictionary) -> Dictionary:
 			before.husbandry[key] = data.husbandry[key].duplicate()
 	return before
 
+## Use a normal needs detour on working residents. It leaves the gathering
+## assignment, workplace and pending work in place until the resident returns.
+## Idle participants use the existing one-off order and go back to waiting.
+static func begin_care(data: Dictionary, kind: String, residents: Array) -> void:
+	for member: Dictionary in data.members:
+		if member.id not in residents: continue
+		if member.order == "wait":
+			member.order = kind
+		else:
+			member.stage = "meal" if kind == "feed" else "drink"
+		member.blocked = false
+
 static func prepare(data: Dictionary, member: Dictionary, delta: float) -> void:
 	member.hunger = maxf(0.0, float(member.hunger) - delta * 0.08)
 	member.hydration = maxf(0.0, float(member.hydration) - delta * 0.06)
@@ -250,7 +262,7 @@ static func step(data: Dictionary, member: Dictionary, delta: float, rate: float
 		member["order"] = "wait"
 
 static func eat(data: Dictionary, member: Dictionary, effects: Array) -> bool:
-	if float(member["hunger"]) >= 95.0 or not Economy.has_food(data):
+	if float(member["hunger"]) >= Economy.FULL_THRESHOLD or not Economy.has_food(data):
 		return false
 	var food: String = Economy.food_kind(data)
 	var resource: Dictionary = Economy.consume(data, food)
@@ -260,7 +272,7 @@ static func eat(data: Dictionary, member: Dictionary, effects: Array) -> bool:
 	return true
 
 static func drink(data: Dictionary, member: Dictionary, effects: Array) -> bool:
-	if float(member["hydration"]) >= 95.0 or int(data["stock"]["water"]) <= 0:
+	if float(member["hydration"]) >= Economy.FULL_THRESHOLD or int(data["stock"]["water"]) <= 0:
 		return false
 	var resource: Dictionary = Economy.consume(data, "water")
 	member["hydration"] = minf(100.0, float(member["hydration"]) + float(resource.hydration))
