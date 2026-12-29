@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 954,
+ "revision": 955,
  "paused": false,
- "intake_since_utc": "2026-12-29T13:52:53.000Z",
+ "intake_since_utc": "2026-12-29T14:06:34.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "ca57ba1129e16bac2b1417fda828d17581f685d4",
    "head_sha": "e2678fb088167c10e2cb5a724b5e0539a24378a2",
    "pr": 384,
-   "checkpoint": "M4–7 · #385 auf #394 mit sieben lokalen Prüfungen. Außenlager f917863 mit geschützter Nachbarhilfe und Wegsuche. Ältere abgeschlossene Belege von USER-0007 vollständig im Verlauf gesichert. Für #384 auf e2678fb alle vier Prüfungen abwarten. Nach #384 zuerst #394 aktualisieren und integrieren, dann #385 bis #393 einzeln gegen main abgleichen.",
+   "checkpoint": "M4–7 · Außenlager 29cb1dd mit Bauplatzsuche, Ortswahl nach Neustart und Vorschlägen für die ersten Waren. Zugriff auf freie Versorger nur im bestätigten Auftrag. Für #384 auf e2678fb alle vier Prüfungen abwarten. Nach #384 zuerst #394 aktualisieren und integrieren, dann #385 bis #393 einzeln gegen main abgleichen.",
    "blocker": null,
-   "updated_at": "2026-12-29T13:52:53.000Z",
+   "updated_at": "2026-12-29T14:06:34.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1927,10 +1927,10 @@
    "current_milestone": "M4",
    "merge_sha": "ca57ba1129e16bac2b1417fda828d17581f685d4",
    "current_official_runs": [
-    {"id":52530114059,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114059"},
     {"id":52530114039,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114039"},
-    {"id":52530114091,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114091"},
-    {"id":52530114057,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114057"}
+    {"id":52530114091,"name":"Environment render validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114091"},
+    {"id":52530114059,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114059"},
+    {"id":52530114057,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114057"}
    ],
    "ci_failure_history": [
     {
@@ -1997,7 +1997,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "Bauplatzsuche, Abbruch und Gründung im Windows-Paket prüfen. Anschließend den zweiten Ort mit Nahrung und Wasser versorgen.",
+   "next_playable_step": "Den Weg von der Gründung bis zum versorgten Außenlager als eigenes Kapitel prüfen. Dann Wohnbau und eigene Produktion am zweiten Ort spielen.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2577,7 +2577,7 @@
     "checks": 52,
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5"
    },
-   "checks_observed_at": "2026-12-29T13:52:53.000Z",
+   "checks_observed_at": "2026-12-29T14:06:34.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -5019,10 +5019,10 @@
     "integrated_at": "2026-12-22T15:14:32.244Z"
    },
    "checks": [
-    {"id":52530114059,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114059"},
     {"id":52530114039,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114039"},
-    {"id":52530114091,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114091"},
-    {"id":52530114057,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114057"}
+    {"id":52530114091,"name":"Environment render validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114091"},
+    {"id":52530114059,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114059"},
+    {"id":52530114057,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114057"}
    ],
    "observed_at": "2026-12-29T13:41:01.000Z",
    "review_threads": 0,
@@ -6262,12 +6262,12 @@
     "head_sha": "e2678fb088167c10e2cb5a724b5e0539a24378a2",
     "tree_sha": "de03fa2a3de5317d9cf30357183a478a10e5b9bb",
     "depends_on": 383,
-    "observed_at": "2026-12-29T13:52:53.000Z",
+    "observed_at": "2026-12-29T14:06:34.000Z",
     "official_gates": [
-     {"id":52530114059,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114059"},
      {"id":52530114039,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114039"},
-     {"id":52530114091,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114091"},
-     {"id":52530114057,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114057"}
+     {"id":52530114091,"name":"Environment render validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114091"},
+     {"id":52530114059,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114059"},
+     {"id":52530114057,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52530114057"}
     ],
     "stage_goal": "Am Heimatnest nach einem Neustart oder einer Aufführung mit einem offenen Lied fortfahren. Das zuletzt neu gelernte Duett und die freie Wahl mit C erhalten.",
     "test_case": "Mit C rufen, Vertrauen aufbauen, mit V Duette bei drei Freunden lernen. Windlied zuerst aufführen. Nach dem Neustart öffnet der Chor mit Fernruf statt des gemeisterten Windlieds. Zweimal C führt wieder zum Windlied. Drei getrennte Neustarts. Keine gespeicherten Boni oder neuen Speicherfelder.",
@@ -6682,6 +6682,15 @@
       "passed": true,
       "godot": "4.6.3.stable.official.7d41c59c4"
      }
+    },
+    "after_delivery": {
+     "sha": "8922933fc8798b574b55be10e0a1889fc0537b01",
+     "tree": "8f587fa1dc9fdb2fb091d1d353456a7efa91555b",
+     "parent": "b80b6cd2b33bd0632157ee950ba9a03bf27bc3b9",
+     "source": "e10ff5d7e7645bbad964d524d75f12d7ab82de88",
+     "basis_tree": "ae997853a87151326581783159a38152f400fa11",
+     "tests": ["tribe_localization_test","phase_handoff_test","tribal_age_growth_test","settlement_collection_test","tribal_age_supply_test","domestication_campaign_test"],
+     "status": "local_checks"
     }
    },
    "guide_recall": {
@@ -7817,12 +7826,12 @@
     "stage": "M6-ANIMAL-DELIVERY",
     "stage_goal": "Zum Tier und Füttern bei Fracht sperren. Liefern und Pausieren ohne Verlust von Weg oder Ladung. Welttest mit tatsächlicher Lieferung und freiem Betreuer.",
     "test_case": "Träger mit Holz behält Ziel und Ladung. Freier Betreuer erreicht das Tier. Nach Neustart genau einmal abliefern.",
-    "observed_at": "2026-12-29T13:52:53.000Z",
+    "observed_at": "2026-12-29T14:06:34.000Z",
     "official_gates": [
      {"id":52531639722,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52531639722"},
      {"id":52531639812,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52531639812"},
      {"id":52531639784,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52531639784"},
-     {"id":52531639806,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52531639806"}
+     {"id":52531639806,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52531639806"}
     ]
    },
    "outpost_founder": {
@@ -7836,16 +7845,20 @@
      "localization/de.po",
      "localization/en.po",
      "tests/settlement_collection_test.gd",
+     "tests/site_transport_test.gd",
      "ui/tribe/settlement_panel.gd",
+     "ui/tribe/site_transport_panel.gd",
      "world/tribe/neighbors/neighbor_state.gd",
      "world/tribe/settlement_collection.gd",
-     "world/tribe/settlement_runtime.gd"
+     "world/tribe/settlement_runtime.gd",
+     "world/tribe/transport/site_transport_runtime.gd",
+     "world/tribe/transport/site_transport_state.gd"
     ],
-    "local_commit": "b9e186922f994d6ae67d9af5eef8b9bc2fcd8da1",
-    "tree_sha": "803edd1f4406560652669a2e76733a2db666e161",
-    "tests": ["settlement_runtime_test","epoch_supply_world_test","settlement_collection_test"],
+    "local_commit": "12ec816301ac610c25cdf4d326c69f339e7e2bd2",
+    "tree_sha": "834b9bf380db627b2c46d6ea98184fa0ac5acfa8",
+    "tests": ["site_transport_test","settlement_runtime_test","neighbor_localization_test","epoch_research_test"],
     "status": "local_checks",
-    "finding": "Erste Suchfassung verlor bei jeder Aktualisierung den Fokus. Test wartete nicht auf den Tabwechsel. Jetzt Siedlungstest mit Fokus, Abbruch, Auswahlwechsel, Ankunft nach 17,278 m Abstand, zwei Arbeitsorten, fehlgeschlagenem Speicherzugriff und Neustart bestanden. Erste Grafikprobe gründete, prüfte Abbruch aber erst nach Ende der kurzen Suche. Neue Prüfung im Lauf.",
+    "finding": "Beim Neuladen kamen die Schlüssel in umgekehrter Reihenfolge. Die Ortsliste zeigt jetzt zuerst die Heimat und wählt den verwalteten Ort anhand seiner Kennung. Vorschläge lassen eine Einheit pro Bewohner im Ausgangslager. Nur ausdrücklich abgerufene freie Zweitkraft wechselt vom Versorgen, Versand bleibt getrennt. 210 Transportprüfungen, Siedlung, Neustart, Übersetzungen und Forschung bestanden. OpenGL zweimal vier Einheiten geliefert, Nahrung mit Neustart unterwegs.",
     "ledger": {
      "head_sha": "46a85cbfa28c5184c9ae56b231c001d4c905131e",
      "tree_sha": "c56a0b7cad005b8e7945f9d758adbce5eb9c3d35",
@@ -7862,18 +7875,85 @@
      "result": "Bilanz und Testkonstante korrigiert, beide Viererläufe erfolgreich. Im Sechserdorf OpenGL, zwei Siedlungen nach Neustart."
     },
     "stage": "M7-OUTPOST-FOUNDER",
-    "stage_goal": "Nachbarhilfe historisch erhalten, freie Gefährten als Gründer vorschlagen und per Spielbefehl zu einem erreichbaren Außenlager schicken.",
-    "test_case": "Siedlungen öffnen, freien Gründer wählen, Suche abbrechen, Auswahl wechseln, zu Fuß starten und erst nach Ankunft gründen. Zwei Lager, sechs Bewohner und Nachbarbuch nach Neustart prüfen.",
-    "head_sha": "f91786378fabaa5ba03dc2a60b64f086876b6ef3",
+    "stage_goal": "Gründer nach abgeschlossener Hilfe zu einem erreichbaren Außenlager schicken, per Bestätigung gründen und mit den ersten Lieferungen versorgen.",
+    "test_case": "Siedlungen öffnen, freien Gründer wählen, Suche abbrechen, Auswahl wechseln, zu Fuß starten und erst nach Ankunft gründen. Zwei Lager, sechs Bewohner und Nachbarbuch nach Neustart prüfen. Fehlende Nahrung und Wasser getrennt planen, wahlweise einen von zwei Versorgern abrufen und Transport und Rückkehr nach Neustart prüfen.",
+    "head_sha": "29cb1dd3860e21e7597b51e946aeefeabd0b1c4a",
     "preview": {
-     "sha": "7c64b03e8475847e879e520a344ee0fec8b93d1f",
-     "tree": "9ae833d384c8dca7bf1865f7c748f84724afd392",
-     "parent": "29fce06e86f5c86566da7a6b540f7a2faece3da4",
-     "source": "b9e186922f994d6ae67d9af5eef8b9bc2fcd8da1",
-     "tests": ["settlement_runtime_test","settlement_save_test","site_transport_runtime_test","tribal_neighbors_world_test","regional_transport_test","ui_design_preview_test"],
-     "status": "prepared"
+     "sha": "5ffdf80f26e490922d40b3be07b84943eb8748f1",
+     "tree": "5116952dae3baffd611aa5be96c06c3432c47d68",
+     "parent": "369c8e445095915cd8ca15d99adfe54ee1900a63",
+     "source": "12ec816301ac610c25cdf4d326c69f339e7e2bd2",
+     "tests": ["site_transport_test","settlement_save_test","settlement_runtime_test","site_transport_runtime_test","regional_atlas_test","epoch_supply_world_test","tribal_neighbors_world_test"],
+     "extra": {"local":"5ffdf80f26e490922d40b3be07b84943eb8748f1","tree":"5116952dae3baffd611aa5be96c06c3432c47d68","tests":["ui_design_preview_test","neighbor_localization_test","settlement_collection_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.532,"log_sha256":"3b85b2b989d39de6bdbd8244ad33d759204fa3df49ee63281afafd9729e394e6","source_status":"unchanged"},{"name":"import","passed":true,"seconds":25.093,"log_sha256":"bc71e1e105b1b2d15ca00bea94e436ede20efa3ebeb78e142893396c8224bb06","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":7.766,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"ui_design_preview_test","passed":true,"seconds":5.234,"log_sha256":"139e64293386f8a3033b81a4f145f5ab494d71f185a8759201768327aaf3def0","source_status":"unchanged"},{"name":"neighbor_localization_test","passed":true,"seconds":8,"log_sha256":"34ddf6eb00552d62a111bc7b1a3fa569cc3238bc8f1fc1d4cfc1eccd9dc2dac4","source_status":"unchanged"},{"name":"settlement_collection_test","passed":true,"seconds":11.562,"log_sha256":"18290a854ef50c400f7b24f41ed188b1dbe47939d060392671d8ddc044e3af67","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"dbe60cf959889fe4f81b74671168b0b9f90bd5f5b51ae43b6f4a41e7640b9233","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "status": "local_checks"
     },
-    "next": "Stand und gemeinsame Fassung abschließen, Oberfläche und Paket prüfen. Danach auf #393 zur Prüfung vorlegen."
+    "next": "Auf dem gemeinsamen Stand die sieben Prüfungen und den neuen Win64-Export mit echter Gründung und Erstlieferungen abschließen. Danach gegen #393 vorlegen.",
+    "search": {
+     "head_sha": "f91786378fabaa5ba03dc2a60b64f086876b6ef3",
+     "tree_sha": "803edd1f4406560652669a2e76733a2db666e161",
+     "local": {"local":"b9e186922f994d6ae67d9af5eef8b9bc2fcd8da1","tree":"803edd1f4406560652669a2e76733a2db666e161","tests":["settlement_runtime_test","epoch_supply_world_test","settlement_collection_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.422,"log_sha256":"3c2132db3440a8809adb3c8c36c37fff38ac894458dee429b2d978cbcb3dfefb","source_status":"unchanged"},{"name":"import","passed":true,"seconds":22.891,"log_sha256":"e4fc5dc8dd40fc9f0394ddf71505c0a3358a8b9e13577fc68190f72f1fab3710","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":8.094,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"settlement_runtime_test","passed":true,"seconds":130.204,"log_sha256":"09da4601cc66239db59fb5d6c4f6b7761f61112fc8a4bd23587a31aedd95f33c","source_status":"unchanged"},{"name":"epoch_supply_world_test","passed":true,"seconds":249.578,"log_sha256":"a6b23c6fc6b36570de5c50d2aa3ee2cd1148c612beee7f2eb4fef861ab318540","source_status":"unchanged"},{"name":"settlement_collection_test","passed":true,"seconds":11.703,"log_sha256":"18290a854ef50c400f7b24f41ed188b1dbe47939d060392671d8ddc044e3af67","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"c4ee47934759aa353e9030e2c15240c2b577f8bb62fbb495f58450c91fb99f90","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "finding": "Erste Suchfassung verlor bei jeder Aktualisierung den Fokus. Test wartete nicht auf den Tabwechsel. Jetzt Siedlungstest mit Fokus, Abbruch, Auswahlwechsel, Ankunft nach 17,278 m Abstand, zwei Arbeitsorten, fehlgeschlagenem Speicherzugriff und Neustart bestanden. Erste Grafikprobe gründete, prüfte Abbruch aber erst nach Ende der kurzen Suche. Neue Prüfung im Lauf.",
+     "preview": {
+      "sha": "7c64b03e8475847e879e520a344ee0fec8b93d1f",
+      "tree": "9ae833d384c8dca7bf1865f7c748f84724afd392",
+      "parent": "29fce06e86f5c86566da7a6b540f7a2faece3da4",
+      "source": "b9e186922f994d6ae67d9af5eef8b9bc2fcd8da1",
+      "win64": {
+       "commit": "7c64b03e8475847e879e520a344ee0fec8b93d1f",
+       "tree": "9ae833d384c8dca7bf1865f7c748f84724afd392",
+       "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+       "pack": "9c69770de666fff5923c62cf67dec49d62a6c4b333264258e6a64e1b74844dec",
+       "checks": [
+        {"name":"export","passed":true,"seconds":22.45,"exit_code":0,"marker":"","log_sha256":"f89f7f126e9454b3e49c76298f2f0d745ed1fe602c07ab9a18ca28c1aab0f6d3","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"menu","passed":true,"seconds":5.42,"exit_code":0,"marker":"-main_menu.scn","log_sha256":"7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4","engine":"Voxelverse.exe"},
+        {"name":"input","passed":true,"seconds":19.25,"exit_code":0,"marker":"MENU_INPUT_PASSED","log_sha256":"209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba","engine":"Voxelverse.exe"},
+        {"name":"creature","passed":true,"seconds":23.75,"exit_code":0,"marker":"SPHERICAL_CREATURE_PASSED","log_sha256":"a6f460c510550b4b0ea8e4604438ac0566cb4a109da9c289c15dd15bfb9fea17","engine":"Voxelverse.exe"},
+        {"name":"supply","passed":true,"seconds":42.7,"exit_code":0,"marker":"\"test\":\"tribal_age_supply\"","log_sha256":"c42c67293ec1925e9e87c58d36a621a08b35b4c809f4652ce3de5c24eadea7e1","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"water","passed":true,"seconds":50.05,"exit_code":0,"marker":"\"test\":\"home_group_water_world\"","log_sha256":"f267e916c3e55e678bb643bbb3938a7db657ed2a18438119c33ac6d73420fd7e","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"nest","passed":true,"seconds":25.66,"exit_code":0,"marker":"\"passed\":true","log_sha256":"a73cae1104564646a7ef9b19b4b4ec0490570f412c0907a86cfd39a40403ef05","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"frontend","passed":true,"seconds":55.95,"exit_code":0,"marker":"FRONTEND_PASSED","log_sha256":"1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc","engine":"Voxelverse.exe"},
+        {"name":"planet","passed":true,"seconds":8.08,"exit_code":0,"marker":"PLANET_LAB_READY","log_sha256":"be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326","engine":"Voxelverse.exe"},
+        {"name":"tribe","passed":true,"seconds":29.73,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"tribe_restart","passed":true,"seconds":15.33,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12","engine":"Godot_v4.6.3-stable_win64_console.exe"}
+       ]
+      },
+      "extra": {"local":"7c64b03e8475847e879e520a344ee0fec8b93d1f","tree":"9ae833d384c8dca7bf1865f7c748f84724afd392","tests":["site_transport_test","neighbor_localization_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.5,"log_sha256":"3c2132db3440a8809adb3c8c36c37fff38ac894458dee429b2d978cbcb3dfefb","source_status":"unchanged"},{"name":"import","passed":true,"seconds":24.015,"log_sha256":"7364b7c6dcfe21de5098379eed2e1be02dd7de005467dddfe4f377454352d584","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":5.75,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"site_transport_test","passed":true,"seconds":9.406,"log_sha256":"30754b00b4706f5c23217ac39cafa9d8aea482c04eb39fe211bed1281cc08f8b","source_status":"unchanged"},{"name":"neighbor_localization_test","passed":true,"seconds":6.922,"log_sha256":"34ddf6eb00552d62a111bc7b1a3fa569cc3238bc8f1fc1d4cfc1eccd9dc2dac4","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"1fa6c721d513d498c8d6334665a5b4c5cb6a846294ea247754ce2996e8d034de","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+      "graphics": "OpenGL und D3D12 auf Windows. DE und EN bei 1280 × 720 und 1920 × 1080 mit 150 % UI. Wahl per Maus, Enter zum Abbruch, keine Bewegung, erfolgreicher Auftrag, Zielkamera, Gründung bei 17,278 m und Neustart mit zwei Orten, sechs Bewohnern und Flussbund. Vier Nahrung bei Ankunft nach Neustart, vier Wasser nach Rückruf, Besuch im dritten Prozess.",
+      "error": "Älterer kombinierter Lauf bei site_transport_runtime_test wegen fehlendem _candidate() abgebrochen, nach Zeitlimit war das temporäre Windows-Protokoll noch kurz belegt. Vorher Siedlung und Speicherung bestanden. Behoben im nächsten Stand."
+     }
+    },
+    "search_adapter": {
+     "head_sha": "05440ca38d783c9b05712dbe3b2048aba87f602a",
+     "tree_sha": "a489005e51dec0834e07dcf72a3bec4c621edc5c",
+     "local": {"local":"bad1a3664c67273893b7ca477df7d291e8c1ccd5","tree":"a489005e51dec0834e07dcf72a3bec4c621edc5c","tests":["site_transport_runtime_test","regional_atlas_test","settlement_runtime_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.562,"log_sha256":"3c2132db3440a8809adb3c8c36c37fff38ac894458dee429b2d978cbcb3dfefb","source_status":"unchanged"},{"name":"import","passed":true,"seconds":25.828,"log_sha256":"08e682de6b3d6592feaed90b05f7b4f068d84ec45d721b4aacb9a3b66c62d88f","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":10.219,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"site_transport_runtime_test","passed":true,"seconds":154.688,"log_sha256":"9cbec3b598f16609f62ab096a6bbe04d208a86db60f6f8d46154f810f51c771b","source_status":"unchanged"},{"name":"regional_atlas_test","passed":true,"seconds":87.641,"log_sha256":"5e1cf76a3df9e1f3948e923dce4d5713a1e59fc57a30f2354f373042aaa1d064","source_status":"unchanged"},{"name":"settlement_runtime_test","passed":true,"seconds":149.531,"log_sha256":"c724be7263e0fbb94d476e97a4aeac06aec36bf0c41c505b018b76084a77e258","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"aec7234728e5fc41fc41bd296ae74da38106ff11c24e30085ba28e159471fa5b","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "preview": {
+      "sha": "369c8e445095915cd8ca15d99adfe54ee1900a63",
+      "tree": "d6cda5cd6a65d8f4d187d64bdea28da995308115",
+      "parent": "7c64b03e8475847e879e520a344ee0fec8b93d1f",
+      "source": "bad1a3664c67273893b7ca477df7d291e8c1ccd5",
+      "local": {
+       "local": "369c8e445095915cd8ca15d99adfe54ee1900a63",
+       "tree": "d6cda5cd6a65d8f4d187d64bdea28da995308115",
+       "tests": ["regional_atlas_test","site_transport_runtime_test","regional_transport_test","tribal_neighbors_world_test","settlement_collection_test"],
+       "checks": [{"name":"source_contracts","passed":true,"seconds":0.578,"log_sha256":"3c2132db3440a8809adb3c8c36c37fff38ac894458dee429b2d978cbcb3dfefb","source_status":"unchanged"},{"name":"import","passed":true,"seconds":27.078,"log_sha256":"64495c3aebf43d06966096c9cc735b941029306167b54a7451cf2f73ca151a47","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":8.485,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"regional_atlas_test","passed":true,"seconds":83.422,"log_sha256":"0449b3755a184bdaffb98e39c588e63647ec4b2c277d50230b20be0d640f58a0","source_status":"unchanged"},{"name":"site_transport_runtime_test","passed":true,"seconds":159.875,"log_sha256":"deb48c25a0b12c6a1a71381dda90e3c13d9cb35c43ddb1ede8d4cb589cf239ac","source_status":"unchanged"},{"name":"regional_transport_test","passed":true,"seconds":16.172,"log_sha256":"7174e3d0bc3460d865e1816c39e4281f88727cffeaf12de7e8f2efe6bdc2e83d","source_status":"unchanged"},{"name":"tribal_neighbors_world_test","passed":true,"seconds":63.829,"log_sha256":"4dd6125c7441ef6e3d9b809f89b66061ee99124441334b7e6e3c05667c9e6344","source_status":"unchanged"},{"name":"settlement_collection_test","passed":true,"seconds":11.594,"log_sha256":"18290a854ef50c400f7b24f41ed188b1dbe47939d060392671d8ddc044e3af67","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+       "source_sha256": "396c0abc13dcf44334f871692d98023606212553eb22082e8d3cea4b313b13ba",
+       "passed": true,
+       "godot": "4.6.3.stable.official.7d41c59c4"
+      }
+     },
+     "status": "local_verified",
+     "result": "Gemeinsamen Aufruf für Warentransport und Regionalkarte wiederhergestellt. Auf beiden Spielständen alle drei bzw. fünf Prüfungen bestanden."
+    },
+    "local": {
+     "local": "12ec816301ac610c25cdf4d326c69f339e7e2bd2",
+     "tree": "834b9bf380db627b2c46d6ea98184fa0ac5acfa8",
+     "tests": ["site_transport_test","settlement_runtime_test","neighbor_localization_test","epoch_research_test"],
+     "checks": [{"name":"source_contracts","passed":true,"seconds":0.484,"log_sha256":"3b85b2b989d39de6bdbd8244ad33d759204fa3df49ee63281afafd9729e394e6","source_status":"unchanged"},{"name":"import","passed":true,"seconds":21.704,"log_sha256":"10b4e4b50a6d77d527fa556c19010240f17311c9a34c2c91fc22b40b46f44db9","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":6.547,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"site_transport_test","passed":true,"seconds":10.641,"log_sha256":"a00d2597a3ff10c944e5f3e74b703ab7d1d674ac49d6187889e7ff9e91dd7f87","source_status":"unchanged"},{"name":"settlement_runtime_test","passed":true,"seconds":146.688,"log_sha256":"ee08f7ba10a307ef45a1b580c4e81e48300dad6cf2e23054c6a14df232414be2","source_status":"unchanged"},{"name":"neighbor_localization_test","passed":true,"seconds":8.015,"log_sha256":"34ddf6eb00552d62a111bc7b1a3fa569cc3238bc8f1fc1d4cfc1eccd9dc2dac4","source_status":"unchanged"},{"name":"epoch_research_test","passed":true,"seconds":18.969,"log_sha256":"677c8cbde237d19c954e88cef93f8bea9f9d826a77d0e6466f496fdc4842fd30","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+     "source_sha256": "a67eba7858df25649f94c3c6f88fcad3f0d3e721847cc6cb74953855477448d1",
+     "passed": true,
+     "godot": "4.6.3.stable.official.7d41c59c4"
+    },
+    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests site_transport_test settlement_runtime_test neighbor_localization_test epoch_research_test"
    }
   }
  ],
@@ -7922,14 +8002,14 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2026-12-29T13:52:53.000Z",
-  "updated_at": "2026-12-29T13:52:53.000Z",
+  "last_handoff_at": "2026-12-29T14:06:34.000Z",
+  "updated_at": "2026-12-29T14:06:34.000Z",
   "last_projection_revision": 538,
   "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
   "last_projection_at": "2026-12-13T22:40:37.686Z",
-  "last_intake": {"started":"2026-12-29T13:52:53.000Z","received":2,"eligible":0,"applied":0,"completed_at":"2026-12-29T13:52:54.000Z"},
+  "last_intake": {"started":"2026-12-29T14:06:34.000Z","received":2,"eligible":0,"applied":0,"completed_at":"2026-12-29T14:06:34.000Z"},
   "handoff": {
-   "at": "2026-12-29T13:52:53.000Z",
+   "at": "2026-12-29T14:06:34.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M4-NEST-ENCORE",
@@ -8185,12 +8265,12 @@
     "branch": "agent/m7-outpost-founder-20261229",
     "basis_sha": "64152767649de47c9a9acd62a62816a08351df74",
     "status": "local_checks",
-    "head_sha": "f91786378fabaa5ba03dc2a60b64f086876b6ef3",
-    "tree_sha": "803edd1f4406560652669a2e76733a2db666e161",
-    "next": "Stand und gemeinsame Fassung abschließen, Oberfläche und Paket prüfen. Danach auf #393 zur Prüfung vorlegen."
+    "head_sha": "29cb1dd3860e21e7597b51e946aeefeabd0b1c4a",
+    "tree_sha": "834b9bf380db627b2c46d6ea98184fa0ac5acfa8",
+    "next": "Auf dem gemeinsamen Stand die sieben Prüfungen und den neuen Win64-Export mit echter Gründung und Erstlieferungen abschließen. Danach gegen #393 vorlegen."
    }
   }
  },
- "updated_at": "2026-12-29T13:52:53.000Z",
+ "updated_at": "2026-12-29T14:06:34.000Z",
  "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
