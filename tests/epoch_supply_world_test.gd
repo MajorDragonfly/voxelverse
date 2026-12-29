@@ -163,13 +163,37 @@ func _change(target: int) -> bool:
 	page._epoch_dialog.confirmed.emit()
 	_expect(state.current_phase == target and before == _snapshot() and Freight.active(host.body()), "Transition changed goods " + saves.last_error)
 	print("EPOCH_WORLD change ", state.current_phase)
+	# Release the book before one shot, leave it open and skip the other.
+	if target == 2: ui.close_panel()
+	if not await _wait(func() -> bool: return current_scene.has_node("ChapterShot"), "chapter shot"): return false
+	var shot: Node = current_scene.get_node("ChapterShot")
+	var town: Node3D = shot.get_node_or_null("ChapterSettlement")
+	_expect(paused and is_instance_valid(town), "Missing settlement during the paused transition")
+	if not failures.is_empty(): return false
+	var homes: Array = host.village().housing.homes
+	var camera := root.get_camera_3d()
+	_expect(not homes.is_empty() and town.sites.size() == homes.size() and camera == shot._camera, "Shot missed the saved settlement")
+	_expect(town.find_children("*", "CollisionObject3D", true, false).is_empty() and town.find_children("*", "CollisionShape3D", true, false).is_empty(), "Shot introduced collisions")
+	if not failures.is_empty(): return false
+	for i in homes.size():
+		var point: Vector3 = town.sites[i]
+		var site := preload("res://world/surface/gameplay_space.gd").resolve(town, homes[i].position)
+		_expect((point - site).slide(town.global_basis.y).length() < 0.05, "Moved a doorway for the shot")
+		_expect(not camera.is_position_behind(point) and root.get_visible_rect().has_point(camera.unproject_position(point)), "Home outside the opening frame")
+	if target == 3:
+		var skip := InputEventKey.new()
+		skip.keycode = KEY_SPACE
+		skip.pressed = true
+		root.push_input(skip, true)
+		skip = skip.duplicate()
+		skip.pressed = false
+		root.push_input(skip, true)
+	if not await _wait(func() -> bool: return not current_scene.has_node("ChapterShot"), "shot end"): return false
+	_expect(not is_instance_valid(town), "Retained chapter geometry after the shot")
 	if target == 2:
-		ui.close_panel()
-		# The book and the chapter camera must hand off a single pause.
-		if not await _wait(func() -> bool: return current_scene.has_node("ChapterShot"), "medieval shot"): return false
-		_expect(paused, "Village advanced during the shot")
-		if not await _wait(func() -> bool: return not current_scene.has_node("ChapterShot"), "shot end"): return false
 		_expect(not paused and not ui.visible, "The chapter reinstated the closed book's pause")
+	else:
+		_expect(paused and ui.visible and before == _snapshot(), "Skip released the book's pause or changed freight")
 	return failures.is_empty()
 
 func _restart_supply(ore_in_flight: bool = false) -> void:
