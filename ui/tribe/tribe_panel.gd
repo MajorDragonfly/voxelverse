@@ -963,10 +963,17 @@ func _show_plan_step(button: Button, data: Dictionary, step: Dictionary) -> Stri
 		return order
 	button.text = Text.text("CAMP_SELECT")
 	if step.is_empty() or controller.selected.is_empty(): return order
-	if order == "flint" and Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint).missing == 0:
-		button.text = Text.format_text("CAMP_FLINT_TRAVEL", {"count": int(data.stock.flint), "total": Housing.TOOL_COSTS.flint})
-		button.disabled = true
-		return order
+	if order == "flint":
+		# A lone founder can only pick up one loose stone per trip. Keep
+		# a free second resident available while the first is walking.
+		var trips := Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint)
+		if trips.missing == 0 or controller.selected.all(func(id: String) -> bool: return id in trips.travelling):
+			button.text = Text.format_text("CAMP_FLINT_TRAVEL", {"count": int(data.stock.flint), "total": Housing.TOOL_COSTS.flint})
+			button.disabled = true
+			return order
+		if int(data.stock.flint) == 1:
+			button.text = Text.text("CAMP_FLINT_SECOND")
+			return order
 	button.text = Presentation.order_title(order)
 	if order == "tool" and data.anchor is Array: button.text = Text.text("TRIBE_ORDER_TOOL_LEGACY")
 	if step.missing > 0:
@@ -1287,7 +1294,11 @@ func _refresh_energy(data: Dictionary) -> void:
 
 func _refresh_stock(data: Dictionary) -> void:
 	var stock: Dictionary = data["stock"]
-	_stock.text = Text.text("TRIBE_STORAGE_TITLE") + " · %d/%d" % [data["members"].size(), Housing.MAX_RESIDENTS]
+	if controller.body().has("settlements"):
+		var title := "SETTLEMENT_HOME" if data.id == controller.Settlements.origin_id(controller.body()) else "SETTLEMENT_OUTPOST"
+		_stock.text = Text.text(title) + " · " + Text.format_text("REGION_PEOPLE", {"count": data.members.size()})
+	else:
+		_stock.text = Text.text("TRIBE_STORAGE_TITLE") + " · %d/%d" % [data["members"].size(), Housing.MAX_RESIDENTS]
 	_stock.tooltip_text = Text.format_text("TRIBE_STOCK", stock.merged({"eggs": stock.get("eggs", 0), "residents": data["members"].size(), "capacity": Housing.MAX_RESIDENTS, "beds": Housing.beds(data)}, true)) + "\n" + InventoryView.tooltip(data)
 	var inventory: Dictionary = InventoryView.rows(data)
 	var laying_site: bool = data["husbandry"]["pens"].any(func(pen: Dictionary) -> bool: return pen.get("kind") == "laying_site")

@@ -2307,6 +2307,9 @@ msgstr "Sites could not be saved · Search again"
 msgid "CAMP_FLINT_TRAVEL"
 msgstr "Flint on the way · {count} of {total} in storage"
 
+msgid "CAMP_FLINT_SECOND"
+msgstr "1 of 2 stored · Collect the second flint"
+
 msgid "CAMP_FLINT_PENDING"
 msgstr "The flint for the tool is already accounted for."
 

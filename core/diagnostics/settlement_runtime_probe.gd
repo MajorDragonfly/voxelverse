@@ -170,12 +170,14 @@ func _restart_sites() -> void:
 	await tree.process_frame
 	_expect(tribe.panel._camp_plan.is_visible_in_tree() and tribe.panel._camp_choices.garden.button_pressed and tribe.panel._camp_order == "wood", "The outpost has no local tool and garden guide after a restart.")
 	_expect(progress.get_active_settlement_supply().count == 1 and progress.get_tribal_economy_progress().supply.count == 2, "The outpost card and home goals read the same residents.")
+	_expect(tribe.panel._stock.text.begins_with(tribe.panel.Text.text("SETTLEMENT_OUTPOST")), "Stock heading still shows the home site.")
 	_expect(not tribe.request_camp_break("feed", [expected.residents[0]]), "Outpost redirected an absent resident.")
 	tribe.panel._switch_camp_plan()
 	_expect(tribe.panel._camp_choices.hut.is_visible_in_tree(), "Secondary shelter guide is inaccessible.")
 	_expect(await tribe.settlements.select(expected.origin), "Fresh process could not revisit the origin.")
 	tribe.panel.open_construction()
 	_expect(progress.get_active_settlement_supply().count == 2 and tribe.panel._camp_village == expected.origin and tribe.panel._camp_choices.hut.visible, "The camp card retained the previous selection.")
+	_expect(tribe.panel._stock.text.begins_with(tribe.panel.Text.text("SETTLEMENT_HOME")), "Stock heading did not return to home.")
 	_expect(tribe.actors.size() == 2 and tribe.actors.has(expected.residents[0]), "Revisited origin lost the player identity.")
 	# Nested future versions must protect a good backup from silent fallback.
 	flow.toggle_pause()

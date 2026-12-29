@@ -146,12 +146,14 @@ static func claims(data: Dictionary, identity: String, except_member: String) ->
 ## deposit. Plan first so a failed route or save never leaves a half-order.
 static func flint_trips(data: Dictionary, amount: int, selected: Array = []) -> Dictionary:
 	var reserved := {}
+	var travelling := []
 	var orders := {}
 	var missing := amount - int(data.stock.get("flint", 0))
 	for member: Dictionary in data.members:
 		if member.cargo == "flint":
 			if member.order != "wait":
 				missing -= 1
+				travelling.append(member.id)
 			elif member.id in selected and eligible(member) and missing > 0:
 				# Finish an interrupted delivery without consuming another source.
 				orders[member.id] = ""
@@ -162,8 +164,10 @@ static func flint_trips(data: Dictionary, amount: int, selected: Array = []) -> 
 		if source.get("resource_id") != "flint" or int(source.remaining) == 0: continue
 		if member.order == "wait" and member.id in selected: continue
 		reserved[id] = true
-		if member.order == "flint" and not member.blocked: missing -= 1
-	return {"orders": orders, "reserved": reserved, "missing": maxi(0, missing)}
+		if member.order == "flint" and not member.blocked:
+			missing -= 1
+			travelling.append(member.id)
+	return {"orders": orders, "reserved": reserved, "missing": maxi(0, missing), "travelling": travelling}
 
 static func plan_flint(data: Dictionary, selected: Array, amount: int, reachable: Callable) -> Dictionary:
 	var trips := flint_trips(data, amount, selected)

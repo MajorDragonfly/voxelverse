@@ -105,6 +105,24 @@ func _run() -> void:
 	areas._source_village = prior[0]
 	areas._source_cursor = prior[1]
 	areas._source_failed = prior[2]
+	var lone: Dictionary = plan.duplicate(true)
+	var first: Dictionary = lone.members[0]
+	first.merge({"order": "flint", "stage": "return", "cargo": "flint"}, true)
+	tribe.select_member(first.id)
+	panel._refresh_camp_plan(lone)
+	_expect(panel._camp_step.disabled and panel._camp_step.text.contains("0"), "The lone carrier was offered a second trip before the first delivery")
+	tribe.select_all()
+	panel._refresh_camp_plan(lone)
+	_expect(not panel._camp_step.disabled, "A separate resident cannot take the second trip")
+	tribe.select_member(first.id)
+	first.order = "wait"
+	panel._refresh_camp_plan(lone)
+	_expect(not panel._camp_step.disabled, "An interrupted delivery cannot be resumed")
+	first.merge({"order": "flint", "stage": "outbound", "cargo": ""}, true)
+	lone.stock.flint = 1.0
+	panel._refresh_camp_plan(lone)
+	_expect(not panel._camp_step.disabled and panel._camp_step.text == panel.Text.text("CAMP_FLINT_SECOND"), "No follow-up for a single collector after delivery")
+	tribe.select_all()
 	plan.stock.flint = 2
 	_expect(housing.camp_order(plan, "tent", recipes).order == "tool", "Tool guide missed a complete recipe")
 	plan.tools = 1
