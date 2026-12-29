@@ -30,6 +30,7 @@ func _run() -> void:
 	state.campaign.data.elapsed_seconds = 100.0
 	var body: Dictionary = state.get_current_body_record()
 	_setup(body, state.campaign.data)
+	_starter_loads(body.duplicate(true))
 	for endpoint_id: String in Settlements.ids(body):
 		var endpoint: Dictionary = Freight.village(body, endpoint_id)
 		_seed(endpoint, "wood", 6)
@@ -256,6 +257,42 @@ func _setup(body: Dictionary, campaign: Dictionary) -> void:
 	origin.members[1].position = origin.anchor.duplicate(true)
 	origin.members[1].destination = origin.anchor.duplicate(true)
 	for id: String in Settlements.ids(body): _certify(Settlements.view(body, id), campaign)
+
+func _starter_loads(body: Dictionary) -> void:
+	var a := Settlements.village(body, Settlements.origin_id(body))
+	var b := _other_site(body, a.id)
+	_seed(a, "food", a.members.size())
+	_expect(Freight.supply_offer(body, a.id, b.id).is_empty(), "Suggested giving away the village's last meals.")
+	_seed(a, "food", 3)
+	_seed(a, "water", 9)
+	var before := _fingerprint(body)
+	_expect(Freight.supply_offer(body, a.id, b.id) == {"kind": "food", "amount": 3}, "First load ignored local needs.")
+	_expect(Freight.supply_offer(body, b.id, a.id).is_empty() and Freight.supply_offer(body, a.id, a.id).is_empty(), "Wrong shipment direction.")
+	_expect(before == _fingerprint(body), "Planning changed stock or jobs.")
+	_expect(_reserve(body, "food", 3).ok, "Could not reserve starter food.")
+	_expect(Freight.supply_offer(body, a.id, b.id).is_empty(), "Offered a second shipment while moving.")
+	_finish_far(body)
+	_expect(Freight.supply_offer(body, a.id, b.id) == {"kind": "water", "amount": 4}, "Water did not follow food or exceeded capacity.")
+	_seed(b, "water", 1)
+	_expect(Freight.supply_offer(body, a.id, b.id).is_empty(), "Kept suggesting a load to a stocked village.")
+	# Only consider a named, unladen second provider. Never offer the
+	# player, a held load, a paused order or an animal handler.
+	var player: String = state.campaign.data.player_object_id
+	var first: Dictionary = a.members[1]
+	first.order = "provision"
+	a.members[0].order = "provision"
+	_expect(Freight.relief(body, a.id, player).is_empty(), "Player counted as the second provider.")
+	var second: Dictionary = first.duplicate(true)
+	second.id = "second-provider"
+	a.members.append(second)
+	_expect(Freight.relief(body, a.id, player) == first.id and not Freight.idle_carrier(body, a.id, first.id, player), "Offer interrupted an active order.")
+	first.cargo = "food"
+	_expect(Freight.relief(body, a.id, player) == second.id, "Took an occupied provider.")
+	second.paused_order = "wood"
+	_expect(Freight.relief(body, a.id, player).is_empty(), "Replaced a held order.")
+	second.paused_order = ""
+	body.domesticated_animals = {"registry": {"animals": {"cow": {"handler_id": second.id}}}}
+	_expect(Freight.relief(body, a.id, player).is_empty(), "Reassigned the animal handler.")
 
 func _depot_access(body: Dictionary) -> void:
 	var a := Settlements.village(body, Settlements.origin_id(body))

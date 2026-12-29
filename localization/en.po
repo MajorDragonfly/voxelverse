@@ -2937,6 +2937,33 @@ msgstr "Your creature stays in the home village; choose a companion."
 msgid "SETTLEMENT_FOUNDER_BUSY"
 msgstr "The founder must finish their job and wait without cargo."
 
+msgid "OUTPOST_CHOOSE"
+msgstr "Choose {name} as founder"
+
+msgid "OUTPOST_SEND"
+msgstr "Find a site and send {name}"
+
+msgid "OUTPOST_ALTERNATE"
+msgstr "Send {name} to another site"
+
+msgid "OUTPOST_DISTANCE"
+msgstr "{name} is {meters} m from the village center. Find a site or right-click a spot 14–18 m from the center."
+
+msgid "OUTPOST_LOOKING"
+msgstr "Looking for a safe route for {name} and room for huts and supplies."
+
+msgid "OUTPOST_CANCEL"
+msgstr "Cancel search"
+
+msgid "OUTPOST_FOLLOW"
+msgstr "Center camera on {name}"
+
+msgid "OUTPOST_WALKING"
+msgstr "{name} is on the way. The site is {meters} m away in a straight line."
+
+msgid "OUTPOST_UNAVAILABLE"
+msgstr "No free site found. Try again or right-click a spot 14–18 m from the village center."
+
 msgid "SETTLEMENT_WALK_FIRST"
 msgstr "Right-click to send the founder 14–18 m from the village center. Found the outpost here after they arrive."
 
@@ -4946,6 +4973,12 @@ msgstr "All default effects plus light shafts in volumetric fog, additional clou
 
 msgid "ATMOSPHERE_FALLBACK"
 msgstr "Advanced lighting and fog effects are unavailable in your current graphics mode. Sky, clouds and distance haze remain active."
+
+msgid "SITE_FREIGHT_SUPPLY"
+msgstr "{site} needs {kind} · Plan a load of {count}"
+
+msgid "SITE_FREIGHT_RELIEF"
+msgstr "Take {name} off supply duty and call them to the store"
 
 msgid "SITE_FREIGHT_TITLE"
 msgstr "Shipment → %s"

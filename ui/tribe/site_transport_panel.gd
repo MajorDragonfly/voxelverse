@@ -14,6 +14,11 @@ var _cancel: Button
 var _balance: Label
 var _plan: Label
 var _state: Label
+var _supply: Button
+var _offer: Dictionary = {}
+var _relief: Button
+var _provider := ""
+var _pressed_provider := ""
 var _destination: String = ""
 var _kinds: Array[String] = []
 var _summoned := ""
@@ -25,6 +30,11 @@ func _ready() -> void:
 	_title = Style.label("", 17, Style.Design.ACCENT)
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_title)
+	_supply = Style.button("")
+	_supply.name = "PlanFirstSupplies"
+	_supply.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_supply.pressed.connect(_prepare_supply)
+	add_child(_supply)
 	_balance = Style.label("", 13, Style.MUTED)
 	_balance.name = "FreightBalance"
 	add_child(_balance)
@@ -32,6 +42,13 @@ func _ready() -> void:
 	_plan.name = "FreightPlan"
 	_plan.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_plan)
+	_relief = Style.button("")
+	_relief.name = "CallProvisioner"
+	_relief.icon = Icons.icon("tribe", 20)
+	_relief.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_relief.button_down.connect(func() -> void: _pressed_provider = _provider)
+	_relief.pressed.connect(_call_provider)
+	add_child(_relief)
 	# Keep resource, quantity and confirmation together when the HUD scrolls.
 	var row := HBoxContainer.new()
 	row.name = "FreightOrder"
@@ -85,6 +102,29 @@ func _ready() -> void:
 	add_child(_state)
 	_amount.value_changed.connect(func(_value: float) -> void: _refresh_plan())
 	refresh()
+
+func _prepare_supply() -> void:
+	var controller: Node = runtime.controller
+	if not controller.is_active() or _offer.is_empty() or not _supply.is_visible_in_tree(): return
+	if Model.supply_offer(controller.body(), controller.village().id, _destination) != _offer:
+		refresh()
+		return
+	# Stage only the shown kind and amount. Carrier and dispatch stay explicit.
+	_resource.select(_kinds.find(_offer.kind))
+	refresh()
+	_amount.value = _offer.amount
+	_refresh_plan()
+	if _call.visible: _call.grab_focus()
+	elif _relief.visible: _relief.grab_focus()
+	else: _resource.grab_focus()
+
+func _call_provider() -> void:
+	var id := _pressed_provider
+	_pressed_provider = ""
+	if not _relief.is_visible_in_tree() or id.is_empty() or id != _provider: return
+	if runtime.call_relief(_destination, id): _summoned = id
+	refresh()
+	if _resource.is_visible_in_tree(): _resource.grab_focus()
 
 func prepare(destination: String, resource: String) -> Control:
 	refresh()
@@ -157,6 +197,19 @@ func refresh() -> void:
 		_summoned = ""
 	var walking := not _summoned.is_empty() and not in_transit
 	var candidate: Dictionary = runtime.loading_candidate() if not walking and reason == "SITE_FREIGHT_CARRIER" and selectable > 0 else {}
+	_offer = Model.supply_offer(body, source, _destination)
+	_supply.visible = not _offer.is_empty()
+	if _supply.visible:
+		_supply.disabled = not runtime.controller.is_active()
+		_supply.icon = Icons.icon(_offer.kind, 20)
+		_supply.text = Text.format_text("SITE_FREIGHT_SUPPLY", {"site": Text.text(target_key),
+			"kind": Text.text("TRIBE_RESOURCE_" + str(_offer.kind).to_upper()), "count": _offer.amount})
+	_provider = ""
+	if not walking and candidate.is_empty() and selectable > 0 and reason == "SITE_FREIGHT_CARRIER":
+		_provider = runtime.relief_id(_destination)
+	_relief.visible = not _provider.is_empty()
+	if _relief.visible:
+		_relief.text = Text.format_text("SITE_FREIGHT_RELIEF", {"name": runtime.controller.member_record(_provider).name})
 	_call.visible = walking or not candidate.is_empty()
 	_call.disabled = walking
 	if walking:

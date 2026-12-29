@@ -238,6 +238,24 @@ static func unsupported(body: Dictionary) -> bool:
 		if simulation is Dictionary and not simulation.is_empty() and simulation.get("schema") != 1: return true
 	return false
 
+## Shared by the panel and the final transaction. A completed aid receipt is
+## historical evidence. Pending shipments, jobs and animal assignments still
+## need their original resident in the home village.
+static func free_to_found(body: Dictionary, source: Dictionary, founder: Dictionary) -> bool:
+	if founder.is_empty() or founder.order != "wait" or founder.paused_order != "": return false
+	for field: String in ["cargo", "construction_id", "care_pen_id", "workplace_id"]:
+		if founder.get(field, "") != "": return false
+	var id: String = founder.id
+	if Tribe.Path.bound(source, id) or Tribe.Field.PlowBinding.bound(source, id) or Tribe.Equipment.bound(source, id) or SiteTransport.bound(body, id): return false
+	for slot: String in Tribe.Equipment.SLOTS:
+		if not Tribe.Equipment.owned(source, id, slot).is_empty(): return false
+	for animal: Dictionary in body.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
+		if animal.get("handler_id") == id or animal.get("pending", {}).get("actor_id") == id: return false
+	var neighbor: Dictionary = body.get("tribal_neighbor", {})
+	var aid: Dictionary = neighbor.get("aid", {})
+	if aid.get("shipments", {}).has(id) or neighbor.get("barter", {}).get("carrier") == id: return false
+	return aid.get("status") == "completed" or not aid.get("carriers", {}).has(id)
+
 ## The founder must already have walked here. No resident duplication, movement,
 ## free stock, tool, completed building, or inter-site freight is synthesized.
 static func found(body: Dictionary, campaign: Dictionary, member_id: String, anchor: Dictionary, sites: Dictionary) -> Dictionary:
@@ -250,12 +268,7 @@ static func found(body: Dictionary, campaign: Dictionary, member_id: String, anc
 	var founder: Dictionary = {}
 	for member: Dictionary in source.members:
 		if member.id == member_id: founder = member
-	if Tribe.Path.bound(source, member_id) or Tribe.Field.PlowBinding.bound(source, member_id) or Tribe.Equipment.bound(source, member_id) or founder.is_empty() or founder.cargo != "" or founder.construction_id != "" or founder.care_pen_id != "" or founder.order != "wait" or founder.paused_order != "" or founder.get("workplace_id", "") != "": return _failure("settlements.founder_busy")
-	for slot: String in Tribe.Equipment.SLOTS:
-		if not Tribe.Equipment.owned(source, member_id, slot).is_empty(): return _failure("settlements.founder_busy")
-	for animal: Dictionary in result.get("domesticated_animals", {}).get("registry", {}).get("animals", {}).values():
-		if animal.handler_id == member_id or animal.get("pending", {}).get("actor_id") == member_id: return _failure("settlements.founder_busy")
-	if member_id in result.get("tribal_neighbor", {}).get("aid", {}).get("carriers", []): return _failure("settlements.founder_busy")
+	if not free_to_found(result, source, founder): return _failure("settlements.founder_busy")
 	if not Home.place_valid(anchor, Home.Cube.MODE, str(body.id)) or anchor.get("radius") != body.surface_context.radius: return _failure("settlements.site")
 	var distance: float = Home.distance(anchor, source.anchor)
 	if distance < MIN_SITE_DISTANCE or distance > MAX_SITE_DISTANCE or Home.distance(founder.position, anchor) > 0.6: return _failure("settlements.site")

@@ -5,6 +5,7 @@ const Path = preload("res://world/tribe/local_path_model.gd")
 const EquipmentBinding = preload("res://world/tribe/resident_equipment_binding.gd")
 const Rules = preload("res://core/progression/behavior_catalog.gd")
 const Ids = preload("res://core/campaign/campaign_ids.gd")
+const Registry = preload("res://core/campaign/body_registry.gd")
 const Home = preload("res://world/home_group/home_group_state.gd")
 const Barter = preload("res://world/tribe/neighbors/neighbor_barter.gd")
 const SCHEMA: int = 4
@@ -257,6 +258,24 @@ static func cancel_trade_result(data: Dictionary, village: Dictionary) -> Dictio
 static func has_unsupported_contract(data: Variant) -> bool:
 	return data is Dictionary and (Rules.is_newer_version(data.get("schema"), SCHEMA) or (data.get("schema") == 3 and not data.get("anchor") is Dictionary) or Barter.unsupported(data.get("barter")))
 
+## Completed aid records who delivered the goods. The person may have since
+## founded the other site on this body. Live shipments always require a local
+## resident and are validated separately against their actual cargo.
+static func _outpost_helper(campaign: Dictionary, origin: Dictionary, actor: String) -> bool:
+	var body := Registry.by_id(campaign, origin.body_id)
+	if body.is_empty() or not body.get("settlements") is Dictionary: return false
+	var entries: Variant = body.settlements.get("entries")
+	if not entries is Dictionary or not entries.has(origin.id): return false
+	var site := Ids.scoped("settlement", origin.body_id, "outpost:1")
+	if origin.id == site or not entries.get(site) is Dictionary: return false
+	var village: Variant = entries[site].get("village")
+	if not village is Dictionary or village.get("id") != site or village.get("body_id") != origin.body_id: return false
+	if village.get("species_id") != campaign.player_species_id or village.get("faction_id") != campaign.player_faction_id: return false
+	if not village.get("members") is Array: return false
+	for member: Variant in village.members:
+		if member is Dictionary and member.get("id") == actor and member.get("species_id") == campaign.player_species_id and member.get("faction_id") == campaign.player_faction_id: return true
+	return false
+
 static func validate(data: Variant, village: Dictionary, campaign: Dictionary) -> String:
 	if not data is Dictionary or not Rules.is_integer(data.get("schema"), 1, SCHEMA) or village.is_empty():
 		return "Nicht unterstütztes Nachbarlager."
@@ -302,7 +321,9 @@ static func validate(data: Variant, village: Dictionary, campaign: Dictionary) -
 			carried[shipment["resource"]] += 1
 	var total: int = 0
 	for actor: Variant in aid["carriers"]:
-		if resident(village, str(actor)).is_empty() or not Rules.is_integer(aid["carriers"][actor], 1, CARRIER_LIMIT):
+		if not actor is String or not Rules.is_integer(aid["carriers"][actor], 1, CARRIER_LIMIT):
+			return "Ungültiger Mitwirkender."
+		if resident(village, actor).is_empty() and (aid.status != "completed" or not _outpost_helper(campaign, village, actor)):
 			return "Ungültiger Mitwirkender."
 		total += int(aid["carriers"][actor])
 	if not data.get("stock") is Dictionary or not data.get("technology") is Dictionary or not _number(aid.get("build_seconds"), 0.0, BUILD_SECONDS):
