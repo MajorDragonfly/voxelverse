@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 966,
+ "revision": 967,
  "paused": false,
- "intake_since_utc": "2026-12-29T15:31:48.000Z",
+ "intake_since_utc": "2026-12-29T15:41:10.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "4d029c998e106f261440774624271c3a7b31826b",
    "head_sha": "d3ea848c5d87f98ce003dd06fb7734a7092bdf00",
    "pr": 394,
-   "checkpoint": "M4–7 · #384 in main. #398 Schmelzhütte und Windkraft. Werkzeugserie e6d6cc3 im lokalen Verbund. Material für den zweiten Standort vormerken. Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #398 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
+   "checkpoint": "M4–7 · #384 in main. #385 auf d3ea848 ohne Konflikt vorgeprüft. Windkraft mit 36 s und Werkzeuge mit drei verschiedenen Besitzern nach Neustart bestätigt. Baustoffplanung 21a109a. Vier Pflichtprüfungen und Reviews für #394 auf d3ea848 gegen main 4d029c9 prüfen. Dann #385 bis #393 und #395 bis #398 einzeln auf die aktualisierte Basis setzen und erneut prüfen. Uferaufnahme von #395 bleibt offen.",
    "blocker": null,
-   "updated_at": "2026-12-29T15:31:48.000Z",
+   "updated_at": "2026-12-29T15:41:10.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -1909,9 +1909,9 @@
    "merge_sha": "4d029c998e106f261440774624271c3a7b31826b",
    "current_official_runs": [
     {"id":52542355622,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355622"},
-    {"id":52542355627,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627"},
-    {"id":52542355719,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719"},
-    {"id":52542355583,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"}
+    {"id":52542355583,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"},
+    {"id":52542355719,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719"},
+    {"id":52542355627,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627"}
    ],
    "ci_failure_history": [
     {
@@ -1978,7 +1978,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "Werkzeuge im Verbund sowie in einer fortgesetzten Kampagne prüfen. Windows-Prüfungen, danach PR auf #398. Unabhängig davon Vorschlag für eine Fuhre mit dem aktuellen Baustoffbedarf des zweiten Dorfes verbinden. Träger und Versand einzeln bestätigen.",
+   "next_playable_step": "Abschluss der Exportprüfung der Werkbank, danach PR auf #398. Im Verbund prüfen und die ersten Fahrten mit Lumi auf der regulären Karte bestätigen. Windows-Paket prüfen. PR nach der Werkbank.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2312,7 +2312,7 @@
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
     "archive": "history/USER-0007/completed-evidence-r962.json#/entries/regional_market"
    },
-   "checks_observed_at": "2026-12-29T15:31:48.000Z",
+   "checks_observed_at": "2026-12-29T15:41:10.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -4509,9 +4509,9 @@
    },
    "checks": [
     {"id":52542355622,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355622"},
-    {"id":52542355627,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627"},
-    {"id":52542355719,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719"},
-    {"id":52542355583,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"}
+    {"id":52542355583,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"},
+    {"id":52542355719,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719"},
+    {"id":52542355627,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627"}
    ],
    "observed_at": "2026-12-29T14:34:15.000Z",
    "review_threads": 0,
@@ -5899,7 +5899,8 @@
      "status": "local_verified",
      "paths": ["creatures/behavior/nest_chorus.gd","creatures/behavior/player_behavior_controller.gd","creatures/player/player_controller_v2.gd","tests/nest_chorus_test.gd","ui/encounter_prompt.gd","ui/friend_call_signs.gd"],
      "paths_from_main": ["core/diagnostics/home_group_water_world_probe.gd","core/diagnostics/spherical_gameplay_probe.gd","creatures/ai/wildlife_brain.gd","tests/domestication_world_test.gd","tests/herd_route_save_test.gd","tools/review_light_balance.gd","world/domestication/campaign_domestication.gd","world/domestication/domestication_controls.gd","world/home_group/living_companion.gd"],
-     "Detail": "Auf #394 mit Ufer und Fracht lokal geprüft. Sieben Prüfungen. Auch die direkte Zusammenführung mit dem Ausgangsstand c35cead und beide Baumrichtungen bei GitHub ergeben ae99785. Aktuelle Pflichtprüfungen nach dem Basiswechsel nötig."
+     "Detail": "Auf #394 mit Ufer und Fracht lokal geprüft. Sieben Prüfungen. Auch die direkte Zusammenführung mit dem Ausgangsstand c35cead und beide Baumrichtungen bei GitHub ergeben ae99785. Aktuelle Pflichtprüfungen nach dem Basiswechsel nötig.",
+     "current_basis": {"left":"e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74","right":"d3ea848c5d87f98ce003dd06fb7734a7092bdf00","tree":"ae997853a87151326581783159a38152f400fa11","mainFiles":["core/diagnostics/home_group_water_world_probe.gd","core/diagnostics/spherical_gameplay_probe.gd","creatures/ai/wildlife_brain.gd","tests/domestication_world_test.gd","tests/herd_route_save_test.gd","tools/review_light_balance.gd","world/domestication/campaign_domestication.gd","world/domestication/domestication_controls.gd","world/home_group/living_companion.gd"],"ownFiles":["creatures/behavior/nest_chorus.gd","creatures/behavior/player_behavior_controller.gd","creatures/player/player_controller_v2.gd","tests/nest_chorus_test.gd","ui/encounter_prompt.gd","ui/friend_call_signs.gd"],"local":"b80b6cd2b33bd0632157ee950ba9a03bf27bc3b9","ancestor":"c35cead223d10c90666df3843d73612db125932a","observed_at":"2026-12-29T15:41:10.000Z","both_directions":true}
     }
    },
    "founding_supplies": {
@@ -7201,12 +7202,12 @@
     "stage": "M6-ANIMAL-DELIVERY",
     "stage_goal": "Zum Tier und Füttern bei Fracht sperren. Liefern und Pausieren ohne Verlust von Weg oder Ladung. Welttest mit tatsächlicher Lieferung und freiem Betreuer.",
     "test_case": "Träger mit Holz behält Ziel und Ladung. Freier Betreuer erreicht das Tier. Nach Neustart genau einmal abliefern.",
-    "observed_at": "2026-12-29T15:31:48.000Z",
+    "observed_at": "2026-12-29T15:41:10.000Z",
     "official_gates": [
      {"id":52542355622,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355622"},
-     {"id":52542355627,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627"},
-     {"id":52542355719,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719"},
-     {"id":52542355583,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"}
+     {"id":52542355583,"name":"Desktop export validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"},
+     {"id":52542355719,"name":"Environment render validation","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719"},
+     {"id":52542355627,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627"}
     ],
     "before_main_20261229": {
      "head_sha": "b5a4096b2811bd309dadf70055f5a416915be68d",
@@ -7659,7 +7660,7 @@
     },
     "stage": "M7-FIRST-SMELTER",
     "stage_goal": "Vom Wohnbau zur ersten eigenen Schmelze mit bewusstem Baubefehl, Lagerprüfung und sichtbarer Erzausbeute. Den Weg zur Windkraft und den Werkzeugen anschließen.",
-    "observed_at": "2026-12-29T15:31:48.000Z",
+    "observed_at": "2026-12-29T15:41:10.000Z",
     "test_case": "Heimat mit zwei versorgten Orten und Lagerbuch. Lumi sammelt Material, setzt beide Arbeitsstätten, liefert zwölf Erz, schmilzt einmal, unterbricht, lädt und prüft sechs Metall. Holz, Stein und Metall zum Windgenerator weiterführen.",
     "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests modern_industry_smelting_test modern_industry_ore_test modern_energy_test tribe_localization_test",
     "preview": {
@@ -7710,16 +7711,16 @@
        {"name":"tribe_restart","passed":true,"seconds":13.69,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12","engine":"Godot_v4.6.3-stable_win64_console.exe"}
       ]
      },
-     "graphics": "Im Export den Weg zum Lagerbuch geprüft. OpenGL im gewachsenen Dorf mit fünf Bewohnern. Mine und Hütte gebaut. Nach 1,5 s Schmelze gespeichert. Neustart mit derselben Auftragskennung, zwölf Erz einmal entnommen, sechs Metall einmal geliefert. In der ersten Kamerasicht kein freier Platz für Windkraft gefunden. Größere Ansicht prüfen. Zweiter Durchgang mit mehr Abstand. Generator verbaut zwei der sechs Metall, zu Beginn keine Erzeugung. Erste Schmelze mit Wind, zwölf Sekunden und zehn Metall Restbestand. Auch im Direct3D-12-Export Mine und Hütte gebaut, erster Auftrag nach vollständigem Neustart genau einmal abgeschlossen. Im Windows-Paket mit größerem Sichtfeld einen gültigen Platz für die Windanlage gewählt und mit dem Bau zwei Metall verbraucht. Im Quelllauf nach der dritten Schmelze 16 Metall im Vorrat."
+     "graphics": "Im Export den Weg zum Lagerbuch geprüft. OpenGL im gewachsenen Dorf mit fünf Bewohnern. Mine und Hütte gebaut. Nach 1,5 s Schmelze gespeichert. Neustart mit derselben Auftragskennung, zwölf Erz einmal entnommen, sechs Metall einmal geliefert. In der ersten Kamerasicht kein freier Platz für Windkraft gefunden. Größere Ansicht prüfen. Zweiter Durchgang mit mehr Abstand. Generator verbaut zwei der sechs Metall, zu Beginn keine Erzeugung. Erste Schmelze mit Wind, zwölf Sekunden und zehn Metall Restbestand. Auch im Direct3D-12-Export Mine und Hütte gebaut, erster Auftrag nach vollständigem Neustart genau einmal abgeschlossen. Im Windows-Paket mit größerem Sichtfeld einen gültigen Platz für die Windanlage gewählt und mit dem Bau zwei Metall verbraucht. Im Quelllauf nach der dritten Schmelze 16 Metall im Vorrat. Export mit Windbetrieb bei zehn Metall bestätigt. In OpenGL vier Chargen, nach Neustart 48 Erz verarbeitet und 24 Metall erzeugt. Lager nach Windbau 22. 36 von 30 Sekunden Windbetrieb. Erzeugung und Verbrauch jeweils 36,0."
     },
     "finding": "Vorher erlaubte die Oberfläche Erzförderung ohne Mine. Der Bauplan prüft die tatsächlich eingelagerten Vorräte und die eigene Lagertechnik. Wechsel der Person während des Klicks und Pause getestet.",
     "pr": 398,
     "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/398",
     "official_gates": [
-     {"id":52550458855,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52550458855"},
      {"id":52550459020,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52550459020"},
      {"id":52550458997,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52550458997"},
-     {"id":52550459056,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52550459056"}
+     {"id":52550459056,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52550459056"},
+     {"id":52550458855,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/52550458855"}
     ]
    },
    "metal_workshop": {
@@ -7754,7 +7755,7 @@
     },
     "stage": "M7-METAL-WORKSHOP",
     "stage_goal": "Werkzeugserie aus dem regulären Schmelzablauf erreichbar machen. Die Wahl der Person, die Ausgabe der Werkzeuge und der Einsatz der Materialien bleiben einzelne bestätigte Aufträge.",
-    "observed_at": "2026-12-29T15:29:19.000Z",
+    "observed_at": "2026-12-29T15:41:10.000Z",
     "test_case": "Aus der zweiten Schmelze sechs Metall verwenden, beim Klick die Auswahl wechseln, freies Mitglied zum Lager rufen, Serie anfertigen, pausieren und nach Neustart auf drei verschiedene Personen verteilen.",
     "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests modern_industry_metal_tool_test r33_06_equipment_ui_test equipment_workbench_world_test tribe_localization_test",
     "preview": {
@@ -7763,7 +7764,30 @@
      "parent": "04afaa181fd81ff45bcef834eb94f35a0e555ff0",
      "source": "7fba9b2d8483e966ac7930d36d3de5682c11e35b",
      "tests": ["modern_industry_metal_tool_test","modern_energy_test","epoch_research_test","tribal_building_preview_world_test","equipment_workbench_world_test","tribal_neighbors_world_test","site_transport_runtime_test","ui_design_preview_test"],
-     "status": "local_checks"
+     "status": "export_checks",
+     "result": {
+      "local": "cba5c3c5fb5a5cb9ecbfd0685f2a538333dc1215",
+      "tree": "3dccedb36ede6221647ca46418f7bcfaa3f32887",
+      "tests": ["modern_industry_metal_tool_test","modern_energy_test","epoch_research_test","tribal_building_preview_world_test","equipment_workbench_world_test","tribal_neighbors_world_test","site_transport_runtime_test","ui_design_preview_test"],
+      "checks": [
+       {"name":"source_contracts","passed":true,"seconds":0.516,"log_sha256":"d203223c49a33b4dc41dc3784f8094928586d591a9d84ae920f37b94615c555e","source_status":"unchanged"},
+       {"name":"import","passed":true,"seconds":22.844,"log_sha256":"7b5bad954e8f800d53dd68aa962967a3633085271961bfbab9633732f616c0a1","source_status":"import_preparation"},
+       {"name":"art_sources","passed":true,"seconds":7.578,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
+       {"name":"modern_industry_metal_tool_test","passed":true,"seconds":12.812,"log_sha256":"344ccd2406b17d60b33e4e4c1c2ac50c77a07772946bc88287a1c94c7997a1c6","source_status":"unchanged"},
+       {"name":"modern_energy_test","passed":true,"seconds":13.281,"log_sha256":"efddb44db001ce1b39927eacb2755b5584ecb8bbbab1f6a7355640a8d47c3564","source_status":"unchanged"},
+       {"name":"epoch_research_test","passed":true,"seconds":15.39,"log_sha256":"677c8cbde237d19c954e88cef93f8bea9f9d826a77d0e6466f496fdc4842fd30","source_status":"unchanged"},
+       {"name":"tribal_building_preview_world_test","passed":true,"seconds":29.25,"log_sha256":"995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7","source_status":"unchanged"},
+       {"name":"equipment_workbench_world_test","passed":true,"seconds":153.344,"log_sha256":"e1e932b8989f3f60e9cb6f56beea84af1e70502fcc9c3ab95dc2b90f9d72ed2b","source_status":"unchanged"},
+       {"name":"tribal_neighbors_world_test","passed":true,"seconds":61.328,"log_sha256":"b01005eb811e3bb81bbb764ffc2759c644f5d07692307c94733d4bc9eba4bf9f","source_status":"unchanged"},
+       {"name":"site_transport_runtime_test","passed":true,"seconds":165.937,"log_sha256":"43594cbc3e8e270753b80723646f6d4048e70778531c04f48835469d681995f0","source_status":"unchanged"},
+       {"name":"ui_design_preview_test","passed":true,"seconds":5.125,"log_sha256":"139e64293386f8a3033b81a4f145f5ab494d71f185a8759201768327aaf3def0","source_status":"unchanged"},
+       {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
+      ],
+      "source_sha256": "0b9dd905d051979e4930b1882b82460336a261f02b7976ecff8b6163b870248d",
+      "passed": true,
+      "godot": "4.6.3.stable.official.7d41c59c4"
+     },
+     "graphics": "OpenGL mit zwei Orten und sechs Bewohnern. Beim Klick die Auswahl getauscht, Eingabetaste zum Start. Bei 2,9167 s pausiert und den Prozess beendet. Fortsetzen ohne weiteren Abzug. Drei einzelne Werkzeuge ausgegeben, nach Neustart drei verschiedene Besitzer und vier Metall im Lager. Test des Windows-Pakets in Arbeit."
     },
     "finding": "Am Baustopp wartende Träger und Tierführer dürfen keinen zweiten Werkbankauftrag erhalten. Die Bedienung zeigt den geplanten Empfänger und kündigt eine Ablösung des bisherigen Werkzeugs vor der Ausgabe an."
    },
@@ -7772,11 +7796,37 @@
     "branch": "agent/m7-outpost-building-supplies-20261229",
     "base_branch": "agent/m7-metal-workshop-20261229",
     "basis_sha": "e6d6cc32ebf673ca159f7d6ab4c124e0ac24b636",
-    "status": "local_work",
-    "next": "Vorschlag für eine Fuhre mit dem aktuellen Baustoffbedarf des zweiten Dorfes verbinden. Träger und Versand einzeln bestätigen.",
+    "status": "local_checks",
+    "next": "Im Verbund prüfen und die ersten Fahrten mit Lumi auf der regulären Karte bestätigen. Windows-Paket prüfen. PR nach der Werkbank.",
     "paths": ["localization/catalog.json","localization/de.po","localization/en.po","tests/site_transport_test.gd","ui/tribe/site_transport_panel.gd","world/tribe/transport/site_transport_state.gd"],
     "goal": "Nach dem Wohnbau im zweiten Dorf das dort fehlende Baumaterial in normalen, einzeln bestätigten Fahrten von maximal vier Waren bereitstellen. Versorgung bleibt zuerst. Keine zweite Transportverwaltung.",
-    "finding": "Im gespielten Dorf hat Koru einen Brunnen und Wohnbau. Lager mit 39 Nahrung und zwölf Wasser, kein Holz oder Stein. Mit zwölf Holz und zehn Stein reichen die noch fehlenden 22 gelieferten Waren bis zum Handelsziel für eine weitere Mine und Schmelzhütte."
+    "finding": "Im gespielten Dorf hat Koru einen Brunnen und Wohnbau. Lager mit 39 Nahrung und zwölf Wasser, kein Holz oder Stein. Mit zwölf Holz und zehn Stein reichen die noch fehlenden 22 gelieferten Waren bis zum Handelsziel für eine weitere Mine und Schmelzhütte.",
+    "head_sha": "21a109afababdd3fc68f2dc06983c28bdb786c0e",
+    "tree_sha": "e194b5e4f7427a46eefa69f983d9d59e2640d243",
+    "local_commit": "de7a61107534b4194155d6cb2d76f71a42a58114",
+    "local": {
+     "local": "de7a61107534b4194155d6cb2d76f71a42a58114",
+     "tree": "e194b5e4f7427a46eefa69f983d9d59e2640d243",
+     "tests": ["site_transport_test","site_transport_runtime_test","tribe_localization_test"],
+     "checks": [{"name":"source_contracts","passed":true,"seconds":0.547,"log_sha256":"ada19d429626afdaa434fde812231e78166970c2236726f503c155cd5ffd50e9","source_status":"unchanged"},{"name":"import","passed":true,"seconds":23.407,"log_sha256":"bc37a123573d7ad9ce9fe489a8f4dd04d944f25951e2e58e2e2c350073559f04","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":8.047,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"site_transport_test","passed":true,"seconds":12.157,"log_sha256":"ec1e3a5880a9ffb2a86c68d8506e7a221647fb373ff0666ddefebfe73bbdebf1","source_status":"unchanged"},{"name":"site_transport_runtime_test","passed":true,"seconds":171.141,"log_sha256":"f579017409c3af5fb7f8bff1b089c30f4b3687d8fbfe64e3bd9c4222e29bbde9","source_status":"unchanged"},{"name":"tribe_localization_test","passed":true,"seconds":40.75,"log_sha256":"e1f8680a17b2015f5ccc3d9ad5eb71c87ae20018cca27566dd4a300121c18d57","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+     "source_sha256": "9d1d1a6f8436228e766b792c92ffb81052e993100cc5f7d3e3820b439838ef90",
+     "passed": true,
+     "godot": "4.6.3.stable.official.7d41c59c4"
+    },
+    "stage": "M7-OUTPOST-BUILDING-SUPPLIES",
+    "stage_goal": "Nach dem Wohnbau im zweiten Dorf das dort fehlende Baumaterial in normalen, einzeln bestätigten Fahrten von maximal vier Waren bereitstellen. Versorgung bleibt zuerst. Keine zweite Transportverwaltung.",
+    "observed_at": "2026-12-29T15:41:10.000Z",
+    "test_case": "Heimat mit Windkraft und drei Ausrüstungen. Unter Orte einzelne Fuhren aus Holz und Stein ins zweite Dorf senden. Lieferung im Transit speichern, nach Neustart fortsetzen. Ziel erst bei 30 Einheiten erfüllen.",
+    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests site_transport_test site_transport_runtime_test tribe_localization_test",
+    "preview": {
+     "sha": "34e20eadb4c415daa286ff45c8b54c8ae3c2f076",
+     "tree": "92ecaf9aa549d529b7d9fbe786934d3cdcac34bf",
+     "parent": "cba5c3c5fb5a5cb9ecbfd0685f2a538333dc1215",
+     "source": "de7a61107534b4194155d6cb2d76f71a42a58114",
+     "tests": ["site_transport_test","site_transport_runtime_test","regional_transport_test","epoch_research_test","tribal_neighbors_world_test","modern_industry_metal_tool_test","medieval_housing_technology_test","ui_design_preview_test"],
+     "status": "local_checks"
+    },
+    "graphics": "OpenGL nach vier Schmelzen. Erst die Wartenden mit Vorräten versorgt, dann sechs Metall zu drei Werkzeugen verarbeitet. 16 Metall bleiben im Lager. Industrie und Windziel nach Neustart erfüllt. Dorfbewohner 6 sammelt Stein."
    }
   }
  ],
@@ -7825,14 +7875,14 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2026-12-29T15:31:48.000Z",
-  "updated_at": "2026-12-29T15:31:48.000Z",
+  "last_handoff_at": "2026-12-29T15:41:10.000Z",
+  "updated_at": "2026-12-29T15:41:10.000Z",
   "last_projection_revision": 538,
   "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
   "last_projection_at": "2026-12-13T22:40:37.686Z",
-  "last_intake": {"started":"2026-12-29T15:31:48.000Z","received":1,"eligible":0,"applied":0,"completed_at":"2026-12-29T15:31:49.000Z"},
+  "last_intake": {"started":"2026-12-29T15:41:10.000Z","received":1,"eligible":0,"applied":0,"completed_at":"2026-12-29T15:41:10.000Z"},
   "handoff": {
-   "at": "2026-12-29T15:31:48.000Z",
+   "at": "2026-12-29T15:41:10.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M6-ANIMAL-DELIVERY",
@@ -8147,11 +8197,13 @@
     "branch": "agent/m7-outpost-building-supplies-20261229",
     "base_branch": "agent/m7-metal-workshop-20261229",
     "basis_sha": "e6d6cc32ebf673ca159f7d6ab4c124e0ac24b636",
-    "status": "local_work",
-    "next": "Vorschlag für eine Fuhre mit dem aktuellen Baustoffbedarf des zweiten Dorfes verbinden. Träger und Versand einzeln bestätigen."
+    "status": "local_checks",
+    "next": "Im Verbund prüfen und die ersten Fahrten mit Lumi auf der regulären Karte bestätigen. Windows-Paket prüfen. PR nach der Werkbank.",
+    "head_sha": "21a109afababdd3fc68f2dc06983c28bdb786c0e",
+    "tree_sha": "e194b5e4f7427a46eefa69f983d9d59e2640d243"
    }
   }
  },
- "updated_at": "2026-12-29T15:31:48.000Z",
+ "updated_at": "2026-12-29T15:41:10.000Z",
  "current_milestone": "M4 · Kreaturenphase und Übergang ins erste Dorf"
 }
