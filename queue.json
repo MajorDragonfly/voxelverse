@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 976,
+  "revision": 977,
   "paused": false,
   "intake_since_utc": "2026-12-30T15:10:07.835Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 386,
       "checkpoint": "M4-Fernruf in main 0c20aae verifiziert. M5 #386 mit denselben zwölf Fachdateien auf main aktualisiert. Der CI-Merge-Baum stimmt mit dem Kandidaten überein; neue Pflichtprüfungen noch offen.",
       "blocker": null,
-      "updated_at": "2026-12-30T15:14:06.980Z",
+      "updated_at": "2026-12-30T15:19:14.911Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -237,7 +237,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234201",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234194",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234379",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234240"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234240",
+        "https://github.com/MajorDragonfly/voxelverse/commit/cc9b6a2b80e63307a4e34568bc934b3ec2378471"
       ],
       "stages": [
         {
@@ -4553,7 +4554,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "Exakten Zweig sichern. Verbund, Windows und OpenGL abschließen. Nach #400 per PR übernehmen.",
+      "next_playable_step": "M5: Zwei am Strauch gesammelte Portionen und Wasser bei der bestätigten Gründung mitnehmen; Ergebnis nach Prozessneustart prüfen. M4 getrennt: nach Windlied an Hindernis und auf freier Strecke sprinten.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -22726,9 +22727,30 @@
           385,
           387
         ],
-        "status": "preparing",
+        "status": "isolated_verified_game_tests_open",
         "goal": "Nach Anlocken, Vertrauen und Windlied zählt ein Sprint nur bei tatsächlichem Vorankommen. An einem blockierenden Hindernis bleiben Ausdauer und Erholung erhalten; auf freiem Weg bleibt der Windbonus.",
-        "test_case": "Sequenz im Nestchor: aus Ruf und Vertrauen ein Lied lernen, WIND aufführen, Sprint nach Bewegung und ohne Bewegung vergleichen. Bei gleichzeitigem Biss dessen Kosten erhalten. Erst encounter_archive_test und living_creatures_world_test; dann nest_chorus_test, Referenz-Kollision im regulären Spiel getrennt prüfen."
+        "test_case": "Sequenz im Nestchor: aus Ruf und Vertrauen ein Lied lernen, WIND aufführen, Sprint nach Bewegung und ohne Bewegung vergleichen. Bei gleichzeitigem Biss dessen Kosten erhalten. Erst encounter_archive_test und living_creatures_world_test; dann nest_chorus_test, Referenz-Kollision im regulären Spiel getrennt prüfen.",
+        "head_sha": "cc9b6a2b80e63307a4e34568bc934b3ec2378471",
+        "tree_sha": "6520fe688fc87f46c86952471c6b8ccb572f69c6",
+        "link": "https://github.com/MajorDragonfly/voxelverse/commit/cc9b6a2b80e63307a4e34568bc934b3ec2378471",
+        "paths": [
+          "creatures/player/player_controller.gd",
+          "creatures/behavior/player_behavior_controller.gd",
+          "tests/nest_chorus_test.gd"
+        ],
+        "finding": "Der Sprint bucht vor der Kollisionsauflösung. Bei null Weg wurden Ausdauer, Erholpause und Pfadsignal ausgelöst. Jetzt wird nur bei wirksamer Tangentialbewegung gebucht; die Bisskosten bleiben bei blockiertem Sprint erhalten.",
+        "validation": {
+          "engine": "4.6.3.stable.official.7d41c59c4",
+          "scope": "Isolierter Godot-Lauf mit dem originalen und dem geänderten Sprintcode sowie den Bisskosten; keine Projekt-, Kollisions- oder Ziel-PC-Prüfung.",
+          "before": "Drei erwartete Fehler: Stillstand, Kollisionskorrektur und Bisskosten beim Blockieren.",
+          "after": "Keine Fehler. Stillstand und Korrektur unter Schwellwert frei, Sprintrückmeldung und 12,6/21 Ausdauer je Sekunde bei Bewegung, bezahlter Biss sowie zu geringe Ausdauer korrekt.",
+          "logs_sha256": [
+            "556fa35b14800045b98080cb8c982ee081bc71da88a1499778c1d37a41c066a2",
+            "3d0ab90bf61c1bf8ba20db621b19a9cfc83c35a8dfe7a5108fb33bee0e6e81e2"
+          ],
+          "whitespace": "diff --check ohne Befund"
+        },
+        "next": "Nach #387 auf aktuellen Hauptzweig bringen; Begegnungsarchiv, lebende Tiere, Nestchor und tatsächliches Sprinten gegen ein Hindernis und auf freier Kugelroute prüfen. Noch kein PR; keine Freigabe."
       }
     }
   ],
@@ -22783,8 +22805,8 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "codex-daily-m4-20261230-50t25uiq7l",
-    "last_handoff_at": "2026-12-29T16:19:27.000Z",
-    "updated_at": "2026-12-30T15:14:06.980Z",
+    "last_handoff_at": "2026-12-30T15:19:14.911Z",
+    "updated_at": "2026-12-30T15:19:14.911Z",
     "last_projection_revision": 538,
     "last_projection_head": "fcb0b305e243cd93e3fe17f073f20ad919d71713",
     "last_projection_at": "2026-12-13T22:40:37.686Z",
@@ -22796,7 +22818,7 @@
       "completed_at": "2026-12-30T15:10:38.764Z"
     },
     "handoff": {
-      "at": "2026-12-30T15:14:06.980Z",
+      "at": "2026-12-30T15:19:14.911Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M5-NEST-SUPPLIES",
@@ -22815,11 +22837,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234194",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234379",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234240",
-        "https://github.com/MajorDragonfly/voxelverse/pull/386/checks",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128396",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128625",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128519",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128293"
+        "https://github.com/MajorDragonfly/voxelverse/pull/385",
+        "https://github.com/MajorDragonfly/voxelverse/commit/cc9b6a2b80e63307a4e34568bc934b3ec2378471"
       ],
       "daylight": {
         "pr": 380,
@@ -23084,9 +23103,16 @@
         "basis_sha": "02a5c3b28fd9c90b4923dbef7abb328e5abf180d",
         "status": "local_work",
         "next": "Exakten Zweig sichern. Verbund, Windows und OpenGL abschließen. Nach #400 per PR übernehmen."
+      },
+      "independent": {
+        "packet": "M4-WIND-SPRINT-CONTACT",
+        "branch": "agent/m4-wind-sprint-contact-20261230",
+        "basis_sha": "0c20aae33b279996084fd181d91736441c8f2073",
+        "head_sha": "cc9b6a2b80e63307a4e34568bc934b3ec2378471",
+        "test": "Isolierter Nachweis bestanden; Spielprüfung offen."
       }
     }
   },
-  "updated_at": "2026-12-30T15:16:19.735Z",
+  "updated_at": "2026-12-30T15:19:14.911Z",
   "current_milestone": "M5 · Stammesbeginn"
 }
