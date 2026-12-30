@@ -6,6 +6,7 @@ const DURATION := 0.79
 const Plates = preload("res://ui/design/voxel_plates.gd")
 var _outing: RefCounted
 var _notes: Array[Dictionary] = []
+var _answer: WeakRef
 
 func _ready() -> void:
 	name = "FriendCallSigns"
@@ -24,24 +25,41 @@ func find_at(source: Node3D, icon: String) -> void:
 	call_at(source, true)
 	_notes.back()["icon"] = icon
 
+func reply_at(source: Node3D) -> void:
+	track_answer(source)
+	call_at(source, false)
+	_notes.back()["reply"] = true
+
 func advance(seconds: float) -> void:
-	if _notes.is_empty(): return
+	if _notes.is_empty() and _answer == null: return
+	if _answer != null and not is_instance_valid(_answer.get_ref()): _answer = null
 	for i in range(_notes.size()-1, -1, -1):
 		_notes[i].elapsed += seconds
 		if _notes[i].elapsed >= (2.6 if _notes[i].has("icon") else DURATION) or not is_instance_valid(_notes[i].actor.get_ref()):
 			_notes.remove_at(i)
-	visible = not _notes.is_empty() or _outing != null
+	_refresh()
+
+func _refresh() -> void:
+	visible = not _notes.is_empty() or _outing != null or _answer != null
 	queue_redraw()
+
+func track_answer(animal: Node3D) -> void:
+	if animal == null and _answer == null: return
+	if _answer != null and animal != null and _answer.get_ref() == animal: return
+	for i in range(_notes.size()-1, -1, -1):
+		if _notes[i].has("reply"): _notes.remove_at(i)
+	_answer = weakref(animal) if animal != null else null
+	_refresh()
 
 func track_outing(outing: RefCounted) -> void:
 	var active: bool = outing.tag_visible() or (outing.showing_find() and not outing.leader.inspection_mode_enabled)
 	if not active and _outing == null: return
 	_outing = outing if active else null
-	visible = _outing != null or not _notes.is_empty()
-	queue_redraw()
+	_refresh()
 
 func reset() -> void:
 	_outing = null
+	_answer = null
 	_notes.clear()
 	hide()
 
@@ -52,6 +70,8 @@ func _draw() -> void:
 	if _outing != null:
 		if _outing.tag_visible(): _draw_tag(camera, local)
 		elif _outing.showing_find(): _draw_find(camera, local)
+	elif _answer != null:
+		_draw_answer(camera, local)
 	for note: Dictionary in _notes:
 		var animal: Node3D = note.actor.get_ref()
 		if not is_instance_valid(animal) or not animal.is_inside_tree() or not animal.is_visible_in_tree(): continue
@@ -85,6 +105,22 @@ func _draw() -> void:
 			var r := radius + 6 + 9*i + t*8
 			var angle := 0.0 if i == 0 else PI
 			draw_arc(pos, r, angle-0.42, angle+0.42, 10, Color(tint, alpha*0.85), 2.5, true)
+
+func _draw_answer(camera: Camera3D, local: Transform2D) -> void:
+	var animal: CharacterBody3D = _answer.get_ref()
+	if not is_instance_valid(animal) or animal.is_queued_for_deletion() or not animal.is_visible_in_tree(): return
+	# Let the original reply note rise away before pinning the listening icon.
+	for note in _notes:
+		if note.actor.get_ref() == animal: return
+	var point := animal.global_position + animal.up_direction * 1.65
+	var pos := local * camera.unproject_position(point)
+	var tint := Color("83ffdf")
+	if _offscreen(camera,point,pos,tint): return
+	pos.y -= 24.0
+	draw_circle(pos,17,Color(INK,0.94))
+	draw_arc(pos,16,0,TAU,32,tint,2.0,true)
+	draw_texture_rect(Plates.icon("listen"),Rect2(pos-Vector2(11,11),Vector2(22,22)),false)
+	draw_colored_polygon(PackedVector2Array([pos + Vector2(-6,16),pos + Vector2(6,16),pos + Vector2(0,23)]),tint)
 
 func _find_icon(pos: Vector2, icon: String, opacity: float) -> void:
 	var ring := Color("ffce79") if icon == "trail" else Color("ff8c76")

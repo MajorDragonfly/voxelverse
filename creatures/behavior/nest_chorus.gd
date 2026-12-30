@@ -193,7 +193,7 @@ func hint() -> String:
 		return Text.text("CHORUS_FOUND") if pending else ""
 	var distance := player.global_position.distance_to(home.home_position())
 	if distance <= Home.NEST_RADIUS:
-		return Text.text("CHORUS_START") if seconds <= 0.0 else ""
+		return Text.text("CHORUS_START") if pending or seconds <= 0.0 else ""
 	if pending:
 		return Text.format_text("CHORUS_DISTANCE", {"m":ceili(distance)})
 	return ""

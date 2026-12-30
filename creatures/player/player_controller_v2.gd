@@ -312,10 +312,22 @@ func _is_inspection_toggle_event(event: InputEvent) -> bool:
 func _get_camera_wildlife_target(maximum_distance_from_player: float) -> Node:
 	if interaction_ray == null:
 		return null
-	interaction_ray.force_raycast_update()
-	if not interaction_ray.is_colliding():
-		return null
-	var target: Node = _resolve_interaction_target(interaction_ray.get_collider())
+	# A zoomed-out camera can be ten metres behind the player. Long calls
+	# need a full sightline without changing the shared food/interaction ray.
+	var eye := interaction_ray.global_position
+	var length := eye.distance_to(global_position) + maximum_distance_from_player
+	var collider: Object
+	if length > interaction_ray.target_position.length():
+		var tip := interaction_ray.to_global(interaction_ray.target_position.normalized() * length)
+		var query := PhysicsRayQueryParameters3D.create(eye,tip,interaction_ray.collision_mask,[get_rid()])
+		query.collide_with_bodies = interaction_ray.collide_with_bodies
+		query.collide_with_areas = interaction_ray.collide_with_areas
+		collider = get_world_3d().direct_space_state.intersect_ray(query).get("collider")
+	else:
+		interaction_ray.force_raycast_update()
+		if interaction_ray.is_colliding(): collider = interaction_ray.get_collider()
+	if collider == null: return null
+	var target: Node = _resolve_interaction_target(collider)
 	if target == null or not target.is_in_group(&"wildlife"):
 		return null
 	if target is Node3D:

@@ -200,6 +200,91 @@ func _resume_partial_book() -> void:
 	_expect(service.nest_songs == prior, "Choosing a song changed the saved book")
 	await _cleanup()
 
+func _check_song_hints(title: String, pending: bool) -> void:
+	behavior._refresh_hud()
+	var card: Control = behavior._hud
+	_expect(card.visible and title in card._view.effect, "Missing active song")
+	_expect(card._view.guidance == (Text.text("CHORUS_START") if pending else ""),
+		"Missing or redundant home performance prompt")
+	var origin := player.position
+	player.position.z -= 8.0
+	behavior._refresh_hud()
+	var distance := ceili(player.global_position.distance_to(home.home_position()))
+	var hint := Text.format_text("CHORUS_DISTANCE", {"m":distance}) if pending else ""
+	_expect(title in card._view.effect and card._view.guidance == hint, "Song hid the return distance")
+	player.position = origin
+
+func _check_far_call(reach: float) -> void:
+	# Aim at the same animal before and after the bonus expires. A successful
+	# trail call alone is not evidence that the animal heard anything.
+	var origin := player.position
+	var camera: Basis = player._gameplay_camera.basis
+	behavior._process(6.1)
+	player.position.z -= 8.0
+	var animal: CharacterBody3D = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
+	animal.configure(2771420,83,Vector2i.ZERO,"forager")
+	animal.position = player.position + Vector3.FORWARD * reach * 1.22
+	scene.add_child(animal)
+	animal.set_physics_process(false)
+	var social := animal.get_node("SocialBehavior")
+	social.set_process(false)
+	var neighbor: CharacterBody3D = load("res://creatures/wildlife/procedural_wildlife_v7.tscn").instantiate()
+	neighbor.configure(2771421,84,Vector2i.ZERO,"forager")
+	neighbor.position = player.position + Vector3(1.7,0,-10)
+	scene.add_child(neighbor)
+	neighbor.set_physics_process(false)
+	var other := neighbor.get_node("SocialBehavior")
+	other.set_process(false)
+	await _frames(2)
+	player._gameplay_camera.look_at(animal.get_node("CollisionShape3D").global_position)
+	var interaction_length: Vector3 = player.interaction_ray.target_position
+	_expect(player._find_wildlife_target(behavior.call_distance(),105.0,true) == neighbor,
+		"Fixture did not distinguish aim from proximity")
+	_expect(player._get_camera_wildlife_target(behavior.call_distance()) == animal,
+		"Camera focus ended before the distant animal")
+	_expect(player.interaction_ray.target_position == interaction_length, "A long call changed food reach")
+	behavior._refresh_hud()
+	var card: Control = behavior._hud
+	_expect(("%d m" % floori(behavior.call_distance())) in card._view.effect, "Missing actual call range")
+	_expect(behavior.call_animal() and social.attention_actor == player and social.attention_remaining > 0.0
+		and social.entry().trust == 0.0 and social.approach_heading().z > 0.9, "Far call did not attract the animal")
+	_expect(other.attention_remaining == 0.0, "A nearer animal stole the aimed call")
+	behavior._refresh_hud()
+	_expect(card._view.effect == behavior._answer_hint(animal) and not card._view.effect.is_empty()
+		and card._view.guidance.is_empty(), "Return prompt displaced the animal's answer")
+	var signs: Control = behavior._signs
+	var cover := _box(Vector3(2,2,0.2),player.global_position + Vector3(0,0.9,-6))
+	await _frames(2)
+	behavior._refresh_hud()
+	_expect(behavior._answer_target() == null and signs._answer == null and not card._view.guidance.is_empty()
+		and not signs._notes.any(func(note: Dictionary) -> bool: return note.get("reply",false)),
+		"Answer marker or distance revealed an animal behind a wall")
+	cover.queue_free()
+	await _frames(2)
+	behavior._process(1.0)
+	_expect(signs.visible and signs._notes.is_empty() and signs._answer != null and signs._answer.get_ref() == animal,
+		"Lost the responding animal after the note faded or sight returned")
+	animal.hide()
+	behavior._refresh_hud()
+	_expect(not signs.visible and behavior._answer_target() == null, "A hidden animal kept its marker")
+	animal.show()
+	behavior._refresh_hud()
+	_expect(signs.visible, "Answer did not return with visibility")
+	social._process(8.0)
+	behavior._process(8.0)
+	_expect(not signs.visible and behavior._answer_target() == null, "Expired answer still tracked wildlife")
+	neighbor.queue_free()
+	await _frames(2)
+	choir.advance(120.0)
+	_expect(player._get_camera_wildlife_target(behavior.call_distance()) == null, "Focus exceeded the player's reach")
+	behavior.call_animal()
+	_expect(is_equal_approx(behavior.call_distance(),reach) and social.attention_remaining == 0.0
+		and social.entry().trust == 0.0, "Expired far call still reached a distant animal")
+	animal.queue_free()
+	player.position = origin
+	player._gameplay_camera.basis = camera
+	await _frames(2)
+
 func _perform() -> void:
 	_expect(not behavior.start_chorus(), "Song worked away from home")
 	player.position = Vector3(0,100.05,0)
@@ -244,11 +329,13 @@ func _perform() -> void:
 		var title := Text.text("CHORUS_" + Songbook.SONGS[i])
 		_expect(messages.has(Text.format_text("CHORUS_PLAYED", {"song":title})), "Missing localized performance feedback")
 		_expect(service.nest_songs[i].mastered and choir.active_song == Songbook.SONGS[i] and choir.seconds == 120.0, "Wrong effect or duration")
+		_check_song_hints(title, i < 2)
 		if i == 0: _check_restart("--next-song-restart")
 		behavior.stamina = behavior.MAX_STAMINA
 		behavior.sprint_factor(1.0, true)
 		_expect(is_equal_approx(behavior.stamina,87.4 if i == 0 else 79.0), "Wind effect stacked or missing")
 		_expect(is_equal_approx(behavior.call_distance(),reach*(1.5 if i == 1 else 1.0)), "Range effect stacked or missing")
+		if i == 1: await _check_far_call(reach)
 	_expect(behavior.brace() and is_equal_approx(behavior._guard_left,1.15*1.75), "Guard effect missing")
 	_expect(voices.size() == 2 and true in voices.values() and false in voices.values(), "Only one voice reached the player")
 	choir.advance(120.1)

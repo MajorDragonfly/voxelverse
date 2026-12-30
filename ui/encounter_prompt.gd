@@ -29,6 +29,7 @@ static func _caption(id: String) -> String:
 static func describe(data: Dictionary, status: Dictionary, context: Dictionary) -> Dictionary:
 	var view := {"label": "", "action": "", "key": "", "extra": "", "tint": Layout.MINT, "trust": -1}
 	view["effect"] = context.get("effect", "")
+	view["guidance"] = context.get("guidance", "")
 	view["task"] = context.get("task", "")
 	view["field"] = context.get("field", {})
 	view["tag"] = context.get("tag", "")
@@ -133,6 +134,7 @@ func _fit() -> bool:
 	if _view.tag: height += 25.0
 	height += 25.0 * _view.windows.size()
 	if _view.effect: height += 23.0 if height else 33.0
+	if _view.guidance: height += 23.0
 	if _view.stamina < 100: height += 23.0 if height else 33.0
 	var width := 220.0 if _view.trust < 0 else 320.0
 	if _view.walk or _view.effect: width = 320.0
@@ -259,6 +261,8 @@ func _draw() -> void:
 		top += 25.0
 	if _view.effect:
 		var y := size.y / _scale - (39.0 if _view.stamina < 100 else 16.0)
+		if _view.guidance:
+			_line(_view.guidance,14,y-23,14,Layout.MINT,size.x/_scale-28,HORIZONTAL_ALIGNMENT_CENTER)
 		_line(_view.effect,14,y,13,GOLD,size.x/_scale-28,HORIZONTAL_ALIGNMENT_CENTER)
 	if _view.stamina < 100:
 		var width := size.x / _scale
