@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 975,
+  "revision": 976,
   "paused": false,
   "intake_since_utc": "2026-12-30T15:10:07.835Z",
   "next_task_number": 8,
@@ -233,7 +233,11 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52407745981",
         "https://github.com/MajorDragonfly/voxelverse/pull/385",
         "https://github.com/MajorDragonfly/voxelverse/commit/0c20aae33b279996084fd181d91736441c8f2073",
-        "https://github.com/MajorDragonfly/voxelverse/pull/386"
+        "https://github.com/MajorDragonfly/voxelverse/pull/386",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234201",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234194",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234379",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234240"
       ],
       "stages": [
         {
@@ -4424,7 +4428,36 @@
       },
       "current_milestone": "M4",
       "merge_sha": "72da6a4a20eea5b1bf976ecad153b72ebca73394",
-      "current_official_runs": [],
+      "current_official_runs": [
+        {
+          "name": "Environment render validation",
+          "id": 52778234201,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234201"
+        },
+        {
+          "name": "Project dashboard",
+          "id": 52778234194,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234194"
+        },
+        {
+          "name": "Desktop export validation",
+          "id": 52778234379,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234379"
+        },
+        {
+          "name": "Godot validation",
+          "id": 52778234240,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234240"
+        }
+      ],
       "ci_failure_history": [
         {
           "schema": 1,
@@ -12997,32 +13030,32 @@
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/386",
         "official_gates": [
           {
-            "id": 52398882059,
-            "name": "Project dashboard",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882059"
-          },
-          {
-            "id": 52398882195,
-            "name": "Desktop export validation",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882195"
-          },
-          {
-            "id": 52398882064,
             "name": "Environment render validation",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398882064"
+            "id": 52778234201,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234201"
           },
           {
-            "id": 52398881965,
+            "name": "Project dashboard",
+            "id": 52778234194,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234194"
+          },
+          {
+            "name": "Desktop export validation",
+            "id": 52778234379,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234379"
+          },
+          {
             "name": "Godot validation",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52398881965"
+            "id": 52778234240,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234240"
           }
         ],
         "reconciliation": {
@@ -22684,6 +22717,18 @@
           ],
           "graphics": "Direct3D 12 in deutscher und englischer Sprache. Abbruch, Neubestätigung und Fortschrittsspeicherung. Kapitel abgespielt und übersprungen. Fünf Bewohner, eine ausgewählte Person, dieselbe Kamera und dasselbe Wegenetz direkt beim Freigeben. Kameraschwenk und Neustart mit korrekt gespeichertem Schwerpunkt und Metallfracht."
         }
+      },
+      "wind_sprint_contact": {
+        "packet": "M4-WIND-SPRINT-CONTACT",
+        "branch": "agent/m4-wind-sprint-contact-20261230",
+        "basis_sha": "0c20aae33b279996084fd181d91736441c8f2073",
+        "depends_on": [
+          385,
+          387
+        ],
+        "status": "preparing",
+        "goal": "Nach Anlocken, Vertrauen und Windlied zählt ein Sprint nur bei tatsächlichem Vorankommen. An einem blockierenden Hindernis bleiben Ausdauer und Erholung erhalten; auf freiem Weg bleibt der Windbonus.",
+        "test_case": "Sequenz im Nestchor: aus Ruf und Vertrauen ein Lied lernen, WIND aufführen, Sprint nach Bewegung und ohne Bewegung vergleichen. Bei gleichzeitigem Biss dessen Kosten erhalten. Erst encounter_archive_test und living_creatures_world_test; dann nest_chorus_test, Referenz-Kollision im regulären Spiel getrennt prüfen."
       }
     }
   ],
@@ -22766,6 +22811,10 @@
       "tree_sha": "8f587fa1dc9fdb2fb091d1d353456a7efa91555b",
       "stage_status": "waiting_ci",
       "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234201",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234194",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234379",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234240",
         "https://github.com/MajorDragonfly/voxelverse/pull/386/checks",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128396",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128625",
@@ -23038,6 +23087,6 @@
       }
     }
   },
-  "updated_at": "2026-12-30T15:14:06.980Z",
+  "updated_at": "2026-12-30T15:16:19.735Z",
   "current_milestone": "M5 · Stammesbeginn"
 }
