@@ -332,8 +332,20 @@ func _perform() -> void:
 		_check_song_hints(title, i < 2)
 		if i == 0: _check_restart("--next-song-restart")
 		behavior.stamina = behavior.MAX_STAMINA
+		behavior.recovery_delay = 0.0
+		behavior.trail._sprint = false
 		behavior.sprint_factor(1.0, true)
+		behavior.finish_sprint(1.0, 0.0)
+		_expect(is_equal_approx(behavior.stamina, behavior.MAX_STAMINA) and is_zero_approx(behavior.recovery_delay) and not behavior.trail._sprint, "A blocked sprint spent stamina, delayed recovery or advanced the trial")
+		behavior.sprint_factor(1.0, true)
+		behavior.finish_sprint(1.0, 3.0)
 		_expect(is_equal_approx(behavior.stamina,87.4 if i == 0 else 79.0), "Wind effect stacked or missing")
+		_expect(behavior.trail._sprint and is_equal_approx(behavior.recovery_delay, behavior.RECOVERY_DELAY), "Moving sprint did not count or delay recovery")
+		if i == 0:
+			behavior.stamina = behavior.MAX_STAMINA
+			_expect(behavior.sprint_factor(1.0, true) > 1.0 and behavior.spend_bite(), "Sprint reservation prevented a bite with enough stamina")
+			behavior.finish_sprint(1.0, 0.0)
+			_expect(is_equal_approx(behavior.stamina, behavior.MAX_STAMINA - behavior.BITE_COST), "Blocked sprint refunded the bite cost")
 		_expect(is_equal_approx(behavior.call_distance(),reach*(1.5 if i == 1 else 1.0)), "Range effect stacked or missing")
 		if i == 1: await _check_far_call(reach)
 	_expect(behavior.brace() and is_equal_approx(behavior._guard_left,1.15*1.75), "Guard effect missing")

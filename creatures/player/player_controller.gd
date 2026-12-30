@@ -242,8 +242,10 @@ func _physics_process(delta: float) -> void:
 		stepped = _attempt_step_up(delta)
 	move_and_slide()
 	var traveled: Vector3 = global_position - position_before_move
+	var horizontal_travel := traveled.slide(up_direction).length()
+	_behavior.finish_sprint(delta, horizontal_travel)
 	if input_vector.length_squared() > 0.0:
-		guidance_action.emit("move", traveled.slide(up_direction).length())
+		guidance_action.emit("move", horizontal_travel)
 	if jumped and traveled.dot(up_direction) > 0.001 and velocity.dot(up_direction) > 0.0:
 		guidance_action.emit("jump", 1.0)
 	if is_on_floor() and not is_swimming:
