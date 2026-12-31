@@ -261,6 +261,9 @@ func sprint_factor(delta: float, requested: bool) -> float:
 func finish_sprint(delta: float, horizontal_travel: float) -> void:
 	var charge := _sprint_charge
 	_sprint_charge = 0.0
+	# A trail tick can return before consuming the flag (e.g. off route).
+	# Each movement tick publishes only its own sprint result.
+	trail._sprint = false
 	if charge <= 0.0: return
 	# Ignore small collision corrections. Neither a jump in place nor pushing
 	# against a wall spends sprint stamina or advances the sprint trial.

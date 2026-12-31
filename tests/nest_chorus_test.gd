@@ -341,6 +341,16 @@ func _perform() -> void:
 		behavior.finish_sprint(1.0, 3.0)
 		_expect(is_equal_approx(behavior.stamina,87.4 if i == 0 else 79.0), "Wind effect stacked or missing")
 		_expect(behavior.trail._sprint and is_equal_approx(behavior.recovery_delay, behavior.RECOVERY_DELAY), "Moving sprint did not count or delay recovery")
+		# The trail has not consumed the previous tick's flag.
+		behavior.sprint_factor(1.0, true)
+		behavior.finish_sprint(1.0, 0.0)
+		_expect(not behavior.trail._sprint and is_equal_approx(behavior.stamina,87.4 if i == 0 else 79.0), "Blocked sprint kept the previous tick's trail credit")
+		behavior.sprint_factor(0.1, true)
+		behavior.finish_sprint(0.1, 0.3)
+		_expect(behavior.trail._sprint, "A later moving sprint no longer counted")
+		behavior.sprint_factor(0.1, false)
+		behavior.finish_sprint(0.1, 0.0)
+		_expect(not behavior.trail._sprint, "An ordinary tick kept the previous sprint credit")
 		if i == 0:
 			behavior.stamina = behavior.MAX_STAMINA
 			_expect(behavior.sprint_factor(1.0, true) > 1.0 and behavior.spend_bite(), "Sprint reservation prevented a bite with enough stamina")
