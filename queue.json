@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 982,
+  "revision": 983,
   "paused": false,
   "intake_since_utc": "2026-12-31T15:08:27.616Z",
   "next_task_number": 8,
@@ -22783,7 +22783,7 @@
       }
     }
   ],
-  "last_reported_revision": 977,
+  "last_reported_revision": 982,
   "completed_recent": [
     {
       "id": "USER-0006",
@@ -22833,12 +22833,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-daily-20261231-w1vr5ghlcj",
-    "last_handoff_at": "2026-12-31T15:13:20.972Z",
-    "updated_at": "2026-12-31T15:13:20.972Z",
-    "last_projection_revision": 977,
-    "last_projection_head": "4b344985f556ce55b2f6b7ca4d5b3e0ff5233b2b",
-    "last_projection_at": "2026-12-30T15:19:47.265Z",
+    "owner": null,
+    "last_handoff_at": "2026-12-31T15:13:50.174Z",
+    "updated_at": "2026-12-31T15:13:50.174Z",
+    "last_projection_revision": 982,
+    "last_projection_head": "929bd29bfb691a0a72d793133673fa3fc1ae6a40",
+    "last_projection_at": "2026-12-31T15:13:50.174Z",
     "last_intake": {
       "started": "2026-12-31T15:08:27.616Z",
       "received": 2,
@@ -23143,6 +23143,6 @@
       }
     }
   },
-  "updated_at": "2026-12-31T15:13:20.972Z",
+  "updated_at": "2026-12-31T15:13:50.174Z",
   "current_milestone": "M4 · Begleiter zurückrufen"
 }
