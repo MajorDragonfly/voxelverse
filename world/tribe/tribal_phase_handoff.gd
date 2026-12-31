@@ -30,13 +30,16 @@ static func install(campaign: Dictionary, body_id: String, handoff: Dictionary) 
 	# Keep the original home as the immutable pre-transition snapshot.
 	# Only this first settlement can issue a receipt against it. Outposts,
 	# migrations, previews and subsequent loads never credit it again.
-	var home: Dictionary = body["home_group"]
-	if handoff.economy.has("nest_water"): return "Das erste Lager wurde bereits versorgt."
+	if handoff.economy.has("nest_water") or handoff.economy.has("nest_food"):
+		return "Das erste Lager wurde bereits versorgt."
+	var supplies := Model.Home.founding_supplies(body.home_group)
 	var village := handoff.duplicate(true)
-	var reserve := Model.Home.founding_water(home)
-	if reserve > 0:
-		village.economy.nest_water = reserve
-		village.stock.water += reserve
+	for kind: String in supplies:
+		var amount: int = supplies[kind]
+		if amount == 0: continue
+		village.economy["nest_" + kind] = amount
+		village.stock[kind] += amount
+	if supplies.water > 0 or supplies.food > 0:
 		problem = Model.validate(village, body, campaign)
 		if not problem.is_empty(): return problem
 	body["tribe"] = village

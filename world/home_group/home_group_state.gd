@@ -37,6 +37,11 @@ static func founding_water(group: Dictionary) -> int:
 	# that arrived just before the pause may still await the next 250 ms tick.
 	return int(group.get("water_store", 0)) + carried(group)
 
+static func founding_supplies(group: Dictionary) -> Dictionary:
+	# Only packed portions are available. Berries already shared are reflected
+	# in the residents' satiety, and a pending water trip is not a full leaf.
+	return {"food": int(group.get("portions", 0)), "water": founding_water(group)}
+
 static func reserved(group: Dictionary) -> int:
 	var total := founding_water(group)
 	for member: Dictionary in group.get("members", []):

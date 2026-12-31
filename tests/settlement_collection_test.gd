@@ -42,17 +42,25 @@ func _run() -> void:
 	_expect(body.settlements.entries[origin].village.members[1].name == "Geänderter Name", "Instance adapter does not share its authoritative record.")
 	# Neighbor runtime is not involved in this bounded two-settlement probe.
 	body.erase("tribal_neighbor")
-	# Only the original village has a receipt for the two delivered leaves.
+	# Only the original village has receipts for the packed portions and leaves.
 	var first: Dictionary = Settlements.instance_view(body, origin).tribe
 	body.home_group.water_store = 2
+	body.home_group.portions = 2
 	first.economy.nest_water = 2
+	first.economy.nest_food = 2
 	first.stock.water += 2
+	first.stock.food += 2
 	var secondary: String = _second(body, campaign)
 	var a: Dictionary = Settlements.instance_view(body, origin)
 	var b: Dictionary = Settlements.instance_view(body, secondary)
 	b.tribe.economy.nest_water = 2
 	_expect(not Settlements.validate(body, campaign).is_empty(), "An outpost forged a second founding receipt.")
 	b.tribe.economy.erase("nest_water")
+	b.tribe.economy.nest_food = 2
+	b.tribe.stock.food += 2
+	_expect(not Settlements.validate(body, campaign).is_empty(), "An outpost duplicated the packed berries.")
+	b.tribe.economy.erase("nest_food")
+	b.tribe.stock.food -= 2
 	_expect(Settlements.validate(body, campaign).is_empty(), "Two-instance fixture failed: " + Settlements.validate(body, campaign))
 	_expect(not Tribe.validate(b.tribe, b, campaign).is_empty(), "Live legacy validator silently accepted the secondary instance.")
 	_expect(not Simulation.validate(b.village_simulation, b, campaign.elapsed_seconds).is_empty(), "Legacy simulation validator no longer requires its original player.")
@@ -156,6 +164,7 @@ func _second(body: Dictionary, campaign: Dictionary) -> String:
 	village.members = [resident]
 	for kind: String in village.deposits: village.deposits[kind].id = Tribe.Ids.scoped("resource", id, kind)
 	_expect(village.stock.water == 0 and not village.economy.has("nest_water"), "Outpost creation claimed the origin's reserve again.")
+	_expect(village.stock.food == 0 and not village.economy.has("nest_food"), "Outpost creation claimed the origin's berries again.")
 	_well(village, 0)
 	body.settlements.entries[id] = {"schema": 1, "settlement_id": id, "village": village, "simulation": {}}
 	var view: Dictionary = Settlements.instance_view(body, id)

@@ -165,6 +165,10 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 			return "Ungültige Essenspause."
 	if not value.get("deposits") is Dictionary or not value.get("stock") is Dictionary:
 		return "Ungültige Dorfvorräte."
+	# Check the optional receipt before counting it in either material budget.
+	if value.get("economy", {}).has("nest_food"):
+		if not expanded or value.id != origin_id or not integer(value.economy.nest_food, 1, Home.CAPACITY) or value.economy.nest_food != home.get("portions", 0):
+			return "Die übernommene Nahrung stimmt nicht mit dem Nest überein."
 	if not instanced and value.get("economy", {}).has("freight"): return "Lagertransporte benötigen zwei Siedlungen."
 	if value.get("economy", {}).has("freight") and not Economy.Freight.valid(value.economy.freight): return "Ungültige Lagertransportbilanz."
 	var source_problem: String = Economy.LocalSources.validate(value)
@@ -180,7 +184,8 @@ static func _validate(value: Variant, body: Dictionary, campaign: Dictionary, se
 		var produced: int = int(value.get("grown", 0)) if kind == "food" and renewable else 0
 		if expanded and kind in ["wood", "stone"]:
 			produced = int(value.get("economy", {}).get("produced", {}).get(kind, 0))
-		if int(deposit["remaining"]) + int(value["stock"][kind]) + carried > 48 + produced + Economy.LocalSources.withdrawn(value, kind) + Economy.Freight.net(value, kind) or int(value["stock"][kind]) + cargo_count(value, kind) + Economy.Freight.amount(value, "held", kind) + Economy.recovery_reserved(value, kind) + Equipment.Binding.reserved(value, kind) > STORAGE:
+		var available := Economy.starting_stock(value, kind) + produced + Economy.LocalSources.withdrawn(value, kind) + Economy.Freight.net(value, kind)
+		if int(deposit["remaining"]) + int(value["stock"][kind]) + carried > available or int(value["stock"][kind]) + cargo_count(value, kind) + Economy.Freight.amount(value, "held", kind) + Economy.recovery_reserved(value, kind) + Equipment.Binding.reserved(value, kind) > STORAGE:
 			return "Material wurde vervielfacht."
 	for key in ["tools", "huts", "delivered", "meals"]:
 		if not integer(value.get(key), 0, 1000000000 if renewable else 144):

@@ -2,6 +2,7 @@ extends "tribal_age_test.gd"
 const Atomic = preload("res://core/persistence/atomic_json.gd")
 const Housing = preload("res://world/tribe/village_housing.gd")
 const Economy = preload("res://world/tribe/village_economy.gd")
+const Handoff = preload("res://world/tribe/tribal_phase_handoff.gd")
 var evidence: Dictionary = {}
 
 func _run() -> void:
@@ -28,7 +29,9 @@ func _run() -> void:
 	# Reuse the shore test's delivered reserve as input to the real, confirmed
 	# transition. No well, water production or member hydration comes with it.
 	home.group_state().water_store = 2
+	home.group_state().portions = 1
 	var prior: Dictionary = home.group_state().duplicate(true)
+	await _check_founding_preview()
 	await _click(tribe.panel.entry)
 	_expect(home.group_state().water_store == 2, "Preview consumed the water before confirmation.")
 	await _click(tribe.panel.confirm)
@@ -41,6 +44,9 @@ func _run() -> void:
 	# Prior work supplies a finite material budget and completed workstations.
 	# All new housing materials and subsequent food/water still travel in runtime.
 	var data: Dictionary = tribe.village()
+	_expect(data.stock.food == 1 and data.economy.get("nest_food") == 1 and home.group_state().portions == 1, "The remaining packed portion was lost or copied twice.")
+	_expect(data.deposits.food.remaining == 48 and data.grown == 0 and data.meals == 0 and data.delivered == 0, "Opening stock counted as work or a meal.")
+	_check_food_balance(data)
 	_expect(int(data.stock.water) == 2 and int(data.economy.get("nest_water", 0)) == 2 and int(home.group_state().water_store) == 2, "First village did not take exactly the delivered reserve.")
 	_expect(int(data.economy.drinks) == 0 and not data.economy.stations.has("well") and data.members[1].hydration <= prior.members[0].hydration, "Founding invented a well, a drink or extra hydration.")
 	var extra: Dictionary = data.duplicate(true)
@@ -66,6 +72,7 @@ func _run() -> void:
 	var original_ids: Array = data["members"].map(func(m: Dictionary) -> String: return m["id"])
 	_expect(saves.save_now() and saves.load_now(), "Prepared growth fixture did not load.")
 	_expect(int(tribe.village().stock.water) == 2 and int(tribe.village().economy.get("nest_water", 0)) == 2, "Restart duplicated or dropped nest water.")
+	_expect(tribe.village().stock.food == 1 and tribe.village().economy.get("nest_food") == 1, "Load duplicated or dropped the packed portion.")
 	await _until(func(): return tribe._active and not tribe.navigation.pending, 1200)
 	tribe.select_all()
 	var before: Dictionary = tribe.village().duplicate(true)
@@ -198,6 +205,49 @@ func _run() -> void:
 	await _cleanup()
 	_finish()
 
+func _check_founding_preview() -> void:
+	await _click(tribe.panel.entry)
+	var panel: Node = tribe.panel
+	_expect(panel._supplies_row.visible and panel._supply_labels.food.text.begins_with("1 ") and panel._supply_labels.water.text.begins_with("2 "), "Incorrect founding preview.")
+	var candidate: Dictionary = tribe._prepared.duplicate(true)
+	_expect(candidate.stock.food == 0 and not candidate.economy.has("nest_food"), "Preview installed the food early.")
+	await _click(panel.cancel)
+	_expect(state.current_phase == 0 and home.group_state().portions == 1 and not tribe.body().has("tribe"), "Cancelling changed the food supply.")
+	# A failed save must leave the portions available for a later confirmation.
+	var blocker := FileAccess.open("user://founding-blocked", FileAccess.WRITE)
+	blocker.store_string("not a directory")
+	blocker.close()
+	await _click(panel.entry)
+	saves.save_path = "user://founding-blocked/save.json"
+	await _click(panel.confirm)
+	saves.save_path = SAVE
+	_expect(state.current_phase == 0 and home.group_state().portions == 1 and not tribe.body().has("tribe"), "Failed founding consumed supplies.")
+	_expect(panel.confirmation_open and not panel._supplies_row.visible and panel.confirm.disabled, "Failed founding still offers a transfer.")
+	await _click(panel.cancel)
+	var detached: Dictionary = state.campaign.data.duplicate(true)
+	var body: Dictionary = detached.bodies[state.active_body_id]
+	body.home_group.erase("water_store")
+	_expect(Handoff.install(detached, state.active_body_id, candidate).is_empty(), "Food-only founding failed.")
+	if not body.has("tribe"): return
+	_expect(body.tribe.stock.food == 1 and not body.tribe.economy.has("nest_water"), "Food-only founding mixed reserves.")
+	var credited: Dictionary = body.tribe
+	body.erase("tribe")
+	_expect(not Handoff.install(detached, state.active_body_id, credited).is_empty() and not body.has("tribe"), "An already credited handoff could be reused.")
+
+func _check_food_balance(data: Dictionary) -> void:
+	var extra := data.duplicate(true)
+	extra.stock.food += 1
+	_expect(not Model.validate(extra, tribe.body(), state.campaign.data).is_empty(), "Extra nest food passed conservation.")
+	for invalid in [0, 1.5, 2, 3, "1"]:
+		extra.economy.nest_food = invalid
+		_expect(not Model.validate(extra, tribe.body(), state.campaign.data).is_empty(), "Forged food receipt accepted: " + str(invalid))
+	var legacy := data.duplicate(true)
+	legacy.economy.erase("nest_food")
+	legacy.stock.food = 0
+	_expect(Model.validate(legacy, tribe.body(), state.campaign.data).is_empty(), "Pre-receipt village became unreadable.")
+	Model.upgrade(legacy)
+	_expect(not legacy.economy.has("nest_food") and legacy.stock.food == 0, "An old village received food during migration.")
+
 func _build_home(kind: String, location: Vector3, expected_count: int) -> void:
 	await _until(func(): return not tribe.navigation.pending, 1200)
 	tribe.select_all()
@@ -210,6 +260,7 @@ func _restart() -> void:
 	var expected: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string("user://growth-expected.json"))
 	var body: Dictionary = state.get_current_body_record()
 	_expect(body["tribe"] == expected, "Cold restart changed saved growth state.")
+	_expect(body.tribe.economy.get("nest_food") == 1, "Cold restart lost the founding receipt.")
 	await process_frame
 	_build_fixture()
 	tribe = scene.get_node("Nest/Tribe")
