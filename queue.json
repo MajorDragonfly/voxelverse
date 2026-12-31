@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 981,
+  "revision": 982,
   "paused": false,
   "intake_since_utc": "2026-12-31T15:08:27.616Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 387,
       "checkpoint": "#386 in main 7105fd2 verifiziert. #387 konfliktfrei auf den aktuellen Hauptzweig aktualisiert; vier Pflichtprüfungen warten.",
       "blocker": null,
-      "updated_at": "2026-12-31T15:11:21.234Z",
+      "updated_at": "2026-12-31T15:13:20.972Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -244,7 +244,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089475",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578",
+        "https://github.com/MajorDragonfly/voxelverse/commit/4fd142a2ab5748430e3222f6c2cbbb8072e57ff7"
       ],
       "stages": [
         {
@@ -4437,11 +4438,11 @@
       "merge_sha": "72da6a4a20eea5b1bf976ecad153b72ebca73394",
       "current_official_runs": [
         {
-          "name": "Godot validation",
-          "id": 52988089442,
+          "name": "Desktop export validation",
+          "id": 52988089578,
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578"
         },
         {
           "name": "Project dashboard",
@@ -4458,11 +4459,11 @@
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459"
         },
         {
-          "name": "Desktop export validation",
-          "id": 52988089578,
+          "name": "Godot validation",
+          "id": 52988089442,
           "status": "queued",
           "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578"
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442"
         }
       ],
       "ci_failure_history": [
@@ -4560,7 +4561,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "M5: Zwei am Strauch gesammelte Portionen und Wasser bei der bestätigten Gründung mitnehmen; Ergebnis nach Prozessneustart prüfen. M4 getrennt: nach Windlied an Hindernis und auf freier Strecke sprinten.",
+      "next_playable_step": "M4 #387: Den auf dem Weg zum Strauch wartenden Begleiter mit C heranrufen, am gleichen Ziel weitermachen und zwei Portionen zur Dorfgründung mitnehmen. Danach M5 #388 Brunnen und Garten mit den drei Gründern.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -13838,11 +13839,11 @@
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/387",
         "official_gates": [
           {
-            "name": "Godot validation",
-            "id": 52988089442,
+            "name": "Desktop export validation",
+            "id": 52988089578,
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578"
           },
           {
             "name": "Project dashboard",
@@ -13859,11 +13860,11 @@
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459"
           },
           {
-            "name": "Desktop export validation",
-            "id": 52988089578,
+            "name": "Godot validation",
+            "id": 52988089442,
             "status": "queued",
             "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578"
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442"
           }
         ],
         "ci_reload": {
@@ -22725,12 +22726,12 @@
           385,
           387
         ],
-        "status": "isolated_verified_game_tests_open",
+        "status": "collision_fixture_verified_game_tests_open",
         "goal": "Nach Anlocken, Vertrauen und Windlied zählt ein Sprint nur bei tatsächlichem Vorankommen. An einem blockierenden Hindernis bleiben Ausdauer und Erholung erhalten; auf freiem Weg bleibt der Windbonus.",
         "test_case": "Sequenz im Nestchor: aus Ruf und Vertrauen ein Lied lernen, WIND aufführen, Sprint nach Bewegung und ohne Bewegung vergleichen. Bei gleichzeitigem Biss dessen Kosten erhalten. Erst encounter_archive_test und living_creatures_world_test; dann nest_chorus_test, Referenz-Kollision im regulären Spiel getrennt prüfen.",
-        "head_sha": "cc9b6a2b80e63307a4e34568bc934b3ec2378471",
-        "tree_sha": "6520fe688fc87f46c86952471c6b8ccb572f69c6",
-        "link": "https://github.com/MajorDragonfly/voxelverse/commit/cc9b6a2b80e63307a4e34568bc934b3ec2378471",
+        "head_sha": "4fd142a2ab5748430e3222f6c2cbbb8072e57ff7",
+        "tree_sha": "b864cc9bdc16435760bdba448bf14cbfeca2fcd1",
+        "link": "https://github.com/MajorDragonfly/voxelverse/commit/4fd142a2ab5748430e3222f6c2cbbb8072e57ff7",
         "paths": [
           "creatures/player/player_controller.gd",
           "creatures/behavior/player_behavior_controller.gd",
@@ -22746,9 +22747,39 @@
             "556fa35b14800045b98080cb8c982ee081bc71da88a1499778c1d37a41c066a2",
             "3d0ab90bf61c1bf8ba20db621b19a9cfc83c35a8dfe7a5108fb33bee0e6e81e2"
           ],
-          "whitespace": "diff --check ohne Befund"
+          "whitespace": "diff --check ohne Befund",
+          "collision": {
+            "engine": "4.6.3.stable.official.7d41c59c4",
+            "backend": "Jolt Physics",
+            "scope": "Isoliertes Godot-Projekt: echter CharacterBody3D-Kontakt gegen StaticBody3D, exakt übernommene Sprintmethoden, je 60 Physiktakte; kein regulärer Spielstand.",
+            "before": {
+              "moved_m": 0,
+              "stamina_before": 100,
+              "stamina_after": 87.4,
+              "trail": true
+            },
+            "previous_candidate": {
+              "moved_m": 0,
+              "stamina_after": 100,
+              "stale_trail": true
+            },
+            "after": {
+              "blocked_moved_m": 0,
+              "blocked_stamina": 100,
+              "blocked_trail": false,
+              "ordinary_trail": false,
+              "clear_moved_m": 6.4,
+              "clear_stamina": 87.4,
+              "clear_trail": true
+            },
+            "logs_sha256": [
+              "7c685295ee8e35199322a88dfebd8c68da50e0ea56cc736c4f3d4aae90b62222",
+              "ea978d6c67994e7ba662d94bc3a4906a2ba3ddc129fe488ff8e8a569ab0514be",
+              "cd5e7e7d246e4a432b1125c4f86434348f02d4e129b339e480f3cdb7e7d08bfa"
+            ]
+          }
         },
-        "next": "Nach #387 auf aktuellen Hauptzweig bringen; Begegnungsarchiv, lebende Tiere, Nestchor und tatsächliches Sprinten gegen ein Hindernis und auf freier Kugelroute prüfen. Noch kein PR; keine Freigabe."
+        "next": "Nach #387 auf aktuellen Hauptzweig bringen. Zuerst encounter_archive_test und living_creatures_world_test, dann nest_chorus_test und creature_instincts_test. Die echte Nestsequenz mit Wand, freier Route und Windlied auf grafischem Runner prüfen; Mausfang nicht headless nachweisbar. Win64-/Ziel-PC-Abnahme und volle CI offen."
       }
     }
   ],
@@ -22803,8 +22834,8 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "codex-daily-20261231-w1vr5ghlcj",
-    "last_handoff_at": "2026-12-30T15:19:47.265Z",
-    "updated_at": "2026-12-31T15:11:21.234Z",
+    "last_handoff_at": "2026-12-31T15:13:20.972Z",
+    "updated_at": "2026-12-31T15:13:20.972Z",
     "last_projection_revision": 977,
     "last_projection_head": "4b344985f556ce55b2f6b7ca4d5b3e0ff5233b2b",
     "last_projection_at": "2026-12-30T15:19:47.265Z",
@@ -22816,7 +22847,7 @@
       "completed_at": "2026-12-31T15:09:11.008Z"
     },
     "handoff": {
-      "at": "2026-12-31T15:11:21.234Z",
+      "at": "2026-12-31T15:13:20.972Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-GUIDE-RECALL",
@@ -22831,15 +22862,12 @@
       "tree_sha": "862d2be86e5b7ce93bd3443d7625a7f8258aa790",
       "stage_status": "waiting_ci",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089475",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234240",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234379",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234201",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234194",
-        "https://github.com/MajorDragonfly/voxelverse/pull/387"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442",
+        "https://github.com/MajorDragonfly/voxelverse/pull/386",
+        "https://github.com/MajorDragonfly/voxelverse/commit/4fd142a2ab5748430e3222f6c2cbbb8072e57ff7"
       ],
       "daylight": {
         "pr": 380,
@@ -23109,11 +23137,12 @@
         "packet": "M4-WIND-SPRINT-CONTACT",
         "branch": "agent/m4-wind-sprint-contact-20261230",
         "basis_sha": "0c20aae33b279996084fd181d91736441c8f2073",
-        "head_sha": "cc9b6a2b80e63307a4e34568bc934b3ec2378471",
-        "test": "Isolierter Nachweis bestanden; Spielprüfung offen."
+        "head_sha": "4fd142a2ab5748430e3222f6c2cbbb8072e57ff7",
+        "tree_sha": "b864cc9bdc16435760bdba448bf14cbfeca2fcd1",
+        "test": "Physischer Kontakt im isolierten Godot-Prüfstand bestanden; reguläres Spiel offen."
       }
     }
   },
-  "updated_at": "2026-12-31T15:11:21.234Z",
+  "updated_at": "2026-12-31T15:13:20.972Z",
   "current_milestone": "M4 · Begleiter zurückrufen"
 }
