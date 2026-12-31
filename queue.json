@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 978,
+  "revision": 979,
   "paused": false,
-  "intake_since_utc": "2026-12-30T15:10:07.835Z",
+  "intake_since_utc": "2026-12-31T15:08:27.616Z",
   "next_task_number": 8,
   "tasks": [
     {
@@ -22804,18 +22804,18 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": null,
+    "owner": "codex-daily-20261231-w1vr5ghlcj",
     "last_handoff_at": "2026-12-30T15:19:47.265Z",
-    "updated_at": "2026-12-30T15:19:47.265Z",
+    "updated_at": "2026-12-31T15:09:11.008Z",
     "last_projection_revision": 977,
     "last_projection_head": "4b344985f556ce55b2f6b7ca4d5b3e0ff5233b2b",
     "last_projection_at": "2026-12-30T15:19:47.265Z",
     "last_intake": {
-      "started": "2026-12-30T15:10:07.835Z",
+      "started": "2026-12-31T15:08:27.616Z",
       "received": 2,
       "eligible": 0,
       "applied": 0,
-      "completed_at": "2026-12-30T15:10:38.764Z"
+      "completed_at": "2026-12-31T15:09:11.008Z"
     },
     "handoff": {
       "at": "2026-12-30T15:19:14.911Z",
@@ -23113,6 +23113,6 @@
       }
     }
   },
-  "updated_at": "2026-12-30T15:19:47.265Z",
+  "updated_at": "2026-12-31T15:09:11.008Z",
   "current_milestone": "M5 · Stammesbeginn"
 }
