@@ -51,11 +51,39 @@ func _run() -> void:
 	await _territory_return()
 	await _escape_and_ground()
 	await _marker_budget()
+	await _terrace()
 	_expect(root.get_node("ProgressionService").export_state() == before_progression, "Ambient AI manufactured discoveries, rewards or relationship changes.")
 	scene.queue_free()
 	await _frames(4)
 	print(JSON.stringify({"test": "wildlife_ai", "passed": failures.is_empty(), "failures": failures}))
 	await preload("res://core/runtime_shutdown.gd").finish(self, 0 if failures.is_empty() else 1)
+
+func _terrace() -> void:
+	# The sphere's half-metre terrace must pass both the look-ahead
+	# and the actual capsule sweep, even with no lateral route nearby.
+	player.position = Vector3(-4, 100.05, 0)
+	var animal := _animal("grazer", Vector3(0, 100.05, 0), 813)
+	animal.set_physics_process(false)
+	var ledge := _box(Vector3(8, 0.5, 16), Vector3(4.7, 100.25, 0))
+	await _frames(2)
+	_expect(Steering.safe_direction(animal, Vector3.RIGHT, animal.maximum_step_height), "A normal terrace blocked the trail.")
+	var roof := _box(Vector3(5, 0.2, 6), Vector3(0, 101.53, 0))
+	await _frames(2)
+	_expect(not Steering.safe_direction(animal, Vector3.RIGHT, animal.maximum_step_height), "Terrace ignored overhead clearance.")
+	roof.queue_free()
+	ledge.position.y += 0.24
+	await _frames(2)
+	_expect(not Steering.safe_direction(animal, Vector3.RIGHT, animal.maximum_step_height), "Oversized ledge passed as one step.")
+	ledge.position.y -= 0.24
+	await _frames(2)
+	animal.set_physics_process(true)
+	for tick in 120:
+		await physics_frame
+		if animal.position.x > 1.5: break
+	_expect(animal.position.x > 1.5 and animal.is_on_floor() and absf(animal.position.y - 100.5) < 0.08, "Animal failed to climb a normal terrace: " + str(animal.position))
+	animal.queue_free()
+	ledge.queue_free()
+	await _frames(3)
 
 func _perception_and_combat() -> void:
 	player.position = Vector3(8, 100.05, 0)

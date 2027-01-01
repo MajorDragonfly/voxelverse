@@ -2,6 +2,7 @@ extends "res://tests/creature_behavior_gameplay_test.gd"
 ## Real friend, terrain collision and ordinary movement. No permanent pet.
 const OutingSight = preload("res://creatures/ai/wildlife_steering.gd")
 const WalkLayout = preload("res://ui/hud_layout.gd")
+const WalkText = preload("res://core/localization/ui_text.gd")
 const WildNest = preload("res://world/resources/nests/wildlife_nest.gd")
 class Fruit extends Node3D:
 	var ripe := true
@@ -141,6 +142,8 @@ func _run() -> void:
 	_expect(signs.size() == 1, "Find interrupted a duet")
 	outing.advance(1.0, false)
 	_expect(signs == ["nectar","trail"] and outing.signal_target == nest and not progression.has_nest_scan("walk_den",body,seed_value), "Friend silently scanned a nest or missed it")
+	behavior._refresh_hud()
+	_expect(behavior._hud.visible and behavior._hud._view.task_icon == "trail" and behavior._hud._view.task == WalkText.text("WALK_NEST"), "Missing nest guide")
 	_expect(not progression.has_nest_scan("hidden_walk_den", body, seed_value), "Occluded nest was silently scanned")
 	hidden_nest.queue_free()
 	nest_wall.queue_free()
@@ -230,14 +233,95 @@ func _run() -> void:
 	social._process(2.0)
 	await _corner_checks(outing)
 	await _overshoot_checks(outing)
-	floor_body.queue_free()
 	await _dispose_wildlife()
 	outing.advance(0.3,false)
 	_expect(not outing.active() and outing.leader == null, "Streamed out friend left a live command")
+	await _recall_checks(outing)
+	floor_body.queue_free()
+	await _dispose_wildlife()
 	player.queue_free()
 	await process_frame
 	if failures.is_empty(): print("CREATURE_WALK_OK ", {"travel": moved,"signs":signs})
 	await _finish()
+
+func _recall_checks(outing: RefCounted) -> void:
+	# A separate encounter leaves the previous guide's hunger and route intact.
+	player.collision_mask = 1 | 2 | 4 # Same wildlife collisions as spherical_campaign.gd.
+	player.position = Vector3(0,30.05,0)
+	player.velocity = Vector3.ZERO
+	player.camera_pivot.rotation = Vector3.ZERO
+	var social := await _spawn(18)
+	_befriend(social)
+	var trust: float = social.entry().trust
+	_expect(outing.invite(player,wildlife) == "WALK_HELLO", "Could not invite the returning guide")
+	social._process(2.0)
+	var fruit := Fruit.new()
+	root.add_child(fruit)
+	fruit.add_to_group(&"berry_bush")
+	fruit.position = wildlife.position + Vector3.FORWARD * 7.0
+	wildlife._anchor = wildlife.position
+	wildlife.set_physics_process(true)
+	for tick in 220:
+		await physics_frame
+		behavior._process(1.0/60.0)
+		if outing.waiting: break
+	var gap: float = player.position.distance_to(wildlife.position)
+	var reports := signs.size()
+	var remaining: float = outing.guide_left
+	behavior._refresh_hud()
+	_expect(outing.waiting and gap >= 4.7 and outing.signal_target == fruit and "C" in behavior._hud._view.effect, "No recall offered for the waiting guide")
+	_expect(behavior._hud._view.task_icon == "nectar" and behavior._hud._view.trust < 0 and behavior._hud._view.tag.is_empty(), "Guide covered by the full encounter panel")
+	_expect(behavior._guide_prompt(player, null).is_empty() and behavior._guide_prompt(null, player).is_empty(), "Guide hid an unrelated encounter or answer")
+	_expect(behavior.call_animal() and behavior._answer_target() == wildlife and outing.returning, "Call did not reach our guide")
+	behavior._refresh_hud()
+	_expect(behavior._hud._view.task == WalkText.text("WALK_RESUME_FRUIT") and "5 m" in behavior._hud._view.effect, "Missing destination or reply distance")
+	paused = true
+	behavior._process(5.0)
+	social._process(5.0)
+	paused = false
+	_expect(outing.returning and outing.guide_left == remaining and social.attention_remaining > 0.0, "Pause spent the return call")
+	var closest := gap
+	var last: Vector3 = wildlife.position
+	for tick in 420:
+		await physics_frame
+		behavior._process(1.0/60.0)
+		social._process(1.0/60.0)
+		_expect(last.distance_to(wildlife.position) < 0.25, "Guide jumped to the caller")
+		last = wildlife.position
+		closest = minf(closest, player.position.distance_to(last))
+		if outing.waiting or not outing.showing_find(): break
+	_expect(closest <= 3.0 and wildlife.is_on_floor(), "Friend answered without approaching within singing range")
+	_expect(outing.waiting and not outing.returning and outing.signal_target == fruit and outing.guide_left < remaining, "Call lost or restarted the trail")
+	behavior._refresh_hud()
+	var cue: String = WalkText.text("WALK_RECALL") if behavior._call_left <= 0.0 else WalkText.format_text("WALK_COOLDOWN", {"s":ceili(behavior._call_left)})
+	_expect(behavior._hud._view.effect == cue, "Unrelated hint replaced the waiting guide")
+	_expect(social.entry().trust == trust and signs.size() == reports and fruit.ripe, "Recall duplicated trust, a discovery or a meal")
+	print("WALK_RECALL ", {"from":gap, "closest":closest, "resumed":outing.waiting, "repeat_reports":signs.size()-reports})
+	# Approach on the guide's exact line, without steering around the body.
+	# Keep physical collisions enabled even as the guide makes room.
+	player.global_basis = Basis.IDENTITY
+	var mask: int = player.collision_mask
+	var layer: int = wildlife.collision_layer
+	Input.action_press("move_forward")
+	for tick in 240:
+		await physics_frame
+		behavior._process(1.0/60.0)
+		_expect(last.distance_to(wildlife.position) < 0.25, "Guide teleported to make room")
+		last = wildlife.position
+		if player.position.distance_to(fruit.position) <= 1.65 or not outing.showing_find(): break
+	Input.action_release("move_forward")
+	await physics_frame
+	_expect(outing._arrived and player.position.distance_to(fruit.position) <= 1.7 and absf(wildlife.position.x) > 0.75, "Guide blocked the approach to the fruit")
+	_expect((mask & layer) != 0 and player.collision_mask == mask and wildlife.collision_layer == layer and not player.get_collision_exceptions().has(wildlife), "Approach skipped collisions")
+	behavior._refresh_hud()
+	_expect(behavior._hud._view.task == WalkText.text("WALK_RIPE") and not "G " in behavior._hud._view.effect, "Picking was offered without a nest")
+	print("WALK_PASSAGE ", {"distance":player.position.distance_to(fruit.position), "flank":absf(wildlife.position.x)})
+	fruit.ripe = false
+	behavior._process(0.35)
+	behavior._refresh_hud()
+	_expect(not outing.returning and not outing.showing_find() and behavior._hud._view.task.is_empty(), "Harvest left stale guide directions")
+	outing.finish()
+	fruit.queue_free()
 
 func _corner_checks(outing: RefCounted) -> void:
 	# A visible bend, then a right turn behind a rock. Hold the animal

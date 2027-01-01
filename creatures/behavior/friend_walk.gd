@@ -31,9 +31,11 @@ var signal_target: Node3D
 var signal_group := ""
 var search_mode := "auto"
 var waiting := false
+var returning := false
 var _closest := 0.0
 var _stalled := 0.0
 var _arrived := false
+var _beside := Vector3.ZERO
 var _skipped := {}
 var _reported := {}
 var _look_in := 0.0
@@ -140,8 +142,10 @@ func _clear_find() -> void:
 	signal_target = null
 	signal_group = ""
 	waiting = false
+	returning = false
 	_moving = false
 	_arrived = false
+	_beside = Vector3.ZERO
 	guide_left = 0.0
 	_stalled = 0.0
 
@@ -316,7 +320,6 @@ func _sniff() -> void:
 		if not _reported.has(id):
 			_reported[id] = true
 			found.emit(companion, "trail" if group == NESTS else "nectar")
-		leader.show_gameplay_message(Text.text("WALK_NEST" if group == NESTS else "WALK_BERRIES"), 2.6)
 		return
 
 func _can_point_at(point: Node3D) -> bool:
@@ -334,6 +337,31 @@ func showing_find() -> bool:
 		and not signal_target.is_queued_for_deletion() and signal_target.is_in_group(signal_group) \
 		and signal_target.is_visible_in_tree() and signal_target.get_world_3d() == companion.get_world_3d()
 
+func guide_prompt() -> Dictionary:
+	var nest := signal_group == NESTS
+	var caption := "WALK_NEST" if nest else "WALK_BERRIES"
+	if _arrived: caption = "WALK_SCAN" if nest else "WALK_RIPE"
+	elif waiting: caption = "WALK_WAIT_NEST" if nest else "WALK_WAIT_FRUIT"
+	elif returning: caption = "WALK_RESUME_NEST" if nest else "WALK_RESUME_FRUIT"
+	var hint := {"task":Text.text(caption), "task_icon":"trail" if nest else "nectar"}
+	if _arrived and not nest:
+		var home := leader.get_tree().get_first_node_in_group(&"home_group_controller")
+		if home != null and home.player == leader:
+			var offer: Dictionary = home.packing_status(signal_target)
+			if not offer.is_empty(): hint.effect = Text.format_text(offer.code, offer.get("params", {}))
+	return hint
+
+func recall_guide(animal: Node3D) -> bool:
+	# The caller already passed the ordinary voice, reach and sight checks.
+	if not showing_find() or animal != companion or _arrived or not companion.can_join_walk(): return false
+	if companion.crossing != null or companion.outside_walk_range(leader.global_position): return false
+	if not waiting and leader.global_position.distance_to(companion.global_position) < RESUME_GAP: return false
+	returning = true
+	waiting = false
+	_moving = false
+	pace = 1.0
+	return true
+
 func _guide(dt: float, distance: float, check_sight: bool) -> void:
 	guide_left -= dt
 	# Keep the original deadline. The first clear sight tick rechecks
@@ -349,9 +377,19 @@ func _guide(dt: float, distance: float, check_sight: bool) -> void:
 				or not Sight.clear_sight(companion, signal_target, leader):
 			_clear_find()
 			return
-	if _arrived: return
+	if _arrived:
+		if leader.global_position.distance_to(signal_target.global_position) > _stop_gap() + 2.0: _clear_find()
+		return
 	var offset := signal_target.global_position - companion.global_position
 	var gap := offset.slide(companion.up_direction).length()
+	if returning:
+		# The ordinary social approach owns movement until the reply ends.
+		# Keep checking the same find and spend its original time budget.
+		var social := companion.get_node("SocialBehavior")
+		if social.attention_actor == leader and social.attention_remaining > 0.0: return
+		returning = false
+		_closest = gap
+		_stalled = 0.0
 	var player_gap := leader.global_position.distance_to(signal_target.global_position)
 	# Wait only when leading. If the player passed us, go to the find too.
 	var behind := player_gap > maxf(gap, _stop_gap() + 1.0)
@@ -366,7 +404,8 @@ func _guide(dt: float, distance: float, check_sight: bool) -> void:
 		_moving = false
 		if player_gap <= _stop_gap() + 1.0 and check_sight and Sight.clear_sight(leader, signal_target, companion):
 			_arrived = true
-			guide_left = 2.4
+			guide_left = 5.0
+			_make_room()
 			_sniff_in = 5.0
 			companion.react_expression("cheer")
 			companion.audio_event.emit(&"friend")
@@ -379,6 +418,39 @@ func _guide(dt: float, distance: float, check_sight: bool) -> void:
 	else:
 		_stalled += dt
 		if _stalled >= STALL_TIME: _clear_find()
+
+func _make_room() -> void:
+	# Stopping directly between the player and a find can block the last
+	# step into reach. Choose one flank, then move with ordinary steering.
+	var up := companion.up_direction
+	var to_goal := (signal_target.global_position - leader.global_position).slide(up)
+	if to_goal.length_squared() < 0.01: return
+	var along := to_goal.normalized()
+	var from_leader := companion.global_position - leader.global_position
+	var ahead := from_leader.dot(along)
+	if ahead <= 0.0 or ahead >= to_goal.length(): return
+	var across := up.cross(along)
+	var lateral := from_leader.dot(across)
+	if absf(lateral) >= 1.1: return
+	var preferred := signf(lateral) if absf(lateral) > 0.12 else _side
+	for side: float in [preferred, -preferred]:
+		var distance := 1.35 - side * lateral
+		var direction := across * side
+		var spot := companion.global_position + direction * distance
+		if companion.outside_walk_range(spot): continue
+		if Sight.safe_direction(companion, direction, companion.maximum_step_height, distance):
+			# Relative to the find, so a change of world origin needs no patch.
+			_beside = spot - signal_target.global_position
+			return
+
+func _beside_heading() -> Vector3:
+	if _beside.is_zero_approx(): return Vector3.ZERO
+	var delta := (signal_target.global_position + _beside - companion.global_position).slide(companion.up_direction)
+	_moving = delta.length_squared() > 0.18 * 0.18
+	pace = 1.0
+	if _moving: return delta.normalized()
+	_beside = Vector3.ZERO
+	return Vector3.ZERO
 
 func _rejoin_heading() -> Vector3:
 	# Only previously observed points are known around a bend. Feed a
@@ -397,8 +469,9 @@ func heading() -> Vector3:
 	if not is_instance_valid(leader): return Vector3.ZERO
 	if not _clear: return _rejoin_heading()
 	if not tag_phase.is_empty(): return _tag_heading()
-	if waiting: return Vector3.ZERO
+	if waiting or returning: return Vector3.ZERO
 	var pointing := showing_find()
+	if pointing and _arrived: return _beside_heading()
 	var offset := leader.global_basis.x * (1.65 * _side) + leader.global_basis.z * 1.35
 	var point := signal_target.global_position if pointing else leader.global_position + offset
 	var delta := (point - companion.global_position).slide(companion.up_direction)
@@ -411,5 +484,5 @@ func heading() -> Vector3:
 
 func looking_at() -> Node3D:
 	if _moving or not _clear: return null
-	if waiting: return leader
+	if waiting or returning: return leader
 	return signal_target if showing_find() else leader
