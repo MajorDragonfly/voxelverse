@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 984,
+  "revision": 985,
   "paused": false,
   "intake_since_utc": "2027-01-01T15:09:12.962Z",
   "next_task_number": 8,
@@ -33,20 +33,20 @@
       "source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7310619452",
       "goal": "Voxelverse gemäß ROADMAP.md als durchgehende Kugelkampagne bis zur Veröffentlichungsreife (M10) fertigstellen",
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
-      "status": "waiting_ci",
-      "branch": "agent/m4-guide-recall-20261228",
-      "basis_sha": "7105fd2408ff7582e9d519cc3c34aff65acd9477",
-      "head_sha": "7639c9061e8b88a54d698341640761c538fdbef5",
-      "pr": 387,
-      "checkpoint": "#386 in main 7105fd2 verifiziert. #387 konfliktfrei auf den aktuellen Hauptzweig aktualisiert; vier Pflichtprüfungen warten.",
+      "status": "in_progress",
+      "branch": "agent/m5-first-supplies-20261229",
+      "basis_sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
+      "head_sha": "b3b725865484f23a35e8b92c795ff869fadc59e5",
+      "pr": 388,
+      "checkpoint": "#387 mit vier offiziellen Prüfungen und verifiziertem Merge-Baum in main integriert; #388 noch nicht auf diesem Stand geprüft.",
       "blocker": null,
-      "updated_at": "2026-12-31T15:13:20.972Z",
+      "updated_at": "2027-01-01T15:10:58.840Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
       "roadmap_request_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-7314892379",
-      "milestone": "M4 · Begleiter zurückrufen",
-      "stage_goal": "Am Nest zum Strauch aufbrechen, den wartenden Begleiter mit C zurückrufen und mit ihm den Weg fortsetzen. Zwei Portionen sammeln und über M5 ins Dorf mitnehmen.",
+      "milestone": "M5 · Erstes Stammeslager versorgen",
+      "stage_goal": "Mit den drei Gründern Brunnen und Wurzelgarten vor dem vierten Schlafplatz bauen und die erste nachgewachsene Ernte erreichen.",
       "validation_links": [
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128519",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128396",
@@ -245,7 +245,9 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089475",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578",
-        "https://github.com/MajorDragonfly/voxelverse/commit/4fd142a2ab5748430e3222f6c2cbbb8072e57ff7"
+        "https://github.com/MajorDragonfly/voxelverse/commit/4fd142a2ab5748430e3222f6c2cbbb8072e57ff7",
+        "https://github.com/MajorDragonfly/voxelverse/commit/bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
+        "https://github.com/MajorDragonfly/voxelverse/pull/388"
       ],
       "stages": [
         {
@@ -740,8 +742,8 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "Vier Gates und Review-Threads zu #387 auf 7639c90 gegen main 7105fd2 prüfen. Bei Erfolg integrieren und #388 auf dessen Basis fortsetzen.",
-      "stage_test_case": "Mit Umschalt+H losgehen, zurückbleiben, C drücken, Wiederaufnahme des gleichen Ziels ohne doppelte Belohnung, Hindernis/Ernte und anschließend Gründung und Neustart prüfen.",
+      "next_step": "M5 #388 nach #387 gegen aktuelles main prüfen, auf dieselbe Basis bringen und die vier Pflichtprüfungen abwarten.",
+      "stage_test_case": "Brunnen und Garten anwählen, Holz und Feuerstein sammeln, Werkzeug bauen, Versorgung anweisen; laufende Lieferungen und 180 Spielsekunden Versorgung, Kaltstart mit denselben Gründern und Aufträgen, keine doppelte Belohnung.",
       "stage_testcase": "Zwei Freundschaften, Duette und Windlied am Heimatnest, Neustart, Strg + V, C für die Liedwahl, Fernruf, angepeiltes Tier hinter einer näheren Kreatur. Mit Lied 27 m, ohne 18 m. Keine Vertrauenspunkte für das Rufen.",
       "common_integration": {
         "pr": 299,
@@ -4436,36 +4438,7 @@
       },
       "current_milestone": "M4",
       "merge_sha": "72da6a4a20eea5b1bf976ecad153b72ebca73394",
-      "current_official_runs": [
-        {
-          "name": "Desktop export validation",
-          "id": 52988089578,
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578"
-        },
-        {
-          "name": "Project dashboard",
-          "id": 52988089475,
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089475"
-        },
-        {
-          "name": "Environment render validation",
-          "id": 52988089459,
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459"
-        },
-        {
-          "name": "Godot validation",
-          "id": 52988089442,
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442"
-        }
-      ],
+      "current_official_runs": [],
       "ci_failure_history": [
         {
           "schema": 1,
@@ -5442,9 +5415,9 @@
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
       "tree_sha": "862d2be86e5b7ce93bd3443d7625a7f8258aa790",
-      "main_sha": "7105fd2408ff7582e9d519cc3c34aff65acd9477",
+      "main_sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
       "candidate_tree": "aaa901dc1e4469e08f6aff855296ebbcdaf550f3",
-      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/387",
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/388",
       "visual_design": {
         "id": "M8-STIL-01",
         "source_comment_id": 7689499010,
@@ -9606,7 +9579,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "Vier Gates und Review-Threads zu #387 auf 7639c90 gegen main 7105fd2 prüfen. Bei Erfolg integrieren und #388 auf dessen Basis fortsetzen.",
+      "next": "M5 #388 nach #387 gegen aktuelles main prüfen, auf dieselbe Basis bringen und die vier Pflichtprüfungen abwarten.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -13278,7 +13251,7 @@
         "head_sha": "7639c9061e8b88a54d698341640761c538fdbef5",
         "tree_sha": "862d2be86e5b7ce93bd3443d7625a7f8258aa790",
         "observed_at": "2026-12-29T15:29:19.000Z",
-        "status": "waiting_ci",
+        "status": "integrated",
         "integrated": false,
         "test_case": "Ein wartender Freund beantwortete C vier Sekunden lang ohne sich zu nähern (4,82 m). Jetzt kehrt er auf 2,83 m zurück und führt nach der Antwort zum selben Fund. Keine zweite Entdeckung. Gefahr, Nahrung und Revier beachten.",
         "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests surface_population_budget_test living_creatures_world_test wildlife_colony_test wildlife_foraging_test",
@@ -13839,32 +13812,20 @@
         "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/387",
         "official_gates": [
           {
-            "name": "Desktop export validation",
-            "id": 52988089578,
-            "status": "queued",
-            "conclusion": null,
+            "name": "Godot validation gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442"
+          },
+          {
+            "name": "Desktop export gate",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578"
           },
           {
-            "name": "Project dashboard",
-            "id": 52988089475,
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089475"
-          },
-          {
-            "name": "Environment render validation",
-            "id": 52988089459,
-            "status": "queued",
-            "conclusion": null,
+            "name": "Environment render gate",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459"
           },
           {
-            "name": "Godot validation",
-            "id": 52988089442,
-            "status": "queued",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442"
+            "name": "Project dashboard gate",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089475"
           }
         ],
         "ci_reload": {
@@ -14499,7 +14460,9 @@
           }
         },
         "merge_candidate": "a4a63583dd37872677b168debe6af1994c4576ab",
-        "next": "Vier Gates und Review-Threads zu #387 auf 7639c90 gegen main 7105fd2 prüfen. Bei Erfolg integrieren und #388 auf dessen Basis fortsetzen."
+        "next": "Rückruf und Streifzug im regulären Spiel verfügbar. Freie und Ziel-PC-Spielprobe separat offen.",
+        "merge_sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
+        "integrated_at": "2027-01-01T15:10:58.840Z"
       },
       "camp_supply": {
         "packet": "M5-FIRST-SUPPLIES",
@@ -22831,11 +22794,11 @@
   ],
   "worker": {
     "title": "Voxelverse-Aufgaben abarbeiten",
-    "state": "waiting_ci",
+    "state": "in_progress",
     "resume_on_new_request": true,
     "owner": "codex-daily-20270101-ix4ca5nadm",
     "last_handoff_at": "2026-12-31T15:13:50.174Z",
-    "updated_at": "2027-01-01T15:09:52.320Z",
+    "updated_at": "2027-01-01T15:10:58.840Z",
     "last_projection_revision": 982,
     "last_projection_head": "929bd29bfb691a0a72d793133673fa3fc1ae6a40",
     "last_projection_at": "2026-12-31T15:13:50.174Z",
@@ -22847,27 +22810,26 @@
       "completed_at": "2027-01-01T15:09:52.320Z"
     },
     "handoff": {
-      "at": "2026-12-31T15:13:20.972Z",
+      "at": "2027-01-01T15:10:58.840Z",
       "task_id": "USER-0007",
-      "status": "waiting_ci",
-      "stage": "M4-GUIDE-RECALL",
-      "next_step": "Vier Gates und Review-Threads zu #387 auf 7639c90 gegen main 7105fd2 prüfen. Bei Erfolg integrieren und #388 auf dessen Basis fortsetzen.",
-      "main": "7105fd2408ff7582e9d519cc3c34aff65acd9477",
-      "branch": "agent/m4-guide-recall-20261228",
-      "head_sha": "7639c9061e8b88a54d698341640761c538fdbef5",
-      "active_pr": 387,
+      "status": "in_progress",
+      "stage": "M5-FIRST-SUPPLIES",
+      "next_step": "M5 #388 nach #387 gegen aktuelles main prüfen, auf dieselbe Basis bringen und die vier Pflichtprüfungen abwarten.",
+      "main": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
+      "branch": "agent/m5-first-supplies-20261229",
+      "head_sha": "b3b725865484f23a35e8b92c795ff869fadc59e5",
+      "active_pr": 388,
       "needs_merge": true,
-      "merged_pr": 386,
-      "merge_sha": "7105fd2408ff7582e9d519cc3c34aff65acd9477",
+      "merged_pr": 387,
+      "merge_sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
       "tree_sha": "862d2be86e5b7ce93bd3443d7625a7f8258aa790",
-      "stage_status": "waiting_ci",
+      "stage_status": "needs_current_basis",
       "validation_links": [
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089475",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442",
-        "https://github.com/MajorDragonfly/voxelverse/pull/386",
-        "https://github.com/MajorDragonfly/voxelverse/commit/4fd142a2ab5748430e3222f6c2cbbb8072e57ff7"
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089475",
+        "https://github.com/MajorDragonfly/voxelverse/pull/388"
       ],
       "daylight": {
         "pr": 380,
@@ -23143,6 +23105,6 @@
       }
     }
   },
-  "updated_at": "2027-01-01T15:09:52.320Z",
-  "current_milestone": "M4 · Begleiter zurückrufen"
+  "updated_at": "2027-01-01T15:10:58.840Z",
+  "current_milestone": "M5 · Erstes Stammeslager versorgen"
 }
