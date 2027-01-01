@@ -126,6 +126,15 @@ func _inside(planes: Array[Plane], point: Vector3, radius: float) -> bool:
 	return true
 
 
+func can_restore_nearby(draw: Walker, point: Vector3) -> bool:
+	# Only unseen walkers stop moving. Never move a visible body or make
+	# a replacement appear inside the view, including its outstretched limbs.
+	var camera := draw.get_viewport().get_camera_3d()
+	if camera == null: return false
+	var planes := camera.get_frustum()
+	return not _inside(planes, draw.global_position, draw.radius) and not _inside(planes, point, draw.radius)
+
+
 func advance(host: Node, delta: float) -> void:
 	if delta <= 0.0 or views.is_empty(): return
 	var camera: Camera3D = host.get_viewport().get_camera_3d()

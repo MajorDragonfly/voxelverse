@@ -573,7 +573,12 @@ func _blocked_saved_animal() -> void:
 				back.set_physics_process(false)
 				_expect(not population.distant.views.has(record.id) and back._preview == preview and preview.is_processing(), "Admission duplicated or reset the animated body")
 				_expect(back.position.distance_to(Vector3(4, 1000.03, 4)) < 0.01 and back._anchor.is_equal_approx(Vector3(0, 1000, 0)), "Admission jumped to the saved location or moved home")
+				population.distant.retire(population, record, back)
 				population._remove(population.animals, record.id)
+				await physics_frame
+				await process_frame
+				record.location = [0.0, 1000.0, 0.0]
+				await _blocked_walker(population, record, preview, fixture)
 	record.location = [0.0, 1000.0, 0.0]
 	await physics_frame
 	await process_frame
@@ -591,6 +596,38 @@ func _blocked_saved_animal() -> void:
 	_expect(population._spawn_offsets.is_empty() and population._spawn_origins.is_empty(), "Leaving a region retained obsolete restoration retries")
 	fixture.free()
 	await process_frame
+
+func _blocked_walker(population: Node, record: Dictionary, preview: Node3D, fixture: Node3D) -> void:
+	var walker: Node3D = population.distant.views.get(record.id)
+	_expect(walker != null, "Lost the returning walker")
+	if walker == null: return
+	walker.global_position = Vector3(0, 1000.03, 0)
+	var camera := Camera3D.new()
+	fixture.add_child(camera)
+	camera.position = Vector3(0, 1001, 13)
+	camera.make_current()
+	await process_frame
+	var candidates: Array[Dictionary] = [record]
+	var empty: Array[Dictionary] = []
+	for i in 4:
+		population._spawn_candidates(candidates, empty)
+		if population.animals.has(record.id): break
+	_expect(not population.animals.has(record.id) and walker.model == preview, "A visible blocked walker jumped to an adjacent site")
+	camera.rotate_y(PI)
+	await process_frame
+	for i in population.RESTORE_POINTS:
+		if population.animals.has(record.id): break
+		population._spawn_candidates(candidates, empty)
+		_expect(population.last_spawn_attempts == 1, "Hidden restoration exceeded one attempt per resident")
+	_expect(population.animals.has(record.id), "Off-screen walker stayed frozen inside a blocked footprint")
+	if population.animals.has(record.id):
+		var actor: CharacterBody3D = population.animals[record.id]
+		actor.set_physics_process(false)
+		var distance := actor.position.distance_to(Vector3(0, 1000, 0))
+		_expect(distance > 1.3 and distance <= 4.1 and not camera.is_position_in_frustum(actor.position), "Hidden restoration left the safe neighborhood")
+		_expect(not population.distant.views.has(record.id) and actor._preview == preview and actor.get_campaign_identity().object_id == record.id, "Hidden restoration duplicated or replaced the animal")
+		population._remove(population.animals, record.id)
+	camera.free()
 
 func _expect(value: bool, message: String) -> void:
 	if not value and message not in failures: failures.append(message)
