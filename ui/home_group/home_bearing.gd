@@ -67,7 +67,13 @@ func _process(delta: float) -> void:
 	_font_size = roundi(13 * Layout.text_scale(self))
 	_width = _measure(_left) + 60.0 if away else 0.0
 	var total := _width + (_measure(_right) + 64.0 if not _right.is_empty() else 0.0)
-	var usable := size_now.x - 2.0 * (Layout.dock_width(self) + 28.0)
+	# The home status grows when the player can pick food, carries berries
+	# or follows a water route. Keep its actual translated width clear.
+	var edge := Layout.dock_width(self) + 28.0
+	var left := edge
+	if is_instance_valid(_home) and is_instance_valid(_home.panel):
+		left = maxf(left, _home.panel.status_rect().end.x + Layout.GAP)
+	var usable := size_now.x - edge - left
 	if total > usable and away:
 		_right = ""
 		total = _width
@@ -75,7 +81,8 @@ func _process(delta: float) -> void:
 		hide()
 		return
 	var height := maxf(34.0, _font_size + 15.0)
-	Layout.place(self, Rect2(Vector2(roundf((size_now.x - total) * 0.5), size_now.y - height - 18.0), Vector2(total, height)))
+	var x := maxf(left, roundf((size_now.x - total) * 0.5))
+	Layout.place(self, Rect2(Vector2(x, size_now.y - height - 18.0), Vector2(total, height)))
 	show()
 	queue_redraw()
 

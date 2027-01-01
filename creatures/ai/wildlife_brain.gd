@@ -134,6 +134,9 @@ func _physics_process(delta: float) -> void:
 		_progress_time = 0.0
 	_refresh_label(delta)
 
+func _can_approach_caller() -> bool:
+	return _flat_distance(global_position, _anchor) < territory_radius - 1.5
+
 func _update_role_direction() -> void:
 	if int(get_node("/root/GameState").current_phase) not in [0, 1, 2, 3]:
 		_wander_direction = Vector3.ZERO
@@ -150,8 +153,7 @@ func _update_role_direction() -> void:
 		# floor, obstacle, territory and threat guards even on a curved surface.
 		var approach: Vector3 = social.approach_heading() if social.has_method("approach_heading") else Vector3.ZERO
 		if not approach.is_zero_approx() and _intent in ["rest", "watch", "wander", "herd", "social"] \
-				and _memory <= 0.0 and _threat_timer <= 0.0 and _flat_distance(global_position, _anchor) < territory_radius - 1.5 \
-				and (not has_method("can_join_walk") or (call("can_join_walk") and get("walk") == null and get("crossing") == null)):
+				and _memory <= 0.0 and _threat_timer <= 0.0 and _can_approach_caller():
 			if _steer_remaining <= 0.0 or _steered.dot(approach) < 0.6:
 				_steer_remaining = STEER_INTERVAL
 				_steered = Steering.choose(self, approach, maximum_step_height, _side)

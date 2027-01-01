@@ -31,7 +31,9 @@ var catalog_species: Dictionary = {}
 @export_range(0.5, 12.0, 0.5) var gravity_strength: float = 18.0
 @export_range(0.1, 1.0, 0.05) var visual_scale_min: float = 0.42
 @export_range(0.1, 1.2, 0.05) var visual_scale_max: float = 0.72
-@export_range(0.1, 0.8, 0.05) var maximum_step_height: float = 0.42
+# A single terrain terrace rises 0.50 m. Leave a small sweep margin for
+# the capsule edge on a curved floor. Steering and motion share this limit.
+@export_range(0.1, 0.8, 0.01) var maximum_step_height: float = 0.52
 
 @export_category("Behaviour")
 @export_range(0.5, 4.0, 0.1) var predator_attack_distance: float = 1.55

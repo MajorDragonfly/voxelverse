@@ -667,9 +667,7 @@ func _spawn_animal(record: Dictionary) -> bool:
 	var reuse: bool = walker != null and walker.rank == rank and (species.is_empty() or Evidence.approved(species))
 	var point: Vector3
 	if walker != null:
-		# Do not snap a visible walker back to its saved site. If its present
-		# footprint is occupied, keep walking until the capsule really fits.
-		point = _spawn_position(walker.global_position, footprint, {}, true)
+		point = _restore_position(record, footprint, walker)
 		if not point.is_finite(): return false
 	var frozen: Dictionary = Encoding.decode(record.blueprint)
 	var origin := wild_origin(record)
@@ -738,7 +736,7 @@ func _spawn_animal(record: Dictionary) -> bool:
 	_record_spawn_stage("post_ready", stage_started)
 	return true
 
-func _restore_position(record: Dictionary, species: Dictionary) -> Vector3:
+func _restore_position(record: Dictionary, species: Dictionary, walker: Node3D = null) -> Vector3:
 	# Scenery or a building may now occupy a saved animal's exact position.
 	# Retry within four metres without changing its identity, body or home.
 	# Never scan the whole neighborhood in a single quarter-second update.
@@ -752,7 +750,12 @@ func _restore_position(record: Dictionary, species: Dictionary) -> Vector3:
 		var angle: float = float((attempt - 1) % 8) * TAU / 8.0
 		var distance: float = 2.0 if attempt <= 8 else 4.0
 		candidate = Space.offset(self, candidate, Vector3(cos(angle), 0, sin(angle)) * distance)
-	var point: Vector3 = _spawn_position(candidate, species, {}, attempt > 0)
+	# A visible walker can walk out of an occupied footprint. An off-screen
+	# walker is frozen, so after the first failure try the same bounded rings
+	# as for an unrepresented animal. Still only one ground/capsule query.
+	if walker != null and (attempt == 0 or not distant.can_restore_nearby(walker, candidate)):
+		candidate = walker.global_position
+	var point: Vector3 = _spawn_position(candidate, species, {}, walker != null or attempt > 0)
 	if point.is_finite():
 		_spawn_offsets.erase(record.id)
 		_spawn_origins.erase(record.id)

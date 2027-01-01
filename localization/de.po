@@ -10186,10 +10186,49 @@ msgid "WALK_BYE"
 msgstr "Dein Freund verabschiedet sich."
 
 msgid "WALK_NEST"
-msgstr "Folge deinem Freund zum Nest und scanne es."
+msgstr "Folge deinem Freund zum Nest"
 
 msgid "WALK_BERRIES"
-msgstr "Dein Freund hat reife Beeren entdeckt. Folge ihm!"
+msgstr "Folge deinem Freund zu den Beeren"
+
+msgid "WALK_RIPE"
+msgstr "Reife Beeren gefunden"
+
+msgid "WALK_CLOSER"
+msgstr "Geh zum Pflücken näher an den Strauch."
+
+msgid "WALK_PACK"
+msgstr "G · Fürs Nest einpacken · {count}/{max}"
+
+msgid "WALK_PACK_FULL"
+msgstr "Beutel voll · Am Nest mit N teilen"
+
+msgid "WALK_FEW_BERRIES"
+msgstr "Für eine ganze Portion reicht es hier nicht."
+
+msgid "WALK_SCAN"
+msgstr "Nest gefunden · Jetzt scannen"
+
+msgid "WALK_WAIT_FRUIT"
+msgstr "Beerenspur · Dein Freund wartet"
+
+msgid "WALK_WAIT_NEST"
+msgstr "Nestspur · Dein Freund wartet"
+
+msgid "WALK_RESUME_FRUIT"
+msgstr "Danach geht’s zu den Beeren"
+
+msgid "WALK_RESUME_NEST"
+msgstr "Danach geht’s zum Nest"
+
+msgid "WALK_RECALL"
+msgstr "Freund anvisieren · Mit C zurückrufen"
+
+msgid "WALK_COOLDOWN"
+msgstr "Folge ihm · Rückruf in {s} s"
+
+msgid "WALK_RETURN_DISTANCE"
+msgstr "Dein Freund kommt zurück · {m} m"
 
 msgid "WALK_SEARCH_KEYS"
 msgstr "Strg + H"

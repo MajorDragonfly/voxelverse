@@ -394,6 +394,10 @@ func _layout() -> void:
 	scroll.custom_minimum_size.y = minf(height * _font_scale, maxf(100, size.y - 100 - 42 * _font_scale))
 	_place_status()
 
+func status_rect() -> Rect2:
+	if not is_instance_valid(_hud) or not _hud.is_visible_in_tree(): return Rect2()
+	return Layout.physical_rect(_hud)
+
 func _place_status() -> void:
 	if not is_inside_tree() or not is_instance_valid(_hud): return
 	var screen := Layout.screen_size(self)

@@ -16979,13 +16979,78 @@
     },
     {
       "key": "WALK_NEST",
-      "de": "Folge deinem Freund zum Nest und scanne es.",
-      "en": "Follow your friend to the nest and scan it."
+      "de": "Folge deinem Freund zum Nest",
+      "en": "Follow your friend to the nest"
     },
     {
       "key": "WALK_BERRIES",
-      "de": "Dein Freund hat reife Beeren entdeckt. Folge ihm!",
-      "en": "Your friend found ripe berries. Follow them!"
+      "de": "Folge deinem Freund zu den Beeren",
+      "en": "Follow your friend to the berries"
+    },
+    {
+      "key": "WALK_RIPE",
+      "de": "Reife Beeren gefunden",
+      "en": "Ripe berries found"
+    },
+    {
+      "key": "WALK_CLOSER",
+      "de": "Geh zum Pflücken näher an den Strauch.",
+      "en": "Move closer to pick the berries."
+    },
+    {
+      "key": "WALK_PACK",
+      "de": "G · Fürs Nest einpacken · {count}/{max}",
+      "en": "G · Pack for the nest · {count}/{max}"
+    },
+    {
+      "key": "WALK_PACK_FULL",
+      "de": "Beutel voll · Am Nest mit N teilen",
+      "en": "Bag full · Share at the nest with N"
+    },
+    {
+      "key": "WALK_FEW_BERRIES",
+      "de": "Für eine ganze Portion reicht es hier nicht.",
+      "en": "Too few berries for a full portion."
+    },
+    {
+      "key": "WALK_SCAN",
+      "de": "Nest gefunden · Jetzt scannen",
+      "en": "Nest found · Scan it now"
+    },
+    {
+      "key": "WALK_WAIT_FRUIT",
+      "de": "Beerenspur · Dein Freund wartet",
+      "en": "Berry trail · Your friend is waiting"
+    },
+    {
+      "key": "WALK_WAIT_NEST",
+      "de": "Nestspur · Dein Freund wartet",
+      "en": "Nest trail · Your friend is waiting"
+    },
+    {
+      "key": "WALK_RESUME_FRUIT",
+      "de": "Danach geht’s zu den Beeren",
+      "en": "Next stop · The berry bush"
+    },
+    {
+      "key": "WALK_RESUME_NEST",
+      "de": "Danach geht’s zum Nest",
+      "en": "Next stop · The nest"
+    },
+    {
+      "key": "WALK_RECALL",
+      "de": "Freund anvisieren · Mit C zurückrufen",
+      "en": "Aim at your friend · C to call back"
+    },
+    {
+      "key": "WALK_COOLDOWN",
+      "de": "Folge ihm · Rückruf in {s} s",
+      "en": "Follow along · Call again in {s} s"
+    },
+    {
+      "key": "WALK_RETURN_DISTANCE",
+      "de": "Dein Freund kommt zurück · {m} m",
+      "en": "Your friend is coming back · {m} m"
     },
     {
       "key": "WALK_SEARCH_KEYS",
