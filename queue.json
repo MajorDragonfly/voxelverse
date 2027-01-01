@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 987,
+  "revision": 988,
   "paused": false,
   "intake_since_utc": "2027-01-01T15:09:12.962Z",
   "next_task_number": 8,
@@ -22792,7 +22792,7 @@
       }
     }
   ],
-  "last_reported_revision": 982,
+  "last_reported_revision": 987,
   "completed_recent": [
     {
       "id": "USER-0006",
@@ -22842,12 +22842,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-daily-20270101-ix4ca5nadm",
-    "last_handoff_at": "2027-01-01T15:14:44.790Z",
-    "updated_at": "2027-01-01T15:14:44.790Z",
-    "last_projection_revision": 982,
-    "last_projection_head": "929bd29bfb691a0a72d793133673fa3fc1ae6a40",
-    "last_projection_at": "2026-12-31T15:13:50.174Z",
+    "owner": null,
+    "last_handoff_at": "2027-01-01T15:15:14.911Z",
+    "updated_at": "2027-01-01T15:15:14.911Z",
+    "last_projection_revision": 987,
+    "last_projection_head": "c88ef50a78c8daa22487849ae558492b81145a8e",
+    "last_projection_at": "2027-01-01T15:15:14.911Z",
     "last_intake": {
       "started": "2027-01-01T15:09:12.962Z",
       "received": 2,
@@ -23152,6 +23152,6 @@
       }
     }
   },
-  "updated_at": "2027-01-01T15:14:44.790Z",
+  "updated_at": "2027-01-01T15:15:14.911Z",
   "current_milestone": "M5 · Erstes Stammeslager versorgen"
 }
