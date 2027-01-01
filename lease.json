@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "epoch": 125,
-  "owner": null,
-  "task_id": null,
-  "acquired_at": null,
-  "updated_at": "2026-12-31T15:13:50.174Z",
-  "expires_at": null,
-  "base_tree_sha": "15772849f6b482dd2ca0b0fd59a22c359a1436b7"
+  "epoch": 126,
+  "owner": "codex-daily-20270101-ix4ca5nadm",
+  "task_id": "USER-0007",
+  "acquired_at": "2027-01-01T15:09:52.320Z",
+  "updated_at": "2027-01-01T15:09:52.320Z",
+  "expires_at": "2027-01-01T17:09:52.320Z",
+  "base_tree_sha": "62afd7e273be3eeee0cfe5cde6e6680e22e88880"
 }
