@@ -115,7 +115,10 @@ func _count(row: Dictionary) -> String:
 	var p: Dictionary = row.progress
 	match row.id:
 		"supply": return "%d/180 s" % mini(180, floori(p.get("seconds", 0)))
-		"professions": return "%d/2" % mini(2, int(p.get("completed", 0)))
+		"professions":
+			# One resident can complete several trades without meeting the group goal.
+			var completed := int(p.get("completed", 0))
+			return "%d/2" % mini(2, mini(completed, int(p.get("workers", completed))))
 		"settlements": return "%d/2" % mini(2, int(p.get("ready", 0)))
 		"trade": return "%d/30" % mini(30, int(p.get("delivered", 0)))
 		"industry": return "%d/3" % mini(3, int(p.get("tools", 0)))
@@ -130,7 +133,9 @@ func _inspect(id: String) -> void:
 	var row: Dictionary = _rows[id]
 	var p: Dictionary = row.progress
 	_hint.text = Text.text("EPOCH_HELP_" + id.to_upper())
-	if id == "industry":
+	if id == "professions" and int(p.get("completed", 0)) >= 2 and int(p.get("workers", 2)) < 2:
+		_hint.text = Text.text("TRADE_SECOND_WORKER")
+	elif id == "industry":
 		_hint.text += "  " + Text.format_text("EPOCH_CHAIN", {"ore": int(p.get("ore_spent", 0)), "metal": int(p.get("metal_produced", 0)), "tools": int(p.get("tools", 0))})
 	elif id in ["energy", "institutions"] and not str(p.get("text", "")).is_empty():
 		_hint.text += "  " + str(p.text)

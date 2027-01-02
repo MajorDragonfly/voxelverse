@@ -49,7 +49,9 @@ static func beds(data: Dictionary) -> int:
 ## caller passes the active recipe set so older tool recipes stay intact.
 static func camp_order(data: Dictionary, kind: String, recipes: Dictionary) -> Dictionary:
 	if not data.project.is_empty(): return {}
-	if kind not in KINDS and kind not in ["garden", "well"]: return {}
+	if kind in ["forester", "quarry", "fiberbed"]:
+		if data.economy.stations.has(kind): return {}
+	elif kind not in KINDS and kind not in ["garden", "well"]: return {}
 	if kind in KINDS and data.housing.homes.size() >= MAX_HOMES: return {}
 	if kind == "garden" and int(data.garden) > 0: return {"order": "food", "missing": 0, "target": kind}
 	if kind == "well" and data.economy.stations.has("well"): return {"order": "water", "missing": 0, "target": kind}
@@ -114,9 +116,9 @@ static func tool_project(data: Dictionary) -> Dictionary:
 		"position": data.anchor.duplicate(true), "entrance": data.anchor.duplicate(true),
 		"progress": 0.0, "materials": TOOL_COSTS.duplicate(), "delivered_materials": {"wood": 0, "flint": 0}}
 
-static func growth_blocker(data: Dictionary) -> String:
+static func growth_blocker(data: Dictionary, shared_residents: int = 0) -> String:
 	var count: int = data["members"].size()
-	if count >= MAX_RESIDENTS:
+	if maxi(count, shared_residents) >= MAX_RESIDENTS:
 		return "Dein Stamm zählt sechs Bewohner."
 	if beds(data) <= count:
 		return "Dorfwachstum: Baue zusätzliche Schlafplätze."

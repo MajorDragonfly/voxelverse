@@ -7,6 +7,7 @@ const Layout = preload("res://ui/hud_layout.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
 const Housing = preload("res://world/tribe/village_housing.gd")
+const EconomyProgress = preload("res://core/progression/tribal_economy_progress.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Design = preload("res://ui/design/design_system.gd")
 const Symbols = preload("res://ui/design/game_symbols.gd")
@@ -81,6 +82,12 @@ var _resident_ids: Array = []
 var _feedback: VBoxContainer
 var animal_panel_open: bool = false
 var _jobs: OptionButton
+var _job_assign: Button
+var _job_resume: Button
+var _trade_hint: Label
+var _trade_step: Button
+var _trade_order := ""
+var _trade_pressed := ""
 var _tabs: TabContainer
 var _orders_page: VBoxContainer
 var _build_page: VBoxContainer
@@ -114,8 +121,11 @@ var _release_animal: Button
 var _change_site: Button
 var _camp_plan: VBoxContainer
 var _camp_beds: Label
+var _camp_growth: Label
 var _camp_switch: Button
-var _early_supplies := false
+var _camp_village := ""
+var _camp_bed_goal := 0
+var _show_supplies := false
 var _camp_need: Button
 var _waiting_id := ""
 var _pressed_id := ""
@@ -400,13 +410,26 @@ func _build() -> void:
 	for profession: String in Economy.JOBS:
 		_jobs.add_item(Presentation.job_title(profession))
 	professions.add_child(_jobs)
-	var assign := _local_button("TRIBE_ASSIGN_PROFESSION")
-	professions.add_child(assign)
-	assign.pressed.connect(func() -> void: controller.assign_profession(Economy.JOBS.keys()[_jobs.selected]))
-	var back := _local_button("TRIBE_RESUME_PROFESSION")
-	professions.add_child(back)
-	back.pressed.connect(func() -> void: controller.issue_order("profession"))
-	_work_page.add_child(_local_label("TRIBE_PROFESSION_HINT", 15, Style.MUTED))
+	_job_assign = _local_button("TRIBE_ASSIGN_PROFESSION")
+	professions.add_child(_job_assign)
+	_job_assign.pressed.connect(func() -> void: controller.assign_profession(Economy.JOBS.keys()[_jobs.selected]))
+	_job_resume = _local_button("TRIBE_RESUME_PROFESSION")
+	professions.add_child(_job_resume)
+	_job_resume.pressed.connect(func() -> void: controller.issue_order("profession"))
+	_trade_hint = Style.label("", 15, Style.MUTED)
+	_trade_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_work_page.add_child(_trade_hint)
+	_trade_step = Style.button("")
+	_trade_step.name = "TradeWorkplace"
+	_trade_step.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_trade_step.hide()
+	_trade_step.button_down.connect(func() -> void: _trade_pressed = _trade_order)
+	_trade_step.pressed.connect(_request_trade_step)
+	_work_page.add_child(_trade_step)
+	_jobs.item_selected.connect(func(_index: int) -> void:
+		_refresh_trade(controller.village())
+		_scroll_to_detail(_trade_step if _trade_step.visible else _trade_hint)
+	)
 	_workplaces = preload("res://ui/tribe/workplace_panel.gd").new()
 	_workplaces.controller = controller
 	# A completed station creates a new row even when the display scale did not change.
@@ -611,6 +634,10 @@ func _build_camp_plan() -> void:
 	_camp_switch.size_flags_stretch_ratio = 0.75
 	_camp_switch.pressed.connect(_switch_camp_plan)
 	heading.add_child(_camp_switch)
+	_camp_growth = Style.label("", 16)
+	_camp_growth.name = "CampGrowth"
+	_camp_growth.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_camp_plan.add_child(_camp_growth)
 	var choices := HBoxContainer.new()
 	_camp_plan.add_child(choices)
 	var group := ButtonGroup.new()
@@ -658,8 +685,8 @@ func _switch_camp_plan() -> void:
 	var data: Dictionary = controller.village()
 	_refresh_camp_plan(data)
 	if not _camp_switch.is_visible_in_tree() or _camp_switch.disabled: return
-	_early_supplies = not _early_supplies
-	if _early_supplies:
+	_show_supplies = not _show_supplies
+	if _show_supplies:
 		_camp_supply = "garden" if data.economy.stations.has("well") else "well"
 	_refresh_camp_plan(data)
 	_scroll_to_detail(_camp_switch)
@@ -707,19 +734,116 @@ func _request_camp_step() -> void:
 	_refresh_camp_plan(controller.village())
 	# A delivery can land between mouse-down and release.
 	if _camp_plan.is_visible_in_tree() and not _camp_step.disabled and shown == _camp_order:
-		if shown == "retry_search":
-			controller.resource_areas.retry_source_search()
-			return
-		controller.request_panel_order(shown)
+		_request_plan_order(shown)
+
+func _request_plan_order(order: String) -> void:
+	if order == "retry_search":
+		controller.resource_areas.retry_source_search()
+	else:
+		controller.request_panel_order(order)
+
+func _request_trade_step() -> void:
+	var shown := _trade_order if _trade_pressed.is_empty() else _trade_pressed
+	_trade_pressed = ""
+	_refresh_trade(controller.village())
+	if _trade_step.is_visible_in_tree() and not _trade_step.disabled and shown == _trade_order:
+		_request_plan_order(shown)
+
+func _trade_site(data: Dictionary, job: String) -> String:
+	if job == "provider":
+		if not data.economy.stations.has("well"): return "well"
+		return "garden" if int(data.garden) == 0 else ""
+	return str(Economy.STATIONS.find_key(Economy.JOB_ORDER[job]))
+
+func _refresh_trade(data: Dictionary) -> void:
+	_job_assign.disabled = controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
+	_job_resume.disabled = _job_assign.disabled
+	var job: String = Economy.JOBS.keys()[_jobs.selected] if _jobs.selected >= 0 else ""
+	var progress: Dictionary = {}
+	if int(get_node("/root/GameState").current_phase) == 1 and EconomyProgress.JOBS.has(job):
+		progress = get_node("/root/ProgressionService").get_tribal_economy_progress().professions
+	if progress.is_empty():
+		_trade_order = ""
+		_trade_step.hide()
+		_trade_hint.text = Text.text("TRIBE_PROFESSION_HINT")
+		return
+	var summary := Text.format_text("TRADE_DELIVERIES", {"trade": Presentation.job_title(job),
+		"units": progress.deliveries[job], "count": mini(2, int(progress.completed))})
+	var site := _trade_site(data, job)
+	var step := Housing.camp_order(data, site, Model.order_costs(data)) if not site.is_empty() else {}
+	_trade_step.visible = not step.is_empty()
+	_trade_order = _show_plan_step(_trade_step, data, step) if _trade_step.visible else ""
+	_trade_hint.text = summary + "\n" + _trade_advice(data, job, progress)
+
+func _trade_advice(data: Dictionary, job: String, progress: Dictionary) -> String:
+	if progress.met: return Text.text("TRADE_DONE")
+	if int(progress.completed) >= 2: return Text.text("TRADE_SECOND_WORKER")
+	if int(progress.deliveries[job]) >= 3: return Text.text("TRADE_NEXT")
+	var site := _trade_site(data, job)
+	if not site.is_empty() and not data.economy.stations.has(site):
+		return Text.format_text("TRADE_SITE", {"site": Presentation.order_title(site)})
+	var assigned := false
+	var worker: Dictionary = {}
+	for member: Dictionary in data.members:
+		if member.profession != job: continue
+		assigned = true
+		if member.get("resource_area_id", "") != "" or member.get("resource_source_id", "") != "": continue
+		if member.order != Economy.JOB_ORDER[job] and not (member.order in EconomyProgress.JOBS[job] and member.get("workplace_id", "") != ""): continue
+		worker = member
+		if not member.blocked: break
+	if worker.is_empty(): return Text.text("TRADE_RESUME" if assigned else "TRADE_RENEWABLE")
+	if worker.blocked: return Text.text("TRADE_ROUTE")
+	# gather_kind can set a provider's next leg. A hint must never dispatch it.
+	var resource := Economy.gather_kind(data, worker.duplicate())
+	if resource.is_empty():
+		for kind: String in EconomyProgress.JOBS[job]:
+			if not Economy.at_target(data, worker, kind): return Text.text("TRADE_WAIT")
+	if resource.is_empty() or Economy.at_target(data, worker, resource):
+		return Text.text("TRADE_RETURN" if worker.cargo != "" else "TRADE_STOCK")
+	if resource == "food":
+		if int(data.grown) == 0:
+			var left := Economy.first_harvest_left(data)
+			if left > 0: return Text.format_text("CAMP_FIRST_HARVEST", {"count": left})
+			return Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili((Model.GROW_SECONDS - float(data.growth)) / Model.Field.growth_rate(data))})
+	elif int(data.economy.produced[resource]) == 0:
+		return _first_workplace_yield(data, resource)
+	return Text.text("TRADE_WORKING")
+
+func _first_workplace_yield(data: Dictionary, resource: String) -> String:
+	# A second site has its own clock but both contribute to the same receipt.
+	var remaining := int(data.deposits[resource].remaining)
+	var clock := float(data.economy.clocks[resource]) if remaining < Economy.CAPACITY else -1.0
+	var second := str(Economy.STATIONS.find_key(resource)) + ":2"
+	var extra: Dictionary = data.economy.stations.get(second, {})
+	if not extra.is_empty() and int(extra.remaining) < Economy.CAPACITY:
+		clock = maxf(clock, float(extra.clock))
+	if clock < 0:
+		return Text.format_text("TRADE_CLEAR", {"count": remaining - Economy.CAPACITY + 1, "resource": Presentation.resource_title(resource)})
+	var seconds := ceili(float(Economy.INTERVALS[resource]) - clock)
+	return Text.format_text("TRADE_YIELD", {"seconds": seconds})
+
+func _growth_hint(data: Dictionary) -> String:
+	var reason: String = controller.growth_blocker(data)
+	if not reason.is_empty(): return Presentation.legacy_status(reason)
+	return Text.format_text("TRIBE_GROWTH_READY", {"seconds": ceili(Housing.GROW_SECONDS - float(data.housing.clock))})
 
 func _refresh_camp_plan(data: Dictionary) -> void:
 	_camp_plan.visible = int(get_node("/root/GameState").current_phase) == 1 and data.project.is_empty()
 	if not _camp_plan.visible or _tabs.get_current_tab_control() != _build_page: return
 	var beds := Housing.beds(data)
 	var early := beds < Housing.CAMP_BEDS
-	var building := early and not _early_supplies
-	_camp_switch.visible = early
-	if early:
+	var goal := Housing.CAMP_BEDS if early else Housing.MAX_RESIDENTS
+	# At four beds, offer supplies once. Returning to shelters remains a
+	# player choice until there is room for the entire tribe.
+	if _camp_village != data.id or _camp_bed_goal != goal:
+		_camp_village = data.id
+		_camp_bed_goal = goal
+		_show_supplies = not early
+	_camp_growth.visible = not early
+	if _camp_growth.visible: _camp_growth.text = _growth_hint(data)
+	_camp_switch.visible = beds < Housing.MAX_RESIDENTS
+	var building := _camp_switch.visible and not _show_supplies
+	if _camp_switch.visible:
 		_camp_switch.disabled = get_tree().paused or controller.gathering_pending
 		_camp_switch.text = Text.text("CAMP_TO_SUPPLIES" if building else "CAMP_TO_SHELTERS")
 		var icon := "water" if building else "house"
@@ -735,7 +859,7 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 	var step := Housing.camp_order(data, choice, Model.order_costs(data))
 	var captions := {"tent": Text.text("CAMP_TENT"), "hut": Text.text("CAMP_HUT")}
 	if building:
-		_camp_beds.text = Text.format_text("CAMP_BEDS", {"count": beds, "goal": Housing.CAMP_BEDS})
+		_camp_beds.text = Text.format_text("CAMP_BEDS", {"count": beds, "goal": goal})
 	else:
 		var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
 		if _camp_provision.visible:
@@ -760,7 +884,10 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		button.tooltip_text = Text.text("EPOCH_HELP_SUPPLY") if not building else Presentation.order_title(kind)
 		button.set_pressed_no_signal(kind == choice)
 		button.disabled = get_tree().paused
-	_camp_step.disabled = step.is_empty() or controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
+	_camp_order = _show_plan_step(_camp_step, data, step)
+
+func _show_plan_step(button: Button, data: Dictionary, step: Dictionary) -> String:
+	button.disabled = step.is_empty() or controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 	var order: String = step.get("order", "")
 	var search: Dictionary = {}
 	if order == "flint" and not data.economy.has(Economy.LocalSources.FIELD):
@@ -769,31 +896,32 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		if trips.missing > 0 and trips.orders.is_empty():
 			search = controller.resource_areas.source_search(data)
 			if search.get("failed", false): order = "retry_search"
-	if order != _camp_order:
-		_camp_order = order
-		Symbols.apply(_camp_step, ORDER_SYMBOLS.get(order, "stone"), 18)
+	if order != button.get_meta("plan_order", ""):
+		button.set_meta("plan_order", order)
+		Symbols.apply(button, ORDER_SYMBOLS.get(order, "stone"), 18)
 	if not search.is_empty():
-		_camp_step.text = Text.text("CAMP_FLINT_RETRY") if search.failed else Text.format_text("CAMP_FLINT_SEARCH", search)
-		_camp_step.disabled = not search.failed or controller.gathering_pending or get_tree().paused
-		return
-	_camp_step.text = Text.text("CAMP_SELECT")
-	if step.is_empty() or controller.selected.is_empty(): return
+		button.text = Text.text("CAMP_FLINT_RETRY") if search.failed else Text.format_text("CAMP_FLINT_SEARCH", search)
+		button.disabled = not search.failed or controller.gathering_pending or get_tree().paused
+		return order
+	button.text = Text.text("CAMP_SELECT")
+	if step.is_empty() or controller.selected.is_empty(): return order
 	if order == "flint" and Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint).missing == 0:
-		_camp_step.text = Text.format_text("CAMP_FLINT_TRAVEL", {"count": int(data.stock.flint), "total": Housing.TOOL_COSTS.flint})
-		_camp_step.disabled = true
-		return
-	_camp_step.text = Presentation.order_title(order)
-	if order == "tool" and data.anchor is Array: _camp_step.text = Text.text("TRIBE_ORDER_TOOL_LEGACY")
+		button.text = Text.format_text("CAMP_FLINT_TRAVEL", {"count": int(data.stock.flint), "total": Housing.TOOL_COSTS.flint})
+		button.disabled = true
+		return order
+	button.text = Presentation.order_title(order)
+	if order == "tool" and data.anchor is Array: button.text = Text.text("TRIBE_ORDER_TOOL_LEGACY")
 	if step.missing > 0:
-		_camp_step.text = Text.format_text("CAMP_GATHER", {"order": _camp_step.text, "amount": step.missing, "target": Text.text(Presentation.PROJECTS[step.target])})
+		button.text = Text.format_text("CAMP_GATHER", {"order": button.text, "amount": step.missing, "target": Text.text(Presentation.PROJECTS[step.target])})
 		if order in ["wood", "stone", "fiber"]:
 			var incoming := Housing.camp_incoming(data, order)
 			if incoming >= step.missing:
 				var stored := int(data.stock[order])
-				_camp_step.text = Text.format_text("CAMP_DELIVERY", {"resource": Presentation.resource_title(order), "count": stored, "total": stored + step.missing})
-				_camp_step.disabled = true
+				button.text = Text.format_text("CAMP_DELIVERY", {"resource": Presentation.resource_title(order), "count": stored, "total": stored + step.missing})
+				button.disabled = true
 			elif incoming > 0:
-				_camp_step.text = Text.format_text("CAMP_IN_TRANSIT", {"order": Presentation.order_title(order), "amount": step.missing - incoming, "carried": incoming})
+				button.text = Text.format_text("CAMP_IN_TRANSIT", {"order": Presentation.order_title(order), "amount": step.missing - incoming, "carried": incoming})
+	return order
 
 func _build_resident_detail(parent: VBoxContainer) -> void:
 	_resident_detail = preload("res://ui/tribe/resident_details_panel.gd").new()
@@ -961,7 +1089,7 @@ func refresh() -> void:
 	var stock: Dictionary = data["stock"]
 	_supply.text = Text.text("TRIBE_STORE_HINT")
 	if int(data["garden"]) == 1:
-		_supply.text = Text.format_text("TRIBE_GARDEN_STATUS", {"ready": data["deposits"]["food"]["remaining"], "growth": Text.text("TRIBE_GARDEN_FULL") if int(data["deposits"]["food"]["remaining"]) >= Model.GARDEN_CAPACITY else Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili((Model.GROW_SECONDS - float(data["growth"])) / Model.Field.growth_rate(data))})})
+		_supply.text = Text.format_text("TRIBE_GARDEN_STATUS", {"ready": int(data["deposits"]["food"]["remaining"]), "growth": Text.text("TRIBE_GARDEN_FULL") if int(data["deposits"]["food"]["remaining"]) >= Model.GARDEN_CAPACITY else Text.format_text("TRIBE_GARDEN_NEXT", {"seconds": ceili((Model.GROW_SECONDS - float(data["growth"])) / Model.Field.growth_rate(data))})})
 	_buttons["cultivate"].visible = data.anchor is Dictionary and int(data.garden) == 1
 	if data.has(Model.Field.FIELD):
 		_supply.text += " · " + Text.format_text("FIELD_STATUS", {"cells": Model.Field.completed(data), "percent": roundi(Model.Field.total_work(data) / (Model.Field.CELLS * Model.Field.WORK_SECONDS) * 100.0), "bonus": roundi((Model.Field.growth_rate(data) - 1.0) * 100.0)})
@@ -989,8 +1117,7 @@ func refresh() -> void:
 		else:
 			_goal.text = Text.text("TRIBE_GOAL_SUPPLY")
 	if data["project"].is_empty() and int(data["tools"]) > 0:
-		var reason: String = Housing.growth_blocker(data)
-		_goal.text = Presentation.legacy_status(reason) if not reason.is_empty() else Text.format_text("TRIBE_GROWTH_READY", {"seconds": ceili(Housing.GROW_SECONDS - float(data["housing"]["clock"]))})
+		_goal.text = _growth_hint(data)
 	var identities: Array = data["members"].map(func(member: Dictionary) -> String: return str(member["id"]))
 	# Keep a valid single detail visible while its popup is open.
 	if controller.selected.size() != 1 or controller.selected[0] not in identities:
@@ -1075,6 +1202,7 @@ func refresh() -> void:
 			Focus.MINING: _buttons["ore"].tooltip_text += "\n" + Text.text("EPOCH_HELP_MINING")
 			Focus.POWER: _buttons["smelt"].tooltip_text += "\n" + Text.text("EPOCH_HELP_POWER")
 		_buttons["smelt"].disabled = _buttons["smelt"].disabled or data.economy.stations.get("smelter", {}).is_empty() or not data.economy.industry.batch.is_empty() or int(data.stock.ore) < 12 or int(data.stock.metal) > 42 or controller.selected.size() != 1
+	if _tabs.get_current_tab_control() == _work_page: _refresh_trade(data)
 	_workplaces.refresh(data)
 	_buttons["milk"].visible = not data["economy"]["receipts"].is_empty()
 	# Hidden detail pages do not need to scan/validate the animal registry five

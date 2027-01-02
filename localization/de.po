@@ -2556,6 +2556,48 @@ msgstr "Beruf zuweisen"
 msgid "TRIBE_RESUME_PROFESSION"
 msgstr "Beruf fortsetzen"
 
+msgid "TRADE_DELIVERIES"
+msgstr "{trade} · {units}/3 Lieferungen · {count}/2 Berufe"
+
+msgid "TRADE_SECOND_WORKER"
+msgstr "Bisher hat nur eine Person die Berufe gemeistert. Lass einen zweiten Bewohner in einem dieser Berufe eine Lieferung abschließen."
+
+msgid "TRADE_RENEWABLE"
+msgstr "Weise den Beruf zu. Lieferungen zählen, sobald der Arbeitsplatz Nachschub produziert hat."
+
+msgid "TRADE_NEXT"
+msgstr "Beruf gemeistert. Wähle einen anderen Beruf und weise ihn einem zweiten Bewohner zu."
+
+msgid "TRADE_SITE"
+msgstr "Arbeitsplatz vorbereiten · {site}"
+
+msgid "TRADE_RESUME"
+msgstr "Anderer Auftrag oder Pause. Wähle den Bewohner und dann „Beruf fortsetzen“."
+
+msgid "TRADE_ROUTE"
+msgstr "Weg blockiert. Prüfe den Zugang zum Arbeitsplatz und zum Lager."
+
+msgid "TRADE_STOCK"
+msgstr "Lagerziel erreicht. Nach Verbrauch geht die Arbeit automatisch weiter."
+
+msgid "TRADE_CLEAR"
+msgstr "Noch {count} × {resource} abholen, damit am Arbeitsplatz Nachschub entstehen kann."
+
+msgid "TRADE_YIELD"
+msgstr "Erster Nachschub in {seconds} Spielsekunden. Ab dann zählen neu abgeholte Lieferungen."
+
+msgid "TRADE_WORKING"
+msgstr "Beruf aktiv. Jede neue Lieferung zählt bei der Ankunft im Lager."
+
+msgid "TRADE_RETURN"
+msgstr "Fracht unterwegs. Lieferungen aus erneuerbaren Quellen zählen bei der Ankunft im Lager."
+
+msgid "TRADE_WAIT"
+msgstr "Warte auf Nachschub aus Garten oder Brunnen."
+
+msgid "TRADE_DONE"
+msgstr "Zwei Bewohner haben zusammen zwei Berufe gemeistert."
+
 msgid "TRIBE_PROFESSION_HINT"
 msgstr "Versorger halten Nahrung und Wasser bereit. Baumeister helfen an der laufenden Baustelle. Manuelle Befehle ändern den Beruf nicht."
 

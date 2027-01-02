@@ -119,6 +119,12 @@ func _run() -> void:
 	_expect(housing.camp_order(plan, "garden", recipes).order == "garden" and housing.camp_order(plan, "well", recipes).order == "well", "Garden or well skipped")
 	plan.garden = 1
 	plan.economy.stations.well = {}
+	_expect(housing.camp_order(plan, "forester", recipes).order == "forester" and housing.camp_order(plan, "quarry", recipes).order == "quarry", "Trade plan missed affordable workplaces")
+	_expect(housing.camp_order(plan, "fiberbed", recipes).is_empty(), "Trade plan offered a duplicate fiber bed")
+	plan.stock.wood = 2
+	var work_step: Dictionary = housing.camp_order(plan, "forester", recipes)
+	_expect(work_step.order == "wood" and work_step.missing == 2, "Trade plan skipped missing wood")
+	plan.stock.wood = 4
 	_expect(housing.camp_order(plan, "garden", recipes).order == "food" and housing.camp_order(plan, "well", recipes).order == "water", "Finished supply sites still offered construction")
 	plan.housing.homes = [{"kind": "hut"}, {"kind": "tent"}, {"kind": "tent"}]
 	panel._refresh_camp_plan(plan)
@@ -130,6 +136,39 @@ func _run() -> void:
 	plan.grown = 1
 	panel._refresh_camp_plan(plan)
 	_expect("180" in panel._camp_beds.text, "Camp did not return to measured supply")
+	_expect(panel._camp_switch.visible and panel._camp_growth.visible and "8" in panel._camp_growth.text, "Fourth bed hid the shelter plan or the next resident's reserve")
+	var ready: Dictionary = plan.duplicate(true)
+	ready.stock.food = 8
+	ready.stock.water = 8
+	for resident: Dictionary in ready.members:
+		resident.hunger = 60.0
+		resident.hydration = 60.0
+	ready.housing.clock = 61.2
+	var pending_growth: Dictionary = ready.duplicate(true)
+	panel._refresh_camp_plan(ready)
+	_expect("29" in panel._camp_growth.text and ready == pending_growth, "Growth hint changed the simulation or rounded down")
+	_expect(housing.growth_blocker(ready, 6) == "Dein Stamm zählt sechs Bewohner.", "Displayed local growth despite a full population across settlements")
+	ready.housing.clock = housing.GROW_SECONDS
+	_expect(tribe.growth_blocker(ready) == tribe.GROWTH_ENTRANCE, "Blocked entrance left the timer at zero")
+	tribe._growth_retry = 1.0
+	_expect(tribe.growth_blocker(ready) == tribe.ECONOMY_SAVE_FAILURE, "Failed resident save reported an obstructed entrance")
+	tribe._growth_retry = 0.0
+	# The real button reads the active village. Keep this view-only fixture
+	# synchronous and restore the original homes before simulation resumes.
+	var homes: Array = data.housing.homes
+	data.housing.homes = ready.housing.homes
+	var at_four: Dictionary = data.duplicate(true)
+	panel._camp_switch.pressed.emit()
+	panel._refresh_camp_plan(data)
+	_expect(panel._camp_choices.tent.visible and "4" in panel._camp_beds.text and "6" in panel._camp_beds.text and data == at_four, "Could not return to housing after the fourth bed")
+	data.housing.homes.append({"kind": "tent"})
+	panel._refresh_camp_plan(data)
+	_expect(panel._camp_choices.tent.visible and "5" in panel._camp_beds.text, "Fifth bed reset the chosen plan")
+	data.housing.homes.append({"kind": "tent"})
+	panel._refresh_camp_plan(data)
+	_expect(not panel._camp_switch.visible and panel._camp_choices.well.visible and not panel._camp_choices.hut.visible, "Camp still proposed more beds after six")
+	data.housing.homes = homes
+	panel._refresh_camp_plan(data)
 	plan.members[1].order = "wait"
 	plan.members[1].hydration = 22.0
 	var waiting: Dictionary = plan.duplicate(true)

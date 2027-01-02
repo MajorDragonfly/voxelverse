@@ -2556,6 +2556,48 @@ msgstr "Assign profession"
 msgid "TRIBE_RESUME_PROFESSION"
 msgstr "Resume profession"
 
+msgid "TRADE_DELIVERIES"
+msgstr "{trade} · {units}/3 deliveries · {count}/2 trades"
+
+msgid "TRADE_SECOND_WORKER"
+msgstr "Only one resident has completed these trades. Have a second resident make a delivery in one of them."
+
+msgid "TRADE_RENEWABLE"
+msgstr "Assign the trade. Deliveries count once the workplace has produced fresh supplies."
+
+msgid "TRADE_NEXT"
+msgstr "Trade complete. Choose another trade and assign it to a second resident."
+
+msgid "TRADE_SITE"
+msgstr "Prepare a workplace · {site}"
+
+msgid "TRADE_RESUME"
+msgstr "Different order or paused. Select the resident, then choose “Resume profession”."
+
+msgid "TRADE_ROUTE"
+msgstr "Route blocked. Check the paths to the workplace and storage."
+
+msgid "TRADE_STOCK"
+msgstr "Stock target reached. Work resumes as supplies are used."
+
+msgid "TRADE_CLEAR"
+msgstr "Collect {count} more units of {resource} to make room for fresh supplies."
+
+msgid "TRADE_YIELD"
+msgstr "First refill in {seconds} game seconds. Deliveries picked up from then on count."
+
+msgid "TRADE_WORKING"
+msgstr "Trade active. Each new delivery counts when it reaches storage."
+
+msgid "TRADE_RETURN"
+msgstr "Cargo in transit. Deliveries from renewable sources count when they reach storage."
+
+msgid "TRADE_WAIT"
+msgstr "Waiting for fresh supplies from the garden or well."
+
+msgid "TRADE_DONE"
+msgstr "Your residents have completed two trades together."
+
 msgid "TRIBE_PROFESSION_HINT"
 msgstr "Providers maintain food and water. Builders help at the active construction site. Manual orders do not change professions."
 

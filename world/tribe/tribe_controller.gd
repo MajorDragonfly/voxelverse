@@ -49,6 +49,7 @@ var local_path: Node3D
 var husbandry := HusbandryRuntime.new()
 const SELECTION_HINT := "Wähle Bewohner und erteile gemeinsame oder einzelne Aufträge."
 const ECONOMY_SAVE_FAILURE := "Speichern fehlgeschlagen. Der bisherige Stand bleibt erhalten."
+const GROWTH_ENTRANCE := "Dorfwachstum wartet auf einen freien, erreichbaren Eingang."
 var status: String = ""
 var _state: Node
 var _saves: Node
@@ -438,6 +439,7 @@ func _hide_creature_ui(node: Node) -> void:
 		_hide_creature_ui(child)
 
 func _deactivate() -> void:
+	_growth_retry = 0.0
 	if is_instance_valid(riding): riding.clear_runtime()
 	if is_instance_valid(local_path): local_path.clear_runtime()
 	if not _active:
@@ -1048,10 +1050,11 @@ func _prepare_order(order: String, destination: Vector3, movement_limit: float, 
 		if order == "wait":
 			if member["order"] != "wait":
 				member["paused_order"] = member["order"]
-		elif order == "resume":
-			next = member["paused_order"] if member["paused_order"] != "" else Economy.JOB_ORDER[member["profession"]]
+		elif order == "resume" and member["paused_order"] != "":
+			next = member["paused_order"]
 			member["paused_order"] = ""
-		elif order == "profession":
+		elif order in ["resume", "profession"]:
+			_leave_gathering(data, member)
 			next = Economy.JOB_ORDER[member["profession"]]
 			member["paused_order"] = ""
 		else:
@@ -1198,6 +1201,12 @@ func _physics_process(delta: float) -> void:
 		if not path_worker and order != "cultivate" and not Model.Construction.idle(village(), member) and (order != "wait" or Model.Equipment.bound(village(), str(member.id))) and (neighbor_target.is_finite() or member["cargo"] != "" or order != "move"):
 			var index: int = village()["members"].find(member)
 			target = _construction_workplace(target, index) if construction else _workplace(target, index)
+		# A move or a fixed work order has no formation slot. Its meal stop
+		# must end at a walkable storage sample, even if the exact centre is
+		# between nodes. Keep the saved destination for the trip after the break.
+		if member.stage in ["meal", "drink"] and target.is_equal_approx(anchor()):
+			var access: PackedVector3Array = navigation.route(target, target)
+			if not access.is_empty(): target = access[-1]
 		# Fixed section endpoints and actual storage trips do not use a formation.
 		var arrived: bool = _walk(actor, str(member["id"]), target, delta, minf(float(member["hunger"]), float(member["hydration"])), member, -1.0, 0.40 if path_worker else -1.0, false, neighbor_target.is_finite())
 		member["position"] = Space.encode(self, actor.global_position)
@@ -1391,6 +1400,12 @@ func _drink(member: Dictionary) -> bool:
 	_apply_work_effects(member, effects)
 	return changed
 
+func _leave_gathering(data: Dictionary, member: Dictionary) -> void:
+	# A direct source (e.g. flint) has no area. Release the next pickup,
+	# never the origin of cargo already being carried back to storage.
+	if member.get("resource_area_id", "") != "" or member.get("resource_source_id", "") != "":
+		Economy.Areas.release(data, member)
+
 func assign_profession(profession: String) -> bool:
 	for id: String in selected:
 		if Model.Ride.owns(village(), id):
@@ -1405,7 +1420,7 @@ func assign_profession(profession: String) -> bool:
 	var before: Dictionary = village().duplicate(true)
 	for identity: String in selected:
 		var member: Dictionary = member_record(identity)
-		if member.get("resource_area_id", "") != "": Economy.Areas.release(village(), member)
+		_leave_gathering(village(), member)
 		member["profession"] = profession
 		member["order"] = Economy.JOB_ORDER[profession]
 		member["paused_order"] = ""
@@ -1617,8 +1632,19 @@ func _update_selection() -> void:
 			cargo.multimesh = _carried_loads[kind]
 		if not cargo.visible: cargo.show()
 
+func _shared_residents() -> int:
+	var record := body()
+	return Settlements.resident_count(record) if record.has("settlements") else 0
+
+func growth_blocker(data: Dictionary) -> String:
+	var reason := Housing.growth_blocker(data, _shared_residents())
+	if not reason.is_empty(): return reason
+	if _growth_retry > 0.0: return ECONOMY_SAVE_FAILURE
+	if float(data.housing.clock) >= Housing.GROW_SECONDS: return GROWTH_ENTRANCE
+	return ""
+
 func _grow_residents(delta: float) -> void:
-	if body().has("settlements") and Settlements.resident_count(body()) >= Housing.MAX_RESIDENTS: return
+	if _shared_residents() >= Housing.MAX_RESIDENTS: return
 	_growth_retry = maxf(0.0, _growth_retry - delta)
 	if not Housing.tick(village(), delta) or _growth_retry > 0:
 		return
@@ -1635,7 +1661,7 @@ func _grow_residents(delta: float) -> void:
 			location = candidate
 			break
 	if not location.is_finite():
-		status = "Dorfwachstum wartet auf einen freien, erreichbaren Eingang."
+		status = GROWTH_ENTRANCE
 		return
 	var before: Dictionary = village().duplicate(true)
 	var member: Dictionary = Housing.add_resident(village(), Space.encode(self, location), Settlements.next_resident_id(body()) if body().has("settlements") else "")

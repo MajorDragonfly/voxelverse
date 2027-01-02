@@ -85,6 +85,8 @@ func _run() -> void:
 			if source.remaining == 1 and tribe.resource_areas.reachable(tribe.village().members[0], source): flint_sources.append(source.id)
 		_expect(flint_sources.size() >= 2, "Actual public village lacks two reachable finite flint objects.")
 		if flint_sources.size() < 2: await _done(); return
+		_check_source_release(tribe, flint_sources[0])
+		if not failures.is_empty(): await _done(); return
 		for identity: String in flint_sources.slice(0, 2):
 			_expect(tribe.resource_areas.source_workers(identity, 1), "Cannot assign actual finite tool flint gathering.")
 		await _work_until(tribe, func() -> bool: return int(tribe.village().stock.flint) == 2, 45000)
@@ -177,6 +179,21 @@ func _run() -> void:
 	# The source is retained but paused; only the certified far owner may write.
 	await _checkpoint_restart(tribe, "far_cargo")
 	await _done()
+
+func _check_source_release(tribe: Node, source: String) -> void:
+	# Issue all commands before the next simulation tick: the untouched unit
+	# must remain claimable for the actual tool trip below.
+	_expect(tribe.resource_areas.source_workers(source, 1), "Could not assign a finite source.")
+	var worker: Dictionary = tribe.village().members[0]
+	tribe.select_member(worker.id)
+	_expect(worker.get("resource_source_id") == source, "Expected the first free worker on flint.")
+	_expect(tribe.issue_order("wait") and tribe.issue_order("resume") and worker.get("resource_source_id") == source, "Resuming a paused pickup lost its source.")
+	_expect(tribe.assign_profession("forester") and worker.order == "wood" and worker.get("resource_source_id", "") == "", "A previous pickup prevented a new profession.")
+	_expect(tribe.issue_order("flint") and worker.get("resource_source_id", "") != "", "Manual order could not interrupt profession.")
+	_expect(tribe.issue_order("profession") and worker.order == "wood" and worker.get("resource_source_id", "") == "", "Resuming a profession retained a finite source.")
+	_expect(int(Model.Economy.LocalSources.get_source(tribe.village(), source).remaining) == 1 and int(tribe.village().stock.flint) == 0, "Switching orders spent or credited flint.")
+	_expect(tribe.assign_profession("none"), "Could not clear profession after gathering.")
+	tribe.select_all()
 
 func _work_until(tribe: Node, predicate: Callable, milliseconds: int) -> void:
 	# Physics progress is measured in campaign time. Software rendering may run

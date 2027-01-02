@@ -65,10 +65,12 @@ static func tick(record: Dictionary, village: Dictionary, delta: float) -> bool:
 static func progress(record: Dictionary, village: Dictionary) -> Dictionary:
 	var ready_jobs: int = 0
 	var workers: Dictionary = {}
+	var deliveries: Dictionary = {}
 	var job_details: PackedStringArray = []
 	for profession: String in JOBS:
 		var job: Dictionary = record.get("jobs", {}).get(profession, {})
 		var units: int = int(job.get("units", 0))
+		deliveries[profession] = units
 		job_details.append("%s %d/3" % [Economy.JOBS[profession], units])
 		if units >= 3:
 			ready_jobs += 1
@@ -81,7 +83,8 @@ static func progress(record: Dictionary, village: Dictionary) -> Dictionary:
 	var water: int = int(village.get("stock", {}).get("water", 0))
 	return {"supply": {"met": supported(village) and _healthy(village) and seconds >= SUPPLY_SECONDS and fed == count and drunk == count and food >= 12 and water >= 6,
 		"seconds": seconds, "fed": fed, "drunk": drunk, "count": count, "food": food, "water": water, "text": "%d/180 Spielsekunden · gegessen %d/%d · getrunken %d/%d · Nahrung %d/12 · Wasser %d/6" % [mini(180, floori(seconds + 0.001)), fed, count, drunk, count, food, water]},
-		"professions": {"met": ready_jobs >= 2 and workers.size() >= 2, "completed": ready_jobs, "text": ", ".join(job_details)}}
+		"professions": {"met": ready_jobs >= 2 and workers.size() >= 2, "completed": ready_jobs,
+			"workers": workers.size(), "deliveries": deliveries, "text": ", ".join(job_details)}}
 
 static func _food(village: Dictionary) -> int:
 	return int(village["stock"].get("food", 0)) + int(village["stock"].get("milk", 0)) + int(village["stock"].get("eggs", 0))
