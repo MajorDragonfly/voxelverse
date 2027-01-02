@@ -4,6 +4,8 @@ extends VBoxContainer
 const Economy = preload("res://world/tribe/village_economy.gd")
 const Housing = preload("res://world/tribe/village_housing.gd")
 const Industry = preload("res://world/tribe/modern_industry.gd")
+const Sites = preload("res://world/tribe/settlement_collection.gd")
+const Freight = Sites.SiteTransport
 const Energy = preload("res://world/tribe/modern_energy.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Style = preload("res://ui/progression_style.gd")
@@ -21,6 +23,9 @@ var _pressed := {}
 var reserve: Button
 var _reserve_offer := {}
 var _reserve_pressed := {}
+var partner: Button
+var _link := {}
+var _link_pressed := {}
 
 func _ready() -> void:
 	status = Style.label("", 16, Style.SOCIAL)
@@ -42,6 +47,13 @@ func _ready() -> void:
 	reserve.button_down.connect(func() -> void: _reserve_pressed = _reserve_offer)
 	reserve.pressed.connect(_request_reserve)
 	add_child(reserve)
+	partner = Style.button("")
+	partner.name = "FoundryPartner"
+	partner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	partner.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	partner.button_down.connect(func() -> void: _link_pressed = _link)
+	partner.pressed.connect(_request_link)
+	add_child(partner)
 	hide()
 
 static func next_step(data: Dictionary, phase: int) -> Dictionary:
@@ -74,6 +86,7 @@ static func _price(data: Dictionary, kind: String) -> String:
 func refresh(data: Dictionary) -> void:
 	offer = {}
 	_reserve_offer = {}
+	_link = {}
 	var state := get_node("/root/GameState")
 	var step := next_step(data, int(state.current_phase))
 	visible = not step.is_empty()
@@ -83,6 +96,63 @@ func refresh(data: Dictionary) -> void:
 	var focus: String = state.industrial_focus()
 	_show_order(data, step)
 	_show_rates(data, step, focus)
+	if step.target == "mine" and not focus.is_empty():
+		_show_link(data, state.campaign.data)
+	partner.visible = not _link.is_empty()
+
+## An alternative to the local mine. Construction and transport remain
+## ordinary orders. Switching management never sends a shipment by itself.
+static func partner_step(data: Dictionary, source: Dictionary) -> Dictionary:
+	if not Freight.shared_mine(source, data) or not data.project.is_empty() or Industry.active(data): return {}
+	if int(data.tools) == 0 or int(data.stock.ore) >= Industry.INPUT_ORE: return {}
+	if Industry.site(data).is_empty(): return _building(data, Industry.BUILD_KIND)
+	var metal := Freight.return_metal(data)
+	return {"order": "metal" if metal > 0 else "ore", "remaining": metal}
+
+func _show_link(data: Dictionary, campaign: Dictionary) -> void:
+	var body: Dictionary = controller.body()
+	if not body.has("settlements") or "ore" not in Freight.kinds(body, campaign): return
+	for id: String in Sites.ids(body):
+		if id == data.id: continue
+		var plan := partner_step(data, Sites.village(body, id))
+		if plan.is_empty(): continue
+		var values := {"site": Text.text("SETTLEMENT_HOME" if id == Sites.origin_id(body) else "SETTLEMENT_OUTPOST")}
+		var order: String = plan.order
+		if plan.get("build", false):
+			order = present_order.call(partner, data, plan)
+			values["action"] = partner.text
+			values["wood"] = Economy.COSTS.smelter.wood
+			values["stone"] = Economy.COSTS.smelter.stone
+			partner.text = Text.format_text("M8_LINK_BUILD", values)
+		else:
+			var moving := Freight.active(body)
+			partner.disabled = moving or controller.gathering_pending or get_tree().paused
+			values["have"] = int(data.stock.ore)
+			values["total"] = Industry.INPUT_ORE
+			values["left"] = plan.remaining
+			var key := "M8_LINK_BACK" if order == "metal" else "M8_LINK_SOURCE"
+			partner.text = Text.format_text("M8_LINK_SHIPPING" if moving else key, values)
+			partner.icon = Icons.icon(order, 18)
+			partner.set_meta("plan_order", "")
+		partner.disabled = partner.disabled or controller.settlements.busy
+		partner.tooltip_text = Text.text("M8_LINK_ABOUT")
+		_link = {"site": data.id, "source": id, "order": order, "build": plan.get("build", false),
+			"residents": controller.selected.duplicate()}
+		return
+
+func _request_link() -> void:
+	var shown := _link_pressed
+	_link_pressed = {}
+	if shown.is_empty() or not partner.is_visible_in_tree() or not controller.is_active(): return
+	refresh(controller.village())
+	if shown != _link or partner.disabled: return
+	if shown.build:
+		controller.request_panel_order(shown.order)
+	elif shown.order == "metal":
+		controller.panel.open_regional_place(false, shown.source, "metal")
+	elif await controller.settlements.select(shown.source):
+		if controller.is_active() and controller.village().id == shown.source:
+			controller.panel.open_regional_place(false, shown.site, "ore")
 
 func _show_order(data: Dictionary, step: Dictionary) -> void:
 	var order: String = present_order.call(action, data, step)

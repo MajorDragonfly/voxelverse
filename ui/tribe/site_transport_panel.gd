@@ -134,6 +134,12 @@ func _show_offer(target_key: String) -> void:
 	_supply.icon = Icons.icon(_offer.kind, 20)
 	var values := {"site": Text.text(target_key),
 		"kind": Text.text("TRIBE_RESOURCE_" + str(_offer.kind).to_upper()), "count": _offer.amount}
+	if _offer.has("remaining"):
+		values["left"] = _offer.remaining
+		var key := "M8_LINK_ORE" if _offer.kind == "ore" else "M8_LINK_RETURN"
+		if _offer.amount == 0: key = "M8_LINK_FULL" if _offer.full else "M8_LINK_EMPTY"
+		_supply.text = Text.format_text(key, values)
+		return
 	if not _offer.has("projects"):
 		_supply.text = Text.format_text("SITE_FREIGHT_SUPPLY", values)
 		return

@@ -24,6 +24,9 @@ const SHAPES := {
 	"space": '<path d="M24 4c9 7 12 17 9 28H15C12 21 15 11 24 4z" fill="none"/><path d="m15 22-8 10v9l9-8m17-11 8 10v9l-9-8M20 36l4 9 4-9" fill="none"/><circle cx="24" cy="19" r="4" fill="none"/>',
 	"wood": '<path d="m11 10 30 9v18l-30-9z" fill="none"/><ellipse cx="11" cy="19" rx="7" ry="9" fill="none"/><ellipse cx="11" cy="19" rx="3" ry="5" fill="none"/><path d="m21 17 14 4m-14 5 14 4" fill="none"/>',
 	"stone": '<path d="m4 32 7-18 17-7 15 15-6 18-24 3z" fill="none"/><path d="m11 14 12 13 20-5M23 27l-10 16m10-16 14 13" fill="none"/>',
+	"flint": '<path d="m6 37 5-15L36 4l4 15-9 16-14 8zM36 4 21 24l-4 19M11 22l10 2 10 11" fill="none"/>',
+	"ore": '<path d="m5 38 3-17 11-5 5 5 10-10 9 10-1 16-11 5-17-1z" fill="none"/><path d="m12 30 5-6 5 5-4 6zm13 3 6-7 5 3-5 7zM14 4l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>',
+	"metal": '<path d="m3 32 5-14L30 8l11 6 4 13-22 12zM8 18l14 6 19-10M22 24l1 15" fill="none"/><path d="m26 17 7-3" fill="none"/>',
 	"food": '<path d="M24 43V19C9 19 5 12 5 5c12 0 19 5 19 14 0-9 7-14 19-14 0 7-4 14-19 14" fill="none"/><path d="M24 33c-12 0-17-6-17-13 11 0 17 5 17 13 0-8 6-13 17-13 0 7-5 13-17 13" fill="none"/>',
 	"water": '<path d="M24 4C20 13 9 21 9 30a15 15 0 0 0 30 0c0-9-11-17-15-26z" fill="none"/><path d="M15 30c0 6 3 8 7 9" fill="none"/>',
 	"health": '<path d="M24 41 7 25C-2 11 14 2 24 15 34 2 50 11 41 25z" fill="none"/><path d="M9 24h10l4-8 5 15 4-7h8" fill="none"/>',
@@ -92,7 +95,7 @@ const ALIASES := {
 	"continue": "play", "create": "new_game", "new": "new_game", "world": "globe",
 	"forward": "right", "development": "book", "thirst": "water", "attack": "aggression",
 	"defense": "shield", "diet_plant": "food", "diet_meat": "meat", "nest_group": "nest",
-	"population": "workers", "equipment": "tools", "flint": "stone", "ore": "stone", "residents": "workers",
+	"population": "workers", "equipment": "tools", "residents": "workers",
 	"favorite": "star", "next": "right", "building": "house", "resume": "play",
 	"eggs": "egg", "tool": "tools",
 }

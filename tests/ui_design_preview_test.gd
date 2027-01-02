@@ -31,10 +31,18 @@ func _run() -> void:
 	_expect(icon.get_width() <= 32 and icon.get_height() <= 32, "Raw search icon expands input fields")
 	_expect(Symbols.texture("search") == icon, "Repeated icon allocates another texture")
 	var known := {}
-	for id: String in ["wood", "stone", "food", "water", "book", "map", "creature", "tribe", "settings", "tools"]:
+	for id: String in ["wood", "stone", "flint", "ore", "metal", "food", "water", "book", "map", "creature", "tribe", "settings", "tools"]:
 		var value: Texture2D = Symbols.texture(id)
+		_expect(value != null and value != Symbols.texture("warning"), "Action shows a warning instead of " + id)
 		_expect(not known.has(value), "Unrelated gameplay meanings share an unknown fallback: " + id)
 		known[value] = true
+	var order_icons: Dictionary = preload("res://ui/tribe/tribe_panel.gd").ORDER_SYMBOLS
+	var action := Button.new()
+	for order: String in order_icons:
+		Symbols.apply(action, order_icons[order], 18)
+		_expect(action.icon != null and action.icon != Symbols.texture("warning", Design.ACCENT, 36),
+			"Village action has no symbol: " + order)
+	action.free()
 	var source: Dictionary = Blueprint.create_default()
 	var before: String = JSON.stringify(source)
 	var preview := Preview.new()
