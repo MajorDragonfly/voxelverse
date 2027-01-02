@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 992,
+  "revision": 993,
   "paused": false,
   "intake_since_utc": "2027-01-02T15:08:32.227Z",
   "next_task_number": 8,
@@ -40,7 +40,7 @@
       "pr": 401,
       "checkpoint": "#388 in main 6504b7b verifiziert. #401 auf derselben Basis; der grafische Windlied-Test läuft erstmals im vollständigen Projekt.",
       "blocker": null,
-      "updated_at": "2027-01-02T15:11:45.787Z",
+      "updated_at": "2027-01-02T15:12:22.650Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -4453,6 +4453,13 @@
       "merge_sha": "72da6a4a20eea5b1bf976ecad153b72ebca73394",
       "current_official_runs": [
         {
+          "name": "Environment render validation",
+          "id": 53315581473,
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581473"
+        },
+        {
           "name": "Desktop export validation",
           "id": 53315581533,
           "status": "queued",
@@ -4469,16 +4476,9 @@
         {
           "name": "Project dashboard",
           "id": 53315581470,
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581470"
-        },
-        {
-          "name": "Environment render validation",
-          "id": 53315581473,
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581473"
         }
       ],
       "ci_failure_history": [
@@ -4576,7 +4576,7 @@
           "status": "resolved in 3627e22"
         }
       ],
-      "next_playable_step": "M5 #388: Mit den drei Gründern Brunnen und Garten vor der vierten Unterkunft bauen. Nach erster Ernte und erfolgreicher Versorgung speichern, Prozess neu starten und mit denselben Gründern und laufenden Aufträgen weiterspielen.",
+      "next_playable_step": "M4 #401: Nach echtem Nestchor erst gegen ein Hindernis, dann auf freier Kugelroute sprinten. Nach der Windlied-Etappe M6 #389: Zuzug auf sechs Bewohner, Faserbeet und Forstplatz mit zwei Berufen.",
       "next_stage_preview": {
         "id": "CREATURE-TRUST-LOCALIZATION",
         "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -16777,6 +16777,33 @@
           "test": "herd_route_save_test",
           "message": "Expected both a wandering herd and a fixed nest",
           "next": "Vorgängerkorrektur in main über #382. Herdentest auf dem kombinierten Stand mit #384 bestanden. Erneut beim Aktualisieren des PR prüfen."
+        },
+        "integration_preflight": {
+          "checked_at": "2027-01-02T15:12:22.650Z",
+          "head_sha": "783c32b1781a6bc757b04f24c76f265aedf372c9",
+          "main_sha": "6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
+          "depends_on": [
+            388
+          ],
+          "paths": [
+            "core/progression/tribal_economy_progress.gd",
+            "localization/catalog.json",
+            "localization/de.po",
+            "localization/en.po",
+            "tests/int30_village_resume_probe.gd",
+            "tests/tribal_age_supply_test.gd",
+            "tests/tribal_building_preview_world_test.gd",
+            "tests/tribal_economy_progress_test.gd",
+            "tests/tribe_localization_test.gd",
+            "ui/epoch_research.gd",
+            "ui/tribe/tribe_panel.gd",
+            "world/tribe/tribe_controller.gd",
+            "world/tribe/village_housing.gd"
+          ],
+          "source_overlap_with_main": [],
+          "source_overlap_with_wind": [],
+          "next": "Nach #401 unveränderte Quellblobs am dann aktuellen main verifizieren, #389 umbasieren, Fach- und Pflichtprüfungen übernehmen. #389 nicht verändert oder erneut gestartet.",
+          "testcase": "Nach der ersten Versorgung Unterkünfte bis sechs Bewohner ausbauen; Faserbeet und Forstplatz mit zwei verschiedenen Bewohnern. Essenspause im Lieferauftrag, Weiterlaufen, Ankunft und Wiederaufnahme nach Neustart."
         }
       },
       "taming_cost": {
@@ -22792,6 +22819,13 @@
         "merge_candidate": "503ef35f588a1d6dc550aa7d11502c331c9d5663",
         "official_gates": [
           {
+            "name": "Environment render validation",
+            "id": 53315581473,
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581473"
+          },
+          {
             "name": "Desktop export validation",
             "id": 53315581533,
             "status": "queued",
@@ -22808,16 +22842,9 @@
           {
             "name": "Project dashboard",
             "id": 53315581470,
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581470"
-          },
-          {
-            "name": "Environment render validation",
-            "id": 53315581473,
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581473"
           }
         ]
       }
@@ -22874,8 +22901,8 @@
     "state": "waiting_ci",
     "resume_on_new_request": true,
     "owner": "codex-daily-20270102-g0prqkoho6",
-    "last_handoff_at": "2027-01-01T15:15:14.911Z",
-    "updated_at": "2027-01-02T15:11:45.787Z",
+    "last_handoff_at": "2027-01-02T15:12:22.650Z",
+    "updated_at": "2027-01-02T15:12:22.650Z",
     "last_projection_revision": 987,
     "last_projection_head": "c88ef50a78c8daa22487849ae558492b81145a8e",
     "last_projection_at": "2027-01-01T15:15:14.911Z",
@@ -22887,7 +22914,7 @@
       "completed_at": "2027-01-02T15:09:12.080Z"
     },
     "handoff": {
-      "at": "2027-01-02T15:11:45.787Z",
+      "at": "2027-01-02T15:12:22.650Z",
       "task_id": "USER-0007",
       "status": "waiting_ci",
       "stage": "M4-WIND-SPRINT-CONTACT",
@@ -22902,17 +22929,13 @@
       "tree_sha": "93839b9c5d136214a3b5cd06f2c8d5152b055f11",
       "stage_status": "waiting_ci",
       "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581473",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581533",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581472",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581470",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/53315581473",
         "https://github.com/MajorDragonfly/voxelverse/pull/401",
-        "https://github.com/MajorDragonfly/voxelverse/commit/2429100ba901ce5b323295719c2008b60d78be11",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861696",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861873",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861849",
-        "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861681",
-        "https://github.com/MajorDragonfly/voxelverse/commit/1e6ef19ff908991fb7b8b410dc906e7cc54146aa"
+        "https://github.com/MajorDragonfly/voxelverse/pull/388",
+        "https://github.com/MajorDragonfly/voxelverse/pull/389"
       ],
       "daylight": {
         "pr": 380,
@@ -23179,15 +23202,14 @@
         "next": "Exakten Zweig sichern. Verbund, Windows und OpenGL abschließen. Nach #400 per PR übernehmen."
       },
       "independent": {
-        "packet": "M4-WIND-SPRINT-CONTACT",
-        "branch": "agent/m4-wind-sprint-contact-20261230",
-        "basis_sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
-        "head_sha": "1e6ef19ff908991fb7b8b410dc906e7cc54146aa",
-        "tree_sha": "df38aba65a684c3236e38bba8627fc34911bbc19",
-        "test": "Kugelprobe mit echten Eingaben vorbereitet; isolierter Syntaxcheck bestanden, grafischer Lauf offen."
+        "packet": "M6-GROWING-VILLAGE",
+        "pr": 389,
+        "basis_sha": "6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
+        "head_sha": "783c32b1781a6bc757b04f24c76f265aedf372c9",
+        "check": "13 Dateien geprüft, keine Überlappung; #389 stabil gelassen, keine zweite CI gestartet."
       }
     }
   },
-  "updated_at": "2027-01-02T15:11:45.787Z",
+  "updated_at": "2027-01-02T15:12:22.650Z",
   "current_milestone": "M4 · Windlied und Sprint am Nest"
 }
