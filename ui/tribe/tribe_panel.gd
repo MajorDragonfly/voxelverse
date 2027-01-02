@@ -114,6 +114,8 @@ var _release_animal: Button
 var _change_site: Button
 var _camp_plan: VBoxContainer
 var _camp_beds: Label
+var _camp_switch: Button
+var _early_supplies := false
 var _camp_need: Button
 var _waiting_id := ""
 var _pressed_id := ""
@@ -596,9 +598,19 @@ func _build_camp_plan() -> void:
 	_camp_plan = VBoxContainer.new()
 	_camp_plan.name = "CampPlan"
 	_build_page.add_child(_camp_plan)
+	var heading := HBoxContainer.new()
+	_camp_plan.add_child(heading)
 	_camp_beds = Style.label("", 16, Layout.MINT)
+	_camp_beds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_camp_beds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_camp_plan.add_child(_camp_beds)
+	heading.add_child(_camp_beds)
+	_camp_switch = Style.button("")
+	_camp_switch.name = "CampSwitch"
+	_camp_switch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_camp_switch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_camp_switch.size_flags_stretch_ratio = 0.75
+	_camp_switch.pressed.connect(_switch_camp_plan)
+	heading.add_child(_camp_switch)
 	var choices := HBoxContainer.new()
 	_camp_plan.add_child(choices)
 	var group := ButtonGroup.new()
@@ -641,6 +653,16 @@ func _build_camp_plan() -> void:
 	_camp_need.button_down.connect(func() -> void: _pressed_id = _waiting_id)
 	_camp_need.pressed.connect(_select_waiting)
 	_camp_plan.add_child(_camp_need)
+
+func _switch_camp_plan() -> void:
+	var data: Dictionary = controller.village()
+	_refresh_camp_plan(data)
+	if not _camp_switch.is_visible_in_tree() or _camp_switch.disabled: return
+	_early_supplies = not _early_supplies
+	if _early_supplies:
+		_camp_supply = "garden" if data.economy.stations.has("well") else "well"
+	_refresh_camp_plan(data)
+	_scroll_to_detail(_camp_switch)
 
 func _select_waiting() -> void:
 	var shown := _pressed_id
@@ -685,13 +707,25 @@ func _request_camp_step() -> void:
 	_refresh_camp_plan(controller.village())
 	# A delivery can land between mouse-down and release.
 	if _camp_plan.is_visible_in_tree() and not _camp_step.disabled and shown == _camp_order:
+		if shown == "retry_search":
+			controller.resource_areas.retry_source_search()
+			return
 		controller.request_panel_order(shown)
 
 func _refresh_camp_plan(data: Dictionary) -> void:
 	_camp_plan.visible = int(get_node("/root/GameState").current_phase) == 1 and data.project.is_empty()
 	if not _camp_plan.visible or _tabs.get_current_tab_control() != _build_page: return
 	var beds := Housing.beds(data)
-	var building := beds < Housing.CAMP_BEDS
+	var early := beds < Housing.CAMP_BEDS
+	var building := early and not _early_supplies
+	_camp_switch.visible = early
+	if early:
+		_camp_switch.disabled = get_tree().paused or controller.gathering_pending
+		_camp_switch.text = Text.text("CAMP_TO_SUPPLIES" if building else "CAMP_TO_SHELTERS")
+		var icon := "water" if building else "house"
+		if _camp_switch.get_meta("plan", "") != icon:
+			_camp_switch.set_meta("plan", icon)
+			Symbols.apply(_camp_switch, icon, 18)
 	_camp_provision.visible = not building and int(data.garden) > 0 and data.economy.stations.has("well")
 	_camp_provision.disabled = controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 	_camp_provision.text = Presentation.order_title("provision")
@@ -704,7 +738,10 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		_camp_beds.text = Text.format_text("CAMP_BEDS", {"count": beds, "goal": Housing.CAMP_BEDS})
 	else:
 		var supply: Dictionary = get_node("/root/ProgressionService").get_tribal_economy_progress().supply
-		_camp_beds.text = Text.format_text("CAMP_SUPPLY", {"time": floori(supply.seconds), "fed": supply.fed, "drunk": supply.drunk, "count": supply.count})
+		if _camp_provision.visible:
+			_camp_beds.text = Text.format_text("CAMP_SUPPLY", {"time": floori(supply.seconds), "fed": supply.fed, "drunk": supply.drunk, "count": supply.count})
+		else:
+			_camp_beds.text = Text.format_text("CAMP_STOCK", supply)
 		if _camp_provision.visible and int(data.grown) == 0:
 			var left := Economy.first_harvest_left(data)
 			if left > 0:
@@ -725,19 +762,38 @@ func _refresh_camp_plan(data: Dictionary) -> void:
 		button.disabled = get_tree().paused
 	_camp_step.disabled = step.is_empty() or controller.gathering_pending or controller.selected.is_empty() or get_tree().paused
 	var order: String = step.get("order", "")
+	var search: Dictionary = {}
+	if order == "flint" and not data.economy.has(Economy.LocalSources.FIELD):
+		# A paused carrier can still finish bringing imported flint home.
+		var trips := Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint, controller.selected)
+		if trips.missing > 0 and trips.orders.is_empty():
+			search = controller.resource_areas.source_search(data)
+			if search.get("failed", false): order = "retry_search"
 	if order != _camp_order:
 		_camp_order = order
 		Symbols.apply(_camp_step, ORDER_SYMBOLS.get(order, "stone"), 18)
+	if not search.is_empty():
+		_camp_step.text = Text.text("CAMP_FLINT_RETRY") if search.failed else Text.format_text("CAMP_FLINT_SEARCH", search)
+		_camp_step.disabled = not search.failed or controller.gathering_pending or get_tree().paused
+		return
 	_camp_step.text = Text.text("CAMP_SELECT")
 	if step.is_empty() or controller.selected.is_empty(): return
 	if order == "flint" and Economy.Areas.flint_trips(data, Housing.TOOL_COSTS.flint).missing == 0:
-		_camp_step.text = Text.format_text("CAMP_FLINT_TRAVEL", {"count": data.stock.flint, "total": Housing.TOOL_COSTS.flint})
+		_camp_step.text = Text.format_text("CAMP_FLINT_TRAVEL", {"count": int(data.stock.flint), "total": Housing.TOOL_COSTS.flint})
 		_camp_step.disabled = true
 		return
 	_camp_step.text = Presentation.order_title(order)
 	if order == "tool" and data.anchor is Array: _camp_step.text = Text.text("TRIBE_ORDER_TOOL_LEGACY")
 	if step.missing > 0:
 		_camp_step.text = Text.format_text("CAMP_GATHER", {"order": _camp_step.text, "amount": step.missing, "target": Text.text(Presentation.PROJECTS[step.target])})
+		if order in ["wood", "stone", "fiber"]:
+			var incoming := Housing.camp_incoming(data, order)
+			if incoming >= step.missing:
+				var stored := int(data.stock[order])
+				_camp_step.text = Text.format_text("CAMP_DELIVERY", {"resource": Presentation.resource_title(order), "count": stored, "total": stored + step.missing})
+				_camp_step.disabled = true
+			elif incoming > 0:
+				_camp_step.text = Text.format_text("CAMP_IN_TRANSIT", {"order": Presentation.order_title(order), "amount": step.missing - incoming, "carried": incoming})
 
 func _build_resident_detail(parent: VBoxContainer) -> void:
 	_resident_detail = preload("res://ui/tribe/resident_details_panel.gd").new()
