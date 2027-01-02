@@ -105,6 +105,9 @@ func _run() -> void:
 	if not controls_open:
 		await _done()
 		return
+	var initial_cost: int = d2.food_needed(animal_id)
+	_expect(initial_cost > 0 and d2.controls.rations.visible and str(initial_cost) in d2.controls.rations.text, "Animal panel did not quote the selected species")
+	_expect(d2.note_for("unrelated_animal").is_empty(), "An unrelated animal inherited the failed food offer")
 	await _click(d2.controls.buttons["offer"])
 	_expect(d2.controller.last_result["ok"], "Cannot offer D1 animal food through HUD: " + d2.status)
 	if not d2.controller.last_result["ok"]:
@@ -117,6 +120,7 @@ func _run() -> void:
 		var pending: Dictionary = d2.controller.record(animal_id).get("pending", {})
 		return not pending.is_empty() and float(pending.elapsed) > 0.0, 25)
 	var adopted: Dictionary = d2.controller.record(animal_id)
+	_expect(d2.food_needed(animal_id) == initial_cost, "An unpaid offer reduced the displayed cost")
 	_expect(d2.animals.has(animal_id) and adopted.has("pending") and not adopted.pending.is_empty(), "Animal not transferred during offering")
 	if not adopted.has("pending") or adopted.pending.is_empty():
 		print({"record": d2.controller.record(animal_id), "context": d2.context(animal_id, members_before[0]), "last": d2.controller.last_result})
@@ -141,12 +145,14 @@ func _run() -> void:
 	await _until(func(): return d2.controller.record(animal_id)["pending"].is_empty(), 150)
 	var gain: float = TamingPolicy.evaluate(d2.resolve_suitability(source_identity["species_id"]), "plant")["trust_gain"]
 	var meals: int = ceili(100.0 / gain)
+	_expect(initial_cost == meals and d2.food_needed(animal_id) == meals - 1, "Restored cost did not match actual paid trust")
 	_expect(tribe.village()["stock"]["food"] == 11 and is_equal_approx(d2.controller.record(animal_id)["trust"], gain), "First meal did not consume exactly one shared unit or apply D1 trainability")
 	for i in range(meals - 1):
 		tribe.select_member(members_before[0])
 		_expect(d2.offer(animal_id)["ok"], "Additional offer rejected: " + d2.status)
 		await _until(func(): return d2.controller.record(animal_id)["pending"].is_empty(), 150)
 	_expect(d2.controller.record(animal_id)["status"] == "tamed" and tribe.village()["stock"]["food"] == 12 - meals, "Campaign did not tame at exact cost")
+	_expect(d2.food_needed(animal_id) == -1, "Owned animal still quoted a taming cost")
 	_expect(animal_id in tribe.husbandry.candidates(), "D3 cannot read the actually tamed D1 milktier")
 	var live_source: Dictionary = tribe.husbandry.source.read(tribe.village(), state.campaign.data["id"], animal_id)
 	_expect(live_source.get("error") == "" and live_source.get("actor") == d2.animals[animal_id], "D3 resolved a different individual or unavailable source")

@@ -6,6 +6,8 @@ var heard: Array[Dictionary] = []
 var reports: Array[String] = []
 
 func _run() -> void:
+	var locale: Node = root.get_node("LocaleManager")
+	locale._apply("de")
 	var args := OS.get_cmdline_user_args()
 	if "--capture" in args:
 		captures = args[args.find("--capture") + 1]
@@ -54,6 +56,11 @@ func _run() -> void:
 	_expect(feedback.message.contains("gewählte Futter") and heard == [{"action": &"feed", "ok": false}], "Actual wrong-food rejection lost message/sound")
 	var failed: Dictionary = d2.last_result.duplicate()
 	var count: int = reports.size()
+	locale._apply("en")
+	_expect(feedback.describe(id, "wrong_food").contains("selected food"), "Rejection was not localized")
+	_expect(feedback.describe(id, "interrupted:out_of_range").contains("No food was used"), "Interruption was not localized")
+	locale._apply("de")
+	_expect(reports.size() == count and heard.size() == 1, "Reading translated feedback replayed an action")
 	_expect(not feedback.report_result(id, failed, "lab-request-1") and reports.size() == count, "Replayed failure produced a second message")
 	await _gap()
 	_expect(not feedback.report_result(id, failed, "lab-request-1") and heard.size() == 1, "Replayed failure sounded after throttle expired")

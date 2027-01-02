@@ -15,7 +15,13 @@ var controller = Controller.new()
 var animals: Dictionary = {}
 var sources: Dictionary = {}
 var controls: Control
-var status: String = ""
+var _notice: Dictionary = {}
+var status: String = "":
+	set(value):
+		_notice.clear()
+		status = value
+	get:
+		return status if _notice.is_empty() else feedback.describe(_notice.id, _notice.code)
 var _state: Node
 var _saves: Node
 var _campaign: String = ""
@@ -48,8 +54,6 @@ func _ready() -> void:
 	tribe.husbandry.configure(current_registry, resolve_suitability, actor_for)
 	feedback = preload("res://ui/frontend/animal_action_feedback.gd").new()
 	add_child(feedback)
-	feedback.feedback_changed.connect(func(text: String, _severity: String):
-		if not text.is_empty(): status = text)
 
 func current_registry() -> Dictionary:
 	# D3 reads the same live D2 registry that the shared save flushes.
@@ -98,6 +102,7 @@ func _activate() -> void:
 func _invalidate(_value: Variant) -> void:
 	_end_invitation()
 	_ready_runtime = false
+	status = ""
 	if is_instance_valid(_journal) and _journal.is_inside_tree(): _journal.unbind_owned_animals()
 	_journal = null
 	if is_instance_valid(feedback): feedback.unbind()
@@ -272,7 +277,7 @@ func approach(id: String) -> bool:
 			best = candidate.point
 			break
 	if not best.is_finite():
-		status = "Das Tier liegt außerhalb der erreichbaren Dorfumgebung."
+		_show({"ok": false, "code": "unreachable"}, id)
 		return false
 	if not tribe.issue_order("move", best, 20.0): return false
 	_end_invitation()
@@ -410,7 +415,7 @@ func _changed(id: String, code: String) -> void:
 	_goals.erase(id)
 	if animals.has(id) and is_instance_valid(animals[id]): animals[id].apply_record(controller.record(id))
 	_saves.schedule_autosave(2.0)
-	_show({"ok": true, "code": code})
+	_show({"ok": true, "code": code}, id)
 
 func _presentation_context() -> Dictionary:
 	if not _ready_runtime: return {}
@@ -424,18 +429,25 @@ func _presentation_name(kind: String, id: String) -> String:
 			if source.identity.species_id == id: return str(source.blueprint.get("name", ""))
 	return ""
 
-func _show(result: Dictionary, object_id: String = "") -> Dictionary:
-	if not object_id.is_empty() and is_instance_valid(feedback):
+func _show(result: Dictionary, object_id: String) -> Dictionary:
+	if not result.ok and not object_id.is_empty() and is_instance_valid(feedback):
 		_feedback_request += 1
 		feedback.report_result(object_id, result, "campaign-%d" % _feedback_request)
-	var texts: Dictionary = {"tribal_age_required": "Tierhaltung ist erst im aktiven Stammeszeitalter möglich.", "choose_one_handler": "Wähle genau einen Stammesbewohner als Betreuer.", "handler_busy": "Der Betreuer muss ohne Ladung warten. Lass ihn seine Lieferung abschließen und halte ihn an.",
-		"unknown_animal": "Das Tier ist nicht in der geladenen Dorfumgebung.", "unsuitable": "Diese Art besitzt keine geprüfte Zähmeignung.", "wrong_food": "Im Dorf fehlt passendes Futter für diese Art.", "insufficient_food": "Lagere zuerst weitere Wurzeln als Nahrung ein.",
-		"out_of_range": "Der Betreuer muss höchstens 4,5 m vom Tier entfernt stehen.", "no_line_of_sight": "Der Betreuer braucht freien Sichtkontakt zum Tier.", "fleeing": "Das Tier ist noch verängstigt.", "capacity_full": "Alle sechs Tierplätze sind belegt oder reserviert.",
-		"offer_started": "Futter angeboten. Der Betreuer muss zwei Sekunden beim Tier bleiben.", "trust_gained": "Futter angenommen; Vertrauen und Nahrung gemeinsam gespeichert.", "tamed": "Gezähmt. Das Tier gehört deinem Stamm und bleibt eine fremde Art.",
-		"order_follow": "Tier folgt dem ausgewählten Betreuer.", "order_wait": "Tier wartet am gespeicherten Ort.", "order_home": "Tier kehrt zum Heimatplatz zurück.", "dead": "Dieses Tier ist verstorben.", "died": "Tierverlust gespeichert.", "save_failed": "Speichern fehlgeschlagen; Auftrag und Kosten wurden zurückgenommen.",
-		"not_owner": "Du kannst nur eigene gezähmte Tiere befehligen.", "already_tamed": "Das Tier ist bereits gezähmt.", "already_offering": "Es läuft bereits eine Futtergabe.", "no_offer": "Keine laufende Futtergabe.", "not_claimant": "Keine eigene begonnene Zähmung.", "claim_abandoned": "Zähmung aufgegeben. Der Platz ist wieder frei.", "paused": "Spiel pausiert."}
-	status = texts.get(result["code"], "Futtergabe unterbrochen; die unfertige Gabe kostet keine Nahrung." if str(result["code"]).begins_with("interrupted:") else str(result["code"]))
+	_notice = {"id": object_id, "code": result.code}
 	return result
+
+func note_for(id: String) -> String:
+	return status if _notice.is_empty() or _notice.id == id else ""
+
+func food_needed(id: String) -> int:
+	var actor: Node3D = actor_for(id)
+	if not is_instance_valid(actor) or actor.is_dead: return -1
+	var identity: Dictionary = actor.get_campaign_identity()
+	var animal: Dictionary = controller.record(id)
+	if animal.get("status") in ["dead", "tamed"] or identity.get("species_id") == _state.campaign.data.player_species_id: return -1
+	if animal.get("claim_faction_id", "") not in ["", _state.campaign.data.player_faction_id]: return -1
+	var policy: Dictionary = _policy.for_species(identity.get("species_id", ""), "food")
+	return Policy.remaining_food(policy, animal.get("trust", 0.0))
 
 func surface_origin_shifted(shift: Vector3) -> void:
 	for id in _goals: _goals[id] += shift
