@@ -56,6 +56,8 @@ var _saves: Node
 var _active: bool = false
 var _campaign_id: String = ""
 var _body_id: String = ""
+var _village_id := ""
+var _village_phase := -1
 var _prepared: Dictionary = {}
 var _token: String = ""
 var _signature: String = ""
@@ -111,7 +113,7 @@ func _ready() -> void:
 	building_preview.controller = self
 	add_child(building_preview)
 	_saves.game_loaded.connect(_invalidate)
-	_state.phase_changed.connect(_invalidate)
+	_state.phase_changed.connect(_on_phase_changed)
 	_state.world_seed_changed.connect(_invalidate)
 	add_to_group(&"tribe_controller")
 	domestication = preload("res://world/domestication/campaign_domestication.gd").new()
@@ -159,14 +161,38 @@ func _process(delta: float) -> void:
 		if _active and is_instance_valid(_visuals): _visuals.update_stock(village())
 		panel.refresh()
 
-func _invalidate(_value: Variant) -> void:
-	navigation.cancel()
+func _on_phase_changed(phase: int) -> void:
+	# A committed epoch advances the same paused town. Keep its camera,
+	# residents and paths live while the chapter borrows the viewport.
+	if not _continues_village(phase):
+		_invalidate(phase)
+		return
+	_clear_confirmations()
+	_village_phase = phase
+	var data := village()
+	_visuals.rebuild(data)
+	_shelters.sync(data, actors)
+	settlements.refresh_visuals()
+	panel.refresh()
+
+func _continues_village(phase: int) -> bool:
+	if phase not in [2, 3] or phase != _village_phase + 1 or not get_tree().paused: return false
+	if not medieval_runtime_available() or village().id != _village_id: return false
+	if not is_instance_valid(camera) or not is_instance_valid(_visuals) or not is_instance_valid(_shelters): return false
+	var campaign: Dictionary = _state.campaign.data
+	return Modern.owns_origin(campaign, _body_id) and (phase == 2 or Modern.has_committed_handoff(campaign))
+
+func _clear_confirmations() -> void:
 	_prepared.clear()
 	_token = ""
 	_epoch_focus = ""
 	_medieval_token = ""
 	_medieval_signature = ""
 	panel.cancel_confirmation()
+
+func _invalidate(_value: Variant) -> void:
+	navigation.cancel()
+	_clear_confirmations()
 	if panel._owns_pause:
 		get_tree().paused = false
 		panel._owns_pause = false
@@ -369,6 +395,8 @@ func _activate() -> void:
 	get_parent().global_position = Space.resolve(self, body().home_group.anchor)
 	_campaign_id = str(_state.campaign.data["id"])
 	_body_id = _state.active_body_id
+	_village_id = village().id
+	_village_phase = _state.current_phase
 	_player_visible_before = player.visible
 	_player_processing = {"process": player.is_processing(), "physics": player.is_physics_processing(), "input": player.is_processing_input(), "unhandled": player.is_processing_unhandled_input(), "collision_layer": player.collision_layer, "collision_mask": player.collision_mask}
 	player.collision_layer = 0
