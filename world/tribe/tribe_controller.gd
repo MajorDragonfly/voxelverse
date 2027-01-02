@@ -998,6 +998,18 @@ func _industry_problem(order: String, data: Dictionary) -> String:
 		return preload("res://core/localization/ui_text.gd").text("M8_MINE_LOCKED") if int(_state.current_phase) not in [2, 3] or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE) else ""
 	return _construction_problem(order, data) if order in ["mine", "smelter", "wind_generator"] else ""
 
+## Unlocking mining permits construction. Sending people to work also
+## requires a finished local mine, even through the profession controls.
+func _can_mine(data: Dictionary) -> bool:
+	var problem := _industry_problem("ore", data)
+	if not problem.is_empty():
+		status = problem
+		return false
+	if not data.economy.stations.has("mine"):
+		status = preload("res://core/localization/ui_text.gd").text("M8_MINE_REQUIRED")
+		return false
+	return true
+
 func _construction_problem(order: String, data: Dictionary) -> String:
 	if order in ["mine", "smelter", "wind_generator"] and (int(_state.current_phase) not in [2, 3] or not MedievalTechnology.unlocked(data, MedievalTechnology.STORAGE)):
 		return preload("res://core/localization/ui_text.gd").text("M8_MINE_LOCKED")
@@ -1057,9 +1069,16 @@ func _prepare_order(order: String, destination: Vector3, movement_limit: float, 
 	var data: Dictionary = village()
 	var smelting_worker: String = Industry.assigned_worker(data)
 	if order != Industry.ORDER and not smelting_worker.is_empty() and smelting_worker in selected:
-		status = "Schließe zuerst den laufenden Schmelzauftrag ab."
+		status = preload("res://core/localization/ui_text.gd").text("M8_BATCH_BOUND")
 		return false
-	if order in ["mine", "ore", "smelter", "smelt", "wind_generator"]:
+	if order == "ore" and not _can_mine(data): return false
+	if order in ["resume", "profession"]:
+		for identity: String in selected:
+			var person: Dictionary = member_record(identity)
+			if person.is_empty(): return false
+			var next_job: String = person.paused_order if order == "resume" and person.paused_order != "" else Economy.JOB_ORDER[person.profession]
+			if next_job == "ore" and not _can_mine(data): return false
+	if order in ["mine", "smelter", "smelt", "wind_generator"]:
 		var industry_problem: String = _industry_problem(order, data)
 		if not industry_problem.is_empty():
 			status = industry_problem
@@ -1490,7 +1509,19 @@ func _leave_gathering(data: Dictionary, member: Dictionary) -> void:
 		Economy.Areas.release(data, member)
 
 func assign_profession(profession: String) -> bool:
+	if not is_active() or selected.is_empty() or profession not in Economy.JOBS:
+		return false
+	# Preflight the whole group. Its smelter worker may already have paid
+	# for a batch, even when waiting after an interruption.
+	if Industry.assigned_worker(village()) in selected:
+		status = preload("res://core/localization/ui_text.gd").text("M8_BATCH_BOUND")
+		return false
+	if profession == "miner" and not _can_mine(village()): return false
 	for id: String in selected:
+		if member_record(id).is_empty(): return false
+		if is_instance_valid(field_plow) and field_plow.owns_handler(id):
+			status = preload("res://core/localization/ui_text.gd").text("PLOW_BUSY")
+			return false
 		if Model.Ride.owns(village(), id):
 			status = preload("res://core/localization/ui_text.gd").text("RIDE_BUSY")
 			return false
@@ -1498,8 +1529,6 @@ func assign_profession(profession: String) -> bool:
 			status = preload("res://core/localization/ui_text.gd").text("PATH_USE_CONTROLS")
 			return false
 		if SiteTransport.bound(body(), id) or Model.Equipment.bound(village(), id): return false
-	if not is_active() or selected.is_empty() or profession not in Economy.JOBS:
-		return false
 	var before: Dictionary = village().duplicate(true)
 	for identity: String in selected:
 		var member: Dictionary = member_record(identity)

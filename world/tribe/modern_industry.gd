@@ -71,6 +71,10 @@ static func start(data: Dictionary, worker_id: String) -> String:
 		"ore_reserved": INPUT_ORE, "metal_output": OUTPUT_METAL, "progress": 0.0}
 	for member: Dictionary in data.members:
 		if str(member.id) == worker_id:
+			# Only a running shift returns to the mine. A paused miner, an
+			# unassigned gatherer and batches saved before this flag stay idle.
+			if member.get("profession") == "miner" and member.get("order") == "ore" and data.economy.stations.has("mine"):
+				industry.batch["resume_mining"] = true
 			_assign(data, member)
 			break
 	return ""
@@ -106,7 +110,7 @@ static func advance(data: Dictionary, member: Dictionary, delta: float, rate: fl
 	data.stock.metal += int(batch.metal_output)
 	industry.completed_batches += 1
 	industry.batch = {}
-	member.order = "wait"
+	member.order = "ore" if batch.get("resume_mining", false) and member.get("profession") == "miner" and data.economy.stations.has("mine") else "wait"
 	member.workplace_id = ""
 	member.work = 0.0
 	member.stage = "outbound"
@@ -127,6 +131,10 @@ static func validate(data: Dictionary) -> String:
 	if int(industry.next_batch) - 1 != int(industry.completed_batches) + has_batch: return "Schmelzfolgen widersprechen sich."
 	if not batch.is_empty():
 		var sequence: int = int(industry.next_batch) - 1
+		if not batch.get("resume_mining", false) is bool: return "Ungültige Bergarbeit nach der Schmelze."
+		if batch.get("resume_mining", false):
+			if not data.economy.stations.has("mine") or not data.members.any(func(member: Dictionary) -> bool: return member.get("id") == batch.get("worker_id") and member.get("profession") == "miner"):
+				return "Für die Rückkehr zur Mine fehlt die Arbeitsstelle oder der Beruf."
 		if batch.get("schema") != SCHEMA or batch.get("id") != Ids.scoped("smelting_batch", data.id, str(sequence)) or batch.get("sequence") != sequence or batch.get("recipe_id") != "smelting.ore_to_metal" or batch.get("recipe_revision") != 1 or batch.get("ore_reserved") != INPUT_ORE or batch.get("metal_output") != OUTPUT_METAL or not _number(batch.get("progress"), 0.0, WORK_SECONDS): return "Ungültiger Schmelzauftrag."
 		if not data.members.any(func(member: Dictionary) -> bool: return str(member.get("id", "")) == str(batch.get("worker_id", ""))): return "Der Schmelzauftrag gehört keinem Bewohner."
 	if int(data.stock.get("metal", 0)) > metal_produced(data) + Freight.net(data, "metal"): return "Metall wurde vervielfacht."

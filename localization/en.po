@@ -10032,6 +10032,51 @@ msgstr "Equip {name} with metal tool #{number}"
 msgid "M8_TOOLS_REPLACE"
 msgstr "{name}  ·  Return {old} and take metal tool #{number}"
 
+msgid "M8_BATCH_BOUND"
+msgstr "Ore is already reserved for this batch. Finish smelting first."
+
+msgid "M8_RESERVE_NEED"
+msgstr "Select one available resident for mining"
+
+msgid "M8_RESERVE_HIRE"
+msgstr "Have {name} keep {count} ore in stock"
+
+msgid "M8_RESERVE_STOP"
+msgstr "End mining duty for {name}"
+
+msgid "M8_RESERVE_DELIVER"
+msgstr "{name} is bringing ore to storage"
+
+msgid "M8_RESERVE_HINT"
+msgstr "Miners restock ore after you use it. Ore in transit counts towards the target. You still decide when to smelt."
+
+msgid "M8_RESERVE_COUNT"
+msgstr "Mining · {workers} on duty · {stored}/{target} ore stored"
+
+msgid "M8_RESERVE_HELD"
+msgstr "{held} in transit or held"
+
+msgid "M8_RESERVE_FULL"
+msgstr "{target} ore stocked · {workers} standing by for the next load"
+
+msgid "M8_RESERVE_RETURN"
+msgstr "{name} will return to the mine after smelting"
+
+msgid "M8_SMELT_TIME"
+msgstr "{time} s of work left"
+
+msgid "M8_SMELT_YIELD"
+msgstr "{amount} metal · {time} s of work"
+
+msgid "M8_MINE_GAIN"
+msgstr "Mining machinery · Ore extraction +{percent}%"
+
+msgid "M8_SMELT_GAIN"
+msgstr "Electrometallurgy · Smelting speed +{percent}%"
+
+msgid "M8_FURNACE_WIND"
+msgstr "Wind power · {time} s in use"
+
 msgid "M8_FURNACE_STOCK"
 msgstr "Smelter  ·  Ore {ore}/{required}  ·  Metal {metal}"
 

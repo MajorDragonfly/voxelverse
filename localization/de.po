@@ -10032,6 +10032,51 @@ msgstr "{name} mit Metallwerkzeug Nr. {number} ausrüsten"
 msgid "M8_TOOLS_REPLACE"
 msgstr "{name}  ·  {old} zurücklegen und Metallwerkzeug Nr. {number} nehmen"
 
+msgid "M8_BATCH_BOUND"
+msgstr "Für diesen Schmelzauftrag ist schon Erz reserviert. Schließe ihn zuerst ab."
+
+msgid "M8_RESERVE_NEED"
+msgstr "Eine freie Person für den Bergbau wählen"
+
+msgid "M8_RESERVE_HIRE"
+msgstr "Mit {name} einen Vorrat von {count} Erz halten"
+
+msgid "M8_RESERVE_STOP"
+msgstr "Bergarbeit von {name} beenden"
+
+msgid "M8_RESERVE_DELIVER"
+msgstr "{name} bringt erst das Erz ins Lager"
+
+msgid "M8_RESERVE_HINT"
+msgstr "Der Beruf Bergarbeiter füllt den Vorrat nach jedem Verbrauch wieder auf. Unterwegs befindliches Erz zählt zum Ziel. Geschmolzen wird erst auf deinen Auftrag."
+
+msgid "M8_RESERVE_COUNT"
+msgstr "Bergbau · {workers} im Dienst · {stored}/{target} Erz im Lager"
+
+msgid "M8_RESERVE_HELD"
+msgstr "{held} unterwegs oder gebunden"
+
+msgid "M8_RESERVE_FULL"
+msgstr "Vorrat von {target} Erz erreicht · Bergbau in Bereitschaft ({workers})"
+
+msgid "M8_RESERVE_RETURN"
+msgstr "{name} kehrt nach der Schmelze zur Mine zurück"
+
+msgid "M8_SMELT_TIME"
+msgstr "Noch {time} s Arbeit"
+
+msgid "M8_SMELT_YIELD"
+msgstr "{amount} Metall · {time} s Arbeit"
+
+msgid "M8_MINE_GAIN"
+msgstr "Fördertechnik · Erzabbau +{percent} %"
+
+msgid "M8_SMELT_GAIN"
+msgstr "Elektrometallurgie · Schmelztempo +{percent} %"
+
+msgid "M8_FURNACE_WIND"
+msgstr "Windkraft · {time} s in Betrieb"
+
 msgid "M8_FURNACE_STOCK"
 msgstr "Schmelzhütte  ·  Erz {ore}/{required}  ·  Metall {metal}"
 

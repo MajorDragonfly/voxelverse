@@ -71,6 +71,14 @@ func _run() -> void:
 	_expect(Technology.acquire(village, 2).ok, "Housing prerequisite could not be acquired")
 	_expect(SmelterPlan.next_step(village, 2).is_empty(), "Plan bypassed this village's ledger")
 	_expect(Technology.acquire_storage(village, 2, true).ok, "Storage prerequisite could not be acquired")
+	host.selected = [str(worker.id)]
+	host.snapshot = village.duplicate(true)
+	_expect(not host.assign_profession("miner") and host.snapshot == village, "Profession list started mining before the mine was built")
+	_expect(not host.call("_commit_order", "ore") and host.snapshot == village, "Direct order started work without a mine")
+	host.snapshot.members[1].profession = "miner"
+	var old_job := host.snapshot.duplicate(true)
+	_expect(not host.call("_commit_order", "profession") and host.snapshot == old_job, "Legacy profession resumed without a mine")
+	host.snapshot = village
 	_expect(SmelterPlan.next_step(village, 1).is_empty(), "Tribal village offered industry")
 	var shortage := village.duplicate(true)
 	shortage.stock.stone = 1
@@ -90,6 +98,7 @@ func _run() -> void:
 		_arrived_build(village, worker)
 	_expect(village.economy.stations.has("mine") and village.economy.stations.has("smelter"), "Ordinary construction did not create both M8 workplaces")
 	_expect(SmelterPlan.next_step(village, 2).order == "ore" and SmelterPlan.next_step(village, 2).missing == 12, "No first batch instruction")
+	_check_ore_reserve(host, village)
 	village.economy.produced.ore = 12
 	village.stock.ore = 12
 	_expect(SmelterPlan.next_step(village, 2).order == "smelt", "Did not offer a paid batch")
@@ -115,8 +124,16 @@ func _run() -> void:
 	var ongoing := SmelterPlan.next_step(village, 2)
 	_expect(ongoing.target == "batch" and ongoing.batch == reserved.id and ongoing.worker == worker.id, "Plan ignored a paid batch")
 	_expect(not host.call("_commit_order", "wait") and village.economy.industry.batch == reserved, "Ordinary reassignment interrupted the reserved smelting batch")
+	host.snapshot = village.duplicate(true)
+	_expect(not host.assign_profession("miner") and host.snapshot == village, "Changing profession stole the worker from a paid batch")
+	host.selected = [str(village.members[0].id), str(worker.id)]
+	_expect(not host.assign_profession("forester") and host.snapshot == village, "Group assignment partially changed a paid crew")
+	host.selected = [str(worker.id)]
+	host.snapshot = village
 	worker.order = "wait"
 	worker.erase("workplace_id")
+	var interrupted := village.duplicate(true)
+	_expect(not host.assign_profession("none") and village == interrupted, "Interrupted batch lost its reserved worker to a profession change")
 	_expect(Industry.start(village, str(worker.id)).is_empty() and village.economy.industry.batch == reserved and worker.order == Industry.ORDER, "Interrupted batch could not regain its original worker without a second reservation")
 	before_stock = village.stock.duplicate(true)
 	worker.position = village.economy.stations.smelter.position.duplicate(true)
@@ -124,6 +141,10 @@ func _run() -> void:
 	Work.step(village, worker, Industry.WORK_SECONDS / 2.0, 1.0, effects)
 	Ledger.observe(village, before_stock)
 	_expect(is_equal_approx(float(village.economy.industry.batch.progress), Industry.WORK_SECONDS / 2.0) and village.stock.metal == 0, "Partial smelting progress completed or lost its batch")
+	var timed := village.duplicate(true)
+	_expect(is_equal_approx(SmelterPlan.work_seconds(timed, "power", 1.0), 6.0), "Power accelerated a furnace without local wind")
+	timed.economy.stations.wind_generator = {}
+	_expect(is_equal_approx(SmelterPlan.work_seconds(timed, "power", 1.0), 4.8), "Preview ignored the active batch's progress or specialization")
 	_expect(Atomic.write(SMELTING_CHECKPOINT, {"village": village, "body": fixture.body, "campaign": fixture.campaign}, false) == OK, "Smelting checkpoint could not be written")
 	var output: Array = []
 	var args := PackedStringArray(["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", get_script().resource_path, "--", "--smelting-cold"])
@@ -135,6 +156,66 @@ func _run() -> void:
 	host.free()
 	if failures.is_empty(): print("MODERN_INDUSTRY_SMELTING_PASSED")
 	await _finish()
+
+func _check_ore_reserve(host: ControllerHost, village: Dictionary) -> void:
+	var data := village.duplicate(true)
+	host.snapshot = data
+	var first: Dictionary = data.members[1]
+	var second: Dictionary = data.members[0]
+	host.selected = [str(first.id), str(second.id)]
+	for person: Dictionary in [first, second]:
+		person.order = "wait"
+		person.profession = "none"
+		person.paused_order = ""
+		person.position = data.deposits.ore.position.duplicate(true)
+	_expect(SmelterPlan.reserve_order(first) == "miner", "Idle worker cannot take a mining job")
+	_expect(host.assign_profession("miner") and first.order == "ore" and second.order == "ore", "Miners did not take their regular jobs")
+	data.stock.ore = 11
+	data.deposits.ore.remaining = 2
+	Work.step(data, first, 3.0, 1.0, [])
+	Work.step(data, second, 3.0, 1.0, [])
+	_expect(first.cargo == "ore" and second.cargo == "" and data.deposits.ore.remaining == 1, "Two miners took the last unit twice")
+	data.stock.ore = float(data.stock.ore)
+	_expect(SmelterPlan.reserve_status(data, 2).contains("11/12"), "Reloaded stock displayed fractional ore")
+	_expect(SmelterPlan.reserve_order(first).is_empty(), "Reserve button would strand cargo")
+	first.position = data.anchor.duplicate(true)
+	Work.step(data, first, 0.25, 1.0, [])
+	Work.step(data, second, 3.0, 1.0, [])
+	_expect(data.stock.ore == 12 and second.cargo == "" and SmelterPlan.reserve_order(first) == "none", "Full stock did not stop the shift")
+	var idle := data.duplicate(true)
+	idle.members[1].order = "wait"
+	idle.members[1].paused_order = "ore"
+	idle.members[1].position = Industry.target(idle).duplicate(true)
+	_expect(Industry.start(idle, first.id).is_empty(), "An idle miner could not take a single batch")
+	Work.step(idle, idle.members[1], Industry.WORK_SECONDS, 1.0, [])
+	_expect(idle.members[1].order == "wait" and idle.stock.metal == 6, "A paused job restarted without an active shift")
+	_expect(Industry.start(data, first.id).is_empty(), "Could not spend the reserved load")
+	_expect(data.economy.industry.batch.get("resume_mining", false), "A running shift was not recorded")
+	var prior := data.duplicate(true)
+	prior.economy.industry.batch.erase("resume_mining")
+	prior.members[1].position = Industry.target(prior).duplicate(true)
+	Work.step(prior, prior.members[1], Industry.WORK_SECONDS, 1.0, [])
+	_expect(prior.members[1].order == "wait" and prior.stock.metal == 6, "Legacy batch unexpectedly started mining")
+	var invalid := data.duplicate(true)
+	invalid.economy.industry.batch.resume_mining = 1
+	_expect(not Industry.validate(invalid).is_empty(), "Non-boolean return order was accepted")
+	invalid.economy.industry.batch.resume_mining = true
+	invalid.economy.stations.erase("mine")
+	_expect(not Industry.validate(invalid).is_empty(), "Return to a missing mine was accepted")
+	invalid = data.duplicate(true)
+	invalid.members[1].profession = "forester"
+	_expect(not Industry.validate(invalid).is_empty(), "Return to a different profession was accepted")
+	Work.step(data, second, 3.0, 1.0, [])
+	_expect(second.cargo == "ore" and data.stock.ore == 0, "Miner did not resume after the batch was paid for")
+	_expect(is_equal_approx(SmelterPlan.work_seconds(data, "mining", 1.0), 12.0), "Mining focus accelerated a furnace")
+	data.economy.stations.wind_generator = {}
+	_expect(is_equal_approx(SmelterPlan.work_seconds(data, "power", 0.5), 19.2), "Preview lost the worker's reduced speed")
+	data.economy.stations.erase("wind_generator")
+	first.position = Industry.target(data).duplicate(true)
+	Work.step(data, first, Industry.WORK_SECONDS, 1.0, [])
+	_expect(first.order == "ore" and first.profession == "miner" and first.workplace_id == "" and data.stock.metal == 6, "The miner forgot the active reserve after smelting a load")
+	host.snapshot = village
+	host.selected = [str(first.id)]
 
 func _cold_restart() -> void:
 	var saved: Dictionary = Atomic.parse_dictionary(FileAccess.get_file_as_string(SMELTING_CHECKPOINT))
