@@ -10051,7 +10051,16 @@ msgid "M8_RESERVE_HINT"
 msgstr "Der Beruf Bergarbeiter füllt den Vorrat nach jedem Verbrauch wieder auf. Unterwegs befindliches Erz zählt zum Ziel. Geschmolzen wird erst auf deinen Auftrag."
 
 msgid "M8_RESERVE_COUNT"
-msgstr "Bergbau · {workers} im Dienst · {stored}/{target} Erz im Lager · {held} unterwegs oder gebunden"
+msgstr "Bergbau · {workers} im Dienst · {stored}/{target} Erz im Lager"
+
+msgid "M8_RESERVE_HELD"
+msgstr "{held} unterwegs oder gebunden"
+
+msgid "M8_RESERVE_FULL"
+msgstr "Vorrat von {target} Erz erreicht · Bergbau in Bereitschaft ({workers})"
+
+msgid "M8_RESERVE_RETURN"
+msgstr "{name} kehrt nach der Schmelze zur Mine zurück"
 
 msgid "M8_SMELT_TIME"
 msgstr "Noch {time} s Arbeit"

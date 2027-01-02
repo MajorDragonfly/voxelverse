@@ -115,8 +115,8 @@ func _show_order(data: Dictionary, step: Dictionary) -> void:
 func _show_batch(data: Dictionary, step: Dictionary) -> void:
 	var worker: Dictionary = controller.member_record(step.worker)
 	var batch: Dictionary = data.economy.industry.batch
-	status.text = Text.format_text("M8_FURNACE_ACTIVE", {"name": worker.get("name", ""), "ore": batch.ore_reserved,
-		"metal": batch.metal_output, "percent": floori(100.0 * float(batch.progress) / Industry.WORK_SECONDS)})
+	status.text = Text.format_text("M8_FURNACE_ACTIVE", {"name": worker.get("name", ""), "ore": int(batch.ore_reserved),
+		"metal": int(batch.metal_output), "percent": floori(100.0 * float(batch.progress) / Industry.WORK_SECONDS)})
 	action.disabled = true
 	action.text = Text.text("M8_SMELTING")
 	if worker.get("order") == "wait":
@@ -146,9 +146,17 @@ func _show_rates(data: Dictionary, step: Dictionary, focus: String) -> void:
 	var workers := 0
 	for person: Dictionary in data.members:
 		if person.profession == "miner" and person.order == "ore": workers += 1
-	if workers > 0:
-		status.text += "\n" + Text.format_text("M8_RESERVE_COUNT", {"workers": workers,
-			"stored": data.stock.ore, "held": Economy.reserve(data, "ore") - int(data.stock.ore), "target": Economy.target(data, "ore")})
+	if workers > 0: status.text += "\n" + reserve_status(data, workers)
+
+static func reserve_status(data: Dictionary, workers: int) -> String:
+	var stored := int(data.stock.ore)
+	var held := Economy.reserve(data, "ore") - stored
+	var target := Economy.target(data, "ore")
+	if stored >= target:
+		return Text.format_text("M8_RESERVE_FULL", {"workers": workers, "target": target})
+	var line := Text.format_text("M8_RESERVE_COUNT", {"workers": workers, "stored": stored, "target": target})
+	if held > 0: line += "  ·  " + Text.format_text("M8_RESERVE_HELD", {"held": held})
+	return line
 
 ## Do not silently override another occupation, a paused trip or a carried
 ## resource. The ordinary profession list remains available for job changes.
@@ -170,12 +178,15 @@ func _refresh_reserve(data: Dictionary) -> void:
 	var person: Dictionary = controller.member_record(id)
 	if person.is_empty() or not controller.actors.has(id): return
 	var name_text := Presentation.resident_title(person, controller.actors[id] == controller.player)
+	if Industry.assigned_worker(data) == id and data.economy.industry.batch.get("resume_mining", false):
+		reserve.text = Text.format_text("M8_RESERVE_RETURN", {"name": name_text})
+		return
 	var job := reserve_order(person)
 	if job.is_empty():
 		if person.order == "ore" and person.cargo == "ore":
 			reserve.text = Text.format_text("M8_RESERVE_DELIVER", {"name": name_text})
 		return
-	if Economy.EquipmentBinding.bound(data, id) or Assignments.workshop_reserved(controller, id): return
+	if not is_instance_valid(controller.domestication) or Economy.EquipmentBinding.bound(data, id) or Assignments.workshop_reserved(controller, id): return
 	_reserve_offer = {"site": data.id, "worker": id, "job": job, "order": person.order, "profession": person.profession}
 	reserve.text = Text.format_text("M8_RESERVE_STOP" if job == "none" else "M8_RESERVE_HIRE",
 		{"name": name_text, "count": Economy.target(data, "ore")})

@@ -16754,8 +16754,23 @@
     },
     {
       "key": "M8_RESERVE_COUNT",
-      "de": "Bergbau · {workers} im Dienst · {stored}/{target} Erz im Lager · {held} unterwegs oder gebunden",
-      "en": "Mining · {workers} on duty · {stored}/{target} ore stored · {held} in transit or held"
+      "de": "Bergbau · {workers} im Dienst · {stored}/{target} Erz im Lager",
+      "en": "Mining · {workers} on duty · {stored}/{target} ore stored"
+    },
+    {
+      "key": "M8_RESERVE_HELD",
+      "de": "{held} unterwegs oder gebunden",
+      "en": "{held} in transit or held"
+    },
+    {
+      "key": "M8_RESERVE_FULL",
+      "de": "Vorrat von {target} Erz erreicht · Bergbau in Bereitschaft ({workers})",
+      "en": "{target} ore stocked · {workers} standing by for the next load"
+    },
+    {
+      "key": "M8_RESERVE_RETURN",
+      "de": "{name} kehrt nach der Schmelze zur Mine zurück",
+      "en": "{name} will return to the mine after smelting"
     },
     {
       "key": "M8_SMELT_TIME",

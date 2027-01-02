@@ -175,17 +175,45 @@ func _check_ore_reserve(host: ControllerHost, village: Dictionary) -> void:
 	Work.step(data, first, 3.0, 1.0, [])
 	Work.step(data, second, 3.0, 1.0, [])
 	_expect(first.cargo == "ore" and second.cargo == "" and data.deposits.ore.remaining == 1, "Two miners took the last unit twice")
+	data.stock.ore = float(data.stock.ore)
+	_expect(SmelterPlan.reserve_status(data, 2).contains("11/12"), "Reloaded stock displayed fractional ore")
 	_expect(SmelterPlan.reserve_order(first).is_empty(), "Reserve button would strand cargo")
 	first.position = data.anchor.duplicate(true)
 	Work.step(data, first, 0.25, 1.0, [])
 	Work.step(data, second, 3.0, 1.0, [])
 	_expect(data.stock.ore == 12 and second.cargo == "" and SmelterPlan.reserve_order(first) == "none", "Full stock did not stop the shift")
+	var idle := data.duplicate(true)
+	idle.members[1].order = "wait"
+	idle.members[1].paused_order = "ore"
+	idle.members[1].position = Industry.target(idle).duplicate(true)
+	_expect(Industry.start(idle, first.id).is_empty(), "An idle miner could not take a single batch")
+	Work.step(idle, idle.members[1], Industry.WORK_SECONDS, 1.0, [])
+	_expect(idle.members[1].order == "wait" and idle.stock.metal == 6, "A paused job restarted without an active shift")
 	_expect(Industry.start(data, first.id).is_empty(), "Could not spend the reserved load")
+	_expect(data.economy.industry.batch.get("resume_mining", false), "A running shift was not recorded")
+	var prior := data.duplicate(true)
+	prior.economy.industry.batch.erase("resume_mining")
+	prior.members[1].position = Industry.target(prior).duplicate(true)
+	Work.step(prior, prior.members[1], Industry.WORK_SECONDS, 1.0, [])
+	_expect(prior.members[1].order == "wait" and prior.stock.metal == 6, "Legacy batch unexpectedly started mining")
+	var invalid := data.duplicate(true)
+	invalid.economy.industry.batch.resume_mining = 1
+	_expect(not Industry.validate(invalid).is_empty(), "Non-boolean return order was accepted")
+	invalid.economy.industry.batch.resume_mining = true
+	invalid.economy.stations.erase("mine")
+	_expect(not Industry.validate(invalid).is_empty(), "Return to a missing mine was accepted")
+	invalid = data.duplicate(true)
+	invalid.members[1].profession = "forester"
+	_expect(not Industry.validate(invalid).is_empty(), "Return to a different profession was accepted")
 	Work.step(data, second, 3.0, 1.0, [])
 	_expect(second.cargo == "ore" and data.stock.ore == 0, "Miner did not resume after the batch was paid for")
 	_expect(is_equal_approx(SmelterPlan.work_seconds(data, "mining", 1.0), 12.0), "Mining focus accelerated a furnace")
 	data.economy.stations.wind_generator = {}
 	_expect(is_equal_approx(SmelterPlan.work_seconds(data, "power", 0.5), 19.2), "Preview lost the worker's reduced speed")
+	data.economy.stations.erase("wind_generator")
+	first.position = Industry.target(data).duplicate(true)
+	Work.step(data, first, Industry.WORK_SECONDS, 1.0, [])
+	_expect(first.order == "ore" and first.profession == "miner" and first.workplace_id == "" and data.stock.metal == 6, "The miner forgot the active reserve after smelting a load")
 	host.snapshot = village
 	host.selected = [str(first.id)]
 
