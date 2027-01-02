@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 1004,
+ "revision": 1005,
  "paused": false,
- "intake_since_utc": "2027-01-02T16:44:35.000Z",
+ "intake_since_utc": "2027-01-02T16:54:23.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "3832639602c5052480c1dc7232840e99d3ea6e65",
    "head_sha": "29409ca7af639bf661cfcc8d82e9fcb8aa2cd64b",
    "pr": 389,
-   "checkpoint": "M6–8 · #389 auf main läuft. Schmelze mit tatsächlicher Lieferung und Neustart geprüft. Warndreieck für Metall auf 52c080d behoben. Rückweg an einem Haus blockiert. Vier Pflichtprüfungen und Reviews für #389 auf 29409ca gegen main 3832639 prüfen. Dann #390 bis #393, #395 bis #400, #402, #403 nacheinander aktualisieren. Frühere Fehler auf neuer Grundlage erneut prüfen.",
+   "checkpoint": "M6–8 · #389 auf main läuft. Umweg für blockierte Transporte auf e662c52 gesichert. Beide blockierten Spielstände mit 4 + 2 Metall und Neustarts geprüft. Elf Windows-Prüfungen bestanden. Vier Pflichtprüfungen und Reviews für #389 auf 29409ca gegen main 3832639 prüfen. Dann #390 bis #393, #395 bis #400, #402, #403 nacheinander aktualisieren. Frühere Fehler auf neuer Grundlage erneut prüfen.",
    "blocker": null,
-   "updated_at": "2027-01-02T16:44:35.000Z",
+   "updated_at": "2027-01-02T16:54:23.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2016,7 +2016,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "Blockierte Rücklieferung reparieren. Neuen Restweg nach fertig aufgebauter Navigation prüfen, Reservierung und gelaufene Strecke erhalten. Beide blockierten Spielstände neu starten und 4 + 2 Metall am Heimatort prüfen. Erst dann neuer Export und PR auf #403.",
+   "next_playable_step": "Gesamtprüfung inklusive Epochenwechsel und frische Lieferkette vom Bau bis zum Metall im Windows-Paket abschließen. PR auf #403, danach die Arbeitshilfe für das erste Dorf prüfen.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2350,7 +2350,7 @@
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
     "archive": "history/USER-0007/completed-evidence-r962.json#/entries/regional_market"
    },
-   "checks_observed_at": "2027-01-02T16:44:35.000Z",
+   "checks_observed_at": "2027-01-02T16:54:23.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -5987,7 +5987,7 @@
      "world/tribe/tribe_controller.gd",
      "world/tribe/village_housing.gd"
     ],
-    "observed_at": "2027-01-02T16:44:35.000Z",
+    "observed_at": "2027-01-02T16:54:23.000Z",
     "status": "waiting_ci",
     "goal": "Den Bauplan nach dem vierten Schlafplatz weiter nutzen. Zuzug, Sperren, Ankunft und Aufträge über Kaltstarts prüfen. Gemeinsames Limit für mehrere Siedlungen beachten.",
     "baseline": "Auf #388 aus dem versorgten Dorf mit 38 Nahrung, 12 Wasser und vier Holz zwei Hütten gebaut. Nach Neustart vierter eigener Bewohner, danach kein geführter Weg zur nächsten Hütte und kein Zuzugshinweis im Bauplan.",
@@ -6828,6 +6828,14 @@
      "jobs": [162516159829,162516159887],
      "finding": "Wasserbegleiter nach Rückkehr und drei Nestbewohner nach Laden. Auf gemeinsamem Stand mit den Korrekturen der Vorgänger wiederholen. Auf aktueller Basis erneut vier Prüfungen abwarten.",
      "local_recheck": {"tree":"de28ed7de66b123938dd9e78aa9976913243ee97","passed":true,"tests":["home_group_water_world_test","living_creatures_world_test"]}
+    },
+    "local_after_wind": {
+     "sha": "f4a4d8b707c0d1920d1806791cb7fa2565e700e3",
+     "tree": "98af3faff19e3c30edf6166da0f91790018b4a04",
+     "parent": "7748eb8b154357376864cd7d6881040249c0d74c",
+     "source": "3843f00fd82070f1190270a73e80d1f2fe8e9ead",
+     "tests": {"local":"f4a4d8b707c0d1920d1806791cb7fa2565e700e3","tree":"98af3faff19e3c30edf6166da0f91790018b4a04","tests":["epoch_supply_world_test","epoch_research_test","spherical_creature_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.594,"log_sha256":"c38e13ced6e1acef7fa5ad5f7899d99ae5509ba6d11446b10115ac2fc200b869","source_status":"unchanged"},{"name":"import","passed":true,"seconds":25.672,"log_sha256":"5cee9415ab5af22f1d17e7e09bf81079649a3b328ab551b2fd5ebf42cc13bc95","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":7.828,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"epoch_supply_world_test","passed":true,"seconds":260.563,"log_sha256":"a6b23c6fc6b36570de5c50d2aa3ee2cd1148c612beee7f2eb4fef861ab318540","source_status":"unchanged"},{"name":"epoch_research_test","passed":true,"seconds":11.234,"log_sha256":"677c8cbde237d19c954e88cef93f8bea9f9d826a77d0e6466f496fdc4842fd30","source_status":"unchanged"},{"name":"spherical_creature_test","passed":true,"seconds":22.343,"log_sha256":"4b259760276c2a817a05c508aebe7a828073ff449712977d39ff97ab0922c7f8","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"afe3ea89dd066f69416d1b39640d050790d696e589cc783b94b0fb08a920ec5e","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "scope": "Drei lokale Prüfungen auf dem Prüfbaum nach #392 einschließlich beider Neustarts im Epochenwechsel. Getrennte Prüfung gegen main nach Integration der Vorgänger erforderlich."
     }
    },
    "safe_delivery": {
@@ -7815,7 +7823,7 @@
     ],
     "goal": "Im normalen Bauplan eine Erzreserve für zwölf Erz halten, den Schwerpunkt an der betroffenen Arbeit erkennen und den nächsten Schmelzauftrag gezielt starten. Vorhandenes Berufs- und Bestandsmodell nutzen.",
     "finding": "Im Bauplan wird nur ein einfacher Sammelauftrag angeboten. Das vorhandene Nachfüllziel des Bergarbeiterberufs ist davon getrennt. Beim Wechsel über die Berufsliste fehlt die Prüfung der bezahlten Schmelzarbeit.",
-    "observed_at": "2027-01-02T16:44:35.000Z",
+    "observed_at": "2027-01-02T16:54:23.000Z",
     "head_sha": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
     "tree_sha": "de174c1b1f8f4899bc252a3c954eadae7f1c807f",
     "local": {
@@ -7959,9 +7967,9 @@
     "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/403",
     "official_gates": [
      {"id":53323697592,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697592"},
-     {"id":53323697542,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697542"},
-     {"id":53323697716,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697716"},
-     {"id":53323697648,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697648"}
+     {"id":53323697648,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697648"},
+     {"id":53323697542,"name":"Environment render validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697542"},
+     {"id":53323697716,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697716"}
     ],
     "merge_test_sha": "512f215ac2b538352d7a95439bd568ed9ae83a6d"
    },
@@ -7971,7 +7979,7 @@
     "base_branch": "agent/m8-ore-reserve-20270102",
     "basis_sha": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
     "status": "branch_checkpoint",
-    "next": "Blockierte Rücklieferung reparieren. Neuen Restweg nach fertig aufgebauter Navigation prüfen, Reservierung und gelaufene Strecke erhalten. Beide blockierten Spielstände neu starten und 4 + 2 Metall am Heimatort prüfen. Erst dann neuer Export und PR auf #403.",
+    "next": "Gesamtprüfung inklusive Epochenwechsel und frische Lieferkette vom Bau bis zum Metall im Windows-Paket abschließen. PR auf #403, danach die Arbeitshilfe für das erste Dorf prüfen.",
     "paths": [
      "localization/catalog.json",
      "localization/de.po",
@@ -7986,9 +7994,9 @@
      "world/tribe/transport/site_transport_state.gd"
     ],
     "goal": "In der Neuzeit auf die Mine der anderen Siedlung zurückgreifen, die Schmelzhütte ohne eigene Mine errichten und tatsächlich angeliefertes Erz verwenden. Transportauswahl vorbereiten, jede Abfahrt ausdrücklich bestätigen. Erste Hilfe sowie einzelne Aufträge beibehalten.",
-    "observed_at": "2027-01-02T16:44:35.000Z",
-    "head_sha": "52c080d30b3dfb3ce9049d74c68cd2ae662d4a63",
-    "tree_sha": "3bb31fa1616c9bd2dc75a91abc064efc430ac02a",
+    "observed_at": "2027-01-02T16:54:23.000Z",
+    "head_sha": "e662c52bcfbf619028fd4d01886557eec51b46da",
+    "tree_sha": "9ed1da34a94fb58f1dfab6d53a4b6b3b9815904b",
     "local": {
      "local": "e2590a6b8a889f1806e1b5502d608c7d6a05ef5a",
      "tree": "0aafd909d6b246203021c79051655ace79344b74",
@@ -8056,9 +8064,43 @@
     "symbols": {
      "tree": "f9905d7c39dc86ab7095f32484d4549149b498fe",
      "local": {"local":"f1b866551a1ecd18bde4d59e9a0eee657f66bc64","tree":"3bb31fa1616c9bd2dc75a91abc064efc430ac02a","tests":["ui_design_preview_test","editor_localization_test","tribe_localization_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.672,"log_sha256":"95120382d6f2590fa95442e5ea85a297ad01173eeef71a368d00cfb848ba2075","source_status":"unchanged"},{"name":"ui_design_preview_test","passed":true,"seconds":7.5,"log_sha256":"524117fce079b25106f1fd396eb768d519e6578bf71a1fc6ec37c1292ce8db43","source_status":"unchanged"},{"name":"editor_localization_test","passed":true,"seconds":26.453,"log_sha256":"eb444d252a5b41924cc3f7f7538b8be76b434cf9b78947672ddf33d8b8191af9","source_status":"unchanged"},{"name":"tribe_localization_test","passed":true,"seconds":41.093,"log_sha256":"b30efea18b41aae90c3508f68eafbdd23ff0300c8236625358262b4e80b53037","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"ba8d309bc869adfd8f1fa755b0ebb7eeec0f609b45bb73189f55822e9d54ed0d","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
-     "finding": "Fehlende Motive für Metall, Erz und Feuerstein. Vorher zweimal Stein und zweimal Warndreieck an Schmelzaufträgen. Nachher eigene Motive und alle Dorfaktionen gegen das Warnsymbol geprüft."
+     "finding": "Fehlende Motive für Metall, Erz und Feuerstein. Vorher zweimal Stein und zweimal Warndreieck an Schmelzaufträgen. Nachher eigene Motive und alle Dorfaktionen gegen das Warnsymbol geprüft.",
+     "head_sha": "52c080d30b3dfb3ce9049d74c68cd2ae662d4a63",
+     "tree_sha": "3bb31fa1616c9bd2dc75a91abc064efc430ac02a"
     },
-    "blocked_trip": "Registrierter Auftrag in Kopie mit 4 Metall unterwegs. Gebiet 16 von 25. Kollision mit Haus an Position der nächsten Wegmarke. Umweg auf aktualisierter Dorfkarte vorhanden. Ausweichschritt am alten Ziel alleine reicht nicht."
+    "blocked_trip": "Registrierter Auftrag in Kopie mit 4 Metall unterwegs. Gebiet 16 von 25. Kollision mit Haus an Position der nächsten Wegmarke. Umweg auf aktualisierter Dorfkarte vorhanden. Ausweichschritt am alten Ziel alleine reicht nicht.",
+    "path_fix": {
+     "local": {"local":"99ba1cba0d87ced08529c1162eaca74178782c53","tree":"9ed1da34a94fb58f1dfab6d53a4b6b3b9815904b","tests":["site_transport_test","regional_transport_test","neighbor_barter_contract_test","site_transport_runtime_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.437,"log_sha256":"95120382d6f2590fa95442e5ea85a297ad01173eeef71a368d00cfb848ba2075","source_status":"unchanged"},{"name":"import","passed":true,"seconds":17.766,"log_sha256":"47a06dffba0dd7c269325b934c896bd37e3a25b55399be63c5343dbff1eabe59","source_status":"import_preparation"},{"name":"art_sources","passed":true,"seconds":5.328,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},{"name":"site_transport_test","passed":true,"seconds":9.312,"log_sha256":"64539f25157d1245e6544262ccc540c429f2485c82c8dec6d3474f5f76302f9c","source_status":"unchanged"},{"name":"regional_transport_test","passed":true,"seconds":11.891,"log_sha256":"7174e3d0bc3460d865e1816c39e4281f88727cffeaf12de7e8f2efe6bdc2e83d","source_status":"unchanged"},{"name":"neighbor_barter_contract_test","passed":true,"seconds":7.921,"log_sha256":"b0771e29b7713e0751ece87e10961c1e8d8744a85b00b8769d077d9f5c7f5897","source_status":"unchanged"},{"name":"site_transport_runtime_test","passed":true,"seconds":177.547,"log_sha256":"43b6125e789f4e77c7cc54cf1ff4aaa83be73c15e09b10c85efd457dd815f910","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"88a12891dee4e2ff46f464cfbb08ee5f92bccfe9b7af1160b0b2d66f3eeab73d","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "before": "Registrierter Auftrag in Kopie mit 4 Metall unterwegs. Gebiet 16 von 25. Kollision mit Haus an Position der nächsten Wegmarke. Umweg auf aktualisierter Dorfkarte vorhanden. Ausweichschritt am alten Ziel alleine reicht nicht.",
+     "after": "Im aktualisierten Wegenetz ab dem letzten erreichten Punkt neu planen. Beide blockierten Speicherstände mit derselben Fracht in Bewegung geladen, Umweg gespeichert, beim nächsten Start geliefert, 2 Metall nachgeschickt. Dritter Start bestätigt je 28 Metall zu Hause und 0 im Außenlager. Alle Reservierungen frei. 267 Transportprüfungen einschließlich Umleitung und Abbruch bestanden. Erster Prüfadapter verwechselte geladene 22.0 mit einer anderen Menge, exakter Vergleich gegen die Sollmenge im zweiten Lauf."
+    },
+    "updated_preview": {
+     "tree": "21d66efc74f7ddc3051d7b79b66e90d6fbf4c384",
+     "source": "e662c52bcfbf619028fd4d01886557eec51b46da",
+     "base": "3832639602c5052480c1dc7232840e99d3ea6e65",
+     "parent": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
+     "win64": {
+      "commit": "fb69ffdcbde1c14633f93fdcc05106b0a354e0f7",
+      "tree": "21d66efc74f7ddc3051d7b79b66e90d6fbf4c384",
+      "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+      "pack": "7953536e5ec8e53f1a621c6269ef9350d84e87f14e7491773a7d2fddecebcf8f",
+      "checks": [
+       {"name":"export","passed":true,"seconds":24.11,"exit_code":0,"marker":"","log_sha256":"645e36977d0f6543e14461b4fd878eed7546eb7f1ac39ae3fccaadc7394cf0a8","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"menu","passed":true,"seconds":5.62,"exit_code":0,"marker":"-main_menu.scn","log_sha256":"7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4","engine":"Voxelverse.exe"},
+       {"name":"input","passed":true,"seconds":17.88,"exit_code":0,"marker":"MENU_INPUT_PASSED","log_sha256":"209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba","engine":"Voxelverse.exe"},
+       {"name":"creature","passed":true,"seconds":20.91,"exit_code":0,"marker":"SPHERICAL_CREATURE_PASSED","log_sha256":"55f72fa38c6889cfcec12b1d856a15b84be4d7070491692f75a94e4638ab8e37","engine":"Voxelverse.exe"},
+       {"name":"supply","passed":true,"seconds":43.98,"exit_code":0,"marker":"\"test\":\"tribal_age_supply\"","log_sha256":"aad4b0955a9903fecf33406a919417df8955f57e1a9acce85ac1214b1b56a57f","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"water","passed":true,"seconds":46.19,"exit_code":0,"marker":"\"test\":\"home_group_water_world\"","log_sha256":"d5a699490b787bfebbc53f05d252fcb932d6faac75a7692bfdd667a8b4fa7384","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"nest","passed":true,"seconds":26.58,"exit_code":0,"marker":"\"passed\":true","log_sha256":"8c48b2c163980068a98b12e72a959c3d3317547e43a14cf02e93111cdcd4cd71","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"tribe","passed":true,"seconds":32.98,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"tribe_restart","passed":true,"seconds":14.76,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+       {"name":"frontend","passed":true,"seconds":68.2,"exit_code":0,"marker":"FRONTEND_PASSED","log_sha256":"1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc","engine":"Voxelverse.exe"},
+       {"name":"planet","passed":true,"seconds":7.98,"exit_code":0,"marker":"PLANET_LAB_READY","log_sha256":"be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326","engine":"Voxelverse.exe"}
+      ]
+     },
+     "graphics": [{"renderer":"OpenGL · DE · 1280 × 720","nodes":[26,29],"log_sha256":["406ef02a94dcf6cf1778771c38aa6353f79e76268312163923db8eaa39235856","7b2eedd7c5ba08bbdd2e36034a2be21164d4766ee283172ebffdcb646b352bbd","4fc8caf850dd0401b8a63e35b904c6c9f21cfc5ca4a3349d1bfa838354a30724"]},{"renderer":"Direct3D 12 · EN · 1920 × 1080 · 150 %","nodes":[26,29],"log_sha256":["1a8c451bb85f440d15f7a0ba0c2b786e6af494c3bf69c76cd188ec2e7752d97e","e1e243e59a43743b6bb250f19a7017cad9314f1018141e8492171dbe36a2c6dd","5e2ffdae91b802822668958617f910097cca3b9b2fc17677ad1d41c8475dabcf"]}],
+     "scope": "Kombinierte Prüfung läuft. Nachweis der letzten Teilmenge in zwei Spielständen. Sichtprüfung des korrigierten Metallsymbols. Durchlauf ab Neubau im Export läuft."
+    }
    }
   }
  ],
@@ -8107,14 +8149,14 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2027-01-02T16:44:35.000Z",
-  "updated_at": "2027-01-02T16:44:35.000Z",
+  "last_handoff_at": "2027-01-02T16:54:23.000Z",
+  "updated_at": "2027-01-02T16:54:23.000Z",
   "last_projection_revision": 993,
   "last_projection_head": "68639368b86ab66619b3635f0702586b06dc4f8a",
   "last_projection_at": "2027-01-02T15:12:54.106Z",
-  "last_intake": {"started":"2027-01-02T16:44:35.000Z","received":2,"eligible":0,"applied":0,"completed_at":"2027-01-02T16:44:35.000Z"},
+  "last_intake": {"started":"2027-01-02T16:54:23.000Z","received":2,"eligible":0,"applied":0,"completed_at":"2027-01-02T16:54:23.000Z"},
   "handoff": {
-   "at": "2027-01-02T16:44:35.000Z",
+   "at": "2027-01-02T16:54:23.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M6-GROWING-VILLAGE",
@@ -8432,12 +8474,12 @@
     "base_branch": "agent/m8-ore-reserve-20270102",
     "basis_sha": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
     "status": "branch_checkpoint",
-    "next": "Blockierte Rücklieferung reparieren. Neuen Restweg nach fertig aufgebauter Navigation prüfen, Reservierung und gelaufene Strecke erhalten. Beide blockierten Spielstände neu starten und 4 + 2 Metall am Heimatort prüfen. Erst dann neuer Export und PR auf #403.",
-    "head_sha": "52c080d30b3dfb3ce9049d74c68cd2ae662d4a63",
-    "tree_sha": "3bb31fa1616c9bd2dc75a91abc064efc430ac02a"
+    "next": "Gesamtprüfung inklusive Epochenwechsel und frische Lieferkette vom Bau bis zum Metall im Windows-Paket abschließen. PR auf #403, danach die Arbeitshilfe für das erste Dorf prüfen.",
+    "head_sha": "e662c52bcfbf619028fd4d01886557eec51b46da",
+    "tree_sha": "9ed1da34a94fb58f1dfab6d53a4b6b3b9815904b"
    }
   }
  },
- "updated_at": "2027-01-02T16:44:35.000Z",
+ "updated_at": "2027-01-02T16:54:23.000Z",
  "current_milestone": "M4 · Windlied und Sprint am Nest"
 }
