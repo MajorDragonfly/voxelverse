@@ -147,6 +147,10 @@ func _snapshot() -> Dictionary:
 	return result
 
 func _change(target: int) -> bool:
+	var camera_before: Camera3D = host.camera
+	var residents: Dictionary = host.actors.duplicate()
+	var selected_before: Array = host.selected.duplicate()
+	var paths: int = host.navigation.generation
 	ui = current_scene.find_child("PlayerProgression", true, false)
 	_expect(is_instance_valid(ui) and ui.open_panel(), "Open book")
 	if not failures.is_empty(): return false
@@ -163,6 +167,9 @@ func _change(target: int) -> bool:
 	if not failures.is_empty(): return false
 	page._epoch_dialog.confirmed.emit()
 	_expect(state.current_phase == target and before == _snapshot() and Freight.active(host.body()), "Transition changed goods " + saves.last_error)
+	_expect(host.has_loaded_village() and host.actors == residents and host.selected == selected_before, "Lost residents or selection on confirmation")
+	_expect(host.navigation.is_ready() and host.navigation.generation == paths, "Transition discarded the active village paths")
+	if not failures.is_empty(): return false
 	print("EPOCH_WORLD change ", state.current_phase)
 	# Release the book before one shot, leave it open and skip the other.
 	if target == 2: ui.close_panel()
@@ -191,10 +198,18 @@ func _change(target: int) -> bool:
 		root.push_input(skip, true)
 	if not await _wait(func() -> bool: return not current_scene.has_node("ChapterShot"), "shot end"): return false
 	_expect(not is_instance_valid(town), "Retained chapter geometry after the shot")
+	_expect(is_instance_valid(camera_before) and root.get_camera_3d() == camera_before and host.camera == camera_before, "Chapter did not restore the town camera")
+	_expect(host.has_loaded_village() and host.actors == residents and host.selected == selected_before, "Chapter dropped residents or changed selection")
+	_expect(host.navigation.is_ready() and host.navigation.generation == paths and host._visuals._drawn_state.phase == target, "Paths or town appearance changed incorrectly")
 	if target == 2:
-		_expect(not paused and not ui.visible, "The chapter reinstated the closed book's pause")
+		_expect(not paused and not ui.visible and host.is_active(), "The chapter did not return town control")
 	else:
 		_expect(paused and ui.visible and before == _snapshot(), "Skip released the book's pause or changed freight")
+		ui.close_panel()
+		# The book swallows the closing input and releases its pause next frame.
+		_expect(paused and not ui.visible, "Closing input leaked into the village")
+		await process_frame
+		_expect(not paused and not ui.visible and host.is_active(), "No immediate control after closing the book")
 	return failures.is_empty()
 
 func _restart_supply(ore_in_flight: bool = false) -> void:
