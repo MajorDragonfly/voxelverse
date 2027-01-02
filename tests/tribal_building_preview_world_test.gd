@@ -48,8 +48,63 @@ func _run() -> void:
 	var plan: Dictionary = data.duplicate(true)
 	var housing = preload("res://world/tribe/village_housing.gd")
 	var recipes: Dictionary = preload("res://world/tribe/tribe_state.gd").order_costs(data)
+	_expect(panel._camp_switch.is_visible_in_tree() and not panel._camp_switch.disabled, "No well or garden guide before the fourth bed")
+	panel._camp_switch.grab_focus()
+	root.push_input(key.duplicate(), true)
+	root.push_input(release.duplicate(), true)
+	for frame in 5: await process_frame
+	_expect(panel._camp_choices.well.is_visible_in_tree() and panel._camp_choices.well.button_pressed and not panel._camp_provision.visible and panel._camp_order == "wood", "Early water plan skipped tools or offered automatic supply")
+	plan.tools = 1
+	plan.stock.wood = 3
+	plan.stock.stone = 2
+	panel._refresh_camp_plan(plan)
+	_expect(panel._camp_order == "well" and not panel._camp_step.disabled, "Well construction still gated on beds")
+	panel._refresh_camp_plan(data)
+	panel._camp_choices.garden.pressed.emit()
+	_expect(panel._camp_choices.garden.button_pressed and panel._camp_order == "wood", "Garden plan did not start with the actual recipe")
+	panel._scroll.ensure_control_visible(panel._camp_switch)
+	for frame in 4: await process_frame
+	await _click_camp(panel._camp_switch)
+	_expect(panel._camp_choices.tent.button_pressed and panel._camp_choices.tent.is_visible_in_tree() and not panel._camp_choices.well.visible, "Returning to shelters lost the tent plan")
+	plan = data.duplicate(true)
+	plan.stock.wood = 1.0 # JSON saves load numeric stock as floats.
+	for m: Dictionary in plan.members:
+		m.merge({"cargo": "wood", "stage": "return", "order": "wood", "blocked": false}, true)
+	plan.members[0].order = "wait"
+	plan.members[1].blocked = true
+	panel._refresh_camp_plan(plan)
+	_expect(housing.camp_incoming(plan, "wood") == 1 and not panel._camp_step.disabled, "Stopped or blocked carriers hid a real shortage")
+	plan.members[1].blocked = false
+	var pending: Dictionary = plan.duplicate(true)
+	panel._refresh_camp_plan(plan)
+	_expect(panel._camp_order == "wood" and panel._camp_step.disabled and "1" in panel._camp_step.text and "3" in panel._camp_step.text and "1.0" not in panel._camp_step.text and plan == pending, "Returns spent before arrival or duplicated")
+	plan.members[1].construction_id = "other"
+	_expect(housing.camp_incoming(plan, "wood") == 1, "Reserved material was counted as a delivery to storage")
+	plan = data.duplicate(true)
 	plan.stock.wood = 3
 	_expect(housing.camp_order(plan, "tent", recipes).order == "flint", "Tool guide skipped flint")
+	var sources = preload("res://world/tribe/local_resource_source_model.gd")
+	var areas: Node = tribe.resource_areas
+	plan.economy.erase(sources.FIELD)
+	var before_search: Dictionary = plan.duplicate(true)
+	var prior := [areas._source_village, areas._source_cursor, areas._source_failed]
+	areas._source_village = plan.id
+	areas._source_cursor = 28
+	areas._source_failed = false
+	panel._refresh_camp_plan(plan)
+	_expect(panel._camp_order == "flint" and panel._camp_step.disabled and "28/81" in panel._camp_step.text and plan == before_search, "Camp offered an uncommitted flint route")
+	areas._source_failed = true
+	panel._refresh_camp_plan(plan)
+	_expect(panel._camp_order == "retry_search" and not panel._camp_step.disabled, "Failed source save left a permanently locked plan")
+	var other: Dictionary = plan.duplicate(true)
+	other.id += "_different"
+	_expect(not areas.source_search(other).failed and areas.source_search(other).checked == 0, "Village switch inherited a failed scan")
+	sources.install(plan)
+	panel._refresh_camp_plan(plan)
+	_expect(areas.source_search(plan).is_empty() and panel._camp_order == "flint" and "28/81" not in panel._camp_step.text, "Completed source bank still shows an old scan")
+	areas._source_village = prior[0]
+	areas._source_cursor = prior[1]
+	areas._source_failed = prior[2]
 	plan.stock.flint = 2
 	_expect(housing.camp_order(plan, "tent", recipes).order == "tool", "Tool guide missed a complete recipe")
 	plan.tools = 1

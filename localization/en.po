@@ -2223,6 +2223,21 @@ msgstr "Water · {water}/6"
 msgid "CAMP_BEDS"
 msgstr "Camp · {count} of {goal} beds"
 
+msgid "CAMP_TO_SUPPLIES"
+msgstr "Well & garden"
+
+msgid "CAMP_TO_SHELTERS"
+msgstr "Tent & hut"
+
+msgid "CAMP_STOCK"
+msgstr "Stock · {food} food · {water} water"
+
+msgid "CAMP_DELIVERY"
+msgstr "In storage · {count} of {total} {resource} · Rest on the way"
+
+msgid "CAMP_IN_TRANSIT"
+msgstr "{order} · {amount} to go · {carried} on the way"
+
 msgid "CAMP_TENT"
 msgstr "Tent · 1 bed"
 
@@ -2231,6 +2246,12 @@ msgstr "Hut · 2 beds"
 
 msgid "CAMP_SELECT"
 msgstr "Select residents first"
+
+msgid "CAMP_FLINT_SEARCH"
+msgstr "Looking for flint · {checked}/{total} sites checked"
+
+msgid "CAMP_FLINT_RETRY"
+msgstr "Sites could not be saved · Search again"
 
 msgid "CAMP_FLINT_TRAVEL"
 msgstr "Flint on the way · {count} of {total} in storage"

@@ -2223,6 +2223,21 @@ msgstr "Wasser · {water}/6"
 msgid "CAMP_BEDS"
 msgstr "Lager · {count} von {goal} Schlafplätzen"
 
+msgid "CAMP_TO_SUPPLIES"
+msgstr "Brunnen & Garten"
+
+msgid "CAMP_TO_SHELTERS"
+msgstr "Zelt & Hütte"
+
+msgid "CAMP_STOCK"
+msgstr "Vorrat · {food} Nahrung · {water} Wasser"
+
+msgid "CAMP_DELIVERY"
+msgstr "{resource} unterwegs · {count} von {total} im Lager"
+
+msgid "CAMP_IN_TRANSIT"
+msgstr "{order} · noch {amount} · {carried} unterwegs"
+
 msgid "CAMP_TENT"
 msgstr "Zelt · 1 Platz"
 
@@ -2231,6 +2246,12 @@ msgstr "Hütte · 2 Plätze"
 
 msgid "CAMP_SELECT"
 msgstr "Wähle zuerst Bewohner aus"
+
+msgid "CAMP_FLINT_SEARCH"
+msgstr "Feuerstein suchen · {checked}/{total} Orte geprüft"
+
+msgid "CAMP_FLINT_RETRY"
+msgstr "Fundorte nicht gespeichert · Suche wiederholen"
 
 msgid "CAMP_FLINT_TRAVEL"
 msgstr "Feuerstein unterwegs · {count} von {total} im Lager"

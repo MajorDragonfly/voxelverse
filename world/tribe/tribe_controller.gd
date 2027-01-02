@@ -47,6 +47,8 @@ var field_plow: Node3D
 var riding: Node3D
 var local_path: Node3D
 var husbandry := HusbandryRuntime.new()
+const SELECTION_HINT := "Wähle Bewohner und erteile gemeinsame oder einzelne Aufträge."
+const ECONOMY_SAVE_FAILURE := "Speichern fehlgeschlagen. Der bisherige Stand bleibt erhalten."
 var status: String = ""
 var _state: Node
 var _saves: Node
@@ -425,7 +427,7 @@ func _activate() -> void:
 	_active = true
 	neighbors.refresh()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	status = "Wähle Bewohner und erteile gemeinsame oder einzelne Aufträge."
+	status = SELECTION_HINT
 	panel.refresh()
 
 func _hide_creature_ui(node: Node) -> void:
@@ -1476,6 +1478,9 @@ func resident_equipment_command(request: Dictionary) -> Dictionary:
 	return preload("res://world/tribe/resident_equipment_runtime.gd").command(self, request)
 
 func _save_economy(before: Dictionary) -> bool:
+	return _commit_economy(before, "Auftrag gespeichert.")
+
+func _commit_economy(before: Dictionary, success_status: String) -> bool:
 	MedievalTechnology.StorageLedger.observe(village(), before.get("stock", {}))
 	_transaction = true
 	var success: bool = _saves.save_now()
@@ -1484,7 +1489,7 @@ func _save_economy(before: Dictionary) -> bool:
 	_transaction = false
 	_routes.clear()
 	_goals.clear()
-	status = "Auftrag gespeichert." if success else "Speichern fehlgeschlagen. Der bisherige Stand bleibt erhalten."
+	status = success_status if success else ECONOMY_SAVE_FAILURE
 	if success:
 		_visuals.rebuild(village())
 	panel.refresh()
