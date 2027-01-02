@@ -122,14 +122,53 @@ func _run() -> void:
 	print("D2_WORLD: tribe active; gathering")
 	tribe.select_all()
 	_expect(tribe.issue_order("food"), "Cannot gather actual taming food")
+	var checked_load := false
+	var handler := ""
+	var animal_id: String = identity["object_id"]
+	var tabs: TabContainer = tribe.panel._tabs
+	var previous_tab: int = tabs.current_tab
 	for frame in range(1800):
 		await _frames(1)
-		if tribe.village()["stock"]["food"] >= 12: break
+		for member: Dictionary in tribe.village().members:
+			if not checked_load and member.cargo == "food":
+				tribe.select_member(member.id)
+				tabs.current_tab = tabs.get_tab_idx_from_control(d2.controls)
+				d2.controls.refresh()
+				var before: Dictionary = member.duplicate(true)
+				_expect(d2.controls.buttons.approach.disabled and d2.controls.buttons.offer.disabled and not d2.controls.buttons.approach.tooltip_text.is_empty(), "Taming available during a food delivery")
+				_expect(not d2.approach(animal_id) and member == before and not d2.showing_food_to(animal_id), "Approach interrupted the loaded gatherer")
+				tabs.current_tab = previous_tab
+				tribe.select_all()
+				checked_load = true
+			if tribe.village().stock.food >= 12 and member.cargo == "" and handler.is_empty():
+				handler = member.id
+		if not handler.is_empty(): break
+	_expect(checked_load, "No physical taming food delivery observed")
 	_expect(tribe.village()["stock"]["food"] >= 12, "Real residents cannot deliver taming food")
-	tribe.issue_order("wait")
+	_expect(not handler.is_empty(), "No resident finished a food delivery")
+	if handler.is_empty():
+		await _done()
+		return
+	_expect(tribe.issue_order("wait"), "Cannot pause food gathering")
 	await _frames(10)
-	var handler: String = tribe.village()["members"][0]["id"]
 	tribe.select_member(handler)
+	var food_before: int = tribe.village().stock.food
+	var origin: Vector3 = animal.global_position
+	tabs.current_tab = tabs.get_tab_idx_from_control(d2.controls)
+	d2.controls.refresh()
+	_expect(not d2.controls.buttons.approach.disabled and d2.controls.buttons.approach.tooltip_text.is_empty(), "Empty-handed resident retained the delivery lock")
+	d2.controls.targets.select(d2.controls._ids.find(animal_id))
+	d2.controls.buttons.approach.pressed.emit()
+	d2.controls.refresh()
+	_expect(d2.showing_food_to(animal_id) and d2.controls.detail.text.ends_with(" m"), "Approach did not display distance to the chosen wild animal")
+	_expect(animal.global_position == origin and d2.controller.record(animal_id).is_empty() and tribe.village().stock.food == food_before,
+		"Showing food moved, reserved or fed the animal before the first offer")
+	_expect(tribe.issue_order("wait"), "Could not interrupt the handler's approach")
+	for frame in range(60):
+		await _frames(1)
+		if not d2.showing_food_to(animal_id): break
+	_expect(not d2.showing_food_to(animal_id) and animal._food_visitor == null, "Interrupted approach still attracted the animal")
+	tabs.current_tab = previous_tab
 	# Controlled initial condition: the real spawned animal stays still during
 	# village/food preparation and the handler's approach. Release its real AI
 	# before feeding; no body, position, stock or route is synthesized.

@@ -250,7 +250,11 @@ func _fetch(home: Node, player: CharacterBody3D, identities: Array) -> void:
 	var right: CharacterBody3D = home.actors[identities[1]]
 	var gap := left.global_position.distance_to(right.global_position)
 	var center := minf(player.global_position.distance_to(left.global_position), player.global_position.distance_to(right.global_position))
-	print("WATER_SPACE ", gap, " nearest=",center)
+	# The scout was approached during its scoop. Check usable room along
+	# the bank, independent of elevation or a subsequent save/load.
+	var clearance := (right.global_position - player.global_position).slide(right.up_direction).length()
+	print("WATER_SPACE ", gap, " nearest=",center, " scout_clearance=", clearance)
+	_expect(clearance > 1.35, "The scout stopped its sidestep at the crowding threshold.")
 	_expect(gap > 2.0 and center > 1.0, "Carriers overlapped at the lake.")
 	for carrier: CharacterBody3D in [left, right]:
 		_expect(not Shore.dry_floor(carrier, home.water_provider(), carrier.global_position).is_empty(),
