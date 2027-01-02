@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 990,
+  "revision": 991,
   "paused": false,
   "intake_since_utc": "2027-01-02T15:08:32.227Z",
   "next_task_number": 8,
@@ -35,12 +35,12 @@
       "acceptance": "Vom regulären Spielstart dieselbe selbst gestaltete Spezies über Kreatur, Stamm, Antike/Mittelalter und Neuzeit/Weltmacht bis in den Weltraum führen. Die vorgeschriebenen Phasenwechsel werden bestätigt, bestehende Spielstände bleiben kompatibel. Roadmap-Abnahmen bis einschließlich M10 anhand des integrierten Spiels belegen, einschließlich Einstieg, Balancing, Niederlage und Erholung, Langzeitspielständen, Bedienbarkeit, Leistung und Ton auf dem tatsächlichen Ziel-PC.",
       "status": "in_progress",
       "branch": "agent/m4-wind-sprint-contact-20261230",
-      "basis_sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
-      "head_sha": "1e6ef19ff908991fb7b8b410dc906e7cc54146aa",
+      "basis_sha": "6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
+      "head_sha": "2429100ba901ce5b323295719c2008b60d78be11",
       "pr": null,
       "checkpoint": "#388 mit vier Pflichtprüfungen und verifiziertem Merge-Baum in main integriert. Der Wind-Test hat isolierte Kollisionsbelege; der reguläre grafische Lauf ist noch offen.",
       "blocker": null,
-      "updated_at": "2027-01-02T15:10:12.037Z",
+      "updated_at": "2027-01-02T15:10:55.617Z",
       "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
       "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
       "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -254,7 +254,8 @@
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861681",
         "https://github.com/MajorDragonfly/voxelverse/commit/1e6ef19ff908991fb7b8b410dc906e7cc54146aa",
         "https://github.com/MajorDragonfly/voxelverse/commit/6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
-        "https://github.com/MajorDragonfly/voxelverse/pull/389"
+        "https://github.com/MajorDragonfly/voxelverse/pull/389",
+        "https://github.com/MajorDragonfly/voxelverse/commit/2429100ba901ce5b323295719c2008b60d78be11"
       ],
       "stages": [
         {
@@ -749,7 +750,7 @@
           "updated_at": "2026-12-23T15:46:15.545Z"
         }
       ],
-      "next_step": "M4: Windlied-Kandidat nach #388 auf main aktualisieren und die vorhandene Kugelkampagnen-Prüfung mit OpenGL und Forward+ am exakten Stand starten. M6 #389 bleibt als nächste Dorfetappe vorbereitet.",
+      "next_step": "Normalen PR für den exakten Windlied-Kandidaten öffnen. Vier Gates, relevanten Test-Shard und NEST_WIND_SPRINT in den beiden Render-Protokollen prüfen; Ziel-PC separat offen.",
       "stage_test_case": "Nach echtem Windlied am Nest dieselbe kurze Kugelroute mit und ohne Wand sprinten. Ausdauer, Bewegung und Windrate messen. Begegnungsarchiv, lebende Tiere, Instinkte und Nestchor prüfen.",
       "stage_testcase": "Zwei Freundschaften, Duette und Windlied am Heimatnest, Neustart, Strg + V, C für die Liedwahl, Fernruf, angepeiltes Tier hinter einer näheren Kreatur. Mit Lied 27 m, ohne 18 m. Keine Vertrauenspunkte für das Rufen.",
       "common_integration": {
@@ -5421,7 +5422,7 @@
         "integrated_via": 337,
         "integrated_head_sha": "ee1e422cdad736d6580888e5f150f26094b8744a"
       },
-      "tree_sha": "df38aba65a684c3236e38bba8627fc34911bbc19",
+      "tree_sha": "93839b9c5d136214a3b5cd06f2c8d5152b055f11",
       "main_sha": "6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
       "candidate_tree": "aaa901dc1e4469e08f6aff855296ebbcdaf550f3",
       "pr_url": null,
@@ -9586,7 +9587,7 @@
         "comparison": "Vorher fehlte nach C auf 12 m die Antwort auf V. Jetzt Entfernungshinweis und reale Bewegung auf 9,89 m nach 60 Physiktakten. Auf 3 m beginnt ein Lied. In der Kugelprobe singt ein platziertes Tier ein Duett, Koru und Lumi antworten mit 001. Phase bleibt 0. Frei erkundete Welten, Spielspaß und Ziel-PC bleiben offen.",
         "next_playtest": "Kreaturenphase bleibt vorrangig. Bei der nächsten Spielprobe am Nest die Auffindbarkeit ohne Anleitung und die Balance der drei Lieder beurteilen. Für die Fortsetzung den vorhandenen Stand der gemeinsamen Wasserstelle und den Anschluss ans erste Lager prüfen. Ziel-PC und weitere Kampagne separat offen halten."
       },
-      "next": "M4: Windlied-Kandidat nach #388 auf main aktualisieren und die vorhandene Kugelkampagnen-Prüfung mit OpenGL und Forward+ am exakten Stand starten. M6 #389 bleibt als nächste Dorfetappe vorbereitet.",
+      "next": "Normalen PR für den exakten Windlied-Kandidaten öffnen. Vier Gates, relevanten Test-Shard und NEST_WIND_SPRINT in den beiden Render-Protokollen prüfen; Ziel-PC separat offen.",
       "scan_sweep_candidate": {
         "stage_id": "CREATURE-SCAN-SWEEP-FRAMETIME",
         "milestone": "M4 Kreaturenphase · Performance und Stabilität",
@@ -22683,17 +22684,17 @@
       "wind_sprint_contact": {
         "packet": "M4-WIND-SPRINT-CONTACT",
         "branch": "agent/m4-wind-sprint-contact-20261230",
-        "basis_sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
+        "basis_sha": "6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
         "depends_on": [
           385,
           387
         ],
-        "status": "graphical_probe_prepared_not_run",
+        "status": "ready_for_ci",
         "goal": "Nach Anlocken, Vertrauen und Windlied zählt ein Sprint nur bei tatsächlichem Vorankommen. An einem blockierenden Hindernis bleiben Ausdauer und Erholung erhalten; auf freiem Weg bleibt der Windbonus.",
         "test_case": "Sequenz im Nestchor: aus Ruf und Vertrauen ein Lied lernen, WIND aufführen, Sprint nach Bewegung und ohne Bewegung vergleichen. Bei gleichzeitigem Biss dessen Kosten erhalten. Erst encounter_archive_test und living_creatures_world_test; dann nest_chorus_test, Referenz-Kollision im regulären Spiel getrennt prüfen.",
-        "head_sha": "1e6ef19ff908991fb7b8b410dc906e7cc54146aa",
-        "tree_sha": "df38aba65a684c3236e38bba8627fc34911bbc19",
-        "link": "https://github.com/MajorDragonfly/voxelverse/commit/1e6ef19ff908991fb7b8b410dc906e7cc54146aa",
+        "head_sha": "2429100ba901ce5b323295719c2008b60d78be11",
+        "tree_sha": "93839b9c5d136214a3b5cd06f2c8d5152b055f11",
+        "link": "https://github.com/MajorDragonfly/voxelverse/commit/2429100ba901ce5b323295719c2008b60d78be11",
         "paths": [
           "creatures/player/player_controller.gd",
           "creatures/behavior/player_behavior_controller.gd",
@@ -22751,7 +22752,7 @@
             "status": "Render-CI und regulärer Spielablauf nicht ausgeführt; Win64 und Ziel-PC offen."
           }
         },
-        "next": "Separaten Arbeitsbranch nach dem laufenden Prüfstand gegen dann aktuelles main prüfen. Zuerst encounter_archive_test und living_creatures_world_test; dann nest_chorus_test und creature_instincts_test sowie review_spherical_campaign.py mit Xvfb für OpenGL und Forward+. Ergebnis NEST_WIND_SPRINT, Wiederaufnahme und Ziel-PC getrennt bewerten. Noch kein PR; keine Freigabe."
+        "next": "Normalen PR für den exakten Windlied-Kandidaten öffnen. Vier Gates, relevanten Test-Shard und NEST_WIND_SPRINT in den beiden Render-Protokollen prüfen; Ziel-PC separat offen."
       }
     }
   ],
@@ -22807,7 +22808,7 @@
     "resume_on_new_request": true,
     "owner": "codex-daily-20270102-g0prqkoho6",
     "last_handoff_at": "2027-01-01T15:15:14.911Z",
-    "updated_at": "2027-01-02T15:10:12.037Z",
+    "updated_at": "2027-01-02T15:10:55.617Z",
     "last_projection_revision": 987,
     "last_projection_head": "c88ef50a78c8daa22487849ae558492b81145a8e",
     "last_projection_at": "2027-01-01T15:15:14.911Z",
@@ -22819,21 +22820,22 @@
       "completed_at": "2027-01-02T15:09:12.080Z"
     },
     "handoff": {
-      "at": "2027-01-02T15:10:12.037Z",
+      "at": "2027-01-02T15:10:55.617Z",
       "task_id": "USER-0007",
       "status": "in_progress",
       "stage": "M4-WIND-SPRINT-CONTACT",
-      "next_step": "M4: Windlied-Kandidat nach #388 auf main aktualisieren und die vorhandene Kugelkampagnen-Prüfung mit OpenGL und Forward+ am exakten Stand starten. M6 #389 bleibt als nächste Dorfetappe vorbereitet.",
+      "next_step": "Normalen PR für den exakten Windlied-Kandidaten öffnen. Vier Gates, relevanten Test-Shard und NEST_WIND_SPRINT in den beiden Render-Protokollen prüfen; Ziel-PC separat offen.",
       "main": "6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
       "branch": "agent/m4-wind-sprint-contact-20261230",
-      "head_sha": "1e6ef19ff908991fb7b8b410dc906e7cc54146aa",
+      "head_sha": "2429100ba901ce5b323295719c2008b60d78be11",
       "active_pr": null,
       "needs_merge": true,
       "merged_pr": 388,
       "merge_sha": "6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
-      "tree_sha": "df38aba65a684c3236e38bba8627fc34911bbc19",
-      "stage_status": "needs_current_basis",
+      "tree_sha": "93839b9c5d136214a3b5cd06f2c8d5152b055f11",
+      "stage_status": "ready_for_ci",
       "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/commit/2429100ba901ce5b323295719c2008b60d78be11",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861696",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861873",
         "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861849",
@@ -23114,6 +23116,6 @@
       }
     }
   },
-  "updated_at": "2027-01-02T15:10:12.037Z",
+  "updated_at": "2027-01-02T15:10:55.617Z",
   "current_milestone": "M4 · Windlied und Sprint am Nest"
 }
