@@ -4,6 +4,7 @@ const Space = preload("res://world/surface/gameplay_space.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 var controller: Node
 var message: String = ""
+var _checked_graph: int = -1
 
 func _loading_point(identity: String = "") -> Dictionary:
 	var resident: Dictionary = controller.member_record(controller.selected[0] if identity.is_empty() else identity)
@@ -125,6 +126,11 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 	var value: Dictionary = Model.job(body)
 	if value.status == "reserved": Model.depart(body); value = Model.job(body)
 	if value.status != "moving": Model.settle(body); return
+	if value.blocked.is_empty(): _checked_graph = controller.navigation.completed_generation
+	elif value.blocked == "route.blocked" and _recover(body, value):
+		value = Model.job(body)
+		controller._routes.erase(member.id)
+		controller._goals.erase(member.id)
 	member.hunger = maxf(0, float(member.hunger) - simulation_delta * 0.08)
 	member.hydration = maxf(0, float(member.hydration) - simulation_delta * 0.06)
 	var target: Vector3 = Space.resolve(self, value.route.nodes[int(value.leg) + 1].place)
@@ -134,6 +140,27 @@ func tick(member: Dictionary, actor: CharacterBody3D, delta: float, simulation_d
 	# still checks its physical position and rejects a different endpoint.
 	Model.observe(body, member.position, controller._state.campaign.data.elapsed_seconds, arrived, bool(member.blocked))
 	controller._saves.schedule_autosave(1.0)
+
+## A house near the far depot can load after dispatch. The ordinary
+## navigation retry publishes a complete new graph. Check it once, never
+## on every physics frame and never against a partial rebuild.
+func _recover(body: Dictionary, value: Dictionary) -> bool:
+	var nav = controller.navigation
+	if not value.at_gateway or nav.pending or not nav.is_ready() or _checked_graph == nav.completed_generation: return false
+	_checked_graph = nav.completed_generation
+	var gate: Dictionary = value.route.nodes[int(value.leg)].place
+	var end: Dictionary = value.route.nodes.back().place
+	var points: PackedVector3Array = nav.route(Space.resolve(self, gate), Space.resolve(self, end))
+	if points.is_empty(): return false
+	var via: Array = []
+	var previous := gate
+	for point: Vector3 in points:
+		var place: Dictionary = Space.encode(self, point)
+		if Model.Home.distance(previous, place) <= 0.1: continue
+		if Model.Home.distance(place, end) <= 0.1: break
+		via.append(place)
+		previous = place
+	return Model.detour(body, via)
 
 func occupies(position: Vector3) -> bool:
 	if not Model.active(controller.body()): return false

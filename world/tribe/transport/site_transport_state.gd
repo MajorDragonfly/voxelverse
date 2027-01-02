@@ -181,18 +181,63 @@ static func available(body: Dictionary, source: String, carrier: String, player:
 
 ## The caller certifies each segment using loaded navigation before this call.
 static func graph(body: Dictionary, source: String, destination: String, path: Array) -> Dictionary:
-	var result: Dictionary = {"schema": 1, "id": Ids.scoped("routes", body.id, "sites"), "body_id": body.id, "nodes": {}, "edges": {}}
 	if path.size() < 2 or path.size() > Routes.MAX_LEGS + 1: return {}
 	var faction: String = village(body, source).faction_id
+	var nodes: Array = []
 	for i: int in path.size():
-		var id: String = "site_gate_%d" % i
-		result.nodes[id] = {"id": id, "region_id": Ids.scoped("region", body.id, "site-corridor"), "settlement_id": source if i == 0 else (destination if i == path.size() - 1 else ""), "faction_id": faction, "place": path[i].duplicate(true)}
+		nodes.append({"id": "site_gate_%d" % i, "region_id": Ids.scoped("region", body.id, "site-corridor"), "settlement_id": source if i == 0 else (destination if i == path.size() - 1 else ""), "faction_id": faction, "place": path[i].duplicate(true)})
+	return _corridor(body, nodes)
+
+static func _corridor(body: Dictionary, nodes: Array) -> Dictionary:
+	var result: Dictionary = {"schema": 1, "id": Ids.scoped("routes", body.id, "sites"), "body_id": body.id, "nodes": {}, "edges": {}}
+	for i: int in nodes.size():
+		var id: String = nodes[i].id
+		result.nodes[id] = nodes[i]
 		if i == 0: continue
-		var seconds: float = maxf(0.01, Home.distance(path[i - 1], path[i]) / 2.28)
+		var previous: String = nodes[i - 1].id
+		var seconds: float = maxf(0.01, Home.distance(nodes[i - 1].place, nodes[i].place) / 2.28)
 		for reverse: bool in [false, true]:
 			var edge_id: String = "site_edge_%d_%s" % [i, "back" if reverse else "out"]
-			result.edges[edge_id] = {"id": edge_id, "from": id if reverse else "site_gate_%d" % (i - 1), "to": "site_gate_%d" % (i - 1) if reverse else id, "mode": "foot", "seconds": seconds, "capacity": CAPACITY, "revision": 1, "blocked": false}
+			result.edges[edge_id] = {"id": edge_id, "from": id if reverse else previous, "to": previous if reverse else id, "mode": "foot", "seconds": seconds, "capacity": CAPACITY, "revision": 1, "blocked": false}
 	return result if Routes.validate(result).is_empty() else {}
+
+## Only a live, blocked courier at the last observed gate can take a newly
+## sampled path. Keep the visited gates for cancellation and preserve both
+## terminal identities, even if the remaining path changes length.
+static func detour(body: Dictionary, via: Array) -> bool:
+	var value := job(body)
+	if value.get("status") != "moving" or value.owner != "near" or not value.at_gateway or value.blocked != "route.blocked": return false
+	var index := int(value.leg)
+	if via.is_empty() or index + via.size() + 1 > Routes.MAX_LEGS: return false
+	var start: Dictionary = value.route.nodes[index]
+	var target: Dictionary = value.route.nodes.back()
+	if Home.distance(member(body).position, start.place) > 1.0: return false
+	var nodes: Array = value.route.nodes.slice(0, index + 1, 1, true)
+	var changed_path: bool = index + via.size() + 2 != value.route.nodes.size()
+	var used := {target.id: true}
+	for gate: Dictionary in nodes: used[gate.id] = true
+	var serial := 0
+	for place: Variant in via:
+		while used.has("site_via_%d" % serial): serial += 1
+		var step := {"id": "site_via_%d" % serial, "region_id": start.region_id, "settlement_id": "", "faction_id": value.faction_id, "place": place}
+		if not Routes.node_valid(step, body.id) or place.radius != target.place.radius: return false
+		if not changed_path and Home.distance(place, value.route.nodes[nodes.size()].place) > 0.1: changed_path = true
+		nodes.append(step.duplicate(true))
+		serial += 1
+	if not changed_path: return false
+	nodes.append(target.duplicate(true))
+	var network := _corridor(body, nodes)
+	if network.is_empty(): return false
+	var plan: Dictionary = Routes.plan(network, nodes.front().id, target.id, int(value.amount))
+	if not plan.ok: return false
+	var changed := value.duplicate(true)
+	changed.route = plan.route
+	changed.blocked = ""
+	changed.epoch += 1
+	if not Transport.validate(changed).is_empty(): return false
+	body[FIELD].graph = network
+	body[FIELD].job = changed
+	return true
 
 static func reserve(body: Dictionary, campaign: Dictionary, source: String, destination: String, carrier: String, kind: String, amount: int, network: Dictionary, loading_point: Dictionary = {}) -> Dictionary:
 	if not available(body, source, carrier, campaign.player_object_id, loading_point): return {"ok": false, "code": "carrier"}

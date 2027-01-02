@@ -38,6 +38,7 @@ func _run() -> void:
 		_expect(Freight.Economy.MedievalTechnology.acquire(endpoint, 2).ok, "Freight endpoint could not acquire Housing")
 		_expect(Freight.Economy.MedievalTechnology.acquire_storage(endpoint, 2, true).ok, "Freight endpoint could not acquire Storage")
 	_building_loads(body.duplicate(true))
+	_blocked_delivery(body.duplicate(true))
 	_gateway_progress(body)
 	_depot_access(body.duplicate(true))
 	var pristine: Dictionary = body.duplicate(true)
@@ -280,6 +281,54 @@ func _late_unload(body: Dictionary) -> void:
 	_expect(store.stock.wood == job.amount and not Freight.active(body), "Arrival was not released at the first valid instant.")
 	scheduler.process(campaign, body.id, 1.0)
 	_expect(store.stock.wood == job.amount and Freight.Ledger.amount(store, "imports", "wood") == job.amount and Freight.Ledger.amount(store, "held", "wood") == 0, "Replayed or retained held goods after settlement.")
+
+func _blocked_delivery(body: Dictionary) -> void:
+	var a := Settlements.village(body, Settlements.origin_id(body))
+	var b := _other_site(body, a.id)
+	_seed(a, "wood", 4)
+	_expect(_reserve(body, "wood", 3).ok and Freight.depart(body), "Detour pickup failed.")
+	var old := Freight.job(body)
+	var gate: Dictionary = old.route.nodes[1].place
+	var carrier := Freight.member(body)
+	var via: Dictionary = Home.offset_place(gate, Vector3(1, 0, 1))
+	_expect(not Freight.detour(body, [via]), "Rewrote a clear route.")
+	carrier.position = gate.duplicate(true)
+	Freight.observe(body, gate, old.cursor, true, false)
+	Freight.observe(body, gate, old.cursor, false, true)
+	var blocked := Freight.job(body)
+	_expect(blocked.leg == 1 and blocked.blocked == "route.blocked", "Missing physical obstruction.")
+	var before := _fingerprint(body)
+	var too_long := []
+	too_long.resize(Freight.Routes.MAX_LEGS)
+	too_long.fill(via)
+	_expect(not Freight.detour(body, []) and not Freight.detour(body, too_long) and not Freight.detour(body, [{}]) and before == _fingerprint(body),
+		"Invalid path changed the held shipment.")
+	var far := body.duplicate(true)
+	_expect(Freight.handoff(far, "far") and not Freight.detour(far, [via]), "Near repair edited a far shipment.")
+	var remote := body.duplicate(true)
+	Freight.member(remote).position = b.anchor
+	_expect(not Freight.detour(remote, [via]), "Repair moved a carrier between gates.")
+	_expect(Freight.detour(body, [via]), "New safe path not accepted.")
+	var next := Freight.job(body)
+	_expect(next.leg == 1 and next.epoch == blocked.epoch + 1 and next.cursor == blocked.cursor and next.blocked == ""
+		and next.route.nodes[1] == blocked.route.nodes[1] and next.route.nodes[2].place == via
+		and next.source == old.source and next.destination == old.destination, "Detour skipped a gate or changed endpoints.")
+	_expect(next.id == old.id and next.carrier_id == carrier.id and next.reservation_id == old.reservation_id
+		and carrier.position == gate and a.stock.wood == 1 and b.stock.wood == 0
+		and Freight.Ledger.amount(b, "held", "wood") == 3, "Detour changed freight or paid early.")
+	_expect(Freight.validate(body, state.campaign.data).is_empty(), "Invalid repaired shipment.")
+	var back := body.duplicate(true)
+	_expect(Freight.cancel(back) and Freight.job(back).returning, "Cannot cancel at repaired gate.")
+	Freight.observe(back, gate, old.cursor, false, true)
+	_expect(Freight.detour(back, [Home.offset_place(gate, Vector3(-1, 0, 1))]), "Cannot repair return path.")
+	_finish_far(back)
+	_expect(Freight.job(back).status == "returned" and Freight.village(back, a.id).stock.wood == 4
+		and Freight.village(back, b.id).stock.wood == 0, "Cancellation credited the wrong site.")
+	_clocks(body, old.cursor)
+	_finish_far(body)
+	_expect(Freight.job(body).status == "delivered" and b.stock.wood == 3 and a.stock.wood == 1
+		and Freight.Ledger.amount(b, "held", "wood") == 0, "Detour did not deliver exactly once.")
+	_clocks(body, old.cursor)
 
 func _building_loads(body: Dictionary) -> void:
 	var a := Settlements.village(body, Settlements.origin_id(body))
