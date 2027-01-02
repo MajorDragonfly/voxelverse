@@ -10032,6 +10032,33 @@ msgstr "Equip {name} with metal tool #{number}"
 msgid "M8_TOOLS_REPLACE"
 msgstr "{name}  ·  Return {old} and take metal tool #{number}"
 
+msgid "M8_LINK_BACK"
+msgstr "{left} metal left for {site}\nPrepare return shipment"
+
+msgid "M8_LINK_ORE"
+msgstr "Ore for the smelter at {site} · {left} still needed\nPrepare a shipment of {count} ore"
+
+msgid "M8_LINK_RETURN"
+msgstr "Metal for {site} · {left} left to return\nPrepare a shipment of {count} metal"
+
+msgid "M8_LINK_FULL"
+msgstr "No room for {kind} at {site}."
+
+msgid "M8_LINK_EMPTY"
+msgstr "The smelter at {site} needs {left} more ore. Gather ore at the mine first."
+
+msgid "M8_LINK_BUILD"
+msgstr "Supply the smelter with ore from {site}\n{action} · {wood} wood and {stone} stone"
+
+msgid "M8_LINK_SOURCE"
+msgstr "Ore from {site} · {have}/{total} stored\nManage the source village and choose a shipment"
+
+msgid "M8_LINK_SHIPPING"
+msgstr "Ore from {site} · {have}/{total} stored\nA shipment is in progress"
+
+msgid "M8_LINK_ABOUT"
+msgstr "No local mine required. Three shipments from the other village bring twelve ore for a batch. You confirm each departure."
+
 msgid "M8_BATCH_BOUND"
 msgstr "Ore is already reserved for this batch. Finish smelting first."
 

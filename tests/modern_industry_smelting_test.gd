@@ -105,6 +105,12 @@ func _run() -> void:
 	var imported := village.duplicate(true)
 	imported.economy.stations.erase("mine")
 	_expect(SmelterPlan.next_step(imported, 3).order == "smelt", "Imported ore required a redundant mine")
+	_expect(SmelterPlan.partner_step(imported, village).is_empty(), "Offered a village its own mine as a partner")
+	_expect(Industry.start(imported, str(worker.id)).is_empty() and imported.stock.ore == 0, "Furnace did not reserve the imported load without a mine")
+	var furnace_worker: Dictionary = imported.members[1]
+	furnace_worker.position = Industry.target(imported).duplicate(true)
+	Work.step(imported, furnace_worker, Industry.WORK_SECONDS, 1.0, [])
+	_expect(imported.stock.metal == 6 and furnace_worker.order == "wait", "Using imported ore required a local mining job")
 	var gathering: String = Areas.create(village, Home.offset_place(village.anchor, Vector3(1, 0, 0)), 2.0, "wood")
 	_expect(not gathering.is_empty() and Areas.assign(village, gathering, [worker]), "Gathering fixture could not assign the future smelter worker")
 	host.selected = [str(worker.id)]

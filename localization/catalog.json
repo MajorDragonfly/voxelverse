@@ -16723,6 +16723,51 @@
       "en": "{name}  ·  Return {old} and take metal tool #{number}"
     },
     {
+      "key": "M8_LINK_BACK",
+      "de": "Noch {left} Metall für „{site}“\nRücktransport vorbereiten",
+      "en": "{left} metal left for {site}\nPrepare return shipment"
+    },
+    {
+      "key": "M8_LINK_ORE",
+      "de": "Erz für die Schmelzhütte in „{site}“ · Noch {left} benötigt\nLieferung von {count} Erz vorbereiten",
+      "en": "Ore for the smelter at {site} · {left} still needed\nPrepare a shipment of {count} ore"
+    },
+    {
+      "key": "M8_LINK_RETURN",
+      "de": "Metall für „{site}“ · Noch {left} für den Rücktransport\nLieferung von {count} Metall vorbereiten",
+      "en": "Metal for {site} · {left} left to return\nPrepare a shipment of {count} metal"
+    },
+    {
+      "key": "M8_LINK_FULL",
+      "de": "In „{site}“ ist kein Lagerplatz für {kind} frei.",
+      "en": "No room for {kind} at {site}."
+    },
+    {
+      "key": "M8_LINK_EMPTY",
+      "de": "Für die Schmelzhütte in „{site}“ fehlen {left} Erz. Sammle zuerst Erz an der Mine.",
+      "en": "The smelter at {site} needs {left} more ore. Gather ore at the mine first."
+    },
+    {
+      "key": "M8_LINK_BUILD",
+      "de": "Schmelzhütte mit Erz aus „{site}“ betreiben\n{action} · {wood} Holz und {stone} Stein",
+      "en": "Supply the smelter with ore from {site}\n{action} · {wood} wood and {stone} stone"
+    },
+    {
+      "key": "M8_LINK_SOURCE",
+      "de": "Erz aus „{site}“ · {have}/{total} im Lager\nZum Lieferort wechseln und Fracht wählen",
+      "en": "Ore from {site} · {have}/{total} stored\nManage the source village and choose a shipment"
+    },
+    {
+      "key": "M8_LINK_SHIPPING",
+      "de": "Erz aus „{site}“ · {have}/{total} im Lager\nEine Lieferung ist unterwegs",
+      "en": "Ore from {site} · {have}/{total} stored\nA shipment is in progress"
+    },
+    {
+      "key": "M8_LINK_ABOUT",
+      "de": "Du brauchst hier keine eigene Mine. Für eine Schmelzladung kommen zwölf Erz in drei Lieferungen aus dem anderen Dorf. Jede Abfahrt bestätigst du selbst.",
+      "en": "No local mine required. Three shipments from the other village bring twelve ore for a batch. You confirm each departure."
+    },
+    {
       "key": "M8_BATCH_BOUND",
       "de": "Für diesen Schmelzauftrag ist schon Erz reserviert. Schließe ihn zuerst ab.",
       "en": "Ore is already reserved for this batch. Finish smelting first."

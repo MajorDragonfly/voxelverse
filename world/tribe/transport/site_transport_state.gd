@@ -53,6 +53,16 @@ static func load_offer(body: Dictionary, source: String, destination: String, ph
 	if a.is_empty() or b.is_empty() or a.faction_id != b.faction_id or not b.project.is_empty(): return {}
 	if not Economy.MedievalTechnology.unlocked(a) or not Economy.MedievalTechnology.unlocked(b): return {}
 	if int(b.stock.food) < 1 or int(b.stock.water) < 1: return {}
+	if phase == 3:
+		if shared_mine(b, a) and not Economy.Industry.site(a).is_empty():
+			var ready := return_metal(a)
+			if ready > 0: return _furnace_load(a, b, "metal", ready)
+		if shared_mine(a, b) and not Economy.Industry.site(b).is_empty():
+			# A supplied furnace does not need a duplicate mine. Draw a new
+			# load only after the last payment and any suggested backhaul.
+			var needed := demand(b, "ore")
+			if needed == 0 or return_metal(b) > 0: return {}
+			return _furnace_load(a, b, "ore", needed)
 	if not a.economy.stations.has(Economy.Industry.BUILD_KIND): return {}
 	var projects: Array[String] = []
 	if a.economy.stations.has("mine") and not b.economy.stations.has("mine") and int(b.stock.ore) < Economy.Industry.INPUT_ORE:
@@ -72,6 +82,21 @@ static func load_offer(body: Dictionary, source: String, destination: String, ph
 			offer.kind = kind
 			offer.amount = amount
 	return {} if offer.kind == "" else offer
+
+## This is a planning choice, never permission to move goods. The picker
+## and dispatch still require the campaign's committed modern transition.
+static func shared_mine(source: Dictionary, target: Dictionary) -> bool:
+	if source.is_empty() or target.is_empty() or source.id == target.id: return false
+	if source.faction_id != target.faction_id or source.species_id != target.species_id: return false
+	if not source.economy.stations.has("mine") or target.economy.stations.has("mine"): return false
+	for site: Dictionary in [source, target]:
+		if not Economy.MedievalTechnology.unlocked(site, Economy.MedievalTechnology.STORAGE): return false
+	return true
+
+static func _furnace_load(a: Dictionary, b: Dictionary, kind: String, remaining: int) -> Dictionary:
+	var free := free_space(b, kind)
+	var load := mini(mini(int(a.stock[kind]), free), mini(remaining, CAPACITY))
+	return {"kind": kind, "amount": load, "remaining": remaining, "full": free == 0}
 
 ## A transport plan is derived from committed village state. The physical
 ## courier still carries one bounded load; saving and loading recomputes the

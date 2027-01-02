@@ -294,6 +294,7 @@ func _building_loads(body: Dictionary) -> void:
 	for kind: String in ["mine", "smelter"]:
 		var project := Freight.Economy.station_project(a, kind, Home.offset_place(a.anchor, Vector3(6, 0, -4)))
 		Freight.Economy.complete_station(a, project)
+	_foundry_loads(body.duplicate(true))
 	_expect(Freight.load_offer(body, a.id, b.id, 1).is_empty(), "Industrial load before medieval age.")
 	_expect(Freight.load_offer(body, a.id, a.id, 2).is_empty(), "Same-site materials.")
 	var before := Atomic.stringify(body)
@@ -331,6 +332,66 @@ func _building_loads(body: Dictionary) -> void:
 	_expect(plan.get("projects") == ["smelter"] and plan.get("wood") == 6 and plan.get("stone") == 6, "Counted the mine twice.")
 	b.economy.stations["smelter"] = a.economy.stations.smelter.duplicate(true)
 	_expect(Freight.load_offer(body, a.id, b.id, 3).is_empty(), "Rebuilding a completed chain.")
+
+func _foundry_loads(body: Dictionary) -> void:
+	var a := Settlements.village(body, Settlements.origin_id(body))
+	var b := _other_site(body, a.id)
+	const Plan = preload("res://ui/tribe/smelter_plan.gd")
+	b.tools = 1
+	b.stock.wood = 6
+	b.stock.stone = 5
+	_expect(Plan.partner_step(b, a).get("order") == "stone", "Inter-site foundry bypassed its local stone cost")
+	b.stock.stone = 6
+	_expect(Plan.partner_step(b, a).get("order") == "smelter" and Plan.next_step(b, 3).order == "mine", "Did not keep both construction choices")
+	var stranger := a.duplicate(true)
+	stranger.faction_id = "unrelated"
+	_expect(Plan.partner_step(b, stranger).is_empty(), "Suggested a foreign mine")
+	Freight.Economy.complete_station(b, Freight.Economy.station_project(b, "smelter", Home.offset_place(b.anchor, Vector3(7, 0, 0))))
+	_expect(Plan.partner_step(b, a).get("order") == "ore", "No way back to prepare ore")
+	a.stock.ore = 12
+	var before := Atomic.stringify(body)
+	var first := Freight.load_offer(body, a.id, b.id, 3)
+	_expect(first.get("kind") == "ore" and first.get("amount") == 4 and first.get("remaining") == 12, "Suggested building a redundant mine instead of supplying the furnace")
+	_expect(Freight.load_offer(body, a.id, b.id, 2).get("kind") != "ore", "Early ore logistics")
+	_expect(Atomic.stringify(body) == before, "Preview shipped actual materials")
+	b.stock.ore = 10
+	var last := Freight.load_offer(body, a.id, b.id, 3)
+	_expect(last.get("amount") == 2 and last.get("remaining") == 2, "Overfilled the last ore trip")
+	b.members[0].cargo = "ore"
+	_expect(Freight.load_offer(body, a.id, b.id, 3).get("amount") == 1, "Counted ore in hand twice")
+	b.members[0].cargo = ""
+	a.stock.ore = 1
+	_expect(Freight.load_offer(body, a.id, b.id, 3).get("amount") == 1, "Offered ore still at the mine")
+	b.stock.ore = 12
+	_expect(Plan.partner_step(b, a).is_empty(), "Sent another load to a full furnace")
+	_expect(Freight.load_offer(body, a.id, b.id, 3).is_empty(), "Sent more than one paid load")
+	_expect(Freight.Economy.Industry.start(b, b.members[0].id).is_empty(), "Imported stock was not usable")
+	_expect(Freight.load_offer(body, a.id, b.id, 3).is_empty(), "Built a redundant mine during a paid batch")
+	b.economy.industry.batch = {}
+	b.economy.industry.completed_batches = 1
+	b.economy.freight = Freight.Ledger.create()
+	Freight.Ledger.upgrade(b.economy.freight, true)
+	b.economy.freight.imports.ore = 12
+	b.stock.metal = 6
+	_expect(Plan.partner_step(b, a).get("order") == "metal", "Did not offer a return after smelting imported ore")
+	_expect(Freight.load_offer(body, a.id, b.id, 3).is_empty(), "Next ore shipment displaced unreturned metal")
+	a.stock.water = 0
+	b.stock.water = b.members.size() + 1
+	_expect(Freight.load_offer(body, b.id, a.id, 3) == {"kind": "water", "amount": 1}, "Metal displaced emergency water")
+	a.stock.water = 1
+	var back := Freight.load_offer(body, b.id, a.id, 3)
+	_expect(back.get("kind") == "metal" and back.get("amount") == 4 and back.get("remaining") == 6, "Missing first metal return")
+	b.economy.freight.exports.metal = 4
+	b.stock.metal = 2
+	_expect(Freight.load_offer(body, b.id, a.id, 3).get("amount") == 2, "Overshot remaining metal")
+	a.stock.metal = 47
+	_expect(Freight.load_offer(body, b.id, a.id, 3).get("amount") == 1, "Ignored receiving capacity")
+	a.stock.metal = 48
+	_expect(Freight.load_offer(body, b.id, a.id, 3).get("amount", 0) == 0, "Sent into a full warehouse")
+	a.stock.metal = 0
+	a.stock.food = 0
+	b.stock.food = b.members.size() + 1
+	_expect(Freight.load_offer(body, b.id, a.id, 3) == {"kind": "food", "amount": 1}, "Metal displaced emergency food")
 
 func _starter_loads(body: Dictionary) -> void:
 	var a := Settlements.village(body, Settlements.origin_id(body))
