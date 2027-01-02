@@ -1,0 +1,4101 @@
+{
+  "task": "USER-0007",
+  "revision": 998,
+  "source_sha": "bab29ae482be2c94e8c9a6ab50277a016787464c",
+  "source_blob": "2c8a0b6ffb3c1fe521e7db34042380bd7d129c7c",
+  "entries": {
+    "far_call": {
+      "stage": "M4-FAR-CALL",
+      "stage_goal": "Im regulären Spiel wählt C ein direkt anvisiertes Tier auch jenseits der alten Kamerareichweite. Nach dem Windlied bleibt der Weg zur nächsten Aufführung sichtbar. Nach der Antwort dem laufenden Tier folgen, bis der Hinweis ausläuft oder die Sicht versperrt ist.",
+      "branch": "agent/m4-far-call-20261228",
+      "head_sha": "6dfc2d9ed21c73b5ef71ee84127841ab46e26942",
+      "basis_sha": "72da6a4a20eea5b1bf976ecad153b72ebca73394",
+      "tree_sha": "ae997853a87151326581783159a38152f400fa11",
+      "depends_on": 384,
+      "status": "integrated",
+      "observed_at": "2026-12-29T16:19:27.000Z",
+      "integrated": false,
+      "test_case": "Zwei Freundschaften, Duette und Windlied am Heimatnest, Neustart, Strg + V, C für die Liedwahl, Fernruf, angepeiltes Tier hinter einer näheren Kreatur. Mit Lied 27 m, ohne 18 m. Keine Vertrauenspunkte für das Rufen.",
+      "proof": "Auf der Kugel zwei Freundschaften mit Duetten und Windlied, nach Prozessneustart den Fernruf ausgewählt. 22,02 m entferntes Ziel mit C erreicht, trotz näherem Tier. Das Tier läuft bis 20,99 m heran. Symbol nach der Antwortnote, Richtung nach dem Umdrehen, Deckung und Rückkehr zur normalen Rufweite von 18 m geprüft. Kontrollierte Besetzung und Eingaben, je 28 Bilder aus OpenGL im Projekt und Direct3D 12 im exportierten Paket auf RTX 4070 Ti in DE/EN bei 1280 × 720 und 1920 × 1080, 100/150 %.",
+      "local": {
+        "local": "b80b6cd2b33bd0632157ee950ba9a03bf27bc3b9",
+        "tree": "ae997853a87151326581783159a38152f400fa11",
+        "tests": [
+          "nest_chorus_test",
+          "creature_walk_test",
+          "wildlife_vigilance_test",
+          "spherical_creature_test",
+          "herd_route_save_test",
+          "home_group_water_world_test",
+          "domestication_world_test"
+        ],
+        "checks": [
+          {
+            "name": "source_contracts",
+            "passed": true,
+            "seconds": 0.406,
+            "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "import",
+            "passed": true,
+            "seconds": 21.641,
+            "log_sha256": "a5347a063deeb5b9d0c611fc4fb44a1749ab455c7683f1fdc47bf8c688f1ddff",
+            "source_status": "import_preparation"
+          },
+          {
+            "name": "art_sources",
+            "passed": true,
+            "seconds": 8.203,
+            "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "nest_chorus_test",
+            "passed": true,
+            "seconds": 34.828,
+            "log_sha256": "937e1fe5a1dd1fd662d9496601173414035e0c0901658e81fe87ecfc68110ef6",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "creature_walk_test",
+            "passed": true,
+            "seconds": 19.25,
+            "log_sha256": "bb2eb4cc1d1e76d5ba14a78d2e37525aa0afcd8e1cac4560356f03fa23c90a45",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "wildlife_vigilance_test",
+            "passed": true,
+            "seconds": 23.407,
+            "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "spherical_creature_test",
+            "passed": true,
+            "seconds": 24.953,
+            "log_sha256": "eb183d6803b6adf26eaac95ba93764c345b4f5b4d9419d629e5500d0eed9c8bd",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "herd_route_save_test",
+            "passed": true,
+            "seconds": 9.812,
+            "log_sha256": "ed34e66f8000320ce516abb88151268d57f1852e3824847b86d5ca0c53b2bcde",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "home_group_water_world_test",
+            "passed": true,
+            "seconds": 46.688,
+            "log_sha256": "9dd109c12e2f6dac13e7a4c5289380c86240658aebac8f0be4f0e0c12e52370e",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "domestication_world_test",
+            "passed": true,
+            "seconds": 53.594,
+            "log_sha256": "928518dfe6f5843be9f56618185793371c20ce168863796865db335ffc36ec75",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "source_integrity",
+            "passed": true,
+            "seconds": null,
+            "log_sha256": null,
+            "source_status": null
+          }
+        ],
+        "source_sha256": "451f03e0c51b49372a4b18eaafb5d644f5c4a283d5aedfab3d7b6bcd4861945e",
+        "passed": true,
+        "godot": "4.6.3.stable.official.7d41c59c4"
+      },
+      "preview": {
+        "tree": "88e07517cdd409cbb9353c4249d25d561094b118",
+        "commit": "bd6c54f79d62d153dfaeb0ff10a92c1dbb7283c9",
+        "package": {
+          "commit": "bd6c54f79d62d153dfaeb0ff10a92c1dbb7283c9",
+          "tree": "88e07517cdd409cbb9353c4249d25d561094b118",
+          "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+          "pack": "0b26aa8e1b64c01aac31317fdff9b60d188edeb8f17890be537816afdc1ff790",
+          "checks": [
+            {
+              "name": "export",
+              "passed": true,
+              "seconds": 11.92,
+              "exit_code": 0,
+              "marker": "",
+              "log_sha256": "70cdf2e13c945939d7f15a5a27cdcf520f374d1ef5c25a7a80e4fddf1c66afb1",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "water",
+              "passed": true,
+              "seconds": 43.94,
+              "exit_code": 0,
+              "marker": "\"test\":\"home_group_water_world\"",
+              "log_sha256": "d3fc987367ae9de04cc818175c048a9630554059b5a37cd1191c2c02d6b16ea6",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "nest",
+              "passed": true,
+              "seconds": 24.28,
+              "exit_code": 0,
+              "marker": "\"passed\":true",
+              "log_sha256": "923024db435dd246718b9c5278590f84d5c80a0759932f14096ba51a4f9769be",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "menu",
+              "passed": true,
+              "seconds": 4.77,
+              "exit_code": 0,
+              "marker": "-main_menu.scn",
+              "log_sha256": "7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "input",
+              "passed": true,
+              "seconds": 13.51,
+              "exit_code": 0,
+              "marker": "MENU_INPUT_PASSED",
+              "log_sha256": "209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "creature",
+              "passed": true,
+              "seconds": 17.78,
+              "exit_code": 0,
+              "marker": "SPHERICAL_CREATURE_PASSED",
+              "log_sha256": "656ec4a07f34e09e2498e285839b16617d0392067d4f5b0dccfef43c39569d8d",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "frontend",
+              "passed": true,
+              "seconds": 43.42,
+              "exit_code": 0,
+              "marker": "FRONTEND_PASSED",
+              "log_sha256": "1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "planet",
+              "passed": true,
+              "seconds": 7.03,
+              "exit_code": 0,
+              "marker": "PLANET_LAB_READY",
+              "log_sha256": "be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326",
+              "engine": "Voxelverse.exe"
+            }
+          ]
+        },
+        "scope": "#385 plus Korrekturen der drei Prüfdateien aus #380 und #382. 8/8 Windows-Prüfungen inklusive Wasser und Nest im Paket bestanden.",
+        "joined": {
+          "tests": [
+            "home_group_water_world_test",
+            "nest_chorus_test",
+            "creature_walk_test",
+            "hud_layout_test",
+            "creature_scan_test",
+            "living_companion_test",
+            "tribal_age_growth_test",
+            "spherical_creature_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.484,
+              "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "home_group_water_world_test",
+              "passed": true,
+              "seconds": 43.156,
+              "log_sha256": "23cb2590278d2a97f65cfb9287a40eb0c740b5d8346ae28d2cb535b024166c78",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 27.672,
+              "log_sha256": "937e1fe5a1dd1fd662d9496601173414035e0c0901658e81fe87ecfc68110ef6",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 17.078,
+              "log_sha256": "974c628bb9a8e7e89d1c8be8eeee509e3d6ddca2dac521964124475582226598",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "hud_layout_test",
+              "passed": true,
+              "seconds": 25.656,
+              "log_sha256": "a1ab397565521ec5c3ca19dd54d9e825e65ff4c3592aa2e25766985566833bf7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_scan_test",
+              "passed": true,
+              "seconds": 6.25,
+              "log_sha256": "cbee2d3644c3a2809b9b5c2cecfe5b6f2326bf66c032d98818ac50e1e9729327",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_companion_test",
+              "passed": true,
+              "seconds": 39.875,
+              "log_sha256": "eb426bac11a39ffddae3b7901663cef990c6aa19af8970ba50d3c5377ad6a700",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_growth_test",
+              "passed": true,
+              "seconds": 183.578,
+              "log_sha256": "979edf754496bd7e78ea3e79a987ad3ae1e3c8626620422015e9da2c5246b6d6",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "spherical_creature_test",
+              "passed": true,
+              "seconds": 24.703,
+              "log_sha256": "e0b34c1da45b62b8d2875da2831d90ad18887700131be6a00f9e11f7db2a54cc",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "b7af65621002400fb4fd241827199ee8aecd643dc173c65f4674175dbddb2d2f",
+          "passed": true
+        },
+        "archive": {
+          "filename": "Voxelverse-2026-12-28-Fernruf-Win64.zip",
+          "bytes": 47263268,
+          "zip_sha256": "cf524dcbfa32fc20ac6b98a44a347d1a1b31689fcd62845abb24ea3317ac7941",
+          "pck_sha256": "0b26aa8e1b64c01aac31317fdff9b60d188edeb8f17890be537816afdc1ff790",
+          "tree": "88e07517cdd409cbb9353c4249d25d561094b118",
+          "checks": [
+            "export",
+            "water",
+            "nest",
+            "menu",
+            "input",
+            "creature",
+            "frontend",
+            "planet"
+          ]
+        }
+      },
+      "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests nest_chorus_test creature_walk_test wildlife_vigilance_test spherical_creature_test herd_route_save_test home_group_water_world_test domestication_world_test",
+      "open": "Nach der Integration von #384 aktualisieren und die vier Pflichtprüfungen für den neuen Stand abwarten. Ziel-PC, Bildrate und freie Spielprobe bleiben offen.",
+      "before_marker": {
+        "head_sha": "64d6ee4f85b07895539364692411bf4845e222a3",
+        "basis_sha": "89becbab733c98bc569f00c63074fef0f46c269f",
+        "tree_sha": "1f7668f5feca298e00b9da2c32befcf0f81e64be",
+        "local": {
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "commit": "4343952362e8f40c320224d5356aec66ce2cb51d",
+          "tree": "1f7668f5feca298e00b9da2c32befcf0f81e64be",
+          "source_sha256": "35a53adfce21758a325b96328d4730546b8d54ea7d4c8bc5f223c56092a1729b",
+          "tests": [
+            "nest_chorus_test",
+            "wildlife_vigilance_test",
+            "creature_behavior_gameplay_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.563,
+              "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 33.016,
+              "log_sha256": "4cbbc421940d1647bdc749b93cffd964e69c634c7df7fc80383ae8b39678232c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_vigilance_test",
+              "passed": true,
+              "seconds": 23.594,
+              "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_behavior_gameplay_test",
+              "passed": true,
+              "seconds": 15.61,
+              "log_sha256": "35158060854a01cd5ad99b2ae85d2a27d8d43f9c2c4cf11455d5c50ed78e1012",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "preview": {
+          "sha": "9cec36d4c7b28b0284e9d5fc998080004520ff1f",
+          "tree": "1e1324b3029681ef7fdaed477dd544b0b9bd181d",
+          "parent": "c17850b29e99eb55207dcad691a019c95d400823",
+          "list": [
+            "creatures/behavior/nest_chorus.gd",
+            "creatures/behavior/player_behavior_controller.gd",
+            "creatures/player/player_controller_v2.gd",
+            "tests/nest_chorus_test.gd",
+            "ui/encounter_prompt.gd"
+          ],
+          "open_gl_commit": "c17850b29e99eb55207dcad691a019c95d400823",
+          "before_shore": {
+            "tree": "1e1324b3029681ef7fdaed477dd544b0b9bd181d",
+            "source_sha256": "50eea0cd4aff20fd6a17cf47403471bff625ec659c3c5a66b02a56a7d95cf137",
+            "commit": "9cec36d4c7b28b0284e9d5fc998080004520ff1f",
+            "passed": true,
+            "checks": [
+              {
+                "name": "source_contracts",
+                "passed": true,
+                "seconds": 0.484,
+                "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832"
+              },
+              {
+                "name": "nest_chorus_test",
+                "passed": true,
+                "seconds": 31.062,
+                "log_sha256": "4cbbc421940d1647bdc749b93cffd964e69c634c7df7fc80383ae8b39678232c"
+              },
+              {
+                "name": "wildlife_vigilance_test",
+                "passed": true,
+                "seconds": 25.282,
+                "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252"
+              },
+              {
+                "name": "spherical_creature_test",
+                "passed": true,
+                "seconds": 27.032,
+                "log_sha256": "34250e8b485d9a4381c87ac89bbc46a7ae82a8860762f7cfc29d6f88bbe4aa77"
+              },
+              {
+                "name": "hud_layout_test",
+                "passed": true,
+                "seconds": 26.188,
+                "log_sha256": "a1ab397565521ec5c3ca19dd54d9e825e65ff4c3592aa2e25766985566833bf7"
+              },
+              {
+                "name": "creature_scan_test",
+                "passed": true,
+                "seconds": 6.422,
+                "log_sha256": "cbee2d3644c3a2809b9b5c2cecfe5b6f2326bf66c032d98818ac50e1e9729327"
+              },
+              {
+                "name": "encounter_archive_test",
+                "passed": true,
+                "seconds": 43.515,
+                "log_sha256": "1443fa53a15281d57e250de3805c3973c44327c7896ca2efa107a7de6a2c4d39"
+              },
+              {
+                "name": "living_creatures_world_test",
+                "passed": true,
+                "seconds": 34.422,
+                "log_sha256": "c9cdd8143346482444b42b5cd0a84eff0ded051b3dbab48cc3a7c491f605fdff"
+              },
+              {
+                "name": "home_group_water_world_test",
+                "passed": true,
+                "seconds": 40.265,
+                "log_sha256": "efdfd0287c9e5f414459c1587a063798de2a277857f758628b936f8dcafd39e4"
+              },
+              {
+                "name": "source_integrity",
+                "passed": true,
+                "seconds": null,
+                "log_sha256": null
+              }
+            ]
+          },
+          "forward_plus": "Direct3D 12 auf RTX 4070 Ti im exportierten Paket 683e24cc7ece10ac2ab4797e53972fc8f7a4aad2ea66e5c4260f068c0de6f559. Getrennte Prozesse, 24 Bilder, 1280 × 720 und 1920 × 1080 bei 100 und 150 Prozent in DE und EN. Fernruf bestanden, separater Ufertest vor der Korrektur fehlgeschlagen."
+        },
+        "proof": "Sowohl die verdeckte Rückkehrhilfe als auch das zu kurze Kameraziel reproduziert. Der Regressionstest trennt das näher stehende vom getroffenen Tier und prüft das Ende des Bonus. Auf dem lokalen Gesamtstand ohne das aktualisierte Lichtprüfwerkzeug beide Sprachen im Spiel getestet. OpenGL, RTX 4070 Ti, 24 Bilder in 1280 × 720 und 1920 × 1080 bei 100 und 150 Prozent. 22,02 m Abstand. Nur mit aktivem Fernruf antwortete das anvisierte Tier, auch wenn die automatische Auswahl ein anderes bevorzugte. Kontrollierte Besetzung und Eingaben.",
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests nest_chorus_test wildlife_vigilance_test creature_behavior_gameplay_test"
+      },
+      "pr": 385,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/385",
+      "official_gates": [
+        {
+          "name": "Godot validation gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128396"
+        },
+        {
+          "name": "Desktop export gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128625"
+        },
+        {
+          "name": "Environment render gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128519"
+        },
+        {
+          "name": "Project dashboard gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128293"
+        }
+      ],
+      "godot": "4.6.3.stable.official.7d41c59c4",
+      "herd_diagnosis": {
+        "job": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52394576858/job/162067880281",
+        "note": "Im älteren Zweig ohne den Testfix aus #382 fehlt im zufälligen Kampagnenwurf eine der beiden Ansiedlungsarten. Nur herd_route_save_test fehlgeschlagen. Mit fester Kampagnen-ID aus #382 im kombinierten Stand inklusive #387 samt Prozesswechsel bestanden. Mit der regulären Basisaktualisierung aufnehmen.",
+        "preview_tree": "35dd5031704f2ef3899d5d0ca422e2fbaaab135b"
+      },
+      "reconciliation": {
+        "sha": "66e36a749d3f9a5aca90b868b1c9978054c984be",
+        "tree": "bc8f6c9eff9c3ddbfdd92797e9fda0d83d04b97c",
+        "parent": "4171f31967fb8c3361585d7388c2585490a71c70",
+        "source": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
+        "basis_sha": "666a811679ab64b6f3718d2738b4823743d72dce",
+        "paths": [
+          "creatures/behavior/nest_chorus.gd",
+          "creatures/behavior/player_behavior_controller.gd",
+          "creatures/player/player_controller_v2.gd",
+          "tests/nest_chorus_test.gd",
+          "ui/encounter_prompt.gd",
+          "ui/friend_call_signs.gd"
+        ],
+        "tests": [
+          "nest_chorus_test",
+          "creature_walk_test",
+          "wildlife_vigilance_test",
+          "spherical_creature_test",
+          "herd_route_save_test",
+          "home_group_water_world_test"
+        ],
+        "status": "local_verified",
+        "paths_from_main": [
+          "core/diagnostics/home_group_water_world_probe.gd",
+          "core/diagnostics/spherical_gameplay_probe.gd",
+          "creatures/ai/wildlife_brain.gd",
+          "tests/domestication_world_test.gd",
+          "tests/herd_route_save_test.gd",
+          "tools/review_light_balance.gd",
+          "world/domestication/campaign_domestication.gd",
+          "world/domestication/domestication_controls.gd",
+          "world/home_group/living_companion.gd"
+        ],
+        "independent_trees": true,
+        "local": {
+          "local": "66e36a749d3f9a5aca90b868b1c9978054c984be",
+          "tree": "bc8f6c9eff9c3ddbfdd92797e9fda0d83d04b97c",
+          "tests": [
+            "nest_chorus_test",
+            "creature_walk_test",
+            "wildlife_vigilance_test",
+            "spherical_creature_test",
+            "herd_route_save_test",
+            "home_group_water_world_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.516,
+              "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 24.985,
+              "log_sha256": "4c217571edec4f6365701084d5c90f71d4c6826262ce3b458923ab8ff73ddd3a",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.688,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 26.594,
+              "log_sha256": "937e1fe5a1dd1fd662d9496601173414035e0c0901658e81fe87ecfc68110ef6",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 17.375,
+              "log_sha256": "4237cbec73004ab8efcb1594a2e0c8191025a50d226d7643e87aa20ac67ebfa3",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_vigilance_test",
+              "passed": true,
+              "seconds": 22.61,
+              "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "spherical_creature_test",
+              "passed": true,
+              "seconds": 29.047,
+              "log_sha256": "a037a7b6105d73236437cf5fd75169b964afd34f5bd63b7d3c0e52644c4c1d9b",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "herd_route_save_test",
+              "passed": true,
+              "seconds": 11.656,
+              "log_sha256": "ed34e66f8000320ce516abb88151268d57f1852e3824847b86d5ca0c53b2bcde",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "home_group_water_world_test",
+              "passed": true,
+              "seconds": 45.781,
+              "log_sha256": "e7cefbaaf9ec70884f9e0918bd081931337363765b3c81b831418b358017aced",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "4ed9b49e8a7eae3084f5cf4ab168ad5f96e64d60eb887dba96e10b62df25db1f",
+          "passed": true,
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        }
+      },
+      "after_delivery": {
+        "sha": "b80b6cd2b33bd0632157ee950ba9a03bf27bc3b9",
+        "tree": "ae997853a87151326581783159a38152f400fa11",
+        "parent": "8532e3bac691bb521a7122d87dbf3bebc4b90885",
+        "source": "66e36a749d3f9a5aca90b868b1c9978054c984be",
+        "basis_sha": "b5a4096b2811bd309dadf70055f5a416915be68d",
+        "head_sha": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
+        "independent_trees": true,
+        "local": {
+          "local": "b80b6cd2b33bd0632157ee950ba9a03bf27bc3b9",
+          "tree": "ae997853a87151326581783159a38152f400fa11",
+          "tests": [
+            "nest_chorus_test",
+            "creature_walk_test",
+            "wildlife_vigilance_test",
+            "spherical_creature_test",
+            "herd_route_save_test",
+            "home_group_water_world_test",
+            "domestication_world_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.406,
+              "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 21.641,
+              "log_sha256": "a5347a063deeb5b9d0c611fc4fb44a1749ab455c7683f1fdc47bf8c688f1ddff",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 8.203,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 34.828,
+              "log_sha256": "937e1fe5a1dd1fd662d9496601173414035e0c0901658e81fe87ecfc68110ef6",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 19.25,
+              "log_sha256": "bb2eb4cc1d1e76d5ba14a78d2e37525aa0afcd8e1cac4560356f03fa23c90a45",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_vigilance_test",
+              "passed": true,
+              "seconds": 23.407,
+              "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "spherical_creature_test",
+              "passed": true,
+              "seconds": 24.953,
+              "log_sha256": "eb183d6803b6adf26eaac95ba93764c345b4f5b4d9419d629e5500d0eed9c8bd",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "herd_route_save_test",
+              "passed": true,
+              "seconds": 9.812,
+              "log_sha256": "ed34e66f8000320ce516abb88151268d57f1852e3824847b86d5ca0c53b2bcde",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "home_group_water_world_test",
+              "passed": true,
+              "seconds": 46.688,
+              "log_sha256": "9dd109c12e2f6dac13e7a4c5289380c86240658aebac8f0be4f0e0c12e52370e",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "domestication_world_test",
+              "passed": true,
+              "seconds": 53.594,
+              "log_sha256": "928518dfe6f5843be9f56618185793371c20ce168863796865db335ffc36ec75",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "451f03e0c51b49372a4b18eaafb5d644f5c4a283d5aedfab3d7b6bcd4861945e",
+          "passed": true,
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        },
+        "status": "local_verified",
+        "paths": [
+          "creatures/behavior/nest_chorus.gd",
+          "creatures/behavior/player_behavior_controller.gd",
+          "creatures/player/player_controller_v2.gd",
+          "tests/nest_chorus_test.gd",
+          "ui/encounter_prompt.gd",
+          "ui/friend_call_signs.gd"
+        ],
+        "paths_from_main": [
+          "core/diagnostics/home_group_water_world_probe.gd",
+          "core/diagnostics/spherical_gameplay_probe.gd",
+          "creatures/ai/wildlife_brain.gd",
+          "tests/domestication_world_test.gd",
+          "tests/herd_route_save_test.gd",
+          "tools/review_light_balance.gd",
+          "world/domestication/campaign_domestication.gd",
+          "world/domestication/domestication_controls.gd",
+          "world/home_group/living_companion.gd"
+        ],
+        "Detail": "Auf #394 mit Ufer und Fracht lokal geprüft. Sieben Prüfungen. Auch die direkte Zusammenführung mit dem Ausgangsstand c35cead und beide Baumrichtungen bei GitHub ergeben ae99785. Aktuelle Pflichtprüfungen nach dem Basiswechsel nötig.",
+        "current_basis": {
+          "left": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
+          "right": "d3ea848c5d87f98ce003dd06fb7734a7092bdf00",
+          "tree": "ae997853a87151326581783159a38152f400fa11",
+          "mainFiles": [
+            "core/diagnostics/home_group_water_world_probe.gd",
+            "core/diagnostics/spherical_gameplay_probe.gd",
+            "creatures/ai/wildlife_brain.gd",
+            "tests/domestication_world_test.gd",
+            "tests/herd_route_save_test.gd",
+            "tools/review_light_balance.gd",
+            "world/domestication/campaign_domestication.gd",
+            "world/domestication/domestication_controls.gd",
+            "world/home_group/living_companion.gd"
+          ],
+          "ownFiles": [
+            "creatures/behavior/nest_chorus.gd",
+            "creatures/behavior/player_behavior_controller.gd",
+            "creatures/player/player_controller_v2.gd",
+            "tests/nest_chorus_test.gd",
+            "ui/encounter_prompt.gd",
+            "ui/friend_call_signs.gd"
+          ],
+          "local": "b80b6cd2b33bd0632157ee950ba9a03bf27bc3b9",
+          "ancestor": "c35cead223d10c90666df3843d73612db125932a",
+          "observed_at": "2026-12-29T15:41:10.000Z",
+          "both_directions": true
+        }
+      },
+      "before_main_20261229": {
+        "head_sha": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
+        "basis_sha": "c35cead223d10c90666df3843d73612db125932a",
+        "tree_sha": "d6b02ee8207dc59cccaaa1cd8c5dec371f46108f",
+        "branch": "agent/m4-nest-encore-20261228",
+        "old_gates": [
+          {
+            "id": 52394576767,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52394576767"
+          },
+          {
+            "id": 52394577012,
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52394577012"
+          },
+          {
+            "id": 52394576858,
+            "name": "Godot validation",
+            "status": "completed",
+            "conclusion": "failure",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52394576858"
+          },
+          {
+            "id": 52394576933,
+            "name": "Desktop export validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52394576933"
+          }
+        ],
+        "local": {
+          "tree": "d6b02ee8207dc59cccaaa1cd8c5dec371f46108f",
+          "commit": "2504546492ca7044360e8d3330bf0cb33036c972",
+          "source_sha256": "5129271603e1d884441e0104561eb132bcb8f37a4a6f7a05ecfb978b48d444d9",
+          "tests": [
+            "nest_chorus_test",
+            "creature_walk_test",
+            "wildlife_vigilance_test",
+            "spherical_creature_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.438,
+              "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 18.672,
+              "log_sha256": "ebdafd92686e63553e307ac486a6109549c277d9aee220ef52c171d81b2d0911",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.891,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 36.25,
+              "log_sha256": "937e1fe5a1dd1fd662d9496601173414035e0c0901658e81fe87ecfc68110ef6",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 20.344,
+              "log_sha256": "db56e57462af74b57d18454366d5793abd5bdbd4ef512a11fc359081773cc145",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_vigilance_test",
+              "passed": true,
+              "seconds": 21.797,
+              "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "spherical_creature_test",
+              "passed": true,
+              "seconds": 21.672,
+              "log_sha256": "fbd5aba4db554c4c8914e74913370c27bdf6b940a178657c26599a9015014809",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests nest_chorus_test creature_walk_test wildlife_vigilance_test spherical_creature_test"
+      },
+      "base_tree": "26b1cb657b6f61955435c47d67ff317ce3080dea",
+      "base_branch": "main",
+      "updated_at": "2026-12-29T16:19:27.000Z",
+      "paths": [
+        "creatures/behavior/nest_chorus.gd",
+        "creatures/behavior/player_behavior_controller.gd",
+        "creatures/player/player_controller_v2.gd",
+        "tests/nest_chorus_test.gd",
+        "ui/encounter_prompt.gd",
+        "ui/friend_call_signs.gd"
+      ],
+      "merge_test_sha": "410361b3c350e015c89e438528994b5387695939",
+      "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128519",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128396",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128293",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52562128625"
+      ],
+      "stage_status": "waiting_ci",
+      "checkpoint": "Neuer Stand mit den sechs eigenen Dateien auf #394. Sieben Prüfungen auf dem vorab abgeglichenen Quellbaum bestanden.",
+      "next": "Im regulären Spiel verfügbar. Freie Spielprobe und Ziel-PC-Abnahme bleiben offen.",
+      "next_step": "Vier Pflichtprüfungen und Reviews für #385 auf 6dfc2d9 gegen main 72da6a4 prüfen. Dann #386 bis #393 sowie #395 bis #400 einzeln aktualisieren. Frühere Fehler auf neuer Grundlage erneut prüfen.",
+      "merge_sha": "0c20aae33b279996084fd181d91736441c8f2073",
+      "integrated_at": "2026-12-30T15:12:19.262Z"
+    },
+    "founding_supplies": {
+      "stage": "M5-NEST-SUPPLIES",
+      "stage_goal": "Die am Strauch mit G eingepackten und noch nicht geteilten Beeren beim ersten Epochenwechsel mitnehmen. Vor dem Bestätigen Nahrung und Wasser sehen. Erst das neue Lager erhält die Vorräte, höchstens einmal.",
+      "test_case": "Auf der Kugel zwei Portionen pflücken. Im Gründungsdialog die Vorräte prüfen, mit Escape schließen, erneut öffnen und bestätigen. Nach Neustart denselben Vorrat finden und Holz holen. Wasser, Nahrung, Altstände, fehlerhaftes Speichern und weitere Siedlungen getrennt prüfen.",
+      "branch": "agent/m5-nest-supplies-20261228",
+      "head_sha": "9477ee613ca0edea04c83c3e8c6c6fdc4b8d3a76",
+      "tree_sha": "8f587fa1dc9fdb2fb091d1d353456a7efa91555b",
+      "basis_sha": "0c20aae33b279996084fd181d91736441c8f2073",
+      "depends_on": 385,
+      "observed_at": "2026-12-29T09:10:38.000Z",
+      "status": "integrated",
+      "integrated": false,
+      "proof": "Fehler mit der Eingabe G an einem natürlichen Strauch reproduziert. Beerenstand 30 → 15 → 0, Tasche 0 → 1 → 2, Dorfvorrat vor der Änderung 0. OpenGL-Vorprobe mit vorbereiteten Positionen und separatem Neustart ergab jetzt 2 Nahrung, 0 Wasser, unveränderte Fundstelle 48, drei Bewohner und Holzauftrag. DE/EN 1280 × 720 und 1920 × 1080. Danach Breite der Überschrift bei großer Schrift angepasst. Endgültige Grafikprüfung offen. Anschließend den Hinweis zum dauerhaften Wechsel vorgezogen und Tastaturbedienung ergänzt. Übersetzung und Epochenübergabe bestanden.",
+      "local": {
+        "godot": "4.6.3.stable.official.7d41c59c4",
+        "commit": "e6f3bc90b7bf9de30426ff3a68f127e54b73dab5",
+        "tree": "93fa831ff18e71c85343835f2e18db2a822950a5",
+        "source_sha256": "4de8628755c13d1688bc73bc0df8009f09adabccc46081bf60d093fcf4d2de06",
+        "tests": [
+          "tribe_localization_test",
+          "phase_handoff_test"
+        ],
+        "checks": [
+          {
+            "name": "source_contracts",
+            "passed": true,
+            "seconds": 0.469,
+            "log_sha256": "1162c9d7a09c483576d4a01ecb44150d4f99caccbdacaa870dbac16df5af30da",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "import",
+            "passed": true,
+            "seconds": 19.531,
+            "log_sha256": "330ae043ef629ddddbabe83c740a13b844e9e86a501d2c85d28e44b5a25072df",
+            "source_status": "import_preparation"
+          },
+          {
+            "name": "art_sources",
+            "passed": true,
+            "seconds": 5.688,
+            "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribe_localization_test",
+            "passed": true,
+            "seconds": 36.875,
+            "log_sha256": "5f1e06355593c9f545b1661898546c99c09047ba12286cc83005171c130296d8",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "phase_handoff_test",
+            "passed": true,
+            "seconds": 18.438,
+            "log_sha256": "9710e022e44958fb5f5353204d279829f1080f51e2f98c6f8479e8f9d59e63eb",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "source_integrity",
+            "passed": true,
+            "seconds": null,
+            "log_sha256": null,
+            "source_status": null
+          }
+        ]
+      },
+      "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribe_localization_test phase_handoff_test",
+      "open": "Nach #385 auf die integrierte Fassung bringen. Vier Pflichtprüfungen, Review und Merge-Tree prüfen.",
+      "initial": {
+        "head_sha": "35fa303bc659ea23e9d1808b405e86bd308bd42a",
+        "tree_sha": "a086728600fcf6e6fab649aabe184d31eb17a030",
+        "local": {
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "commit": "c5b7595ee39b4760479bb8ce490bc9981a1c24ff",
+          "tree": "a086728600fcf6e6fab649aabe184d31eb17a030",
+          "source_sha256": "84a164db95352d7f95d2f04f1d1955be218f410cee2b2ceb811843179742857a",
+          "tests": [
+            "settlement_collection_test",
+            "tribal_age_economy_contract_test",
+            "tribal_age_husbandry_contract_test",
+            "tribal_age_growth_contract_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.422,
+              "log_sha256": "1162c9d7a09c483576d4a01ecb44150d4f99caccbdacaa870dbac16df5af30da",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 8.313,
+              "log_sha256": "dec41eb445057c3282d0f9171422ec9b853eaa4e42214c269e4d44f0235cb703",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.391,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "settlement_collection_test",
+              "passed": true,
+              "seconds": 7.437,
+              "log_sha256": "f52070b8e399a265f8370ba2b4b4ff24bdf690a0b2cb125fe5af6cc0e4e4e2c7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_economy_contract_test",
+              "passed": true,
+              "seconds": 4.859,
+              "log_sha256": "98eccf94b60c10ab83af13e8cf4c9611dae2064ae4310e50b417dfe7099565ff",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_husbandry_contract_test",
+              "passed": true,
+              "seconds": 3.844,
+              "log_sha256": "3169001ffb18314d6e4f552d23c6d991361a748234377337659b8b940c6289b7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_growth_contract_test",
+              "passed": true,
+              "seconds": 3.656,
+              "log_sha256": "1538fb191a9551fff3fedfc0747db662630b6f750aaeecc101d568848b91ef00",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests settlement_collection_test tribal_age_economy_contract_test tribal_age_husbandry_contract_test tribal_age_growth_contract_test",
+        "play": {
+          "tests": [
+            "tribal_age_growth_test",
+            "r32_14_tribe_layout_test",
+            "tribal_age_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.438,
+              "log_sha256": "1162c9d7a09c483576d4a01ecb44150d4f99caccbdacaa870dbac16df5af30da",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_growth_test",
+              "passed": true,
+              "seconds": 185.297,
+              "log_sha256": "895c727224d04d1d46fd15b97b2650c7ec9cdc6dc30c5ec4e3f569a82684e9cd",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "r32_14_tribe_layout_test",
+              "passed": true,
+              "seconds": 55.719,
+              "log_sha256": "27d7cce53718d5b9ae297592daebe8dd2f0545048834d241d7d4ba8553194bcc",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_test",
+              "passed": true,
+              "seconds": 76.985,
+              "log_sha256": "e87482ea8ea5f2c842e00ca3f860edd2eea4bd025abe2eecd29f421d62e24893",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "84a164db95352d7f95d2f04f1d1955be218f410cee2b2ceb811843179742857a"
+        },
+        "restart": "Sechs Bewohner, sechs Betten, vier Unterkünfte, je 24 Wasser und Nahrung. In einem neuen Prozess mit getrenntem Profil anhand des Endstands der Wachstumsprüfung geladen. Alle Bewohner wieder ansprechbar. SHA-256 des Neustartprotokolls 80cd413878f279410ff914e18ef2bf7e1899b6c0ce95c3076ee53413ac984e84.",
+        "preview": {
+          "sha": "28e1dd107b22f4871241f8650c8e3982bb6739f1",
+          "tree": "b2f5ad3799f278ae9f037822c7566578319858ce",
+          "parent": "bd6c54f79d62d153dfaeb0ff10a92c1dbb7283c9",
+          "source": "c5b7595ee39b4760479bb8ce490bc9981a1c24ff",
+          "tests": [
+            "phase_handoff_test",
+            "tribal_age_supply_test",
+            "tribe_localization_test",
+            "settlement_save_test",
+            "settlement_runtime_test",
+            "home_group_test",
+            "home_group_world_test",
+            "spherical_gameplay_test",
+            "medieval_phase_handoff_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.468,
+              "log_sha256": "1162c9d7a09c483576d4a01ecb44150d4f99caccbdacaa870dbac16df5af30da",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 18.296,
+              "log_sha256": "8fba0fbc55e843fd1cc33deeb0f901a38ad9d2e7e147e0e5e0b21870c11b66ab",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.562,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "phase_handoff_test",
+              "passed": true,
+              "seconds": 16.469,
+              "log_sha256": "9710e022e44958fb5f5353204d279829f1080f51e2f98c6f8479e8f9d59e63eb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_supply_test",
+              "passed": true,
+              "seconds": 39.781,
+              "log_sha256": "5f66937da50ddf0c89c41774d4737cefd081398d7a18f3e0e3f2c617d9a9c398",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribe_localization_test",
+              "passed": true,
+              "seconds": 36.015,
+              "log_sha256": "dfadd4ca1c166f792478f37020d2d2441a6a3d1659700472da42b934f85fc38b",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "settlement_save_test",
+              "passed": true,
+              "seconds": 10.797,
+              "log_sha256": "eb043c25eb126ade3bdb57ac197bddeb9fddf0486dae2c7c538e408e08a77f77",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "settlement_runtime_test",
+              "passed": true,
+              "seconds": 126.875,
+              "log_sha256": "69fd5ddbc84fd9b9df7dc8f974d3d368507e1ab74d2619668b6d6fd2b13038a8",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "home_group_test",
+              "passed": true,
+              "seconds": 21.703,
+              "log_sha256": "fe6e2c03081558bf909874b6569b1490b099f26245a550114e0e2f40966765e0",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "home_group_world_test",
+              "passed": true,
+              "seconds": 16.297,
+              "log_sha256": "9ef4ab769c5bb04b43d9a11cd625022af5eed48a77004914f8bd05f00aab6edb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "spherical_gameplay_test",
+              "passed": true,
+              "seconds": 403.422,
+              "log_sha256": "f6f963822333db326ca37a689377e8e5f713a938edf75e5c52652464567b834d",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "medieval_phase_handoff_test",
+              "passed": true,
+              "seconds": 5.953,
+              "log_sha256": "a78e94aadaf0cf3eda1e2e5ffa1a40c75a3bb3ba49f5b4bcf94a5bbe563627f9",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "graphics": "OpenGL mit zwei echten Neustarts. Auf der Kugel zwei Portionen am Strauch geerntet, Vorschau und Escape, per Maus gegründet, neu geladen. Mahlzeit erhöht Sättigung von 74,98 auf 99,88. Im dritten Prozess eine Portion übrig und Holztransport möglich. Bei großer Schrift war die Erklärung mit der Tastatur nicht erreichbar."
+      },
+      "preview": {
+        "sha": "14ecadbb176e0002d12b2c7bd5000fef437d658f",
+        "tree": "b8ea9ccf2dcc7f3a9a23fd5eddf258cd636d8265",
+        "parent": "28e1dd107b22f4871241f8650c8e3982bb6739f1",
+        "source": "e6f3bc90b7bf9de30426ff3a68f127e54b73dab5",
+        "tests": [
+          "tribe_localization_test",
+          "phase_handoff_test",
+          "tribal_age_growth_contract_test",
+          "settlement_collection_test",
+          "tribal_age_world_test"
+        ],
+        "checks": [
+          {
+            "name": "source_contracts",
+            "passed": true,
+            "seconds": 0.579,
+            "log_sha256": "1162c9d7a09c483576d4a01ecb44150d4f99caccbdacaa870dbac16df5af30da",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "import",
+            "passed": true,
+            "seconds": 20,
+            "log_sha256": "d16def653670628ca4f1a3abc9a3d03f36ea728cdaa1fc731a53bd7aa52d5a5f",
+            "source_status": "import_preparation"
+          },
+          {
+            "name": "art_sources",
+            "passed": true,
+            "seconds": 5.875,
+            "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribe_localization_test",
+            "passed": true,
+            "seconds": 36.094,
+            "log_sha256": "5f1e06355593c9f545b1661898546c99c09047ba12286cc83005171c130296d8",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "phase_handoff_test",
+            "passed": true,
+            "seconds": 17.594,
+            "log_sha256": "9710e022e44958fb5f5353204d279829f1080f51e2f98c6f8479e8f9d59e63eb",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribal_age_growth_contract_test",
+            "passed": true,
+            "seconds": 4.688,
+            "log_sha256": "1538fb191a9551fff3fedfc0747db662630b6f750aaeecc101d568848b91ef00",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "settlement_collection_test",
+            "passed": true,
+            "seconds": 8.688,
+            "log_sha256": "f52070b8e399a265f8370ba2b4b4ff24bdf690a0b2cb125fe5af6cc0e4e4e2c7",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribal_age_world_test",
+            "passed": true,
+            "seconds": 28.625,
+            "log_sha256": "91258067dacc9be945ecea52efb4931d28e9b2e7e23283e5dd5c15e0b0dab845",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "source_integrity",
+            "passed": true,
+            "seconds": null,
+            "log_sha256": null,
+            "source_status": null
+          }
+        ],
+        "source_sha256": "f0dae764ce83c87433ccef7ddc2fc36df1732036b3f52683f7f581f3eabd6eff",
+        "package": {
+          "commit": "14ecadbb176e0002d12b2c7bd5000fef437d658f",
+          "tree": "b8ea9ccf2dcc7f3a9a23fd5eddf258cd636d8265",
+          "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+          "pack": "407ef12c130f140e04417a8f25b671ce0a98101be3e864790931def52cb5ef7b",
+          "checks": [
+            {
+              "name": "export",
+              "passed": true,
+              "seconds": 19.8,
+              "exit_code": 0,
+              "marker": "",
+              "log_sha256": "ee28640b8a9b802e404ba1538b00544fff694ab59f1dafb12ef90f8fd121abd1",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "menu",
+              "passed": true,
+              "seconds": 5.52,
+              "exit_code": 0,
+              "marker": "-main_menu.scn",
+              "log_sha256": "7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "input",
+              "passed": true,
+              "seconds": 15.17,
+              "exit_code": 0,
+              "marker": "MENU_INPUT_PASSED",
+              "log_sha256": "209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "creature",
+              "passed": true,
+              "seconds": 21.11,
+              "exit_code": 0,
+              "marker": "SPHERICAL_CREATURE_PASSED",
+              "log_sha256": "77b8c75550b632076ebe29bf4c3e07101b23b9042a69da1a1708128c9f3cf0bb",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "water",
+              "passed": true,
+              "seconds": 47.66,
+              "exit_code": 0,
+              "marker": "\"test\":\"home_group_water_world\"",
+              "log_sha256": "5b5c2f8149356deeed54e55483ef65d83a0aa45c730111eb13ee6e0c7c3a6763",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "nest",
+              "passed": true,
+              "seconds": 29.86,
+              "exit_code": 0,
+              "marker": "\"passed\":true",
+              "log_sha256": "ac7e745104ff5a26e78f7c3c9d2ed30085cab6539c254433d51bd32491f5d5da",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "frontend",
+              "passed": true,
+              "seconds": 51.42,
+              "exit_code": 0,
+              "marker": "FRONTEND_PASSED",
+              "log_sha256": "1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "planet",
+              "passed": true,
+              "seconds": 6.95,
+              "exit_code": 0,
+              "marker": "PLANET_LAB_READY",
+              "log_sha256": "be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326",
+              "engine": "Voxelverse.exe"
+            },
+            {
+              "name": "tribe",
+              "passed": true,
+              "seconds": 23.5,
+              "exit_code": 0,
+              "marker": "\"test\":\"tribal_age_world\"",
+              "log_sha256": "66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            },
+            {
+              "name": "tribe_restart",
+              "passed": true,
+              "seconds": 10.27,
+              "exit_code": 0,
+              "marker": "\"test\":\"tribal_age_world\"",
+              "log_sha256": "1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12",
+              "engine": "Godot_v4.6.3-stable_win64_console.exe"
+            }
+          ]
+        },
+        "bundle": {
+          "filename": "Voxelverse-2026-12-28-Dorfgruendung-Win64.zip",
+          "bytes": 47264983,
+          "zip_sha256": "23037c567431d2f8242c8c97057271a25031b3526153f14cb7c88619239c6184",
+          "pck_sha256": "407ef12c130f140e04417a8f25b671ce0a98101be3e864790931def52cb5ef7b",
+          "tree": "b8ea9ccf2dcc7f3a9a23fd5eddf258cd636d8265",
+          "checks": [
+            "export",
+            "menu",
+            "input",
+            "creature",
+            "water",
+            "nest",
+            "frontend",
+            "planet",
+            "tribe",
+            "tribe_restart"
+          ]
+        },
+        "graphics": "Windows 11, RTX 4070 Ti. OpenGL und D3D12 je sechs Aufnahmen. Gründung auf dem Kugelplaneten, Deutsch und Englisch, 1280 × 720 und 1920 × 1080, bis 150 Prozent. Tastatur und Maus, Abbruch, Übernahme von zwei Beerenportionen und Mahlzeit nach Neustart, nach zweitem Neustart weiterhin eine Portion. Keine FPS-Abnahme."
+      },
+      "pr": 386,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/386",
+      "official_gates": [
+        {
+          "name": "Godot validation gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234240"
+        },
+        {
+          "name": "Desktop export gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234379"
+        },
+        {
+          "name": "Environment render gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234201"
+        },
+        {
+          "name": "Project dashboard gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52778234194"
+        }
+      ],
+      "reconciliation": {
+        "sha": "e10ff5d7e7645bbad964d524d75f12d7ab82de88",
+        "tree": "e86854c0afdfe945ff659c71b1e8acb085ed0642",
+        "parent": "66e36a749d3f9a5aca90b868b1c9978054c984be",
+        "source": "e6f3bc90b7bf9de30426ff3a68f127e54b73dab5",
+        "basis_sha": "e8adc3babcbbbdfd3a33441e464f8b1f3a3ddc74",
+        "paths": [
+          "localization/catalog.json",
+          "localization/de.po",
+          "localization/en.po",
+          "tests/settlement_collection_test.gd",
+          "tests/tribal_age_growth_test.gd",
+          "tests/tribe_localization_test.gd",
+          "ui/tribe/tribe_panel.gd",
+          "world/home_group/home_group_state.gd",
+          "world/tribe/tribal_phase_handoff.gd",
+          "world/tribe/tribe_state.gd",
+          "world/tribe/village_economy.gd",
+          "world/tribe/village_husbandry.gd"
+        ],
+        "tests": [
+          "tribe_localization_test",
+          "phase_handoff_test",
+          "tribal_age_growth_test",
+          "settlement_collection_test",
+          "tribal_age_supply_test"
+        ],
+        "status": "local_verified",
+        "local": {
+          "local": "e10ff5d7e7645bbad964d524d75f12d7ab82de88",
+          "tree": "e86854c0afdfe945ff659c71b1e8acb085ed0642",
+          "tests": [
+            "tribe_localization_test",
+            "phase_handoff_test",
+            "tribal_age_growth_test",
+            "settlement_collection_test",
+            "tribal_age_supply_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.421,
+              "log_sha256": "1162c9d7a09c483576d4a01ecb44150d4f99caccbdacaa870dbac16df5af30da",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 20.406,
+              "log_sha256": "bdb00eb526a4bfd87d8a4d15d8290fb8135989da263dac868d8a209c80d42963",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 7.328,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribe_localization_test",
+              "passed": true,
+              "seconds": 37.985,
+              "log_sha256": "5f1e06355593c9f545b1661898546c99c09047ba12286cc83005171c130296d8",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "phase_handoff_test",
+              "passed": true,
+              "seconds": 15.938,
+              "log_sha256": "9710e022e44958fb5f5353204d279829f1080f51e2f98c6f8479e8f9d59e63eb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_growth_test",
+              "passed": true,
+              "seconds": 187.438,
+              "log_sha256": "895c727224d04d1d46fd15b97b2650c7ec9cdc6dc30c5ec4e3f569a82684e9cd",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "settlement_collection_test",
+              "passed": true,
+              "seconds": 7.453,
+              "log_sha256": "f52070b8e399a265f8370ba2b4b4ff24bdf690a0b2cb125fe5af6cc0e4e4e2c7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_supply_test",
+              "passed": true,
+              "seconds": 39.453,
+              "log_sha256": "5f66937da50ddf0c89c41774d4737cefd081398d7a18f3e0e3f2c617d9a9c398",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "b67a5ecb07f479b086183d0826e2d6fe276e3b74a4c421644d7c2f66bd93cb5d",
+          "passed": true,
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        }
+      },
+      "after_delivery": {
+        "sha": "8922933fc8798b574b55be10e0a1889fc0537b01",
+        "tree": "8f587fa1dc9fdb2fb091d1d353456a7efa91555b",
+        "parent": "b80b6cd2b33bd0632157ee950ba9a03bf27bc3b9",
+        "source": "e10ff5d7e7645bbad964d524d75f12d7ab82de88",
+        "basis_tree": "ae997853a87151326581783159a38152f400fa11",
+        "tests": [
+          "tribe_localization_test",
+          "phase_handoff_test",
+          "tribal_age_growth_test",
+          "settlement_collection_test",
+          "tribal_age_supply_test",
+          "domestication_campaign_test"
+        ],
+        "status": "local_verified",
+        "local": {
+          "local": "8922933fc8798b574b55be10e0a1889fc0537b01",
+          "tree": "8f587fa1dc9fdb2fb091d1d353456a7efa91555b",
+          "tests": [
+            "tribe_localization_test",
+            "phase_handoff_test",
+            "tribal_age_growth_test",
+            "settlement_collection_test",
+            "tribal_age_supply_test",
+            "domestication_campaign_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.531,
+              "log_sha256": "1162c9d7a09c483576d4a01ecb44150d4f99caccbdacaa870dbac16df5af30da",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 26.453,
+              "log_sha256": "0c05af6a59fe4cc02ebb1d104c4bf26b23f20b905c2421e6727d1dbca930cd8a",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 9.766,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribe_localization_test",
+              "passed": true,
+              "seconds": 43.266,
+              "log_sha256": "5f1e06355593c9f545b1661898546c99c09047ba12286cc83005171c130296d8",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "phase_handoff_test",
+              "passed": true,
+              "seconds": 22.906,
+              "log_sha256": "9710e022e44958fb5f5353204d279829f1080f51e2f98c6f8479e8f9d59e63eb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_growth_test",
+              "passed": true,
+              "seconds": 215.187,
+              "log_sha256": "895c727224d04d1d46fd15b97b2650c7ec9cdc6dc30c5ec4e3f569a82684e9cd",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "settlement_collection_test",
+              "passed": true,
+              "seconds": 9.766,
+              "log_sha256": "f52070b8e399a265f8370ba2b4b4ff24bdf690a0b2cb125fe5af6cc0e4e4e2c7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_supply_test",
+              "passed": true,
+              "seconds": 42.235,
+              "log_sha256": "5f66937da50ddf0c89c41774d4737cefd081398d7a18f3e0e3f2c617d9a9c398",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "domestication_campaign_test",
+              "passed": true,
+              "seconds": 48.016,
+              "log_sha256": "a08944fa79a11b406587a9bc7d1291b798ccee99dc1edfbf856eb18deec61f0e",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "047dc9f4a257bd8da83947deef6aa5dd27de5c887a69c1e76a51765a06f39375",
+          "passed": true,
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        }
+      },
+      "merge_candidate": "8047328f9cce9742bbf5af053e888a861a634405",
+      "next": "Vorräte im ersten Dorf verfügbar; freie Spielprobe und Ziel-PC offen.",
+      "merge_sha": "7105fd2408ff7582e9d519cc3c34aff65acd9477",
+      "integrated_at": "2026-12-31T15:10:01.398Z"
+    },
+    "guide_recall": {
+      "stage": "M4 · Gemeinsam zum Fund",
+      "depends_on": 386,
+      "branch": "agent/m4-guide-recall-20261228",
+      "basis_sha": "7105fd2408ff7582e9d519cc3c34aff65acd9477",
+      "head_sha": "7639c9061e8b88a54d698341640761c538fdbef5",
+      "tree_sha": "862d2be86e5b7ce93bd3443d7625a7f8258aa790",
+      "observed_at": "2026-12-29T15:29:19.000Z",
+      "status": "integrated",
+      "integrated": false,
+      "test_case": "Ein wartender Freund beantwortete C vier Sekunden lang ohne sich zu nähern (4,82 m). Jetzt kehrt er auf 2,83 m zurück und führt nach der Antwort zum selben Fund. Keine zweite Entdeckung. Gefahr, Nahrung und Revier beachten.",
+      "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests surface_population_budget_test living_creatures_world_test wildlife_colony_test wildlife_foraging_test",
+      "local": {
+        "local": "b7481ced4c319659304a5047724f0a2a46090fad",
+        "tree": "fe45b3a0145e8e79574a5ec81d35822117b994e8",
+        "tests": [
+          "surface_population_budget_test",
+          "living_creatures_world_test",
+          "wildlife_colony_test",
+          "wildlife_foraging_test"
+        ],
+        "checks": [
+          {
+            "name": "source_contracts",
+            "passed": true,
+            "seconds": 0.453,
+            "log_sha256": "6d5c3730c759bcdb58a0e3465a06b5b98d184083e530c45962b11cbafe21d379",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "import",
+            "passed": true,
+            "seconds": 18.781,
+            "log_sha256": "e28192e9147f08deb410e791b666158d3629ac173dd0445b9aef31af95b6b26c",
+            "source_status": "import_preparation"
+          },
+          {
+            "name": "art_sources",
+            "passed": true,
+            "seconds": 5.5,
+            "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "surface_population_budget_test",
+            "passed": true,
+            "seconds": 5.875,
+            "log_sha256": "0f005eac41e4a597e05270e2a007d12bea7cc536760bae83203e129d3dc44023",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "living_creatures_world_test",
+            "passed": true,
+            "seconds": 40.532,
+            "log_sha256": "ddc9134f423640e79ed2e27651aaf4d12625827dfd7819c1eb68d2222eb5da04",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "wildlife_colony_test",
+            "passed": true,
+            "seconds": 12.219,
+            "log_sha256": "63f43043559356234388e482825cb445060d18d885e4d1263954b2afd7444a0c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "wildlife_foraging_test",
+            "passed": true,
+            "seconds": 27.766,
+            "log_sha256": "db4e796dfdb3368686d088adace35933085c9eaee0437d3c746c84cd1cdddda3",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "source_integrity",
+            "passed": true,
+            "seconds": null,
+            "log_sha256": null,
+            "source_status": null
+          }
+        ],
+        "source_sha256": "06e5d165e329b44207beefc287179f7b4d3ff50d7b64dae7e8a6c4d1a5441062",
+        "passed": true,
+        "godot": "4.6.3.stable.official.7d41c59c4"
+      },
+      "open": "Vier neue Pflichtprüfungen, spätere Integration auf dem aktuellen Vorgänger und Paket mit Berufsweg.",
+      "initial": {
+        "head_sha": "ab44203859eff7159c2e28ab7424a3631770a562",
+        "tree_sha": "ed866370c10416a4bd40a50423428ea0da0f50ec",
+        "local": {
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "commit": "234b55ba4c1d194e5246bacbac83884bdaa361c8",
+          "tree": "ed866370c10416a4bd40a50423428ea0da0f50ec",
+          "source_sha256": "d483e368ac611ad35994054f97b5251bbf0d9c90b0ec8b00b009e3af6a2cde6b",
+          "tests": [
+            "creature_walk_test",
+            "nest_chorus_test",
+            "wildlife_vigilance_test",
+            "creature_behavior_gameplay_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.438,
+              "log_sha256": "3f20a5afcb0963ccab7fd6b68524a5a4e2641aebca2b1d8f6be4bf911bc0e1fb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 23.969,
+              "log_sha256": "7ce0f809f707141cee73eb355ab269c62bf74b300273f06bdb8621ff3ba0ab29",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 24.328,
+              "log_sha256": "fff09f1e78869ef64207556b5d6e6bc0eb7010dbbf1be1010dee56d9f35b1329",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_vigilance_test",
+              "passed": true,
+              "seconds": 21.812,
+              "log_sha256": "945d2fcd6b4755ae812c957c56b9dbfa09adaea967c0a0c450646c123c0f2252",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_behavior_gameplay_test",
+              "passed": true,
+              "seconds": 12.781,
+              "log_sha256": "35158060854a01cd5ad99b2ae85d2a27d8d43f9c2c4cf11455d5c50ed78e1012",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests creature_walk_test nest_chorus_test wildlife_vigilance_test creature_behavior_gameplay_test",
+        "preview": {
+          "sha": "6976449099d92fecf233d80126a9894190ded294",
+          "tree": "570024c18bb28a97dc4b577d390283ceb9b247e8",
+          "parent": "14ecadbb176e0002d12b2c7bd5000fef437d658f",
+          "source": "234b55ba4c1d194e5246bacbac83884bdaa361c8",
+          "tests": [
+            "creature_walk_test",
+            "wildlife_social_play_test",
+            "living_creature_ai_test",
+            "r32_11_friendship_test",
+            "hud_layout_test",
+            "nest_discovery_test",
+            "creature_expedition_world_test",
+            "riding_world_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.531,
+              "log_sha256": "3f20a5afcb0963ccab7fd6b68524a5a4e2641aebca2b1d8f6be4bf911bc0e1fb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 17.75,
+              "log_sha256": "406e7ca13823f0f16ef94cd8e7d100a83598f7762dd0ff8da2c9659d9b308d3f",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.344,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 24.078,
+              "log_sha256": "a7571a3d2769e25a750379c03ded28a172094491db7740e5a81ac09c57e1e640",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_social_play_test",
+              "passed": true,
+              "seconds": 21.641,
+              "log_sha256": "cf7f81e1a332866de22ba57f819fdda176f21a1129fdbc6804f662dace978623",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_creature_ai_test",
+              "passed": true,
+              "seconds": 20.688,
+              "log_sha256": "461a3242eb7ba5ca8bebe8ba565130abb61f6a98b87279aebf86bd3d2d8ceb0d",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "r32_11_friendship_test",
+              "passed": true,
+              "seconds": 24.782,
+              "log_sha256": "b46912eb833c5270ca8a6b88d6220f3db02892a76410441e19656868df132a6d",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "hud_layout_test",
+              "passed": true,
+              "seconds": 28.281,
+              "log_sha256": "a1ab397565521ec5c3ca19dd54d9e825e65ff4c3592aa2e25766985566833bf7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_discovery_test",
+              "passed": true,
+              "seconds": 12.218,
+              "log_sha256": "084e41ef9bdf68d3707766118d3da499a6f55d7f0c50c87e2ade55aa73992e8a",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_expedition_world_test",
+              "passed": true,
+              "seconds": 60.578,
+              "log_sha256": "8db72db65b7a771dcfa294ab89d736a9284cb39ea2a85586d5dbd411670af07b",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "riding_world_test",
+              "passed": true,
+              "seconds": 95.25,
+              "log_sha256": "df0357935e802e5d8838502f0e53c73da525fd9b758442d2251f062f553e4205",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "3a34a9deb91c626c63a06f70544d0ed1b732be1716551f594f0aa5768ed48880",
+          "graphics": "OpenGL. Natürlicher Beerenstrauch der Kugelkampagne. Freund reagiert auf C von 4,83 m bis 2,83 m und führt wieder zum selben Fund. Beim Rückruf mit 150 Prozent Schrift wurde die Spielmitte verdeckt. Während der Rufsperre erschien fälschlich der Nestchor."
+        }
+      },
+      "graphics": "OpenGL DE/EN 1280 × 720, 1920 × 1080 bis 150 Prozent. 60 Ansichten. Automatisierte Kugelkampagne mit eingesetztem Freund und natürlichem Strauch. Nach Shift+H und C gemeinsam über die Stufe. Die Wildtier-Kollision bleibt an, der Freund geht zur Seite. G erntet 30 → 15 → 0. Zu Fuß zum Nest, Abbruch, Bestätigung und zwei Neustarts. Erste Mahlzeit 2 → 1 Portion, nächster Holzauftrag. Der Nestpfeil ist neben der Gruppentasche lesbar.",
+      "compact": {
+        "head_sha": "85e55eeea9f6dae2ab1de7746d73a6ddbf843b29",
+        "tree_sha": "74ceac6a60580619ada125f29724824387e61206",
+        "local": {
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "commit": "fc6ce295de8a5da0325fdd58e089ddf9d8ea7541",
+          "tree": "74ceac6a60580619ada125f29724824387e61206",
+          "source_sha256": "37ea80a83d8b6bc0c3df50649f69f000984584441c65fbc68792d7b4f3fe7874",
+          "tests": [
+            "creature_walk_test",
+            "hud_layout_test",
+            "nest_chorus_test",
+            "ui_design_preview_test",
+            "editor_localization_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.422,
+              "log_sha256": "0c2f2a19166652092eaa7601d3add797f5289b44a15c5be528598b2cb7f275e8",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 17.75,
+              "log_sha256": "a1607aca05e688cfc816abe8ec238282fe1300071b524628e3f267d50b819e91",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.688,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 24.265,
+              "log_sha256": "049a61bc1b9135c35e9ff06b6bcae8ac98563ad71b28a2378ed6619ade9a7bfb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "hud_layout_test",
+              "passed": true,
+              "seconds": 29.344,
+              "log_sha256": "a1ab397565521ec5c3ca19dd54d9e825e65ff4c3592aa2e25766985566833bf7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 24.891,
+              "log_sha256": "fff09f1e78869ef64207556b5d6e6bc0eb7010dbbf1be1010dee56d9f35b1329",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "ui_design_preview_test",
+              "passed": true,
+              "seconds": 3.843,
+              "log_sha256": "139e64293386f8a3033b81a4f145f5ab494d71f185a8759201768327aaf3def0",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "editor_localization_test",
+              "passed": true,
+              "seconds": 21.984,
+              "log_sha256": "eb444d252a5b41924cc3f7f7538b8be76b434cf9b78947672ddf33d8b8191af9",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests creature_walk_test hud_layout_test nest_chorus_test ui_design_preview_test editor_localization_test",
+        "graphics": "OpenGL DE/EN 1280 × 720, 1920 × 1080 bis 150 Prozent. Kompaktes Ziel und Rufpause am unteren Rand. Beim Weitergehen bleibt der Freund vor der halben Meterstufe stehen. Im Probelauf mit 0,52 statt 0,42 m Schritthöhe kamen beide am Strauch an."
+      },
+      "preview": {
+        "tree": "f9602768bdc4f94906ffa74c15686d31449ffbf5",
+        "combined_through_M6": "5774d6a1034fa09c8251bdb0bce83c98626bf30a"
+      },
+      "terrain": {
+        "head_sha": "571618f19e524cbd8ff7601f8db4005927286425",
+        "tree_sha": "5bc643c5cc4f4aa7ff193eb964715a9cc6bede6b",
+        "local": {
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "commit": "4cc8bcb889909fc5101b86608c728caa83505600",
+          "tree": "5bc643c5cc4f4aa7ff193eb964715a9cc6bede6b",
+          "source_sha256": "860212e3736ab82aff19c9a12460b0a0585087dc65f6083433abf4a4e54d5a27",
+          "tests": [
+            "wildlife_ai_test",
+            "creature_walk_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.422,
+              "log_sha256": "0c2f2a19166652092eaa7601d3add797f5289b44a15c5be528598b2cb7f275e8",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 17.766,
+              "log_sha256": "f71339fda0b27be8ec45b14019d78d3a38e3f50616f3df280e32ca988e54b575",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.344,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_ai_test",
+              "passed": true,
+              "seconds": 29.297,
+              "log_sha256": "601b095ed9451781f87ab8333b77c1a777146846d586d3d44327a1da0bb74a6f",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 26.125,
+              "log_sha256": "8d97d44628a4823ee710c773407636a4d5908a1f46036325be185483f12da74d",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests wildlife_ai_test creature_walk_test",
+        "graphics": "OpenGL DE/EN 1280 × 720, 1920 × 1080 bis 150 Prozent, 36 Bilder. Reale Kugelkampagne mit eingesetztem Freund und natürlichem Strauch. Echte Fortbewegung auf 0,50 m hoher Stufe. 4,83 m Rückruf, bis 2,81 m, weiter zum Fund, keine doppelte Meldung oder automatische Ernte. Beide am Ziel. Kein freier Spieltest.",
+        "preview": {
+          "sha": "c5a48ebb3a7c7604fcf2e451210472013b057c2e",
+          "tree": "f89f89993f2d718b9f38af8bef2a1ad70e075ba9",
+          "parent": "6976449099d92fecf233d80126a9894190ded294",
+          "source": "4cc8bcb889909fc5101b86608c728caa83505600",
+          "tests": [
+            "creature_walk_test",
+            "wildlife_ai_test",
+            "radial_step_test",
+            "wildlife_stride_test",
+            "wildlife_foraging_test",
+            "wildlife_drinking_test",
+            "wildlife_hunting_test",
+            "wildlife_social_play_test",
+            "herd_crossing_test",
+            "herd_route_save_test",
+            "wildlife_ai_world_test",
+            "wildlife_foraging_world_test",
+            "living_creatures_world_test",
+            "home_group_world_test",
+            "nest_chorus_test",
+            "phase_handoff_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.594,
+              "log_sha256": "0c2f2a19166652092eaa7601d3add797f5289b44a15c5be528598b2cb7f275e8",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 18.312,
+              "log_sha256": "7fd03458fcbd8c5325e6282be65017d0508f14ff479dba583f714123d86cc0f2",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.312,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 24.266,
+              "log_sha256": "998f21a3fbdd857ad27fe654d6a04defb780a4016b94f24f61755ec98f5a15fb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_ai_test",
+              "passed": true,
+              "seconds": 29.093,
+              "log_sha256": "601b095ed9451781f87ab8333b77c1a777146846d586d3d44327a1da0bb74a6f",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "radial_step_test",
+              "passed": true,
+              "seconds": 30.89,
+              "log_sha256": "3abc4f7627bdf08092665a6f3354607e53f79f90e7cb41627f2c8f3b746bd53d",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_stride_test",
+              "passed": true,
+              "seconds": 6.547,
+              "log_sha256": "c868ed4b6558b37d02c8949bd626aff50143c951ef1524a2b353bd8f7e31599e",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_foraging_test",
+              "passed": true,
+              "seconds": 25.531,
+              "log_sha256": "db4e796dfdb3368686d088adace35933085c9eaee0437d3c746c84cd1cdddda3",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_drinking_test",
+              "passed": true,
+              "seconds": 50.468,
+              "log_sha256": "42c00379244ebf48909b1ea15727d8db4772d94785cfd601afe6e5534d0055a0",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_hunting_test",
+              "passed": true,
+              "seconds": 22.828,
+              "log_sha256": "f1a657bd396e3c5e6524cacd6cf4d9ef0cdd79686eccf6df9653c75758c2d8d0",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_social_play_test",
+              "passed": true,
+              "seconds": 18.641,
+              "log_sha256": "70887b1fdbf83f295df7b9c38392828e200fd37a8daa9d1b04a6b2447ce5807b",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "herd_crossing_test",
+              "passed": true,
+              "seconds": 31.5,
+              "log_sha256": "3f173066dc5797b7bdf0b32ea0a3a0ad510e71a756f9b7497fd75bfd79cc0338",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "herd_route_save_test",
+              "passed": true,
+              "seconds": 9.109,
+              "log_sha256": "ed34e66f8000320ce516abb88151268d57f1852e3824847b86d5ca0c53b2bcde",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_ai_world_test",
+              "passed": true,
+              "seconds": 19.829,
+              "log_sha256": "15b6488d66e95a03bbaf6ae542c8c9d0a9aad38d4af3c01fc9bb2b92517c319c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_foraging_world_test",
+              "passed": true,
+              "seconds": 17.515,
+              "log_sha256": "afca756c122d5aac5af5323eb7907d0b27f085d1333dcf1dda4009c1b804782a",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_creatures_world_test",
+              "passed": true,
+              "seconds": 36.125,
+              "log_sha256": "7e846178b064b2059d6d0286671c6a2f0aedfd008d2d0ab40525eb5b10bbce43",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "home_group_world_test",
+              "passed": true,
+              "seconds": 15.281,
+              "log_sha256": "06c744221589603d399dad69217c1fa61fd318a71be3074ed8a71e69607686c0",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 24.5,
+              "log_sha256": "fff09f1e78869ef64207556b5d6e6bc0eb7010dbbf1be1010dee56d9f35b1329",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "phase_handoff_test",
+              "passed": true,
+              "seconds": 16.11,
+              "log_sha256": "9710e022e44958fb5f5353204d279829f1080f51e2f98c6f8479e8f9d59e63eb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "b0c27c2d0ea0bda2e2e63f46abaf2e92236fa16d0cb6c9b3929a572c2ab8c130"
+        }
+      },
+      "pr": 387,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/387",
+      "official_gates": [
+        {
+          "name": "Godot validation gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089442"
+        },
+        {
+          "name": "Desktop export gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089578"
+        },
+        {
+          "name": "Environment render gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089459"
+        },
+        {
+          "name": "Project dashboard gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52988089475"
+        }
+      ],
+      "ci_reload": {
+        "head": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
+        "job": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563/job/162107400235",
+        "observed_at": "2026-12-29T00:11:46.000Z",
+        "diagnosis": "Linux living_creatures_world_test lud am ersten Nest nach Rückkehr zwei statt drei physische Tiere. Erste Windows-Messung mit anderer Kampagnen-ID lud alle drei. Prüfen, ob ein verdeckter Fernbewohner bei belegtem Standplatz unbegrenzt auf Kollision wartet. Gleiche Anforderungen beibehalten.",
+        "fix": "db6b35a66b940055fd67d1c2c852835b20964992",
+        "paths": [
+          "tests/surface_population_budget_test.gd",
+          "world/surface/campaign_population.gd",
+          "world/surface/distant_wildlife.gd"
+        ],
+        "receipt": {
+          "before": "2d4a72784b389c64309af1f8b139427ab3067fd76129d51c75a263bb4a385f8c",
+          "after": "5edc71ee36b3d109fd4052fd10963baf1b79307f1144ef76bb72e9422214ec29",
+          "script": "3bdff64630b5f37cbdb6ebd941a73fbd7bec1abe647b7565a70f324128863b16",
+          "initial_trace": "1a5f3bd2f7d58a89783875cfd5a5b3bb21dd209d2d9b3e6dffa6363f40e9f8df",
+          "controlled": {
+            "before": "2e0a8a98d9cd066e1bbf9a4914ce38799060bab821af5e4eeb6f96d21a07031b",
+            "after": "7e03142eeef2f35f0e655b402876e3e84162ed554d98f8abf87120790ca1894a",
+            "script": "83f662cdc5a2e1cf9ca9f4a2e8f72e14a43d9de2d9f0473c53c265c5f28a8d6c",
+            "save": "c574c484fd186b7081ad9ef88a9d70d4065c35481b13a742217af9b3eb0956d7"
+          }
+        },
+        "proof": "Die reguläre Windows-Prüfung mit drei geladenen Tieren blieb unverändert. Isoliert nachgestellt auf Seed 23757 mit offener Kugelwelt, Wanderer und Hindernis. Zwei Kopien desselben Spielstands, identisches Tier. Vorher 18 erfolglose Versuche im verdeckten Bereich, danach beim ersten verdeckten Versuch zurück. Kamera anfangs auf das Tier, später weggedreht. Angezeigte Tiere springen nicht. Kollision, Hang, trockenes Ufer, gleiche Kennung und Modell sowie die Obergrenze von einer Bodenprüfung je Versuch sind abgesichert. Ursache des ursprünglichen Linux-Laufs dort noch nicht bestätigt."
+      },
+      "before_restore": {
+        "head_sha": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
+        "tree_sha": "0de8e0f4f87fa19b66c60ecb8aec2fa4d30b224d",
+        "local": {
+          "godot": "4.6.3.stable.official.7d41c59c4",
+          "commit": "271d70dace55d91139979b391b6b8fc51cd70bd7",
+          "tree": "0de8e0f4f87fa19b66c60ecb8aec2fa4d30b224d",
+          "source_sha256": "f3eb1e760e7c5cd0da36a6622e0a4dcc531d4b52eaee1a65d68c6b63b03441b8",
+          "tests": [
+            "creature_walk_test",
+            "living_companion_test",
+            "hud_layout_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.469,
+              "log_sha256": "6d5c3730c759bcdb58a0e3465a06b5b98d184083e530c45962b11cbafe21d379",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 8.11,
+              "log_sha256": "4f2174e224dbcc96f664485e9b33ebce5aacc6190583116003f4d20bacf846be",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.344,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 26.031,
+              "log_sha256": "a2b473ed19fc1fd367cb9f1bb57cacd409051f6e5bb8e523a1f35a77cfdc3cc4",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_companion_test",
+              "passed": true,
+              "seconds": 44.062,
+              "log_sha256": "444027772114a16c08578b69312e23309b4bec2c26b8deae832aa0470e3f2d7b",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "hud_layout_test",
+              "passed": true,
+              "seconds": 29.079,
+              "log_sha256": "a1ab397565521ec5c3ca19dd54d9e825e65ff4c3592aa2e25766985566833bf7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests creature_walk_test living_companion_test hud_layout_test",
+        "official_gates": [
+          {
+            "id": 52406104383,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104383"
+          },
+          {
+            "id": 52406104406,
+            "name": "Desktop export validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104406"
+          },
+          {
+            "id": 52406104535,
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104535"
+          },
+          {
+            "id": 52406104563,
+            "name": "Godot validation",
+            "status": "completed",
+            "conclusion": "failure",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52406104563"
+          }
+        ],
+        "observed_at": "2026-12-29T00:11:46.000Z",
+        "preview": {
+          "sha": "6afe1d7bf8dd2fa3bc440f847227a47b65e65c89",
+          "tree": "35dd5031704f2ef3899d5d0ca422e2fbaaab135b",
+          "parent": "c5a48ebb3a7c7604fcf2e451210472013b057c2e",
+          "source": "271d70dace55d91139979b391b6b8fc51cd70bd7",
+          "package": {
+            "commit": "6afe1d7bf8dd2fa3bc440f847227a47b65e65c89",
+            "tree": "35dd5031704f2ef3899d5d0ca422e2fbaaab135b",
+            "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+            "pack": "81b1cad021a1e0c2b4c63e0f0f2766ae3267e210182ef7fadd629658480ce5da",
+            "checks": [
+              {
+                "name": "export",
+                "passed": true,
+                "seconds": 17.09,
+                "exit_code": 0,
+                "marker": "",
+                "log_sha256": "ee28640b8a9b802e404ba1538b00544fff694ab59f1dafb12ef90f8fd121abd1",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              },
+              {
+                "name": "menu",
+                "passed": true,
+                "seconds": 4.75,
+                "exit_code": 0,
+                "marker": "-main_menu.scn",
+                "log_sha256": "7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "input",
+                "passed": true,
+                "seconds": 19.88,
+                "exit_code": 0,
+                "marker": "MENU_INPUT_PASSED",
+                "log_sha256": "209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "creature",
+                "passed": true,
+                "seconds": 21.66,
+                "exit_code": 0,
+                "marker": "SPHERICAL_CREATURE_PASSED",
+                "log_sha256": "a7bb1b832b84e8792ab554b2f9fda912f7fe186f1d1356f0c9a1bbdf97c24ccb",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "water",
+                "passed": true,
+                "seconds": 45.74,
+                "exit_code": 0,
+                "marker": "\"test\":\"home_group_water_world\"",
+                "log_sha256": "b02de926e58f7ed6ff7a4e0eb8d25d37becd722c9ab61d25d72a1557f9489398",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              },
+              {
+                "name": "nest",
+                "passed": true,
+                "seconds": 22.86,
+                "exit_code": 0,
+                "marker": "\"passed\":true",
+                "log_sha256": "b439fdd472e44dac739b4ddcb97f0bbd6e9d42fd5760e145378e3b41a9ed5477",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              },
+              {
+                "name": "frontend",
+                "passed": true,
+                "seconds": 44.34,
+                "exit_code": 0,
+                "marker": "FRONTEND_PASSED",
+                "log_sha256": "1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "planet",
+                "passed": true,
+                "seconds": 7.14,
+                "exit_code": 0,
+                "marker": "PLANET_LAB_READY",
+                "log_sha256": "be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326",
+                "engine": "Voxelverse.exe"
+              },
+              {
+                "name": "tribe",
+                "passed": true,
+                "seconds": 23.69,
+                "exit_code": 0,
+                "marker": "\"test\":\"tribal_age_world\"",
+                "log_sha256": "66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              },
+              {
+                "name": "tribe_restart",
+                "passed": true,
+                "seconds": 9.97,
+                "exit_code": 0,
+                "marker": "\"test\":\"tribal_age_world\"",
+                "log_sha256": "1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12",
+                "engine": "Godot_v4.6.3-stable_win64_console.exe"
+              }
+            ]
+          },
+          "bundle": {
+            "filename": "Voxelverse-2026-12-29-Streifzug-Win64.zip",
+            "bytes": 47269842,
+            "zip_sha256": "009765536e7be0d6c2d70965b212499c2edf9e590f8e4465e3d875edfe786b62",
+            "pck_sha256": "81b1cad021a1e0c2b4c63e0f0f2766ae3267e210182ef7fadd629658480ce5da",
+            "tree": "35dd5031704f2ef3899d5d0ca422e2fbaaab135b",
+            "checks": [
+              "export",
+              "menu",
+              "input",
+              "creature",
+              "water",
+              "nest",
+              "frontend",
+              "planet",
+              "tribe",
+              "tribe_restart"
+            ]
+          },
+          "graphics": "Direct3D 12 mit exportiertem PCK auf RTX 4070 Ti. Wie im OpenGL-Projekt 60 Ansichten mit 2 Sprachen, 2 Auflösungen und bis zu 150 Prozent. 2 Kaltstarts bis 1 Restportion und Holzauftrag. Der Streifzug ist ein vorbereiteter automatisierter Ablauf. Offlineanleitung mit Aufnahmen aus dem Spiel.",
+          "tests": [
+            "creature_walk_test",
+            "hud_layout_test",
+            "living_companion_test",
+            "home_group_test",
+            "home_group_world_test",
+            "nest_chorus_test",
+            "living_creature_ai_test",
+            "wildlife_ai_test",
+            "phase_handoff_test",
+            "tribal_age_world_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.578,
+              "log_sha256": "6d5c3730c759bcdb58a0e3465a06b5b98d184083e530c45962b11cbafe21d379",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 17.953,
+              "log_sha256": "6873fafbec992c3740e5de0231f7252eedb7016f8726a3a9b834d5ba6d3a146f",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.344,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 26.312,
+              "log_sha256": "5e4a6dd8d06ae8dcb39ee0e5f1abeac9c18593f6ae005ffcebf1491c30fafacf",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "hud_layout_test",
+              "passed": true,
+              "seconds": 33.594,
+              "log_sha256": "a1ab397565521ec5c3ca19dd54d9e825e65ff4c3592aa2e25766985566833bf7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_companion_test",
+              "passed": true,
+              "seconds": 44.437,
+              "log_sha256": "444027772114a16c08578b69312e23309b4bec2c26b8deae832aa0470e3f2d7b",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "home_group_test",
+              "passed": true,
+              "seconds": 26.813,
+              "log_sha256": "0db12da9d793fcef838fcdb07aace38bf69392dd2f57eae2298d60248971d7fe",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "home_group_world_test",
+              "passed": true,
+              "seconds": 17.172,
+              "log_sha256": "597c50e96cdca4376638cf64c05fa5ffdb4f216d14a8ca974ffa4e510c06f5b2",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "nest_chorus_test",
+              "passed": true,
+              "seconds": 27.468,
+              "log_sha256": "fff09f1e78869ef64207556b5d6e6bc0eb7010dbbf1be1010dee56d9f35b1329",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_creature_ai_test",
+              "passed": true,
+              "seconds": 20.875,
+              "log_sha256": "9584d5b704e7e4818c010100c1389d7bcc26c8594f0f63d2b665f2fd7518088a",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_ai_test",
+              "passed": true,
+              "seconds": 29.515,
+              "log_sha256": "601b095ed9451781f87ab8333b77c1a777146846d586d3d44327a1da0bb74a6f",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "phase_handoff_test",
+              "passed": true,
+              "seconds": 16.11,
+              "log_sha256": "9710e022e44958fb5f5353204d279829f1080f51e2f98c6f8479e8f9d59e63eb",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_world_test",
+              "passed": true,
+              "seconds": 25.891,
+              "log_sha256": "2d16c1c812d5d542103b08b237b0238281c473e54c61610e03a53e6bcd0bc218",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "75145e8ac0883df13cad1e8c3641f3caf15741f256e97785c20f5305a8a63742",
+          "herd": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.453,
+              "log_sha256": "6d5c3730c759bcdb58a0e3465a06b5b98d184083e530c45962b11cbafe21d379",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "herd_route_save_test",
+              "passed": true,
+              "seconds": 8.562,
+              "log_sha256": "ed34e66f8000320ce516abb88151268d57f1852e3824847b86d5ca0c53b2bcde",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ]
+        }
+      },
+      "reconciliation": {
+        "sha": "c6338146fd021ac6b543c88a65e8270a482499dd",
+        "tree": "d96446ec4af3d8a6d77e341d661df36242dc89bb",
+        "parent": "e10ff5d7e7645bbad964d524d75f12d7ab82de88",
+        "source": "b7481ced4c319659304a5047724f0a2a46090fad",
+        "basis_sha": "8fc6617d1acfcfefe58d78d30275eb0aaca925d3",
+        "paths": [
+          "creatures/ai/living_creature_brain.gd",
+          "creatures/ai/wildlife_brain.gd",
+          "creatures/behavior/friend_walk.gd",
+          "creatures/behavior/player_behavior_controller.gd",
+          "creatures/wildlife/procedural_wildlife_v7.gd",
+          "localization/catalog.json",
+          "localization/de.po",
+          "localization/en.po",
+          "tests/creature_walk_test.gd",
+          "tests/living_companion_test.gd",
+          "tests/surface_population_budget_test.gd",
+          "tests/wildlife_ai_test.gd",
+          "ui/encounter_prompt.gd",
+          "ui/friend_call_signs.gd",
+          "ui/home_group/home_bearing.gd",
+          "ui/home_group/home_group_panel.gd",
+          "world/home_group/home_group_controller.gd",
+          "world/surface/campaign_population.gd",
+          "world/surface/distant_wildlife.gd"
+        ],
+        "tests": [
+          "field_plow_world_test",
+          "living_creatures_world_test",
+          "creature_walk_test",
+          "wildlife_ai_test",
+          "surface_population_budget_test",
+          "living_companion_test",
+          "domestication_world_test"
+        ],
+        "status": "local_failure",
+        "local": {
+          "local": "c6338146fd021ac6b543c88a65e8270a482499dd",
+          "tree": "d96446ec4af3d8a6d77e341d661df36242dc89bb",
+          "tests": [
+            "field_plow_world_test",
+            "living_creatures_world_test",
+            "creature_walk_test",
+            "wildlife_ai_test",
+            "surface_population_budget_test",
+            "living_companion_test",
+            "domestication_world_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.641,
+              "log_sha256": "6d5c3730c759bcdb58a0e3465a06b5b98d184083e530c45962b11cbafe21d379",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 26.203,
+              "log_sha256": "7124561ef82d68d817ce24040fa3a2f4ff96f244fdde49d48b1fef1b35cc9161",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 8.157,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "field_plow_world_test",
+              "passed": true,
+              "seconds": 280.797,
+              "log_sha256": "4fec817be9f54277d79b527971473611be6a823440affa745ee6447112ef5527",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_creatures_world_test",
+              "passed": true,
+              "seconds": 31.812,
+              "log_sha256": "46a707e1edbe7c65772ca14b4b4808a1d9f5903e7468fbf953f54778b969c767",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 28.391,
+              "log_sha256": "0c667b885149bd800a802d03720a877b75ca113403fcc0ee62ddd12a14907db6",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_ai_test",
+              "passed": true,
+              "seconds": 33.437,
+              "log_sha256": "601b095ed9451781f87ab8333b77c1a777146846d586d3d44327a1da0bb74a6f",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "surface_population_budget_test",
+              "passed": true,
+              "seconds": 8.797,
+              "log_sha256": "be85b2061a3cbbd41f4e256725b9a1c1f6308237a065310b19f89016deaba186",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_companion_test",
+              "passed": true,
+              "seconds": 50.594,
+              "log_sha256": "444027772114a16c08578b69312e23309b4bec2c26b8deae832aa0470e3f2d7b",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "domestication_world_test",
+              "passed": false,
+              "seconds": 52.031,
+              "log_sha256": "a4b17735906308eae0bdb298f74d9efe4e56934c94eb462833d269e0c9c9391c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "443e76023721cfbf461417b08b6efa1f2013d78ce7e9864ebae6e96689b26f05",
+          "passed": false,
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        },
+        "finding": "Sechs Prüfungen erfolgreich. Im Zähmungswelttest noch Nahrung beim ersten Sammler. Zum Tier ersetzte die Lieferung, die Futtergeste brach ab. Die Prüfung nutzte stets Bewohner 1, auch wenn gerade ein anderer Bewohner die zwölfte Portion ablieferte.",
+        "resolved_by": "b456d7423790e421b06a35e88ad8521199bd601c"
+      },
+      "after_delivery": {
+        "sha": "28e7def259c65d21fa3072eb6482f7c73f4d9272",
+        "tree": "862d2be86e5b7ce93bd3443d7625a7f8258aa790",
+        "parent": "8922933fc8798b574b55be10e0a1889fc0537b01",
+        "source": "b7481ced4c319659304a5047724f0a2a46090fad",
+        "basis_tree": "8f587fa1dc9fdb2fb091d1d353456a7efa91555b",
+        "tests": [
+          "domestication_world_test",
+          "living_creatures_world_test",
+          "creature_walk_test",
+          "wildlife_ai_test",
+          "surface_population_budget_test",
+          "living_companion_test",
+          "field_plow_world_test"
+        ],
+        "status": "local_verified",
+        "finding": "Beide Git-Zusammenführungen mit dem ursprünglichen Stand von #386 als Basis ergeben denselben Baum. Die überlappende Datei wildlife_brain.gd enthält den Hinweis zum Füttern und die Änderung am Rückruf.",
+        "result": {
+          "local": "28e7def259c65d21fa3072eb6482f7c73f4d9272",
+          "tree": "862d2be86e5b7ce93bd3443d7625a7f8258aa790",
+          "tests": [
+            "domestication_world_test",
+            "living_creatures_world_test",
+            "creature_walk_test",
+            "wildlife_ai_test",
+            "surface_population_budget_test",
+            "living_companion_test",
+            "field_plow_world_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.562,
+              "log_sha256": "6d5c3730c759bcdb58a0e3465a06b5b98d184083e530c45962b11cbafe21d379",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 22.86,
+              "log_sha256": "e8e534ad1e6d51a031ececb28798c29dd5edfac22b0f7b609687f0ff3e291b38",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 7.703,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "domestication_world_test",
+              "passed": true,
+              "seconds": 54.75,
+              "log_sha256": "c32bbba745aa43b5e9ef64a50cb0428dca5d347955cc306ee31f747e8cbc9248",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_creatures_world_test",
+              "passed": true,
+              "seconds": 39.125,
+              "log_sha256": "59f138e807930bd5dac0652c95b35a3fceb401f59c970fd4ed0e65398860efe6",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 27.797,
+              "log_sha256": "df5b86dc8ae78be7d47d6938419eb4c29546b45eb83054a1900b9d8a3ffe804e",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_ai_test",
+              "passed": true,
+              "seconds": 30.687,
+              "log_sha256": "601b095ed9451781f87ab8333b77c1a777146846d586d3d44327a1da0bb74a6f",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "surface_population_budget_test",
+              "passed": true,
+              "seconds": 7.266,
+              "log_sha256": "04285490b0ed2800d6417ea433aea5ed8af2abc839e1eca007550e6a80b3dc4e",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_companion_test",
+              "passed": true,
+              "seconds": 43.547,
+              "log_sha256": "444027772114a16c08578b69312e23309b4bec2c26b8deae832aa0470e3f2d7b",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "field_plow_world_test",
+              "passed": true,
+              "seconds": 318.766,
+              "log_sha256": "33cab5b99b8e08db089ab281e886b7a9d69da187d30ecb5aba55a46d253b251e",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "4a9a48af7640271006498f0b04d37b9930c94584e77d694621568fe57e1f31b2",
+          "passed": true,
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        }
+      },
+      "merge_candidate": "a4a63583dd37872677b168debe6af1994c4576ab",
+      "next": "Rückruf und Streifzug im regulären Spiel verfügbar. Freie und Ziel-PC-Spielprobe separat offen.",
+      "merge_sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
+      "integrated_at": "2027-01-01T15:10:58.840Z"
+    },
+    "camp_supply": {
+      "packet": "M5-FIRST-SUPPLIES",
+      "branch": "agent/m5-first-supplies-20261229",
+      "basis_sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
+      "base_branch": "agent/m4-guide-recall-20261228",
+      "head_sha": "ec1f7cbf323aab2202fb808645cd8677e9cb5dc7",
+      "tree_sha": "d1b42e23c7e3164ab19067fc1118232a54ce9a34",
+      "paths": [
+        "localization/catalog.json",
+        "localization/de.po",
+        "localization/en.po",
+        "ui/tribe/tribe_panel.gd",
+        "world/tribe/village_housing.gd",
+        "tests/tribal_building_preview_world_test.gd",
+        "world/tribe/resource_area_runtime.gd",
+        "world/tribe/tribe_controller.gd"
+      ],
+      "observed_at": "2026-12-29T09:10:38.000Z",
+      "preview": {
+        "sha": "09be5fb6efc419b4c2532bd6dbdc94eec2692b25",
+        "tree": "f724e013c07ad4b30da444421ec0b55b03d8b716",
+        "parent": "05e1b1395f0b21c23c60785c5dba49fe0882969b",
+        "source": "a5beb3acd177a4707bebc681382f248dada1bf2e",
+        "source_sha256": "179c81350d7bd60ea2da8c75cc4a79578caf2a13afc422dfdc688a53757a23e4",
+        "tests": [
+          "tribal_building_preview_world_test",
+          "flint_tool_test",
+          "r33_05_local_sources_test",
+          "tribal_playtest_test",
+          "tribe_localization_test",
+          "village_work_observation_test",
+          "tribal_age_economy_contract_test"
+        ],
+        "checks": [
+          {
+            "name": "source_contracts",
+            "passed": true,
+            "seconds": 0.593,
+            "log_sha256": "ebdbd2a930a625194d5bf5a0eef9d09aac6ce3fe942e3b7880a916efe89d4867",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "import",
+            "passed": true,
+            "seconds": 22.391,
+            "log_sha256": "d62ddaf94c37a9ee214fab4ce4068e72ad65d760a6a2c99df40058d797ca8d0c",
+            "source_status": "import_preparation"
+          },
+          {
+            "name": "art_sources",
+            "passed": true,
+            "seconds": 6.875,
+            "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribal_building_preview_world_test",
+            "passed": true,
+            "seconds": 23.735,
+            "log_sha256": "995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "flint_tool_test",
+            "passed": true,
+            "seconds": 8,
+            "log_sha256": "8972f176edb8d728870ffc3342e4c79bb5db4f193169c6fec4dc8fcc5fd304e7",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "r33_05_local_sources_test",
+            "passed": true,
+            "seconds": 12.297,
+            "log_sha256": "f68ef9d28c59989d3973de9ca1bf4d7ab644923b22e688be1af76c76481bec1c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribal_playtest_test",
+            "passed": true,
+            "seconds": 94.64,
+            "log_sha256": "a41817cfc7860da07d06176892a00f809c0efecc99c0af75196c8b8544f6f4b1",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribe_localization_test",
+            "passed": true,
+            "seconds": 42.515,
+            "log_sha256": "178055bc3855f8d388f6dfc5395c3b062a84ab9fb4ebf328d39b862a3645fa28",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "village_work_observation_test",
+            "passed": true,
+            "seconds": 6.375,
+            "log_sha256": "af3b1b16afdd2bd3b23c86e635a1df4cbd96c5744b4cf02187ed124f160b3f78",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribal_age_economy_contract_test",
+            "passed": true,
+            "seconds": 6.375,
+            "log_sha256": "98eccf94b60c10ab83af13e8cf4c9611dae2064ae4310e50b417dfe7099565ff",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "source_integrity",
+            "passed": true,
+            "seconds": null,
+            "log_sha256": null,
+            "source_status": null
+          }
+        ],
+        "package": [
+          {
+            "name": "export",
+            "passed": true,
+            "seconds": 18.11,
+            "exit_code": 0,
+            "marker": "",
+            "log_sha256": "ee28640b8a9b802e404ba1538b00544fff694ab59f1dafb12ef90f8fd121abd1",
+            "engine": "Godot_v4.6.3-stable_win64_console.exe"
+          },
+          {
+            "name": "menu",
+            "passed": true,
+            "seconds": 4.83,
+            "exit_code": 0,
+            "marker": "-main_menu.scn",
+            "log_sha256": "7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4",
+            "engine": "Voxelverse.exe"
+          },
+          {
+            "name": "input",
+            "passed": true,
+            "seconds": 15.3,
+            "exit_code": 0,
+            "marker": "MENU_INPUT_PASSED",
+            "log_sha256": "209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba",
+            "engine": "Voxelverse.exe"
+          },
+          {
+            "name": "creature",
+            "passed": true,
+            "seconds": 26.53,
+            "exit_code": 0,
+            "marker": "SPHERICAL_CREATURE_PASSED",
+            "log_sha256": "1f391bd454b6052e1746bb32be8fddbcfa3ce7d313da7697898e6ba70914b09c",
+            "engine": "Voxelverse.exe"
+          },
+          {
+            "name": "water",
+            "passed": true,
+            "seconds": 51.14,
+            "exit_code": 0,
+            "marker": "\"test\":\"home_group_water_world\"",
+            "log_sha256": "bc6e4990d37cca8192bf014f61304a0d8f18b6978fd9592cdbf3681f10d03b5b",
+            "engine": "Godot_v4.6.3-stable_win64_console.exe"
+          },
+          {
+            "name": "nest",
+            "passed": true,
+            "seconds": 24.62,
+            "exit_code": 0,
+            "marker": "\"passed\":true",
+            "log_sha256": "904c382dd3341ad9833edd59d4331d09004ed94a9229829e895d626137c3f934",
+            "engine": "Godot_v4.6.3-stable_win64_console.exe"
+          },
+          {
+            "name": "frontend",
+            "passed": true,
+            "seconds": 56.77,
+            "exit_code": 0,
+            "marker": "FRONTEND_PASSED",
+            "log_sha256": "1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc",
+            "engine": "Voxelverse.exe"
+          },
+          {
+            "name": "planet",
+            "passed": true,
+            "seconds": 7.89,
+            "exit_code": 0,
+            "marker": "PLANET_LAB_READY",
+            "log_sha256": "be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326",
+            "engine": "Voxelverse.exe"
+          },
+          {
+            "name": "tribe",
+            "passed": true,
+            "seconds": 27.45,
+            "exit_code": 0,
+            "marker": "\"test\":\"tribal_age_world\"",
+            "log_sha256": "66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959",
+            "engine": "Godot_v4.6.3-stable_win64_console.exe"
+          },
+          {
+            "name": "tribe_restart",
+            "passed": true,
+            "seconds": 13.16,
+            "exit_code": 0,
+            "marker": "\"test\":\"tribal_age_world\"",
+            "log_sha256": "1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12",
+            "engine": "Godot_v4.6.3-stable_win64_console.exe"
+          }
+        ],
+        "bundle": {
+          "guide": {
+            "filename": "Voxelverse-Erstes-Lager.html",
+            "sha256": "a8a18f80bfb96a9ddec77f96154536d70fa8ebda675892bb77f5b595208080aa",
+            "views": 28,
+            "creature_source": "d86c6a9377328ce6cb37be65de3ff5a4e1344e95",
+            "village_source": "b3b725865484f23a35e8b92c795ff869fadc59e5"
+          },
+          "filename": "Voxelverse-2026-12-29-Erstes-Lager-Win64.zip",
+          "bytes": 73651880,
+          "zip_sha256": "39e0d1dbd929323dc6307e3a036d81d83ccfc4a69ab7ab327b240b3e44c9cf7f",
+          "pck_sha256": "5788a71c38ca7fb6c4ad13694607242afc73615e2ec99a1f60c4caed1e591a86",
+          "tree": "f724e013c07ad4b30da444421ec0b55b03d8b716",
+          "checks": [
+            "export",
+            "menu",
+            "input",
+            "creature",
+            "water",
+            "nest",
+            "frontend",
+            "planet",
+            "tribe",
+            "tribe_restart"
+          ]
+        },
+        "graphics": [
+          {
+            "api": "OpenGL",
+            "source": "project",
+            "gpu": "NVIDIA GeForce RTX 4070 Ti",
+            "views": 14,
+            "locales": [
+              "de",
+              "en"
+            ],
+            "screens": [
+              "1280x720 100%",
+              "1280x720 150%",
+              "1920x1080 150%"
+            ],
+            "logs": {
+              "intro": "bf714db9d34d118e9b496ab0c85325bd8609b31e8e913bcaec81fc6179bf38c5"
+            }
+          },
+          {
+            "api": "Direct3D 12",
+            "source": "pack",
+            "gpu": "NVIDIA GeForce RTX 4070 Ti",
+            "views": 14,
+            "locales": [
+              "de",
+              "en"
+            ],
+            "screens": [
+              "1280x720 100%",
+              "1280x720 150%",
+              "1920x1080 150%"
+            ],
+            "logs": {
+              "intro": "9700897c55f5835e6fe2a66808300c5c9c35f3a8431276f57240146e955efa7a"
+            }
+          },
+          {
+            "api": "Direct3D 12",
+            "source": "pack",
+            "gpu": "NVIDIA GeForce RTX 4070 Ti",
+            "views": 36,
+            "locales": [
+              "de",
+              "en"
+            ],
+            "screens": [
+              "1280x720 100%"
+            ],
+            "logs": {
+              "camp": "2a4b22abff0d98e87914a4b676dd847d0b7a14a989662e3e827e1c2123df9c3c",
+              "back": "0541814a6f864a3e0dadc6f0e2294407b9b63a489e24916aa4e24d9ae42143e5",
+              "live": "940ff750add34b08a3a9aae2d442c73bce5d1651c4515c821997fb88fc78e8c8",
+              "village": "5d0c21402d506c71258b522145c38b79858d332b541e7eec44777856c7842399"
+            }
+          }
+        ],
+        "failed_save": {
+          "source": "project",
+          "injected_save_failure": true,
+          "api": "Direct3D 12",
+          "before": 23,
+          "after": 21,
+          "log_sha256": "e18efddb4493780205f853a52ab7d9adf824a6f76a2b8cdcf0ddcfc83ffd0248"
+        },
+        "harness": {
+          "camp_tour.gd": "c5ec123faa97cc730c283c9c720e219f358c56559ad4584c75141af92f37bac7",
+          "camp_switch_final.gd": "9769aa80ae60a7c333bbe57faf50729ba52bbe90c6a56b79ba2ee0f6eeb07a2d",
+          "camp_retry_status.gd": "699b58663dd112114433672c6b0c754eba2e7dbaca811f5648f357b949dac56b"
+        },
+        "passed": true,
+        "trial": "Automatisierter Spielstand aus dem Streifzug auf Seed 15838 nach der ersten Mahlzeit. Drei Gründer. Bei dreifachem Tempo im exportierten Paket auf RTX 4070 Ti Feuersteinsuche 26/81 abgewartet, zwei von 23 geholt, Werkzeug, Brunnen mit freier Platzierung und Wurzelgarten. Nach Kaltstart 12 Nahrung und 6 Wasser. Aufträge aus Sicherung. Ernte nachgewachsen. Pause hält die Simulation an. Nach weiteren 592 Spielsekunden 180/180, gegessen 3/3, getrunken 3/3, 38 Nahrung, 10 Wasser. Nächster Kaltstart mit Versorgung und unterwegs befindlichem Wasser, danach 38 und 12. Identitäten erhalten, keine zweite Belohnung. DE und EN, je 14 Ansichten OpenGL und Direct3D 12 für den Plan, 36 weitere Ansichten im Paket. Offline-Spielhilfe für beide Abschnitte mit 28 Aufnahmen in fünf Fensterbreiten und zwei Sprachen geprüft."
+      },
+      "status": "integrated",
+      "goal": "Früher Zugang zum Versorgungsplan und klare Unterscheidung zwischen Vorrat und Material auf dem Rückweg. Der Bau verbraucht nur tatsächlich gelieferten Bestand.",
+      "initial": {
+        "local": "480dc4855b39f95719a354b36e7a168c830029f9",
+        "tree": "3a267e90a51e395d758312afdf51db3005f9c3d8",
+        "tests": [
+          "tribal_building_preview_world_test",
+          "tribe_localization_test"
+        ],
+        "checks": [
+          {
+            "name": "source_contracts",
+            "passed": true,
+            "seconds": 0.438,
+            "log_sha256": "0944174288f1b91cf7fd2cbdb121719d11ce12b633406741ce1379184b1cc330",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "import",
+            "passed": true,
+            "seconds": 18.109,
+            "log_sha256": "587e9f67c35769155cc5c2089cc2edd69d9f45485e00fb2aaf80b1aaf1516dd5",
+            "source_status": "import_preparation"
+          },
+          {
+            "name": "art_sources",
+            "passed": true,
+            "seconds": 5.297,
+            "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribal_building_preview_world_test",
+            "passed": true,
+            "seconds": 22.437,
+            "log_sha256": "995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribe_localization_test",
+            "passed": true,
+            "seconds": 37.14,
+            "log_sha256": "f2ea47f4bb7c07baec72c366ce073a4b93ac6300820c6174589e1b31f4745822",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "source_integrity",
+            "passed": true,
+            "seconds": null,
+            "log_sha256": null,
+            "source_status": null
+          }
+        ],
+        "source_sha256": "83eef32bf7c3867495541115a65e2fb42f4a9cc130e7da91237e1dfe8eab018c",
+        "graphics": "OpenGL RTX 4070 Ti im gespeicherten Dorf aus dem Streifzug. 12 Ansichten von Bau und Versorgung in DE/EN bei 1280 × 720 (100 und 150 Prozent) und 1920 × 1080 (150 Prozent). Eingabe per Maus und Tastatur, Pause, Auswahl, echte Holzlieferungen und Feuersteinschritt geprüft. Bruchzahlen in der Anzeige nach dem Laden entdeckt."
+      },
+      "local": {
+        "local": "a5beb3acd177a4707bebc681382f248dada1bf2e",
+        "tree": "9b4b43b75d014822bf29ae5a8bbf4b9b6605325a",
+        "tests": [
+          "tribal_building_preview_world_test",
+          "tribe_localization_test",
+          "tribal_age_economy_contract_test"
+        ],
+        "checks": [
+          {
+            "name": "source_contracts",
+            "passed": true,
+            "seconds": 0.515,
+            "log_sha256": "ebdbd2a930a625194d5bf5a0eef9d09aac6ce3fe942e3b7880a916efe89d4867",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "import",
+            "passed": true,
+            "seconds": 21.015,
+            "log_sha256": "29ed567f672a2f251904125ea4c5e9345590cd232f858aae6043018507419bb4",
+            "source_status": "import_preparation"
+          },
+          {
+            "name": "art_sources",
+            "passed": true,
+            "seconds": 6.688,
+            "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribal_building_preview_world_test",
+            "passed": true,
+            "seconds": 32.141,
+            "log_sha256": "995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribe_localization_test",
+            "passed": true,
+            "seconds": 38.063,
+            "log_sha256": "178055bc3855f8d388f6dfc5395c3b062a84ab9fb4ebf328d39b862a3645fa28",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribal_age_economy_contract_test",
+            "passed": true,
+            "seconds": 4.859,
+            "log_sha256": "98eccf94b60c10ab83af13e8cf4c9611dae2064ae4310e50b417dfe7099565ff",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "source_integrity",
+            "passed": true,
+            "seconds": null,
+            "log_sha256": null,
+            "source_status": null
+          }
+        ],
+        "source_sha256": "822a17c158aa832523464d0c3bc90ba8a064eb42343d5788eb431b4c9a35d9af",
+        "godot": "4.6.3.stable.official.7d41c59c4"
+      },
+      "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_building_preview_world_test tribe_localization_test tribal_age_economy_contract_test",
+      "proof": "Bauplan ab Gründung wechseln, kein Auftrag beim Blättern, kein doppeltes Sammeln bei ausreichenden Lieferungen. Wartende, blockierte oder bereits gebundene Träger zählen nicht. Nach dem Laden ganze Stückzahlen. Bauprobe und Stammesstart mit Holz, zwei Feuersteinen und Neustart bestanden.",
+      "open": "CI und Integration in Reihenfolge, freie Spielprobe, Bildrate und Abnahme am Referenz-PC.",
+      "plan": {
+        "head_sha": "a15e26d48e0b670aed01afb57e7141947bc56c6d",
+        "tree_sha": "ccef0245e074d4513e525138b1216ca54001da44",
+        "local": {
+          "commit": "798b0cbeefc426745c01681b7e9f11a01bc1ddc1",
+          "tree": "ccef0245e074d4513e525138b1216ca54001da44",
+          "source_sha256": "23b6b97762d7591671cfa4c1e7e37f7bc956f7af5c2ace35d678eae4d188cb67",
+          "tests": [
+            "tribal_building_preview_world_test",
+            "tribal_playtest_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.422,
+              "log_sha256": "0944174288f1b91cf7fd2cbdb121719d11ce12b633406741ce1379184b1cc330",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_building_preview_world_test",
+              "passed": true,
+              "seconds": 22.687,
+              "log_sha256": "995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_playtest_test",
+              "passed": true,
+              "seconds": 72.297,
+              "log_sha256": "a41817cfc7860da07d06176892a00f809c0efecc99c0af75196c8b8544f6f4b1",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        },
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_building_preview_world_test tribal_playtest_test",
+        "preview": {
+          "sha": "05e1b1395f0b21c23c60785c5dba49fe0882969b",
+          "tree": "b3e5e57dfc13d9ce40752a305f58bea3135cc86d",
+          "parent": "6afe1d7bf8dd2fa3bc440f847227a47b65e65c89",
+          "source": "798b0cbeefc426745c01681b7e9f11a01bc1ddc1",
+          "local": "05e1b1395f0b21c23c60785c5dba49fe0882969b",
+          "tests": [
+            "tribal_building_preview_world_test",
+            "tribe_localization_test",
+            "tribal_age_supply_test",
+            "tribal_age_growth_contract_test",
+            "tribal_economy_progress_world_test",
+            "construction_runtime_test",
+            "int30_village_resume_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.516,
+              "log_sha256": "0944174288f1b91cf7fd2cbdb121719d11ce12b633406741ce1379184b1cc330",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 18.969,
+              "log_sha256": "d1d59e804c5c786062b4863fc6f6ffcf64c2c80004f1d8b8170c29234f7daaac",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.485,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_building_preview_world_test",
+              "passed": true,
+              "seconds": 27.406,
+              "log_sha256": "995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribe_localization_test",
+              "passed": true,
+              "seconds": 39.954,
+              "log_sha256": "f2ea47f4bb7c07baec72c366ce073a4b93ac6300820c6174589e1b31f4745822",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_supply_test",
+              "passed": true,
+              "seconds": 44.625,
+              "log_sha256": "5f66937da50ddf0c89c41774d4737cefd081398d7a18f3e0e3f2c617d9a9c398",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_growth_contract_test",
+              "passed": true,
+              "seconds": 4.797,
+              "log_sha256": "1538fb191a9551fff3fedfc0747db662630b6f750aaeecc101d568848b91ef00",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_economy_progress_world_test",
+              "passed": true,
+              "seconds": 117.468,
+              "log_sha256": "4ce8c56c28af6e2288876403f925a33ae4112db07857a0ab347b8c223fc82e4f",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "construction_runtime_test",
+              "passed": true,
+              "seconds": 54.734,
+              "log_sha256": "06238157595b973b40ad86c7ad33b3b7748067a49faa169e44696ce65c8b8528",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "int30_village_resume_test",
+              "passed": true,
+              "seconds": 272.859,
+              "log_sha256": "2c3f6403fb2196abc5d8b3cc53779f0b1ccfec64463e265b65e85680d2951354",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "305a6cb590cf85c23d327b5cefb2bc718e1ab496c6c75aebe02d7d7c9979bda1"
+        },
+        "game": "Am Spielstand vom Streifzug bei 3× war der Feuersteinauftrag bereits nach 28 von 81 geprüften Positionen angeboten. Zweimal fehlgeschlagen. Nach der regulären Aufnahme der Fundorte 23 Feuersteine verfügbar. Zwei echte Abholungen, Werkzeug, Brunnen mit Kamerastrahl, Wurzelgarten, alle drei Bewohner auf Versorgung. Nach Kaltstart 12 Nahrung und 6 Wasser, keine vorgegebenen Baumaterialien. Nach weiteren 576 Spielsekunden ohne Auftrag alle drei gegessen und getrunken, eigene Ernte, 180/180 Sekunden, 38 Nahrung und 10 Wasser. Pause unverändert. Weiterer Prozess mit denselben IDs, 38 Nahrung und 12 Wasser, Auszeichnung und Punkte blieben erhalten. Externes automatisiertes Szenario mit vorbereiteter M4-Vorgeschichte, keine manuelle Abnahme."
+      },
+      "flint": {
+        "head_sha": "99be9e4b6868e28e5b7b380058ce7923bcb5f38d",
+        "tree_sha": "f16e1a9633b6699afe4bcb0f0321f57b22f5eaf6",
+        "local": "2ee63d7ff963c273dc09a76c948da09321341a49",
+        "tree": "f16e1a9633b6699afe4bcb0f0321f57b22f5eaf6",
+        "tests": [
+          "tribal_building_preview_world_test",
+          "flint_tool_test",
+          "r33_05_local_sources_test"
+        ],
+        "checks": [
+          {
+            "name": "source_contracts",
+            "passed": true,
+            "seconds": 0.563,
+            "log_sha256": "ebdbd2a930a625194d5bf5a0eef9d09aac6ce3fe942e3b7880a916efe89d4867",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "import",
+            "passed": true,
+            "seconds": 23.25,
+            "log_sha256": "2f4753dc570468bd730a235c49e10664bcf59e5d527c7e2c634d74058a8f14ea",
+            "source_status": "import_preparation"
+          },
+          {
+            "name": "art_sources",
+            "passed": true,
+            "seconds": 8.047,
+            "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "tribal_building_preview_world_test",
+            "passed": true,
+            "seconds": 30.109,
+            "log_sha256": "995e7410a899e4dea5c556b9ab12c29f6d8664669e821e1c47a2db100bc313b7",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "flint_tool_test",
+            "passed": true,
+            "seconds": 12.312,
+            "log_sha256": "8972f176edb8d728870ffc3342e4c79bb5db4f193169c6fec4dc8fcc5fd304e7",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "r33_05_local_sources_test",
+            "passed": true,
+            "seconds": 11.531,
+            "log_sha256": "f68ef9d28c59989d3973de9ca1bf4d7ab644923b22e688be1af76c76481bec1c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "source_integrity",
+            "passed": true,
+            "seconds": null,
+            "log_sha256": null,
+            "source_status": null
+          }
+        ],
+        "source_sha256": "de6b199780288234e3cec1d76b65605c16bedf8af7e9c02f1966373f72512589",
+        "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests tribal_building_preview_world_test flint_tool_test r33_05_local_sources_test",
+        "graphics": "OpenGL auf neuem Stand ohne Warten außerhalb der Anzeige. 26/81 und Schalter gesperrt. Nach Abschluss 23 echte Quellen, zwei geholt, Werkzeug hergestellt, Brunnen und Garten gebaut, nach Neustart Versorgung fortgesetzt. 13 Aufnahmen. Direct3D 12 mit absichtlich gesperrtem Speicherziel, angehaltenem und erneutem Suchlauf, danach 21 von 23 Quellen vorhanden. Alter Fehlertext nach erfolgreicher Wiederholung entdeckt."
+      },
+      "log_sha256": {
+        "bank-farm-gl/camp.log": "263c3eae68f5ae23fa017e5c796c72f5afb3faf5ab4cfab58b3749efe5a60bb2",
+        "bank-farm-gl/back.log": "7b1965074ed2d18d6de9af16ce4384e78f628f723d4b3c45c5eaac1f94291397",
+        "restock-camp/live.log": "54205dc2d87142b2b66d8d6c3e795a8c5ebf956dd5129e50a8c536ae08b4986f",
+        "restock-camp/village.log": "4ebbcc71000897d0e677462988140a6807b135ed1deec8a949fe88a1b93aa390",
+        "flint-farm-gl/camp.log": "1a39b27a5b1b761ca203cdb203ae76172b72a6e6d177a7e9faa92e61853c0523",
+        "flint-farm-gl/back.log": "60ab87b80d8c985346d5da197106cb3933cd1d812eb0aedbd68804ed66cab6c5",
+        "retry-farm-d3d/rollback.log": "54fd4b7ca1b7f82cef62cdbd0fdf036b793cbb26f9188502d0d6ac043c29886d",
+        "retry-correct/rollback.log": "e18efddb4493780205f853a52ab7d9adf824a6f76a2b8cdcf0ddcfc83ffd0248",
+        "camp_sustainable.gd": "91af999557a2a648741c728d3f05a65283dbc30cd4d419991cecf69cff70b524",
+        "camp_first_visible.gd": "fcac8c89103c9ddb2f32f18b861b033aa381445cc733c356c6927c2540e71a04",
+        "camp_retry_status.gd": "699b58663dd112114433672c6b0c754eba2e7dbaca811f5648f357b949dac56b"
+      },
+      "graphics": "Direct3D 12 RTX 4070 Ti im Projekt bei 1280 × 720, EN 150 Prozent. Isolierter Speicherausfall erneut getestet. Keine Teilbuchung, Pause und Enter zur Wiederholung, nach erfolgreichem Abschluss kein alter Fehler mehr. 23 → 21 Quellen bei zwei gelieferten Feuersteinen. Erneute Suche füllt keine erschöpfte Quelle auf.",
+      "pr": 388,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/388",
+      "official_gates": [
+        {
+          "name": "Godot validation gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861696"
+        },
+        {
+          "name": "Desktop export gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861873"
+        },
+        {
+          "name": "Environment render gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861849"
+        },
+        {
+          "name": "Project dashboard gate",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/53156861681"
+        }
+      ],
+      "latest_upstream": {
+        "pr": 387,
+        "head": "db6b35a66b940055fd67d1c2c852835b20964992",
+        "expected_tree": "5f2ce94e12fa36d3ffc861f947113a2f866f5af8",
+        "status": "Aktuelle Basis bei Integration übernehmen, bisherige Paketprüfung auf bisherigem Stand belassen."
+      },
+      "merge_candidate": "9ff3674ecf7048572b3d445462ad60cf10dd5b8c",
+      "next": "Brunnen und Wurzelgarten sind mit drei Gründern verfügbar; freie und Ziel-PC-Spielprobe separat offen.",
+      "merge_sha": "6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
+      "integrated_at": "2027-01-02T15:10:12.037Z"
+    },
+    "safe_delivery": {
+      "packet": "M6-ANIMAL-DELIVERY",
+      "basis_sha": "4d029c998e106f261440774624271c3a7b31826b",
+      "head_sha": "d3ea848c5d87f98ce003dd06fb7734a7092bdf00",
+      "tree_sha": "26b1cb657b6f61955435c47d67ff317ce3080dea",
+      "branch": "agent/m6-keep-deliveries-20261229",
+      "base_branch": "main",
+      "paths": [
+        "world/domestication/campaign_domestication.gd",
+        "world/domestication/domestication_controls.gd",
+        "tests/domestication_world_test.gd"
+      ],
+      "status": "integrated",
+      "goal": "Zum Tier und Füttern bei Fracht sperren. Liefern und Pausieren ohne Verlust von Weg oder Ladung. Welttest mit tatsächlicher Lieferung und freiem Betreuer.",
+      "local": {
+        "local": "8532e3bac691bb521a7122d87dbf3bebc4b90885",
+        "tree": "26b1cb657b6f61955435c47d67ff317ce3080dea",
+        "tests": [
+          "domestication_world_test",
+          "home_group_water_world_test",
+          "field_plow_world_test",
+          "domestication_campaign_test"
+        ],
+        "checks": [
+          {
+            "name": "source_contracts",
+            "passed": true,
+            "seconds": 0.485,
+            "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "import",
+            "passed": true,
+            "seconds": 18.187,
+            "log_sha256": "4b4358704127dd1ee9ae9b5bf02bdfbdbf7f1407f9723186078fea1939477c8c",
+            "source_status": "import_preparation"
+          },
+          {
+            "name": "art_sources",
+            "passed": true,
+            "seconds": 5.578,
+            "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "domestication_world_test",
+            "passed": true,
+            "seconds": 44.563,
+            "log_sha256": "dedf36fe21b2f4fab629972fd0dd5f1403c7a752db2bf91a5417989b0d504eeb",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "home_group_water_world_test",
+            "passed": true,
+            "seconds": 41.203,
+            "log_sha256": "99a916915b67975c450372a0668e4f03cb5f8352c2bea0f05b498639cf8b0b7d",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "field_plow_world_test",
+            "passed": true,
+            "seconds": 306.062,
+            "log_sha256": "1731f3874077c5cd918018dc5ce4ffcf273ea59aebd3634313ebccc9dda1a973",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "domestication_campaign_test",
+            "passed": true,
+            "seconds": 46.828,
+            "log_sha256": "2ed5d3fe7d91b09bf755ecad85a82a6fb9f7ed6de7e1ad0e392bfca959c37179",
+            "source_status": "unchanged"
+          },
+          {
+            "name": "source_integrity",
+            "passed": true,
+            "seconds": null,
+            "log_sha256": null,
+            "source_status": null
+          }
+        ],
+        "source_sha256": "d5c022e58447792d8bfb032f961ea762fdf91e14f3a14088e749985f6e4696a3",
+        "passed": true,
+        "godot": "4.6.3.stable.official.7d41c59c4"
+      },
+      "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests domestication_world_test home_group_water_world_test field_plow_world_test domestication_campaign_test",
+      "preview": {
+        "sha": "087bfd77444af54568cd7a49725d715dc8b5582f",
+        "tree": "93dfca72b6f93c386c65a6a943fe91c5c2d20107",
+        "parent": "399e9947d20d5c9676bf0ddd25c0cfa8d0550237",
+        "source": "d251087091e29f1458f22ea31a2c76aeb83c6c34",
+        "result": {
+          "local": "087bfd77444af54568cd7a49725d715dc8b5582f",
+          "tree": "93dfca72b6f93c386c65a6a943fe91c5c2d20107",
+          "tests": [
+            "domestication_world_test",
+            "owned_animal_localization_test",
+            "tribe_localization_test",
+            "settlement_collection_test",
+            "regional_market_world_test",
+            "tribal_age_supply_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.547,
+              "log_sha256": "c38e13ced6e1acef7fa5ad5f7899d99ae5509ba6d11446b10115ac2fc200b869",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 21.187,
+              "log_sha256": "f3bf92bf28a73273739aeb0000856f636899f838b5500238297f479430352ae2",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.969,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "domestication_world_test",
+              "passed": true,
+              "seconds": 50.515,
+              "log_sha256": "e4950bc1f0165489028201ce00e2797603524cda7f6774d91765a0318b493241",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "owned_animal_localization_test",
+              "passed": true,
+              "seconds": 15.156,
+              "log_sha256": "a626c38cb2f1657d2e7a8049957fc23f6a44fe0bc381ca1ff1b56979591f9b28",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribe_localization_test",
+              "passed": true,
+              "seconds": 41.141,
+              "log_sha256": "03d0c93f10e2820485e4aaf4cb783cecc09c03be5e3ac04cb5ae4595e5292d99",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "settlement_collection_test",
+              "passed": true,
+              "seconds": 12.437,
+              "log_sha256": "f52070b8e399a265f8370ba2b4b4ff24bdf690a0b2cb125fe5af6cc0e4e4e2c7",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "regional_market_world_test",
+              "passed": true,
+              "seconds": 74.672,
+              "log_sha256": "722bc28b96a5ac755b8a098577b0c37071269c3ed90be17cf4973f445f2478e4",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "tribal_age_supply_test",
+              "passed": true,
+              "seconds": 42.813,
+              "log_sha256": "8f3dea02db4b6854ffc2fc71c390ce8058c3ecdb34604cb5536532befc5aac35",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "8524bfd44ec209eccb80e282e3092018d39ecdd54ce8636a9081042bfe1d6af2",
+          "passed": true,
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        },
+        "status": "local_verified"
+      },
+      "guide_check": {
+        "sha": "606689e0c403bac41b80ecda88713cf7aac88157",
+        "tree": "b456d7423790e421b06a35e88ad8521199bd601c",
+        "parent": "c6338146fd021ac6b543c88a65e8270a482499dd",
+        "source": "924081ba826970fac2c751fa2d793204e4ee4287",
+        "status": "local_verified",
+        "detail": "Sieben Prüfungen inklusive Ladung, Pflug und Neustart bestanden.",
+        "result": {
+          "local": "606689e0c403bac41b80ecda88713cf7aac88157",
+          "tree": "b456d7423790e421b06a35e88ad8521199bd601c",
+          "tests": [
+            "domestication_world_test",
+            "living_companion_test",
+            "surface_population_budget_test",
+            "wildlife_ai_test",
+            "creature_walk_test",
+            "living_creatures_world_test",
+            "field_plow_world_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.422,
+              "log_sha256": "6d5c3730c759bcdb58a0e3465a06b5b98d184083e530c45962b11cbafe21d379",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 18.75,
+              "log_sha256": "5eef22e556f47d763874ea7bf773bb7120225ef65b071ce3cb0c76679cb2daa4",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.765,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "domestication_world_test",
+              "passed": true,
+              "seconds": 45.5,
+              "log_sha256": "8763af192db7db14421e9fc90eb89f2373fba71ae359c25a52c1175ecc591dd1",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_companion_test",
+              "passed": true,
+              "seconds": 40.984,
+              "log_sha256": "444027772114a16c08578b69312e23309b4bec2c26b8deae832aa0470e3f2d7b",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "surface_population_budget_test",
+              "passed": true,
+              "seconds": 6.64,
+              "log_sha256": "f05d6a5881445e3917da32241191b464238fd10dc7236a401fa2af8cc7704519",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "wildlife_ai_test",
+              "passed": true,
+              "seconds": 29.531,
+              "log_sha256": "601b095ed9451781f87ab8333b77c1a777146846d586d3d44327a1da0bb74a6f",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "creature_walk_test",
+              "passed": true,
+              "seconds": 27.953,
+              "log_sha256": "e325d9edb5d6c7507e8f006bbdf91ed6e65dfe3b7f21ed27917b18c086d1332c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "living_creatures_world_test",
+              "passed": true,
+              "seconds": 44.11,
+              "log_sha256": "6a1bd8f3bb7052f8a0989cb031a8663097311b30f0c9f983cff8004b86aa7fab",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "field_plow_world_test",
+              "passed": true,
+              "seconds": 300.421,
+              "log_sha256": "99f2454013dbb661079480fb5090969ee71dd87d3da3eadb1012df01628893ae",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "1657c072af4867a35367954ff424b616f40bafa1312616d4d38c35c95737cd22",
+          "passed": true,
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        }
+      },
+      "next": "Mit #385 fortsetzen.",
+      "before_shore": {
+        "head_sha": "6ced06e3e06df57bfaae8b0dfd9ed3c7835c0b68",
+        "tree_sha": "04441405680add3aefaf6852a71fd63a5e40fd68",
+        "basis_sha": "666a811679ab64b6f3718d2738b4823743d72dce",
+        "local": {
+          "local": "d251087091e29f1458f22ea31a2c76aeb83c6c34",
+          "tree": "04441405680add3aefaf6852a71fd63a5e40fd68",
+          "tests": [
+            "domestication_world_test",
+            "domestication_campaign_test",
+            "audio/animal_action_feedback_test",
+            "domestication_d1_adapter_test"
+          ],
+          "checks": [
+            {
+              "name": "source_contracts",
+              "passed": true,
+              "seconds": 0.437,
+              "log_sha256": "ad3757fafd631980cd2f1a9e6d0b68151765cc8dc9d5f3be57a0d33b3bd22832",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "import",
+              "passed": true,
+              "seconds": 21.468,
+              "log_sha256": "fbd03162a13a63443ca4f8df29ce3f909ab8a5b5ead8a7db4e3208e050c1c024",
+              "source_status": "import_preparation"
+            },
+            {
+              "name": "art_sources",
+              "passed": true,
+              "seconds": 5.968,
+              "log_sha256": "cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "domestication_world_test",
+              "passed": true,
+              "seconds": 50.25,
+              "log_sha256": "7a52d324e1c09c26d58c6bc9f9b45ce4c4b0166010461aa0d9705ded4afa0ee6",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "domestication_campaign_test",
+              "passed": true,
+              "seconds": 54.579,
+              "log_sha256": "a8c46a41feaf8755be14a084823142a5079c84e5c1626cf1cb1180a855f6686d",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "audio/animal_action_feedback_test",
+              "passed": true,
+              "seconds": 9.984,
+              "log_sha256": "9413769ba9b9187e69e181895f2d82b123ca31f2806ed1345f2ad36cabf4fc1a",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "domestication_d1_adapter_test",
+              "passed": true,
+              "seconds": 6.5,
+              "log_sha256": "2a3926d916d5b9be4b155d04028d8ac0e6c5fae29b4a64c252b0243bb7c201e8",
+              "source_status": "unchanged"
+            },
+            {
+              "name": "source_integrity",
+              "passed": true,
+              "seconds": null,
+              "log_sha256": null,
+              "source_status": null
+            }
+          ],
+          "source_sha256": "39e5a21e5f59b2cff0ecc9320f01fe2cdf5f4d28e29f9954e3d24d3b58db4b6e",
+          "passed": true,
+          "godot": "4.6.3.stable.official.7d41c59c4"
+        }
+      },
+      "pr": 394,
+      "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/394",
+      "stage": "M6-ANIMAL-DELIVERY",
+      "stage_goal": "Zum Tier und Füttern bei Fracht sperren. Liefern und Pausieren ohne Verlust von Weg oder Ladung. Welttest mit tatsächlicher Lieferung und freiem Betreuer.",
+      "test_case": "Träger mit Holz behält Ziel und Ladung. Freier Betreuer erreicht das Tier. Nach Neustart genau einmal abliefern.",
+      "observed_at": "2026-12-29T16:19:27.000Z",
+      "official_gates": [
+        {
+          "id": 52542355583,
+          "name": "Desktop export validation",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"
+        },
+        {
+          "id": 52542355622,
+          "name": "Project dashboard",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355622"
+        },
+        {
+          "id": 52542355719,
+          "name": "Environment render validation",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719"
+        },
+        {
+          "id": 52542355627,
+          "name": "Godot validation",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627"
+        }
+      ],
+      "before_main_20261229": {
+        "head_sha": "b5a4096b2811bd309dadf70055f5a416915be68d",
+        "basis_sha": "e2678fb088167c10e2cb5a724b5e0539a24378a2",
+        "tree_sha": "26b1cb657b6f61955435c47d67ff317ce3080dea",
+        "branch": "agent/m4-nest-encore-20261228",
+        "old_gates": [
+          {
+            "id": 52531639812,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52531639812"
+          },
+          {
+            "id": 52531639806,
+            "name": "Godot validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52531639806"
+          },
+          {
+            "id": 52531639784,
+            "name": "Environment render validation",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52531639784"
+          },
+          {
+            "id": 52531639722,
+            "name": "Desktop export validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52531639722"
+          }
+        ]
+      },
+      "base_tree": "de03fa2a3de5317d9cf30357183a478a10e5b9bb",
+      "updated_at": "2026-12-29T16:19:27.000Z",
+      "merge_test_sha": "f1ee778ab1e91d6e9d0d605cf64e8007f26c4304",
+      "validation_links": [
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583",
+        "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355622"
+      ],
+      "stage_status": "integrated",
+      "checkpoint": "Trägerschutz nach vier Pflichtprüfungen in main integriert.",
+      "next_step": "Mit #385 fortsetzen.",
+      "integrated": true,
+      "integration_20261229": {
+        "pr": 394,
+        "head_sha": "d3ea848c5d87f98ce003dd06fb7734a7092bdf00",
+        "tree_sha": "26b1cb657b6f61955435c47d67ff317ce3080dea",
+        "basis_sha": "4d029c998e106f261440774624271c3a7b31826b",
+        "merge_sha": "72da6a4a20eea5b1bf976ecad153b72ebca73394",
+        "merged_at": "2026-12-29T16:18:36Z",
+        "gates": [
+          {
+            "id": 52542355583,
+            "name": "Desktop export validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583"
+          },
+          {
+            "id": 52542355622,
+            "name": "Project dashboard",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355622"
+          },
+          {
+            "id": 52542355719,
+            "name": "Environment render validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719"
+          },
+          {
+            "id": 52542355627,
+            "name": "Godot validation",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627"
+          }
+        ],
+        "jobs": {
+          "Project dashboard gate": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355622/job/162563139390",
+          "Godot validation gate": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355627/job/162621614635",
+          "Desktop export gate": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355583/job/162581916169",
+          "Environment render gate": "https://github.com/MajorDragonfly/voxelverse/actions/runs/52542355719/job/162591746845"
+        },
+        "parents_verified": true,
+        "tree_verified": true
+      }
+    }
+  },
+  "merged": [
+    {
+      "k": "far_call",
+      "pr": 385,
+      "base": "main",
+      "closed": true,
+      "merged": true,
+      "head": "6dfc2d9ed21c73b5ef71ee84127841ab46e26942",
+      "sha": "0c20aae33b279996084fd181d91736441c8f2073",
+      "tree": "ae997853a87151326581783159a38152f400fa11",
+      "parents": [
+        "72da6a4a20eea5b1bf976ecad153b72ebca73394",
+        "6dfc2d9ed21c73b5ef71ee84127841ab46e26942"
+      ],
+      "match": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "k": "founding_supplies",
+      "pr": 386,
+      "base": "main",
+      "closed": true,
+      "merged": true,
+      "head": "9477ee613ca0edea04c83c3e8c6c6fdc4b8d3a76",
+      "sha": "7105fd2408ff7582e9d519cc3c34aff65acd9477",
+      "tree": "8f587fa1dc9fdb2fb091d1d353456a7efa91555b",
+      "parents": [
+        "0c20aae33b279996084fd181d91736441c8f2073",
+        "9477ee613ca0edea04c83c3e8c6c6fdc4b8d3a76"
+      ],
+      "match": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "k": "guide_recall",
+      "pr": 387,
+      "base": "main",
+      "closed": true,
+      "merged": true,
+      "head": "7639c9061e8b88a54d698341640761c538fdbef5",
+      "sha": "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
+      "tree": "862d2be86e5b7ce93bd3443d7625a7f8258aa790",
+      "parents": [
+        "7105fd2408ff7582e9d519cc3c34aff65acd9477",
+        "7639c9061e8b88a54d698341640761c538fdbef5"
+      ],
+      "match": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "k": "camp_supply",
+      "pr": 388,
+      "base": "main",
+      "closed": true,
+      "merged": true,
+      "head": "ec1f7cbf323aab2202fb808645cd8677e9cb5dc7",
+      "sha": "6504b7b2a7bc14cd47509e501c987ffc8aa3fcbf",
+      "tree": "d1b42e23c7e3164ab19067fc1118232a54ce9a34",
+      "parents": [
+        "bc6ac94a6ba44d54b922b811a333dd67b6f3f77d",
+        "ec1f7cbf323aab2202fb808645cd8677e9cb5dc7"
+      ],
+      "match": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "k": "safe_delivery",
+      "pr": 394,
+      "base": "main",
+      "closed": true,
+      "merged": true,
+      "head": "d3ea848c5d87f98ce003dd06fb7734a7092bdf00",
+      "sha": "72da6a4a20eea5b1bf976ecad153b72ebca73394",
+      "tree": "26b1cb657b6f61955435c47d67ff317ce3080dea",
+      "parents": [
+        "4d029c998e106f261440774624271c3a7b31826b",
+        "d3ea848c5d87f98ce003dd06fb7734a7092bdf00"
+      ],
+      "match": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}
