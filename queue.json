@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 1000,
+ "revision": 1001,
  "paused": false,
- "intake_since_utc": "2027-01-02T16:05:56.000Z",
+ "intake_since_utc": "2027-01-02T16:10:58.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "3832639602c5052480c1dc7232840e99d3ea6e65",
    "head_sha": "29409ca7af639bf661cfcc8d82e9fcb8aa2cd64b",
    "pr": 389,
-   "checkpoint": "M6 und M8 · #389 in Prüfung. Erzreserve in beiden Schwerpunkten bei zwölf Einheiten. Zwölf Integrationstests und elf Exportprüfungen bestanden. Neustartmessung und eigene Schmelzladung weiter prüfen. Vier Pflichtprüfungen und Reviews für #389 auf 29409ca gegen main 3832639 prüfen. Dann #390 bis #393, #395 bis #400, #402 und den Erzvorrat einzeln aktualisieren. Frühere Fehler auf neuer Grundlage erneut prüfen.",
+   "checkpoint": "M6 und M8 · #389 in Prüfung. Aktive Bergarbeit nach der eigenen Schmelzladung wieder aufnehmen. Zweiter Stand ce7d4c6 mit fünf Prüfungen gesichert. Vier Pflichtprüfungen und Reviews für #389 auf 29409ca gegen main 3832639 prüfen. Dann #390 bis #393, #395 bis #400, #402 und den Erzvorrat einzeln aktualisieren. Frühere Fehler auf neuer Grundlage erneut prüfen.",
    "blocker": null,
-   "updated_at": "2027-01-02T16:05:56.000Z",
+   "updated_at": "2027-01-02T16:10:58.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2016,7 +2016,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "Den Weg mit einer einzigen Bergarbeiterin über Schmelzen und erneute Förderung prüfen. Nur die aktive Bergarbeit wiederaufnehmen, alte Spielstände und pausierte Berufe nicht automatisch aktivieren. Mengenanzeige und Speicherbilanz korrigieren bzw. kontrollieren.",
+   "next_playable_step": "Geänderten Stand mit eigener und fremder Schmelzladung in beiden Schwerpunkten spielen. Erst nach Bilanz, Neustarts und Export PR auf #402.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2350,7 +2350,7 @@
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
     "archive": "history/USER-0007/completed-evidence-r962.json#/entries/regional_market"
    },
-   "checks_observed_at": "2027-01-02T16:05:56.000Z",
+   "checks_observed_at": "2027-01-02T16:10:58.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -5987,7 +5987,7 @@
      "world/tribe/tribe_controller.gd",
      "world/tribe/village_housing.gd"
     ],
-    "observed_at": "2027-01-02T16:05:56.000Z",
+    "observed_at": "2027-01-02T16:10:58.000Z",
     "status": "waiting_ci",
     "goal": "Den Bauplan nach dem vierten Schlafplatz weiter nutzen. Zuzug, Sperren, Ankunft und Aufträge über Kaltstarts prüfen. Gemeinsames Limit für mehrere Siedlungen beachten.",
     "baseline": "Auf #388 aus dem versorgten Dorf mit 38 Nahrung, 12 Wasser und vier Holz zwei Hütten gebaut. Nach Neustart vierter eigener Bewohner, danach kein geführter Weg zur nächsten Hütte und kein Zuzugshinweis im Bauplan.",
@@ -7682,9 +7682,9 @@
      {"id":53318738021,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53318738021"},
      {"id":53318738103,"name":"Desktop export validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53318738103"},
      {"id":53318738040,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53318738040"},
-     {"id":53318738595,"name":"Environment render validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53318738595"}
+     {"id":53318738595,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53318738595"}
     ],
-    "observed_at": "2027-01-02T16:05:56.000Z"
+    "observed_at": "2027-01-02T16:10:58.000Z"
    },
    "wind_sprint_contact": {
     "packet": "M4-WIND-SPRINT-CONTACT",
@@ -7759,7 +7759,7 @@
     "base_branch": "agent/m8-keep-town-controls-20261229",
     "basis_sha": "e52a49786739e12f6fe1599ecad64083e2cef341",
     "status": "branch_checkpoint",
-    "next": "Den Weg mit einer einzigen Bergarbeiterin über Schmelzen und erneute Förderung prüfen. Nur die aktive Bergarbeit wiederaufnehmen, alte Spielstände und pausierte Berufe nicht automatisch aktivieren. Mengenanzeige und Speicherbilanz korrigieren bzw. kontrollieren.",
+    "next": "Geänderten Stand mit eigener und fremder Schmelzladung in beiden Schwerpunkten spielen. Erst nach Bilanz, Neustarts und Export PR auf #402.",
     "paths": [
      "localization/catalog.json",
      "localization/de.po",
@@ -7771,77 +7771,92 @@
     ],
     "goal": "Im normalen Bauplan eine Erzreserve für zwölf Erz halten, den Schwerpunkt an der betroffenen Arbeit erkennen und den nächsten Schmelzauftrag gezielt starten. Vorhandenes Berufs- und Bestandsmodell nutzen.",
     "finding": "Im Bauplan wird nur ein einfacher Sammelauftrag angeboten. Das vorhandene Nachfüllziel des Bergarbeiterberufs ist davon getrennt. Beim Wechsel über die Berufsliste fehlt die Prüfung der bezahlten Schmelzarbeit.",
-    "observed_at": "2027-01-02T16:05:56.000Z",
-    "head_sha": "cf6d821b5d95492a41bcd5d69d94e4c049c98a0a",
-    "tree_sha": "3a5a309827665d29dcaee6aaf13b2000d47abbf5",
+    "observed_at": "2027-01-02T16:10:58.000Z",
+    "head_sha": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
+    "tree_sha": "de174c1b1f8f4899bc252a3c954eadae7f1c807f",
     "local": {
-     "local": "03f36b13c1aa7d084a5229815d4042ca8269ff6b",
-     "tree": "3a5a309827665d29dcaee6aaf13b2000d47abbf5",
-     "tests": ["modern_industry_smelting_test","modern_industry_ore_test","modern_energy_test","tribe_localization_test"],
-     "checks": [{"name":"source_contracts","passed":true,"seconds":0.453,"log_sha256":"43f0cfabf3f7d467081a6d707e9c56b5e3bd0be23c570a79bcc0a087a69cc56e","source_status":"unchanged"},{"name":"modern_industry_smelting_test","passed":true,"seconds":9.765,"log_sha256":"f7578741774d8bc434da994683482c75728f7b97ed96596907d088af239eff15","source_status":"unchanged"},{"name":"modern_industry_ore_test","passed":true,"seconds":10.234,"log_sha256":"296e5a3b848e32776eb370bd47d0ba59313d879a0257fe4d58675b0c411f9240","source_status":"unchanged"},{"name":"modern_energy_test","passed":true,"seconds":10.234,"log_sha256":"efddb44db001ce1b39927eacb2755b5584ecb8bbbab1f6a7355640a8d47c3564","source_status":"unchanged"},{"name":"tribe_localization_test","passed":true,"seconds":36.969,"log_sha256":"b30efea18b41aae90c3508f68eafbdd23ff0300c8236625358262b4e80b53037","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
-     "source_sha256": "ecf9c6d77e0c026289be311671177abe39ebb29b5b082150e779e2ad25d2055e",
+     "local": "fa6b352b1d69877f08563edbe7c24c88a6b927b8",
+     "tree": "de174c1b1f8f4899bc252a3c954eadae7f1c807f",
+     "tests": ["modern_industry_smelting_test","modern_industry_ore_test","modern_energy_test","tribe_localization_test","modern_industry_metal_tool_test"],
+     "checks": [{"name":"source_contracts","passed":true,"seconds":0.422,"log_sha256":"45c5f216d6865c88e2f0cb955619dea471da991016b97dc60f80e568d5e86c0b","source_status":"unchanged"},{"name":"modern_industry_smelting_test","passed":true,"seconds":9.672,"log_sha256":"a2f0eef12da4c45bb88ed2e89769a117e74897b919f1eecd4477752aa8d9a185","source_status":"unchanged"},{"name":"modern_industry_ore_test","passed":true,"seconds":10.516,"log_sha256":"296e5a3b848e32776eb370bd47d0ba59313d879a0257fe4d58675b0c411f9240","source_status":"unchanged"},{"name":"modern_energy_test","passed":true,"seconds":11.344,"log_sha256":"efddb44db001ce1b39927eacb2755b5584ecb8bbbab1f6a7355640a8d47c3564","source_status":"unchanged"},{"name":"tribe_localization_test","passed":true,"seconds":37.344,"log_sha256":"b30efea18b41aae90c3508f68eafbdd23ff0300c8236625358262b4e80b53037","source_status":"unchanged"},{"name":"modern_industry_metal_tool_test","passed":true,"seconds":12.203,"log_sha256":"344ccd2406b17d60b33e4e4c1c2ac50c77a07772946bc88287a1c94c7997a1c6","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+     "source_sha256": "b93fe78cfddc5a7567372098650f5775316e04136790c5558e0f6321cfabd0a5",
      "passed": true,
      "godot": "4.6.3.stable.official.7d41c59c4"
     },
-    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests modern_industry_smelting_test modern_industry_ore_test modern_energy_test tribe_localization_test",
+    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests modern_industry_smelting_test modern_industry_ore_test modern_energy_test tribe_localization_test modern_industry_metal_tool_test",
     "reproduction": "Ohne Mine konnte der Bergarbeiterberuf vergeben werden. Ein bezahlter Auftrag ließ sich durch Berufswechsel unterbrechen. Beide Fehler vorab reproduziert. Direktauftrag, wiederaufgenommener Beruf, Gruppenauswahl, Teilfortschritt und Nachfüllen nach Verbrauch anschließend bestanden.",
     "preview": {
-     "tree": "dfe58d17a58dbbab40358678f9b6a51288d135a8",
-     "wind_tree": "6507fc04e449789a413caff55bf6773e5fb76e4b",
+     "tree": "7b2a26aed3234539c4f31cb645310bb45be35a67",
      "base": "3832639602c5052480c1dc7232840e99d3ea6e65",
-     "extra": "2429100ba901ce5b323295719c2008b60d78be11",
      "parent": "e52a49786739e12f6fe1599ecad64083e2cef341",
-     "source": "cf6d821b5d95492a41bcd5d69d94e4c049c98a0a",
-     "scope": "Lokaler Prüfbaum. Beide Zusammenführungsreihenfolgen identisch. Abnahme offen.",
-     "wind_integrated": "2027-01-02T15:57:47Z",
-     "win64": {
-      "commit": "5559d4658b523a8d6008254a14154666d21c867f",
+     "source": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
+     "scope": "Lokaler Prüfbaum. Beide Zusammenführungsreihenfolgen sowie Abgleich ab erster Fassung identisch. Abnahme läuft."
+    },
+    "initial": {
+     "tree_sha": "3a5a309827665d29dcaee6aaf13b2000d47abbf5",
+     "head_sha": "cf6d821b5d95492a41bcd5d69d94e4c049c98a0a",
+     "local": {"local":"03f36b13c1aa7d084a5229815d4042ca8269ff6b","tree":"3a5a309827665d29dcaee6aaf13b2000d47abbf5","tests":["modern_industry_smelting_test","modern_industry_ore_test","modern_energy_test","tribe_localization_test"],"checks":[{"name":"source_contracts","passed":true,"seconds":0.453,"log_sha256":"43f0cfabf3f7d467081a6d707e9c56b5e3bd0be23c570a79bcc0a087a69cc56e","source_status":"unchanged"},{"name":"modern_industry_smelting_test","passed":true,"seconds":9.765,"log_sha256":"f7578741774d8bc434da994683482c75728f7b97ed96596907d088af239eff15","source_status":"unchanged"},{"name":"modern_industry_ore_test","passed":true,"seconds":10.234,"log_sha256":"296e5a3b848e32776eb370bd47d0ba59313d879a0257fe4d58675b0c411f9240","source_status":"unchanged"},{"name":"modern_energy_test","passed":true,"seconds":10.234,"log_sha256":"efddb44db001ce1b39927eacb2755b5584ecb8bbbab1f6a7355640a8d47c3564","source_status":"unchanged"},{"name":"tribe_localization_test","passed":true,"seconds":36.969,"log_sha256":"b30efea18b41aae90c3508f68eafbdd23ff0300c8236625358262b4e80b53037","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],"source_sha256":"ecf9c6d77e0c026289be311671177abe39ebb29b5b082150e779e2ad25d2055e","passed":true,"godot":"4.6.3.stable.official.7d41c59c4"},
+     "preview": {
       "tree": "dfe58d17a58dbbab40358678f9b6a51288d135a8",
-      "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
-      "pack": "b6e49d5c19fa126f2815680f8cddd7a7664721a9bd03217c222826f41559e900",
-      "checks": [
-       {"name":"export","passed":true,"seconds":17.56,"exit_code":0,"marker":"","log_sha256":"645e36977d0f6543e14461b4fd878eed7546eb7f1ac39ae3fccaadc7394cf0a8","engine":"Godot_v4.6.3-stable_win64_console.exe"},
-       {"name":"menu","passed":true,"seconds":5.16,"exit_code":0,"marker":"-main_menu.scn","log_sha256":"7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4","engine":"Voxelverse.exe"},
-       {"name":"input","passed":true,"seconds":12.91,"exit_code":0,"marker":"MENU_INPUT_PASSED","log_sha256":"209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba","engine":"Voxelverse.exe"},
-       {"name":"creature","passed":true,"seconds":16.95,"exit_code":0,"marker":"SPHERICAL_CREATURE_PASSED","log_sha256":"05fc08359dafe767005a9276637fd1cf9931997c26d09ec1d0b497d9d53dff0c","engine":"Voxelverse.exe"},
-       {"name":"supply","passed":true,"seconds":38.88,"exit_code":0,"marker":"\"test\":\"tribal_age_supply\"","log_sha256":"06f5753a86a773129187f8e79ecc4ed345aa1d452e4eacd9a4bfed14c26b1dae","engine":"Godot_v4.6.3-stable_win64_console.exe"},
-       {"name":"water","passed":true,"seconds":41.31,"exit_code":0,"marker":"\"test\":\"home_group_water_world\"","log_sha256":"dc5154465bcff4415d02ab5d45328e197d1aaacbefdd10293e936da741c74740","engine":"Godot_v4.6.3-stable_win64_console.exe"},
-       {"name":"nest","passed":true,"seconds":18.81,"exit_code":0,"marker":"\"passed\":true","log_sha256":"fac58df445af9693ff2dfee35d50d198b7a6c30f4ff186e2d4ce1cb4e65a9661","engine":"Godot_v4.6.3-stable_win64_console.exe"},
-       {"name":"frontend","passed":true,"seconds":43.03,"exit_code":0,"marker":"FRONTEND_PASSED","log_sha256":"1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc","engine":"Voxelverse.exe"},
-       {"name":"planet","passed":true,"seconds":7.03,"exit_code":0,"marker":"PLANET_LAB_READY","log_sha256":"be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326","engine":"Voxelverse.exe"},
-       {"name":"tribe","passed":true,"seconds":25.84,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959","engine":"Godot_v4.6.3-stable_win64_console.exe"},
-       {"name":"tribe_restart","passed":true,"seconds":13.78,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12","engine":"Godot_v4.6.3-stable_win64_console.exe"}
-      ]
+      "wind_tree": "6507fc04e449789a413caff55bf6773e5fb76e4b",
+      "base": "3832639602c5052480c1dc7232840e99d3ea6e65",
+      "extra": "2429100ba901ce5b323295719c2008b60d78be11",
+      "parent": "e52a49786739e12f6fe1599ecad64083e2cef341",
+      "source": "cf6d821b5d95492a41bcd5d69d94e4c049c98a0a",
+      "scope": "Lokaler Prüfbaum. Beide Zusammenführungsreihenfolgen identisch. Abnahme offen.",
+      "wind_integrated": "2027-01-02T15:57:47Z",
+      "win64": {
+       "commit": "5559d4658b523a8d6008254a14154666d21c867f",
+       "tree": "dfe58d17a58dbbab40358678f9b6a51288d135a8",
+       "runtime": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6",
+       "pack": "b6e49d5c19fa126f2815680f8cddd7a7664721a9bd03217c222826f41559e900",
+       "checks": [
+        {"name":"export","passed":true,"seconds":17.56,"exit_code":0,"marker":"","log_sha256":"645e36977d0f6543e14461b4fd878eed7546eb7f1ac39ae3fccaadc7394cf0a8","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"menu","passed":true,"seconds":5.16,"exit_code":0,"marker":"-main_menu.scn","log_sha256":"7d5caeff33694fe818d260d53a2720ab166640c58706e583f10657371b84cac4","engine":"Voxelverse.exe"},
+        {"name":"input","passed":true,"seconds":12.91,"exit_code":0,"marker":"MENU_INPUT_PASSED","log_sha256":"209d978cf494002dc35ca2f2ff5b3f677e24a6a2bd6ad64c56de05767c324bba","engine":"Voxelverse.exe"},
+        {"name":"creature","passed":true,"seconds":16.95,"exit_code":0,"marker":"SPHERICAL_CREATURE_PASSED","log_sha256":"05fc08359dafe767005a9276637fd1cf9931997c26d09ec1d0b497d9d53dff0c","engine":"Voxelverse.exe"},
+        {"name":"supply","passed":true,"seconds":38.88,"exit_code":0,"marker":"\"test\":\"tribal_age_supply\"","log_sha256":"06f5753a86a773129187f8e79ecc4ed345aa1d452e4eacd9a4bfed14c26b1dae","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"water","passed":true,"seconds":41.31,"exit_code":0,"marker":"\"test\":\"home_group_water_world\"","log_sha256":"dc5154465bcff4415d02ab5d45328e197d1aaacbefdd10293e936da741c74740","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"nest","passed":true,"seconds":18.81,"exit_code":0,"marker":"\"passed\":true","log_sha256":"fac58df445af9693ff2dfee35d50d198b7a6c30f4ff186e2d4ce1cb4e65a9661","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"frontend","passed":true,"seconds":43.03,"exit_code":0,"marker":"FRONTEND_PASSED","log_sha256":"1c539dd4cd43c3c5c3cc27940c394979d650d2efe3a7bae98c4a452c5a9093dc","engine":"Voxelverse.exe"},
+        {"name":"planet","passed":true,"seconds":7.03,"exit_code":0,"marker":"PLANET_LAB_READY","log_sha256":"be2f1766ae4a231802e24b570ccab25fe9bd164a6132e1fddc554029c876a326","engine":"Voxelverse.exe"},
+        {"name":"tribe","passed":true,"seconds":25.84,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"66dad0a6f30efa9c66f1db272dbc4dff751a58e830163656de6e4c5e9a94e959","engine":"Godot_v4.6.3-stable_win64_console.exe"},
+        {"name":"tribe_restart","passed":true,"seconds":13.78,"exit_code":0,"marker":"\"test\":\"tribal_age_world\"","log_sha256":"1adb4a8927aea4862ce99223a6b0560546ec9971027087f3f718d32e6de58c12","engine":"Godot_v4.6.3-stable_win64_console.exe"}
+       ]
+      },
+      "next": "Zwei Spielstände mit unterschiedlicher Spezialisierung im Kaltstart prüfen. Die Mengenanzeige des eingelesenen Erzvorrats auf ganze Stücke korrigieren.",
+      "local": {
+       "local": "5559d4658b523a8d6008254a14154666d21c867f",
+       "tree": "dfe58d17a58dbbab40358678f9b6a51288d135a8",
+       "tests": ["epoch_supply_world_test","epoch_research_test","modern_industry_smelting_test","modern_industry_ore_test","modern_energy_test","modern_industry_metal_tool_test","village_work_observation_test","tribal_neighbors_world_test","settlement_runtime_test","r32_21_resource_area_test","field_plow_test","equipment_workbench_test"],
+       "checks": [
+        {"name":"source_contracts","passed":true,"seconds":0.516,"log_sha256":"43f0cfabf3f7d467081a6d707e9c56b5e3bd0be23c570a79bcc0a087a69cc56e","source_status":"unchanged"},
+        {"name":"import","passed":true,"seconds":18.297,"log_sha256":"2e354a53573bb40f4c4683abbe5f3edc5c25c391ecffc308d98e579bd1d48620","source_status":"import_preparation"},
+        {"name":"art_sources","passed":true,"seconds":5.375,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
+        {"name":"epoch_supply_world_test","passed":true,"seconds":217.593,"log_sha256":"f03fd037db87b57ccf0c1dce843f658966f81506ef10cd49d0f398f01774072f","source_status":"unchanged"},
+        {"name":"epoch_research_test","passed":true,"seconds":12,"log_sha256":"677c8cbde237d19c954e88cef93f8bea9f9d826a77d0e6466f496fdc4842fd30","source_status":"unchanged"},
+        {"name":"modern_industry_smelting_test","passed":true,"seconds":12.093,"log_sha256":"f7578741774d8bc434da994683482c75728f7b97ed96596907d088af239eff15","source_status":"unchanged"},
+        {"name":"modern_industry_ore_test","passed":true,"seconds":13.047,"log_sha256":"296e5a3b848e32776eb370bd47d0ba59313d879a0257fe4d58675b0c411f9240","source_status":"unchanged"},
+        {"name":"modern_energy_test","passed":true,"seconds":13.312,"log_sha256":"efddb44db001ce1b39927eacb2755b5584ecb8bbbab1f6a7355640a8d47c3564","source_status":"unchanged"},
+        {"name":"modern_industry_metal_tool_test","passed":true,"seconds":11.813,"log_sha256":"344ccd2406b17d60b33e4e4c1c2ac50c77a07772946bc88287a1c94c7997a1c6","source_status":"unchanged"},
+        {"name":"village_work_observation_test","passed":true,"seconds":5.531,"log_sha256":"af3b1b16afdd2bd3b23c86e635a1df4cbd96c5744b4cf02187ed124f160b3f78","source_status":"unchanged"},
+        {"name":"tribal_neighbors_world_test","passed":true,"seconds":63.359,"log_sha256":"8bdbae917949468ccf775c162b6a8737da7b0b4c600ee8b3792a7135fca6da21","source_status":"unchanged"},
+        {"name":"settlement_runtime_test","passed":true,"seconds":133,"log_sha256":"48116e9fcb6e1c593f7495fecacdd6769759f5cc2425c194bdf9962f51798212","source_status":"unchanged"},
+        {"name":"r32_21_resource_area_test","passed":true,"seconds":7.532,"log_sha256":"e6bc18e27e2a716762677e07b2bd948143a2c13546fb9826f66c4de1ec6b45fb","source_status":"unchanged"},
+        {"name":"field_plow_test","passed":true,"seconds":7.172,"log_sha256":"c6fe1d1fdcfd12680e2b83691b2f727fb0033ea5fd2f5cbf84f9003334ed0d18","source_status":"unchanged"},
+        {"name":"equipment_workbench_test","passed":true,"seconds":7.265,"log_sha256":"c199e7c97b70f9aa4a446a57896bfdfd5a6e100c231301c2872e95fa43ef5d0b","source_status":"unchanged"},
+        {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
+       ],
+       "source_sha256": "5c2e505b6b1dfb7ff657b7ea7342633784cb0d82a139e61dd337d4c75ed3991d",
+       "passed": true,
+       "godot": "4.6.3.stable.official.7d41c59c4"
+      },
+      "observation": "Beide Schwerpunkte per UI. Einstellen und Stoppschutz bei Fracht aktiv. Beim Kaltstart mit 1 Erz hat die laufende Simulation schon einen weiteren Abbau begonnen. Zu späte Momentaufnahme in der externen Prüfung durch Bilanz plus Vergleich des unveränderten Speicherstands vor Start ersetzen. Beide Lager stoppen bei 12 mit 60 Lieferungen und 48 Verbrauch. Nach dem Laden Stückzahlen ohne Dezimalpunkt ausgeben."
      },
-     "next": "Zwei Spielstände mit unterschiedlicher Spezialisierung im Kaltstart prüfen. Die Mengenanzeige des eingelesenen Erzvorrats auf ganze Stücke korrigieren.",
-     "local": {
-      "local": "5559d4658b523a8d6008254a14154666d21c867f",
-      "tree": "dfe58d17a58dbbab40358678f9b6a51288d135a8",
-      "tests": ["epoch_supply_world_test","epoch_research_test","modern_industry_smelting_test","modern_industry_ore_test","modern_energy_test","modern_industry_metal_tool_test","village_work_observation_test","tribal_neighbors_world_test","settlement_runtime_test","r32_21_resource_area_test","field_plow_test","equipment_workbench_test"],
-      "checks": [
-       {"name":"source_contracts","passed":true,"seconds":0.516,"log_sha256":"43f0cfabf3f7d467081a6d707e9c56b5e3bd0be23c570a79bcc0a087a69cc56e","source_status":"unchanged"},
-       {"name":"import","passed":true,"seconds":18.297,"log_sha256":"2e354a53573bb40f4c4683abbe5f3edc5c25c391ecffc308d98e579bd1d48620","source_status":"import_preparation"},
-       {"name":"art_sources","passed":true,"seconds":5.375,"log_sha256":"cea8b83cb7ef70435cf3cc232a16d508d1e32429657680f3c6b55909d2fdb44c","source_status":"unchanged"},
-       {"name":"epoch_supply_world_test","passed":true,"seconds":217.593,"log_sha256":"f03fd037db87b57ccf0c1dce843f658966f81506ef10cd49d0f398f01774072f","source_status":"unchanged"},
-       {"name":"epoch_research_test","passed":true,"seconds":12,"log_sha256":"677c8cbde237d19c954e88cef93f8bea9f9d826a77d0e6466f496fdc4842fd30","source_status":"unchanged"},
-       {"name":"modern_industry_smelting_test","passed":true,"seconds":12.093,"log_sha256":"f7578741774d8bc434da994683482c75728f7b97ed96596907d088af239eff15","source_status":"unchanged"},
-       {"name":"modern_industry_ore_test","passed":true,"seconds":13.047,"log_sha256":"296e5a3b848e32776eb370bd47d0ba59313d879a0257fe4d58675b0c411f9240","source_status":"unchanged"},
-       {"name":"modern_energy_test","passed":true,"seconds":13.312,"log_sha256":"efddb44db001ce1b39927eacb2755b5584ecb8bbbab1f6a7355640a8d47c3564","source_status":"unchanged"},
-       {"name":"modern_industry_metal_tool_test","passed":true,"seconds":11.813,"log_sha256":"344ccd2406b17d60b33e4e4c1c2ac50c77a07772946bc88287a1c94c7997a1c6","source_status":"unchanged"},
-       {"name":"village_work_observation_test","passed":true,"seconds":5.531,"log_sha256":"af3b1b16afdd2bd3b23c86e635a1df4cbd96c5744b4cf02187ed124f160b3f78","source_status":"unchanged"},
-       {"name":"tribal_neighbors_world_test","passed":true,"seconds":63.359,"log_sha256":"8bdbae917949468ccf775c162b6a8737da7b0b4c600ee8b3792a7135fca6da21","source_status":"unchanged"},
-       {"name":"settlement_runtime_test","passed":true,"seconds":133,"log_sha256":"48116e9fcb6e1c593f7495fecacdd6769759f5cc2425c194bdf9962f51798212","source_status":"unchanged"},
-       {"name":"r32_21_resource_area_test","passed":true,"seconds":7.532,"log_sha256":"e6bc18e27e2a716762677e07b2bd948143a2c13546fb9826f66c4de1ec6b45fb","source_status":"unchanged"},
-       {"name":"field_plow_test","passed":true,"seconds":7.172,"log_sha256":"c6fe1d1fdcfd12680e2b83691b2f727fb0033ea5fd2f5cbf84f9003334ed0d18","source_status":"unchanged"},
-       {"name":"equipment_workbench_test","passed":true,"seconds":7.265,"log_sha256":"c199e7c97b70f9aa4a446a57896bfdfd5a6e100c231301c2872e95fa43ef5d0b","source_status":"unchanged"},
-       {"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}
-      ],
-      "source_sha256": "5c2e505b6b1dfb7ff657b7ea7342633784cb0d82a139e61dd337d4c75ed3991d",
-      "passed": true,
-      "godot": "4.6.3.stable.official.7d41c59c4"
-     },
-     "observation": "Beide Schwerpunkte per UI. Einstellen und Stoppschutz bei Fracht aktiv. Beim Kaltstart mit 1 Erz hat die laufende Simulation schon einen weiteren Abbau begonnen. Zu späte Momentaufnahme in der externen Prüfung durch Bilanz plus Vergleich des unveränderten Speicherstands vor Start ersetzen. Beide Lager stoppen bei 12 mit 60 Lieferungen und 48 Verbrauch. Nach dem Laden Stückzahlen ohne Dezimalpunkt ausgeben."
-    }
+     "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests modern_industry_smelting_test modern_industry_ore_test modern_energy_test tribe_localization_test",
+     "failed": "Nach dem Kaltstart mit der eigenen Ladung blieb die Bergarbeiterin nach Auszahlung von 6 Metall auf Warten. Im Spiel und per Test reproduziert."
+    },
+    "fix": "Nur eine zuvor aktive Bergarbeit kehrt nach der eigenen Schmelzladung zur Mine zurück. Alte Aufträge, fehlende Mine und pausierte Berufe abgegrenzt. Ganze Stückzahlen und Rückkehrerklärung. Fünf Prüfungen bestanden."
    }
   }
  ],
@@ -7890,14 +7905,14 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2027-01-02T16:05:56.000Z",
-  "updated_at": "2027-01-02T16:05:56.000Z",
+  "last_handoff_at": "2027-01-02T16:10:58.000Z",
+  "updated_at": "2027-01-02T16:10:58.000Z",
   "last_projection_revision": 993,
   "last_projection_head": "68639368b86ab66619b3635f0702586b06dc4f8a",
   "last_projection_at": "2027-01-02T15:12:54.106Z",
-  "last_intake": {"started":"2027-01-02T16:05:56.000Z","received":1,"eligible":0,"applied":0,"completed_at":"2027-01-02T16:05:56.000Z"},
+  "last_intake": {"started":"2027-01-02T16:10:58.000Z","received":1,"eligible":0,"applied":0,"completed_at":"2027-01-02T16:10:58.000Z"},
   "handoff": {
-   "at": "2027-01-02T16:05:56.000Z",
+   "at": "2027-01-02T16:10:58.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M6-GROWING-VILLAGE",
@@ -8203,12 +8218,12 @@
     "base_branch": "agent/m8-keep-town-controls-20261229",
     "basis_sha": "e52a49786739e12f6fe1599ecad64083e2cef341",
     "status": "branch_checkpoint",
-    "next": "Den Weg mit einer einzigen Bergarbeiterin über Schmelzen und erneute Förderung prüfen. Nur die aktive Bergarbeit wiederaufnehmen, alte Spielstände und pausierte Berufe nicht automatisch aktivieren. Mengenanzeige und Speicherbilanz korrigieren bzw. kontrollieren.",
-    "head_sha": "cf6d821b5d95492a41bcd5d69d94e4c049c98a0a",
-    "tree_sha": "3a5a309827665d29dcaee6aaf13b2000d47abbf5"
+    "next": "Geänderten Stand mit eigener und fremder Schmelzladung in beiden Schwerpunkten spielen. Erst nach Bilanz, Neustarts und Export PR auf #402.",
+    "head_sha": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
+    "tree_sha": "de174c1b1f8f4899bc252a3c954eadae7f1c807f"
    }
   }
  },
- "updated_at": "2027-01-02T16:05:56.000Z",
+ "updated_at": "2027-01-02T16:10:58.000Z",
  "current_milestone": "M4 · Windlied und Sprint am Nest"
 }
