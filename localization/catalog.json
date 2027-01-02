@@ -16723,6 +16723,66 @@
       "en": "{name}  ·  Return {old} and take metal tool #{number}"
     },
     {
+      "key": "M8_BATCH_BOUND",
+      "de": "Für diesen Schmelzauftrag ist schon Erz reserviert. Schließe ihn zuerst ab.",
+      "en": "Ore is already reserved for this batch. Finish smelting first."
+    },
+    {
+      "key": "M8_RESERVE_NEED",
+      "de": "Eine freie Person für den Bergbau wählen",
+      "en": "Select one available resident for mining"
+    },
+    {
+      "key": "M8_RESERVE_HIRE",
+      "de": "Mit {name} einen Vorrat von {count} Erz halten",
+      "en": "Have {name} keep {count} ore in stock"
+    },
+    {
+      "key": "M8_RESERVE_STOP",
+      "de": "Bergarbeit von {name} beenden",
+      "en": "End mining duty for {name}"
+    },
+    {
+      "key": "M8_RESERVE_DELIVER",
+      "de": "{name} bringt erst das Erz ins Lager",
+      "en": "{name} is bringing ore to storage"
+    },
+    {
+      "key": "M8_RESERVE_HINT",
+      "de": "Der Beruf Bergarbeiter füllt den Vorrat nach jedem Verbrauch wieder auf. Unterwegs befindliches Erz zählt zum Ziel. Geschmolzen wird erst auf deinen Auftrag.",
+      "en": "Miners restock ore after you use it. Ore in transit counts towards the target. You still decide when to smelt."
+    },
+    {
+      "key": "M8_RESERVE_COUNT",
+      "de": "Bergbau · {workers} im Dienst · {stored}/{target} Erz im Lager · {held} unterwegs oder gebunden",
+      "en": "Mining · {workers} on duty · {stored}/{target} ore stored · {held} in transit or held"
+    },
+    {
+      "key": "M8_SMELT_TIME",
+      "de": "Noch {time} s Arbeit",
+      "en": "{time} s of work left"
+    },
+    {
+      "key": "M8_SMELT_YIELD",
+      "de": "{amount} Metall · {time} s Arbeit",
+      "en": "{amount} metal · {time} s of work"
+    },
+    {
+      "key": "M8_MINE_GAIN",
+      "de": "Fördertechnik · Erzabbau +{percent} %",
+      "en": "Mining machinery · Ore extraction +{percent}%"
+    },
+    {
+      "key": "M8_SMELT_GAIN",
+      "de": "Elektrometallurgie · Schmelztempo +{percent} %",
+      "en": "Electrometallurgy · Smelting speed +{percent}%"
+    },
+    {
+      "key": "M8_FURNACE_WIND",
+      "de": "Windkraft · {time} s in Betrieb",
+      "en": "Wind power · {time} s in use"
+    },
+    {
       "key": "M8_FURNACE_STOCK",
       "de": "Schmelzhütte  ·  Erz {ore}/{required}  ·  Metall {metal}",
       "en": "Smelter  ·  Ore {ore}/{required}  ·  Metal {metal}"

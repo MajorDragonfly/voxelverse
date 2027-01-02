@@ -8,6 +8,9 @@ const Energy = preload("res://world/tribe/modern_energy.gd")
 const Text = preload("res://core/localization/ui_text.gd")
 const Style = preload("res://ui/progression_style.gd")
 const Presentation = preload("res://ui/tribe/tribe_presentation.gd")
+const Focus = preload("res://core/progression/modern_focus.gd")
+const Assignments = preload("res://world/tribe/resident_equipment_runtime.gd")
+const Icons = preload("res://ui/design/field_icons.gd")
 
 var controller: Node
 var present_order: Callable
@@ -15,10 +18,14 @@ var status: Label
 var action: Button
 var offer := {}
 var _pressed := {}
+var reserve: Button
+var _reserve_offer := {}
+var _reserve_pressed := {}
 
 func _ready() -> void:
 	status = Style.label("", 16, Style.SOCIAL)
 	status.name = "SmelterProgress"
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(status)
 	action = Style.button("")
 	action.name = "SmelterNext"
@@ -27,6 +34,14 @@ func _ready() -> void:
 	action.button_down.connect(func() -> void: _pressed = offer)
 	action.pressed.connect(_request)
 	add_child(action)
+	reserve = Style.button("")
+	reserve.name = "OreReserve"
+	reserve.icon = Icons.icon("ore", 18)
+	reserve.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	reserve.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	reserve.button_down.connect(func() -> void: _reserve_pressed = _reserve_offer)
+	reserve.pressed.connect(_request_reserve)
+	add_child(reserve)
 	hide()
 
 static func next_step(data: Dictionary, phase: int) -> Dictionary:
@@ -58,9 +73,18 @@ static func _price(data: Dictionary, kind: String) -> String:
 
 func refresh(data: Dictionary) -> void:
 	offer = {}
-	var step := next_step(data, int(get_node("/root/GameState").current_phase))
+	_reserve_offer = {}
+	var state := get_node("/root/GameState")
+	var step := next_step(data, int(state.current_phase))
 	visible = not step.is_empty()
 	if not visible: return
+	_refresh_reserve(data)
+	status.tooltip_text = ""
+	var focus: String = state.industrial_focus()
+	_show_order(data, step)
+	_show_rates(data, step, focus)
+
+func _show_order(data: Dictionary, step: Dictionary) -> void:
 	var order: String = present_order.call(action, data, step)
 	offer = {"site": data.id, "order": order, "target": step.target, "residents": controller.selected.duplicate(), "batch": step.get("batch", "")}
 	action.tooltip_text = ""
@@ -73,7 +97,9 @@ func refresh(data: Dictionary) -> void:
 		return
 	status.text = Text.format_text("M8_FURNACE_STOCK", {"ore": int(data.stock.ore), "required": Industry.INPUT_ORE, "metal": int(data.stock.metal)})
 	if data.economy.stations.has(Energy.SOURCE):
-		status.text += "  ·  " + Presentation.power_meter(Energy.progress(data))
+		var power := Energy.progress(data)
+		status.text += "\n" + Text.format_text("M8_FURNACE_WIND", {"time": Text.number(power.powered_seconds, 1)})
+		status.tooltip_text = Presentation.power_meter(power)
 	if order == Industry.ORDER:
 		action.tooltip_text = Text.text("M8_SMELT_HINT")
 		if controller.selected.size() != 1:
@@ -96,6 +122,72 @@ func _show_batch(data: Dictionary, step: Dictionary) -> void:
 	if worker.get("order") == "wait":
 		action.text = Text.format_text("M8_FURNACE_RESUME", {"name": worker.name})
 		action.disabled = controller.selected != [step.worker] or controller.gathering_pending or get_tree().paused
+
+## Work time excludes walking and stops for food or water. Use the same
+## worker rate, recipe and local research as the live village simulation.
+static func work_seconds(data: Dictionary, focus: String, worker_rate: float) -> float:
+	var progress := float(data.economy.industry.batch.get("progress", 0.0))
+	return maxf(0.0, Industry.WORK_SECONDS - progress) / (worker_rate * Focus.rate(focus, Industry.ORDER, data))
+
+func _show_rates(data: Dictionary, step: Dictionary, focus: String) -> void:
+	var working: bool = step.target == "batch"
+	if working or (step.order == Industry.ORDER and not action.disabled):
+		var worker: Dictionary = controller.member_record(step.worker if working else controller.selected[0])
+		if not worker.is_empty():
+			var seconds := work_seconds(data, focus, controller._work_rate(worker))
+			status.text += "  ·  " + Text.format_text("M8_SMELT_TIME" if working else "M8_SMELT_YIELD",
+				{"amount": Industry.OUTPUT_METAL, "time": Text.number(ceilf(seconds * 10.0) / 10.0, 1)})
+	var gain := roundi((Focus.RATE - 1.0) * 100.0)
+	if Focus.rate(focus, "ore", data) > 1.0:
+		status.text += "\n" + Text.format_text("M8_MINE_GAIN", {"percent": gain})
+	elif Focus.rate(focus, Industry.ORDER, data) > 1.0:
+		status.text += "\n" + Text.format_text("M8_SMELT_GAIN", {"percent": gain})
+	if not reserve.visible: return
+	var workers := 0
+	for person: Dictionary in data.members:
+		if person.profession == "miner" and person.order == "ore": workers += 1
+	if workers > 0:
+		status.text += "\n" + Text.format_text("M8_RESERVE_COUNT", {"workers": workers,
+			"stored": data.stock.ore, "held": Economy.reserve(data, "ore") - int(data.stock.ore), "target": Economy.target(data, "ore")})
+
+## Do not silently override another occupation, a paused trip or a carried
+## resource. The ordinary profession list remains available for job changes.
+static func reserve_order(person: Dictionary) -> String:
+	if person.is_empty() or person.profession not in ["none", "miner"]: return ""
+	if person.order not in ["wait", "ore"] or person.get("paused_order", "") not in ["", "ore"]: return ""
+	if person.cargo != "" or person.construction_id != "" or person.care_pen_id != "": return ""
+	if person.get("resource_area_id", "") != "" or person.get("resource_source_id", "") != "": return ""
+	return "none" if person.profession == "miner" and person.order == "ore" else "miner"
+
+func _refresh_reserve(data: Dictionary) -> void:
+	reserve.visible = data.economy.stations.has("mine")
+	if not reserve.visible: return
+	reserve.text = Text.text("M8_RESERVE_NEED")
+	reserve.tooltip_text = Text.text("M8_RESERVE_HINT")
+	reserve.disabled = true
+	if controller.selected.size() != 1: return
+	var id: String = controller.selected[0]
+	var person: Dictionary = controller.member_record(id)
+	if person.is_empty() or not controller.actors.has(id): return
+	var name_text := Presentation.resident_title(person, controller.actors[id] == controller.player)
+	var job := reserve_order(person)
+	if job.is_empty():
+		if person.order == "ore" and person.cargo == "ore":
+			reserve.text = Text.format_text("M8_RESERVE_DELIVER", {"name": name_text})
+		return
+	if Economy.EquipmentBinding.bound(data, id) or Assignments.workshop_reserved(controller, id): return
+	_reserve_offer = {"site": data.id, "worker": id, "job": job, "order": person.order, "profession": person.profession}
+	reserve.text = Text.format_text("M8_RESERVE_STOP" if job == "none" else "M8_RESERVE_HIRE",
+		{"name": name_text, "count": Economy.target(data, "ore")})
+	reserve.disabled = controller.gathering_pending or get_tree().paused
+
+func _request_reserve() -> void:
+	var shown := _reserve_pressed
+	_reserve_pressed = {}
+	if shown.is_empty() or not reserve.is_visible_in_tree() or not controller.is_active(): return
+	refresh(controller.village())
+	if shown == _reserve_offer and not reserve.disabled:
+		controller.assign_profession(shown.job)
 
 func _request() -> void:
 	var shown := _pressed
