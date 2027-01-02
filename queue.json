@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "revision": 1002,
+ "revision": 1003,
  "paused": false,
- "intake_since_utc": "2027-01-02T16:21:49.000Z",
+ "intake_since_utc": "2027-01-02T16:33:39.000Z",
  "next_task_number": 8,
  "tasks": [
   {
@@ -35,9 +35,9 @@
    "basis_sha": "3832639602c5052480c1dc7232840e99d3ea6e65",
    "head_sha": "29409ca7af639bf661cfcc8d82e9fcb8aa2cd64b",
    "pr": 389,
-   "checkpoint": "#401 in main. #389 in Prüfung. #403 mit 13 kombinierten Prüfungen und zehn Spielstarts auf #402 eingereicht. Ein Abbruch im Planetenlabor bleibt vermerkt. Vier Pflichtprüfungen und Reviews für #389 auf 29409ca gegen main 3832639 prüfen. Dann #390 bis #393, #395 bis #400, #402, #403 nacheinander aktualisieren. Frühere Fehler auf neuer Grundlage erneut prüfen.",
+   "checkpoint": "M6–8 · #389 auf main läuft. Schmelzhütte im Außenlager auf 79597a3 gesichert. Fünf Prüfungen und echter Bau mit Neustart bestanden. Vier Pflichtprüfungen und Reviews für #389 auf 29409ca gegen main 3832639 prüfen. Dann #390 bis #393, #395 bis #400, #402, #403 nacheinander aktualisieren. Frühere Fehler auf neuer Grundlage erneut prüfen.",
    "blocker": null,
-   "updated_at": "2027-01-02T16:21:49.000Z",
+   "updated_at": "2027-01-02T16:33:39.000Z",
    "continuation_source_url": "https://github.com/MajorDragonfly/voxelverse/issues/137#issuecomment-8000757406",
    "roadmap_source": "https://github.com/MajorDragonfly/voxelverse/blob/main/ROADMAP.md",
    "hourly_roadmap_work": "Pro ausführbarem Stundenlauf den letzten belegten Stand mit dem relevanten Meilenstein, seinen Voraussetzungen und Abnahmekriterien auf main abgleichen. Eine konkrete erreichbare Lücke im regulären Spielweg umsetzen und prüfen. Im Update Meilenstein, neue Spielerhandlung oder notwendige Vorarbeit, tatsächlichen Prüf- und Integrationsstand sowie nächstes Spielziel nennen. Bei externen Wartezeiten unabhängige Schritte nach den bestehenden Zuständigkeiten vorziehen. Einen echten Blocker mit der fehlenden Voraussetzung festhalten.",
@@ -2016,7 +2016,7 @@
     {"scope":"single-owner storage ledger observation","status":"resolved in 3627e22"},
     {"scope":"refundable metal reservation in smelting capacity","status":"resolved in 3627e22"}
    ],
-   "next_playable_step": "Siedlungswechsel, Erzarbeit im Heimatdorf und Schmelze im Außenlager mit echter Fracht prüfen. Zweite Mine optional lassen. Wege für Hin- und Rücklieferung im Spiel deutlich machen.",
+   "next_playable_step": "Auf kombiniertem Stand Erz aus dem Heimatdorf in drei Fahrten liefern, im Außenlager schmelzen und sechs Metall in zwei Fahrten zurückbringen. Neustart mit Ladung, Export und englische Steuerung prüfen. Anschließend PR auf #403.",
    "next_stage_preview": {
     "id": "CREATURE-TRUST-LOCALIZATION",
     "milestone": "M4 Kreaturenphase · Vertrauen und Nestfähigkeit",
@@ -2350,7 +2350,7 @@
     "merge_sha": "5009fabd1c6bb9abf01e8d0ab3cd6ab8f89f18f5",
     "archive": "history/USER-0007/completed-evidence-r962.json#/entries/regional_market"
    },
-   "checks_observed_at": "2027-01-02T16:21:49.000Z",
+   "checks_observed_at": "2027-01-02T16:33:39.000Z",
    "regional_atlas": {
     "id": "M8-ORTE-01",
     "status": "done",
@@ -5987,7 +5987,7 @@
      "world/tribe/tribe_controller.gd",
      "world/tribe/village_housing.gd"
     ],
-    "observed_at": "2027-01-02T16:21:49.000Z",
+    "observed_at": "2027-01-02T16:33:39.000Z",
     "status": "waiting_ci",
     "goal": "Den Bauplan nach dem vierten Schlafplatz weiter nutzen. Zuzug, Sperren, Ankunft und Aufträge über Kaltstarts prüfen. Gemeinsames Limit für mehrere Siedlungen beachten.",
     "baseline": "Auf #388 aus dem versorgten Dorf mit 38 Nahrung, 12 Wasser und vier Holz zwei Hütten gebaut. Nach Neustart vierter eigener Bewohner, danach kein geführter Weg zur nächsten Hütte und kein Zuzugshinweis im Bauplan.",
@@ -7815,7 +7815,7 @@
     ],
     "goal": "Im normalen Bauplan eine Erzreserve für zwölf Erz halten, den Schwerpunkt an der betroffenen Arbeit erkennen und den nächsten Schmelzauftrag gezielt starten. Vorhandenes Berufs- und Bestandsmodell nutzen.",
     "finding": "Im Bauplan wird nur ein einfacher Sammelauftrag angeboten. Das vorhandene Nachfüllziel des Bergarbeiterberufs ist davon getrennt. Beim Wechsel über die Berufsliste fehlt die Prüfung der bezahlten Schmelzarbeit.",
-    "observed_at": "2027-01-02T16:21:49.000Z",
+    "observed_at": "2027-01-02T16:33:39.000Z",
     "head_sha": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
     "tree_sha": "de174c1b1f8f4899bc252a3c954eadae7f1c807f",
     "local": {
@@ -7959,9 +7959,9 @@
     "pr_url": "https://github.com/MajorDragonfly/voxelverse/pull/403",
     "official_gates": [
      {"id":53323697648,"name":"Desktop export validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697648"},
-     {"id":53323697716,"name":"Godot validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697716"},
      {"id":53323697592,"name":"Project dashboard","status":"completed","conclusion":"success","url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697592"},
-     {"id":53323697542,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697542"}
+     {"id":53323697542,"name":"Environment render validation","status":"queued","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697542"},
+     {"id":53323697716,"name":"Godot validation","status":"in_progress","conclusion":null,"url":"https://github.com/MajorDragonfly/voxelverse/actions/runs/53323697716"}
     ],
     "merge_test_sha": "512f215ac2b538352d7a95439bd568ed9ae83a6d"
    },
@@ -7970,8 +7970,8 @@
     "branch": "agent/m8-linked-foundry-20270102",
     "base_branch": "agent/m8-ore-reserve-20270102",
     "basis_sha": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
-    "status": "local_work",
-    "next": "Siedlungswechsel, Erzarbeit im Heimatdorf und Schmelze im Außenlager mit echter Fracht prüfen. Zweite Mine optional lassen. Wege für Hin- und Rücklieferung im Spiel deutlich machen.",
+    "status": "branch_checkpoint",
+    "next": "Auf kombiniertem Stand Erz aus dem Heimatdorf in drei Fahrten liefern, im Außenlager schmelzen und sechs Metall in zwei Fahrten zurückbringen. Neustart mit Ladung, Export und englische Steuerung prüfen. Anschließend PR auf #403.",
     "paths": [
      "localization/catalog.json",
      "localization/de.po",
@@ -7982,7 +7982,28 @@
      "ui/tribe/smelter_plan.gd",
      "world/tribe/transport/site_transport_state.gd"
     ],
-    "goal": "In der Neuzeit auf die Mine der anderen Siedlung zurückgreifen, die Schmelzhütte ohne eigene Mine errichten und tatsächlich angeliefertes Erz verwenden. Transportauswahl vorbereiten, jede Abfahrt ausdrücklich bestätigen. Erste Hilfe sowie einzelne Aufträge beibehalten."
+    "goal": "In der Neuzeit auf die Mine der anderen Siedlung zurückgreifen, die Schmelzhütte ohne eigene Mine errichten und tatsächlich angeliefertes Erz verwenden. Transportauswahl vorbereiten, jede Abfahrt ausdrücklich bestätigen. Erste Hilfe sowie einzelne Aufträge beibehalten.",
+    "observed_at": "2027-01-02T16:33:39.000Z",
+    "head_sha": "79597a3d270dbb79d71891560c0ad3fddaec9c29",
+    "tree_sha": "0aafd909d6b246203021c79051655ace79344b74",
+    "local": {
+     "local": "e2590a6b8a889f1806e1b5502d608c7d6a05ef5a",
+     "tree": "0aafd909d6b246203021c79051655ace79344b74",
+     "tests": ["site_transport_test","modern_industry_smelting_test","epoch_research_test","tribe_localization_test","regional_atlas_test"],
+     "checks": [{"name":"source_contracts","passed":true,"seconds":0.438,"log_sha256":"95120382d6f2590fa95442e5ea85a297ad01173eeef71a368d00cfb848ba2075","source_status":"unchanged"},{"name":"site_transport_test","passed":true,"seconds":9.39,"log_sha256":"60d8159949cf0f4b2b046b91f234dfe1eca34f9df33e624c5f81157f67b7681d","source_status":"unchanged"},{"name":"modern_industry_smelting_test","passed":true,"seconds":10.141,"log_sha256":"b97db7bad7185bda7f7cbbae3f50b6830b44834a9c5f029f5eed9f8675f65216","source_status":"unchanged"},{"name":"epoch_research_test","passed":true,"seconds":12.64,"log_sha256":"677c8cbde237d19c954e88cef93f8bea9f9d826a77d0e6466f496fdc4842fd30","source_status":"unchanged"},{"name":"tribe_localization_test","passed":true,"seconds":38.266,"log_sha256":"b30efea18b41aae90c3508f68eafbdd23ff0300c8236625358262b4e80b53037","source_status":"unchanged"},{"name":"regional_atlas_test","passed":true,"seconds":88.062,"log_sha256":"245108253344f20e4f3cf77086adc8984515f29f831b876bb1f51e87ecc8e1f3","source_status":"unchanged"},{"name":"source_integrity","passed":true,"seconds":null,"log_sha256":null,"source_status":null}],
+     "source_sha256": "b33809a767f0876f9d5d18f7724f48ef8cb950fe88b837b48a346207e55ab260",
+     "passed": true,
+     "godot": "4.6.3.stable.official.7d41c59c4"
+    },
+    "validation_command": "python tools/validate_godot.py --godot <Godot 4.6.3 console> --skip-main --tests site_transport_test modern_industry_smelting_test epoch_research_test tribe_localization_test regional_atlas_test",
+    "reproduction": "Der entfernten Schmelzhütte fehlten der Baueinstieg und die Frachtplanung. 253 Transportprüfungen einschließlich Wasser, Nahrung, Reservierungen und Teilmengen. Reguläre Kampagne auf Deutsch mit OpenGL in 1280 × 720. Koru baute ohne eigene Mine eine Hütte, Holz 12 → 6, Stein 10 → 4. Nach Neustart Wechsel zur Heimat und Vorschlag 4 von 12 Erz ohne Abfahrt.",
+    "preview": {
+     "tree": "8324527f4250e22fbec45251350070f3a7491ef0",
+     "base": "3832639602c5052480c1dc7232840e99d3ea6e65",
+     "parent": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
+     "source": "79597a3d270dbb79d71891560c0ad3fddaec9c29",
+     "scope": "Lokaler Prüfbaum. Drei Zusammenführungen identisch. Transport und Export in Arbeit."
+    }
    }
   }
  ],
@@ -8031,14 +8052,14 @@
   "state": "waiting_ci",
   "resume_on_new_request": true,
   "owner": null,
-  "last_handoff_at": "2027-01-02T16:21:49.000Z",
-  "updated_at": "2027-01-02T16:21:49.000Z",
+  "last_handoff_at": "2027-01-02T16:33:39.000Z",
+  "updated_at": "2027-01-02T16:33:39.000Z",
   "last_projection_revision": 993,
   "last_projection_head": "68639368b86ab66619b3635f0702586b06dc4f8a",
   "last_projection_at": "2027-01-02T15:12:54.106Z",
-  "last_intake": {"started":"2027-01-02T16:21:49.000Z","received":3,"eligible":0,"applied":0,"completed_at":"2027-01-02T16:21:50.000Z"},
+  "last_intake": {"started":"2027-01-02T16:33:39.000Z","received":3,"eligible":0,"applied":0,"completed_at":"2027-01-02T16:33:39.000Z"},
   "handoff": {
-   "at": "2027-01-02T16:21:49.000Z",
+   "at": "2027-01-02T16:33:39.000Z",
    "task_id": "USER-0007",
    "status": "waiting_ci",
    "stage": "M6-GROWING-VILLAGE",
@@ -8355,11 +8376,13 @@
     "branch": "agent/m8-linked-foundry-20270102",
     "base_branch": "agent/m8-ore-reserve-20270102",
     "basis_sha": "ce7d4c6b7cba716a0de892eee6953d5945bf798f",
-    "status": "local_work",
-    "next": "Siedlungswechsel, Erzarbeit im Heimatdorf und Schmelze im Außenlager mit echter Fracht prüfen. Zweite Mine optional lassen. Wege für Hin- und Rücklieferung im Spiel deutlich machen."
+    "status": "branch_checkpoint",
+    "next": "Auf kombiniertem Stand Erz aus dem Heimatdorf in drei Fahrten liefern, im Außenlager schmelzen und sechs Metall in zwei Fahrten zurückbringen. Neustart mit Ladung, Export und englische Steuerung prüfen. Anschließend PR auf #403.",
+    "head_sha": "79597a3d270dbb79d71891560c0ad3fddaec9c29",
+    "tree_sha": "0aafd909d6b246203021c79051655ace79344b74"
    }
   }
  },
- "updated_at": "2027-01-02T16:21:49.000Z",
+ "updated_at": "2027-01-02T16:33:39.000Z",
  "current_milestone": "M4 · Windlied und Sprint am Nest"
 }
