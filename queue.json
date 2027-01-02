@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 993,
+  "revision": 994,
   "paused": false,
   "intake_since_utc": "2027-01-02T15:08:32.227Z",
   "next_task_number": 8,
@@ -22850,7 +22850,7 @@
       }
     }
   ],
-  "last_reported_revision": 987,
+  "last_reported_revision": 993,
   "completed_recent": [
     {
       "id": "USER-0006",
@@ -22900,12 +22900,12 @@
     "title": "Voxelverse-Aufgaben abarbeiten",
     "state": "waiting_ci",
     "resume_on_new_request": true,
-    "owner": "codex-daily-20270102-g0prqkoho6",
-    "last_handoff_at": "2027-01-02T15:12:22.650Z",
-    "updated_at": "2027-01-02T15:12:22.650Z",
-    "last_projection_revision": 987,
-    "last_projection_head": "c88ef50a78c8daa22487849ae558492b81145a8e",
-    "last_projection_at": "2027-01-01T15:15:14.911Z",
+    "owner": null,
+    "last_handoff_at": "2027-01-02T15:12:54.106Z",
+    "updated_at": "2027-01-02T15:12:54.106Z",
+    "last_projection_revision": 993,
+    "last_projection_head": "68639368b86ab66619b3635f0702586b06dc4f8a",
+    "last_projection_at": "2027-01-02T15:12:54.106Z",
     "last_intake": {
       "started": "2027-01-02T15:08:32.227Z",
       "received": 2,
@@ -23210,6 +23210,6 @@
       }
     }
   },
-  "updated_at": "2027-01-02T15:12:22.650Z",
+  "updated_at": "2027-01-02T15:12:54.106Z",
   "current_milestone": "M4 · Windlied und Sprint am Nest"
 }
