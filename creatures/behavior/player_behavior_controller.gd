@@ -23,6 +23,7 @@ var _guard_left := 0.0
 var _guard_cooldown := 0.0
 var _heavy_left := 0.0
 var _winded := false
+var _sprint_charge := 0.0
 var _attacker := 0
 var _counter_left := 0.0
 var _previous_bite := 0
@@ -254,10 +255,26 @@ func sprint_factor(delta: float, requested: bool) -> float:
 	if stamina < drain:
 		_winded = true
 		return 1.0
-	trail._sprint = true
+	# Reserve the cost now so attacks in this tick still see the same budget.
 	stamina -= drain
-	recovery_delay = RECOVERY_DELAY
+	_sprint_charge = drain
 	return 1.60 * player.get_behavior_multiplier("sprint_speed")
+
+
+func finish_sprint(delta: float, horizontal_travel: float) -> void:
+	var charge := _sprint_charge
+	_sprint_charge = 0.0
+	# A trail tick can return before consuming the flag (e.g. off route).
+	# Each movement tick publishes only its own sprint result.
+	trail._sprint = false
+	if charge <= 0.0: return
+	# Ignore small collision corrections. Neither a jump in place nor pushing
+	# against a wall spends sprint stamina or advances the sprint trial.
+	if horizontal_travel <= 0.1 * delta:
+		stamina = minf(MAX_STAMINA, stamina + charge)
+		return
+	trail._sprint = true
+	recovery_delay = RECOVERY_DELAY
 
 
 func brace() -> bool:
@@ -463,6 +480,7 @@ func advance_recovery(delta: float) -> void:
 
 
 func reset_stamina() -> void:
+	_sprint_charge = 0.0
 	clear_outing()
 	stamina = MAX_STAMINA
 	recovery_delay = 0.0
@@ -474,6 +492,7 @@ func export_state() -> Dictionary:
 
 
 func import_state(data: Dictionary) -> void:
+	_sprint_charge = 0.0
 	stamina = clampf(float(data.get("stamina", MAX_STAMINA)), 0.0, MAX_STAMINA)
 	recovery_delay = clampf(float(data.get("recovery_delay", 0.0)), 0.0, RECOVERY_DELAY)
 	_target = null

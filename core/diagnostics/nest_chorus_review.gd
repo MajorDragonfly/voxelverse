@@ -60,7 +60,9 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 		if choir.playing():
 			await _song(home)
 			review._expect(service.nest_songs[0].mastered and choir.active_song == "WIND", "Home voices did not give wind song")
-			if capture: await _album(home)
+			if capture:
+				await _wind_sprint(home)
+				await _album(home)
 			print("NEST_REVIEW ", JSON.stringify({"render":capture, "tune":service.nest_songs[0].tune, "song":choir.active_song, "phase":review.state.current_phase}))
 	controls.set_process(previous[6])
 	player.global_basis = previous[3]
@@ -68,6 +70,102 @@ func run(probe: Node, home: Node, capture: bool) -> void:
 	if capture:
 		await _window(previous[0],previous[1],previous[2])
 		Input.mouse_mode = previous[5]
+
+
+func _wind_sprint(home: Node) -> void:
+	# Use the actual player physics and Input singleton. This only runs with a
+	# display: the headless driver cannot put the mouse in captured mode.
+	const TICKS := 18
+	const FORWARD := &"move_forward"
+	var old_pose := player.global_transform
+	var old_camera: Vector3 = player.camera_pivot.rotation
+	var old_velocity := player.velocity
+	var old_stamina: float = controls.stamina
+	var old_delay: float = controls.recovery_delay
+	var old_winded: bool = controls._winded
+	var old_sprint: bool = controls.trail._sprint
+	var start := old_pose.origin
+	var outward: Vector3 = start - home.home_position()
+	player.global_basis = Cube.frame(player.up_direction, outward)
+	player.camera_pivot.rotation = Vector3.ZERO
+	var facing := player.global_basis
+	var forward := -facing.z
+
+	var wall := StaticBody3D.new()
+	wall.collision_layer = player.collision_mask & -player.collision_mask
+	var box := BoxShape3D.new()
+	box.size = Vector3(6.0, 3.0, 0.25)
+	var collision := CollisionShape3D.new()
+	collision.shape = box
+	wall.add_child(collision)
+	tree.current_scene.add_child(wall)
+	wall.global_transform = Transform3D(facing, start + forward * 1.25 + player.up_direction * 1.0)
+
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.action_press(FORWARD)
+	var touched := false
+	for tick in 45:
+		await tree.physics_frame
+		for i in player.get_slide_collision_count():
+			if player.get_slide_collision(i).get_collider() == wall:
+				touched = true
+				break
+		if touched: break
+	for tick in 4: await tree.physics_frame
+	controls.stamina = controls.MAX_STAMINA
+	controls.recovery_delay = 0.0
+	var blocked_start := player.global_position
+	_wind_shift(true)
+	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and Input.is_key_pressed(KEY_SHIFT)
+	for tick in TICKS: await tree.physics_frame
+	var blocked_travel := (player.global_position - blocked_start).slide(player.up_direction).length()
+	var blocked_cost: float = controls.MAX_STAMINA - controls.stamina
+	Input.action_release(FORWARD)
+	_wind_shift(false)
+	wall.queue_free()
+	await tree.process_frame
+
+	player.global_transform = Transform3D(facing, start)
+	player.velocity = Vector3.ZERO
+	await tree.physics_frame
+	controls.stamina = controls.MAX_STAMINA
+	controls.recovery_delay = 0.0
+	var clear_start := player.global_position
+	_wind_shift(true)
+	Input.action_press(FORWARD)
+	for tick in TICKS: await tree.physics_frame
+	var clear_travel := (player.global_position - clear_start).slide(player.up_direction).length()
+	var clear_cost: float = controls.MAX_STAMINA - controls.stamina
+	Input.action_release(FORWARD)
+	_wind_shift(false)
+	player.global_transform = old_pose
+	player.camera_pivot.rotation = old_camera
+	player.velocity = old_velocity
+	controls.stamina = old_stamina
+	controls.recovery_delay = old_delay
+	controls._winded = old_winded
+	controls.trail._sprint = old_sprint
+
+	var cost_per_tick: float = 21.0 * 0.6 * (1.0 - controls._path_bonus(3)) \
+		* (2.0 - player.get_behavior_multiplier("sprint_saving")) / Engine.physics_ticks_per_second
+	var clear_ticks := clear_cost / maxf(cost_per_tick, 0.001)
+	print("NEST_WIND_SPRINT ", JSON.stringify({"captured": captured, "contact": touched,
+		"blocked_m": blocked_travel, "blocked_cost": blocked_cost, "clear_m": clear_travel,
+		"clear_cost": clear_cost, "wind_ticks": clear_ticks}))
+	review._expect(captured and touched and blocked_travel < 0.05 and absf(blocked_cost) < 0.01,
+		"Wind sprint charged without travel at a physical obstacle")
+	review._expect(clear_travel > 0.5 and absf(clear_ticks - TICKS) <= 1.1,
+		"Clear route did not use the Wind stamina rate")
+
+
+func _wind_shift(pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.keycode = KEY_SHIFT
+	event.physical_keycode = KEY_SHIFT
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
 
 func _homecoming(home: Node, capture: bool) -> void:
 	var origin: Vector3 = player.global_position
